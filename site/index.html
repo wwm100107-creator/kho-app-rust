@@ -14,7 +14,14 @@ img{max-width:100%}
 <meta property="og:title" content="Kho App Rust">
 <meta property="og:description" content="Ứng dụng và công cụ nổi bật viết bằng Rust, có mô tả tiếng Việt.">
 <meta property="og:url" content="https://kho-app-rust.netlify.app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B2431A'/%3E%3Cpath d='M11 25V8h7a5 5 0 0 1 0 10h-7m6 0 5 7' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kho App Rust">
+<meta property="og:image" content="https://kho-app-rust.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kho-app-rust.netlify.app/">
+<link rel="icon" href="/icon.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,6 +184,13 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
   font-family: var(--f-mono); font-size: 11.5px; color: var(--muted);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
+a.repo { position: relative; z-index: 1; text-decoration: none; }
+a.repo:hover { color: var(--oxide); text-decoration: underline; }
+.save { position: relative; z-index: 1; flex: none; align-self: center; margin: -8px -8px -8px 0; width: 34px; height: 34px; padding: 8px; border: 0; background: none; color: var(--muted); }
+.save svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.save:hover, .save[aria-pressed="true"] { color: var(--oxide); }
+.save[aria-pressed="true"] svg { fill: currentColor; }
+.card-head h3 { flex: 1; }
 .badges { display: flex; gap: 5px; flex: none; }
 .badge { font-size: 11.5px; font-weight: 600; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
 .b-win { background: var(--chip); color: var(--ink); }
@@ -199,6 +213,7 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
 .go:disabled { opacity: .6; cursor: default; }
 #all .ranks li { grid-template-columns: 62px minmax(0, 1fr) auto; }
 #a-live .ranks li { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0 12px; }
+#a-lang { justify-self: start; max-width: 100%; font: 500 14px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
 #a-live:not(:empty) { margin-bottom: 34px; }
 .stale { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--oxide-soft); color: var(--ink); font-size: 14px; max-width: 68ch; }
 .dl { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--oxide); }
@@ -257,6 +272,8 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   .val { font-size: 13px; }
   .group-head { flex-wrap: wrap; }
   .group-head .blurb { margin-left: 0; text-align: left; width: 100%; }
+  .toggles { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .toggle { flex: none; white-space: nowrap; padding: 8px 11px; font-size: 13.5px; }
   .kbd { display: none; }
   #q { padding-right: 12px; }
 }
@@ -294,6 +311,10 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       <button class="toggle" id="t-pick" type="button" aria-pressed="false">
         <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
         Nên thử trước
+      </button>
+      <button class="toggle" id="t-fav" type="button" aria-pressed="false">
+        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
+        <span id="fav-label">Đã lưu</span>
       </button>
     </div>
   </div>
@@ -350,6 +371,10 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
     <span class="flabel">Xếp theo</span>
     <div class="chips scroll" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
   </div>
+  <div class="frow" id="a-langrow" hidden>
+    <label class="flabel" for="a-lang">Ngôn ngữ</label>
+    <select id="a-lang"><option value="">Tất cả ngôn ngữ</option></select>
+  </div>
   <div id="a-live" aria-live="polite"></div>
   <div class="rank-head"><h2 id="a-title"></h2><p id="a-note"></p></div>
   <div id="a-list"></div>
@@ -369,6 +394,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
     <div>
       <h4>Xem đầy đủ hơn</h4>
       <ul>
+        <li><a href="/app/">Danh sách tất cả app</a>: mỗi app có một trang riêng, kèm cách cài</li>
         <li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a>: danh sách tổng hợp lớn nhất, hơn 700 ứng dụng</li>
         <li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a>: duyệt thư viện và app Rust theo chủ đề</li>
         <li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a>: kho gói chính thức của Rust</li>
@@ -411,7 +437,11 @@ let APPS = [];
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const state = { cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
+// App đã lưu, chỉ nằm trong trình duyệt này.
+const FAV = "kho-fav";
+const readFavs = () => { try { const v = JSON.parse(localStorage.getItem(FAV)); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); } };
+let favs = readFavs();
+const state = { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
 const $ = id => document.getElementById(id);
 
 let loadedAt = "";
@@ -443,6 +473,9 @@ function renderChips() {
   $("sorts").innerHTML = SORTS.map(([k, label]) => chip(k, label, null, state.sort === k, "sort")).join("");
   $("t-win").setAttribute("aria-pressed", state.win);
   $("t-pick").setAttribute("aria-pressed", state.pick);
+  $("t-fav").setAttribute("aria-pressed", state.fav);
+  const saved = APPS.filter(a => favs.has(a.repo)).length;
+  $("fav-label").textContent = saved ? `Đã lưu (${saved})` : "Đã lưu";
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
 
@@ -456,12 +489,13 @@ function card(a) {
   const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (isNew(a) ? `<span class="badge b-new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
   return `<article class="card">
     <div class="card-head">
-      <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a></h3>
+      <h3>${/^[a-z0-9-]+$/.test(a.page ?? "") ? `<a href="/app/${a.page}/">` : `<a href="${esc(a.url)}" target="_blank" rel="noopener">`}${esc(a.name)}</a></h3>
       <span class="kind">${KIND_SHORT[a.kind]}</span>
+      <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg></button>
     </div>
     <p class="desc">${esc(a.desc)}</p>
     <div class="card-foot">
-      <span class="repo" title="${esc(a.slug)}">${esc(a.slug)}</span>
+      <a class="repo" href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.slug)}">${esc(a.slug)}</a>
       <span class="badges">${badges}</span>
     </div>
     ${a.stars == null ? "" : `<div class="stats"><span>★ ${num(a.stars)}</span><span>Cập nhật ${day(a.updated)}</span>${a.archived ? '<span class="dead">Ngừng phát triển</span>' : ""}</div>`}
@@ -476,14 +510,15 @@ function render() {
     (state.kind === "all" || a.kind === state.kind) &&
     (!state.win || a.win) &&
     (!state.pick || a.pick) &&
+    (!state.fav || favs.has(a.repo)) &&
     (!q || q.split(/\s+/).every((w, _, all) => (w.length === 1 && all.length > 1) ? a.words.includes(w) : a.nameKey.includes(w) || a.words.some(x => x.startsWith(w)) || (w.length > 3 && a.repoKey.includes(w))))
   );
-  const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || q;
+  const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || state.fav || q;
   $("reset").hidden = !active;
   $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `${APPS.length} app, mỗi nhóm hiện trước tối đa 12 app`;
 
   if (!list.length) {
-    $("results").innerHTML = `<div class="empty"><p>Không có app nào khớp với bộ lọc này.</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
+    $("results").innerHTML = `<div class="empty"><p>${state.fav && !APPS.some(a => favs.has(a.repo)) ? "Bạn chưa lưu app nào. Bấm biểu tượng dấu trang trên thẻ app để lưu." : "Không có app nào khớp với bộ lọc này."}</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
     return;
   }
   const limit = active ? Infinity : 12;
@@ -502,7 +537,7 @@ function render() {
 }
 
 function resetAll() {
-  Object.assign(state, { cat: "all", kind: "all", win: false, pick: false, q: "" });
+  Object.assign(state, { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "" });
   $("q").value = "";
   document.querySelectorAll(".chips").forEach(c => { c.scrollLeft = 0; });
   renderChips(); render();
@@ -522,10 +557,23 @@ $("sorts").addEventListener("click", e => {
 });
 $("t-win").addEventListener("click", () => { state.win = !state.win; renderChips(); render(); });
 $("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
+$("t-fav").addEventListener("click", () => { state.fav = !state.fav; renderChips(); render(); });
+const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
+window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
+window.addEventListener("pageshow", e => { if (e.persisted) syncFavs(); });
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 $("reset").addEventListener("click", resetAll);
 $("results").addEventListener("click", e => {
   if (e.target.closest("[data-reset]")) return resetAll();
+  const save = e.target.closest("[data-save]");
+  if (save) {
+    const id = save.dataset.save;
+    favs = readFavs(); favs.has(id) ? favs.delete(id) : favs.add(id);
+    try { localStorage.setItem(FAV, JSON.stringify([...favs])); } catch { /* trình duyệt chặn lưu: chỉ giữ trong lần mở này */ }
+    save.setAttribute("aria-pressed", favs.has(id)); renderChips();
+    if (state.fav) render();
+    return;
+  }
   const more = e.target.closest("[data-more]"); if (!more) return;
   state.cat = more.dataset.more; renderChips(); render();
   const on = document.querySelector(`[data-cat="${state.cat}"]`);
@@ -539,6 +587,16 @@ document.addEventListener("keydown", e => {
     e.preventDefault(); box.focus();
   }
 });
+
+// Mô tả tiếng Việt cho repo top không nằm trong kho app.
+let VI = {};
+const say = (app, r) => app ? app.desc : VI[r.repo.toLowerCase()] || r.desc || "Chưa có mô tả.";
+let viAsked = false;
+function loadVi() {
+  if (viAsked) return; viAsked = true;
+  const use = d => { VI = { ...VI, ...d }; renderRank(); renderAll(); };
+  load("vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
+}
 
 // ---- Bảng xếp hạng ----
 const SCOPES = [["rust", "Repo Rust"], ["all", "Toàn bộ GitHub"]];
@@ -571,22 +629,30 @@ function renderRank() {
     const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "";
     return `<li><span class="pos">${i + 1}${move}</span>
       <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
-        <p>${esc(app ? app.desc : r.desc || "Chưa có mô tả.")}</p>
+        <p>${esc(say(app, r))}</p>
         <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}${rank.board === "fresh" ? `<span>Tạo ngày ${day(r.created)}</span>` : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
       <span class="val">${rising ? `<span class="up">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small>${plus}</small>` : ""}`}</span></li>`;
   }).join("")}</ol>`;
 }
 // ---- Tất cả repo ----
 const ALL = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/data/";
+const CDN = "https://cdn.jsdelivr.net/gh/wwm100107-creator/kho-app-rust@data/";
+// Lấy từ GitHub; quá 4 giây chưa xong hoặc bị lỗi thì hỏi thêm đường dự phòng, bên nào xong trước thì dùng.
+function grab(file) {
+  const one = async base => { const r = await fetch(base + file, { cache: "no-cache", signal: AbortSignal.timeout(45000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const first = one(ALL);
+  const backup = new Promise((ok, no) => { let begun = false; const go = () => { if (begun) return; begun = true; one(CDN).then(ok, no); }; const t = setTimeout(go, 4000); first.then(() => clearTimeout(t), go); });
+  return Promise.any([first, backup]);
+}
 const A_SORTS = [["stars", "Nhiều sao"], ["pushed", "Mới cập nhật"], ["created", "Mới tạo"]];
-const every = { scope: "rust", sort: "stars", q: "", show: 50, meta: null, base: "", asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
+const every = { lang: "", scope: "rust", sort: "stars", q: "", show: 50, meta: null, asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
 const toRow = ([repo, stars, desc, lang, pushed, created, dead], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, pos: i + 1 });
 
 function rowHtml(r, mine, tag) {
   const app = mine.get(r.repo.toLowerCase());
   return `<li><span class="pos">${r.pos ? full(r.pos) : ""}</span>
     <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
-      <p>${esc(app ? app.desc : r.desc || "Chưa có mô tả.")}</p>
+      <p>${esc(say(app, r))}</p>
       <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}<span>${tag === "created" ? "Tạo ngày" : "Cập nhật"} ${day(tag === "created" ? r.created : r.pushed)}</span>${r.dead ? "<b>Ngừng phát triển</b>" : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
     <span class="val">★ ${full(r.stars)}</span></li>`;
 }
@@ -596,17 +662,17 @@ const safeRepo = r => /^[\w.-]+\/[\w.-]+$/.test(r.repo);
 // Tải từng phần; tìm kiếm và sắp xếp khác cần đủ mọi phần.
 function need(scope, parts) {
   const files = every.meta[scope].files.slice(0, parts);
-  return Promise.all(files.map(f => every.wait[f] ??= fetch(every.base + f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  return Promise.all(files.map(f => every.wait[f] ??= grab(f)
     .catch(e => { delete every.wait[f]; throw e; }))).then(got => { const rows = got.flat(); if (rows.length > every.rows[scope].length) every.rows[scope] = rows.map(toRow).filter(safeRepo); });
 }
 async function startAll() {
-  for (const base of [ALL, "all/"]) {
-    try {
-      const r = await fetch(base + "index.json", { cache: "no-cache" }); if (!r.ok) continue;
-      every.meta = await r.json(); every.base = base; checkStale(); return renderAll();
-    } catch { /* thử nguồn sau */ }
-  }
-  every.failed = true; renderAll();
+  try { every.meta = await grab("index.json"); } catch { every.failed = true; }
+  checkStale(); renderAll();
+}
+function fillLangs() {
+  const list = every.meta.all.langs; if (!list || $("a-lang").options.length > 1) return;
+  $("a-lang").insertAdjacentHTML("beforeend", list.map(([l, n]) => `<option value="${esc(l)}">${esc(l)} (${full(n)})</option>`).join(""));
+  $("a-lang").value = every.lang;
 }
 let turn = 0;
 async function renderAll() {
@@ -615,22 +681,31 @@ async function renderAll() {
     if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => chip(k, label, null, false, "a" + key)).join("");
     for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset["a" + key] === every[key]);
   }
-  const what = every.scope === "rust" ? "repo Rust" : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  const lang = every.scope === "all" ? every.lang : "";
+  $("a-langrow").hidden = every.scope !== "all";
+  const what = every.scope === "rust" ? "repo Rust" : lang ? `repo ${lang}` : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   const m = every.meta;
   if (!m) { $("a-title").textContent = `Tất cả ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được." : "Đang tải danh sách…"); }
   const set = m[every.scope], q = norm(every.q.trim()), my = ++turn;
-  const parts = q || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
+  if (every.scope === "all") fillLangs();
+  const parts = q || lang || (every.scope === "all" && !set.langs) || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
   $("a-title").textContent = `${full(set.count)} ${what} từ ${full(set.min)} sao`;
   $("a-note").textContent = `Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp.`;
   if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Đang tải danh sách…");
   try { await need(every.scope, parts); } catch { if (my === turn) box("Mạng bị gián đoạn, chưa tải đủ danh sách. Bấm lại bộ lọc để thử lại."); return; }
   if (my !== turn) return;
   let rows = every.rows[every.scope];
+  if (every.scope === "all" && !set.langs) {
+    const n = {}; for (const r of rows) if (r.lang) n[r.lang] = (n[r.lang] ?? 0) + 1;
+    set.langs = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 40); fillLangs();
+  }
+  if (lang) rows = rows.filter(r => r.lang === lang);
   if (q) { const ws = q.split(/\s+/); rows = rows.filter(r => { r.hay ??= norm(r.repo + " " + r.desc); return ws.every(w => r.hay.includes(w)); }); }
   if (every.sort !== "stars") rows = [...rows].sort((a, b) => b[every.sort].localeCompare(a[every.sort]) || b.stars - a.stars);
+  if (lang) $("a-title").textContent = `${full(rows.length)} ${what} từ ${full(set.min)} sao`;
   if (q) $("a-title").textContent = `${full(rows.length)} ${what} khớp “${every.q.trim()}”`;
   if (!rows.length) return box("Không có repo nào khớp trong danh sách đã quét. Thử nút tìm trực tiếp trên GitHub.");
-  const mine = myApps(), more = (q || every.sort !== "stars" ? rows.length : set.count) - every.show;
+  const mine = myApps(), more = (q || lang || every.sort !== "stars" ? rows.length : set.count) - every.show;
   $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
 }
 
@@ -638,12 +713,12 @@ async function renderAll() {
 async function liveSearch(page) {
   const text = every.q.trim(), out = $("a-live"), btn = document.querySelector(".go");
   if (text.length < 2) { out.innerHTML = '<div class="empty"><p>Nhập ít nhất 2 chữ rồi bấm tìm.</p></div>'; return $("a-q").focus(); }
-  if (page === 1) { every.live = { text, scope: every.scope, rows: [], total: 0 }; out.innerHTML = '<div class="empty"><p>Đang hỏi GitHub…</p></div>'; }
+  if (page === 1) { every.live = { text, lang: every.lang, scope: every.scope, rows: [], total: 0 }; out.innerHTML = '<div class="empty"><p>Đang hỏi GitHub…</p></div>'; }
   const live = every.live; btn.disabled = true;
   try {
     const clean = live.text.replace(/\b[\w-]+:/g, " ").trim() || live.text;
     const sort = every.sort === "pushed" ? "&sort=updated" : every.sort === "stars" ? "&sort=stars" : "";
-    const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(clean + (live.scope === "rust" ? " language:rust" : ""))}${sort}&per_page=50&page=${page}`);
+    const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(clean + (live.scope === "rust" ? " language:rust" : live.lang ? ` language:"${live.lang}"` : ""))}${sort}&per_page=50&page=${page}`);
     if (r.status === 403 || r.status === 429) {
       const s = Math.max(5, Math.ceil(Number(r.headers.get("x-ratelimit-reset")) - Date.now() / 1000) || 60);
       throw new Error(`GitHub giới hạn số lượt tìm mỗi phút. Thử lại sau khoảng ${Math.min(s, 60)} giây.`);
@@ -654,7 +729,7 @@ async function liveSearch(page) {
     live.total = d.total_count; live.page = page;
     live.rows.push(...d.items.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
     const mine = myApps(), canMore = live.rows.length < Math.min(live.total, 1000) && d.items.length;
-    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}</p></div>` +
+    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : live.lang ? `mọi repo ${esc(live.lang)}` : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}</p></div>` +
       (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
   } catch (e) {
     const msg = e instanceof TypeError ? "Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại." : e.message;
@@ -663,6 +738,7 @@ async function liveSearch(page) {
   } finally { btn.disabled = false; }
 }
 let typing;
+$("a-lang").addEventListener("change", e => { every.lang = e.target.value; every.show = 50; every.live = null; $("a-live").innerHTML = ""; renderAll(); });
 $("a-q").addEventListener("input", e => { clearTimeout(typing); typing = setTimeout(() => { every.q = e.target.value; every.show = 50; if (every.live && every.live.text !== every.q.trim()) { every.live = null; $("a-live").innerHTML = ""; } renderAll(); }, 250); });
 $("a-form").addEventListener("submit", e => { e.preventDefault(); clearTimeout(typing); every.q = $("a-q").value; renderAll(); liveSearch(1); });
 $("all").addEventListener("click", e => {
@@ -694,6 +770,7 @@ function showView() {
     rank.asked = true;
     Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
+  if (on || onAll) loadVi();
   if (onAll && !every.asked) { every.asked = true; startAll(); }
   renderRank(); renderAll(); checkStale();
 }

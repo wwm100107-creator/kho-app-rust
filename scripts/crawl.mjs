@@ -71,7 +71,8 @@ const r = ranking({ rust: [rust.repos, rust.repos.filter(x => x.created > month)
 const meta = { generated: r.board.generated, totals: { all: everything, rust: everyRust } };
 for (const [key, set] of [['rust', rust], ['all', all]]) {
   const n = Math.ceil(set.repos.length / CHUNK);
-  meta[key] = { min: set.min, count: set.repos.length, files: Array.from({ length: n }, (_, i) => `${key}-${i + 1}.json`) };
+  const langs = {}; for (const x of set.repos) if (x.lang) langs[x.lang] = (langs[x.lang] ?? 0) + 1;
+  meta[key] = { min: set.min, count: set.repos.length, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 40), files: Array.from({ length: n }, (_, i) => `${key}-${i + 1}.json`) };
   for (let i = 0; i < n; i++) await fs.writeFile(new URL(meta[key].files[i], out),
     '[\n' + set.repos.slice(i * CHUNK, (i + 1) * CHUNK).map(x => JSON.stringify([x.repo, x.stars, x.desc, x.lang, x.pushed, x.created, x.archived ? 1 : 0])).join(',\n') + '\n]\n');
 }
