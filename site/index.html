@@ -200,6 +200,11 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
 #all .ranks li { grid-template-columns: 62px minmax(0, 1fr) auto; }
 #a-live .ranks li { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0 12px; }
 #a-live:not(:empty) { margin-bottom: 34px; }
+.stale { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--oxide-soft); color: var(--ink); font-size: 14px; max-width: 68ch; }
+.dl { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--oxide); }
+.dl:hover { border-color: var(--oxide); background: var(--oxide-soft); }
+.dl span { font: 400 11.5px var(--f-mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.dl b { white-space: nowrap; font-weight: 600; }
 .views { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
 .views a { font-family: var(--f-display); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--muted); padding-block: 6px; border-bottom: 3px solid transparent; }
 .views a:hover { color: var(--ink); }
@@ -266,6 +271,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <h1>Kho App Rust</h1>
   <p class="lede">Các ứng dụng và công cụ phổ biến viết bằng Rust, có mô tả tiếng Việt. Danh sách chọn từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ.</p>
   <p class="meta" id="meta"></p>
+  <p class="stale" id="stale" role="status" hidden></p>
   <nav class="views" aria-label="Chọn trang">
     <a href="#kho" id="v-kho">Kho app</a>
     <a href="#xep-hang" id="v-rank">Bảng xếp hạng</a>
@@ -356,6 +362,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       <h4>Về danh sách này</h4>
       <p>Danh sách và mô tả do người chọn, có AI hỗ trợ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
       <p>Nhãn <b>Windows</b> được gắn khi bản phát hành mới nhất có file cho Windows, hoặc theo hiểu biết chung về app nên có thể sai. Không có nhãn không có nghĩa là app không chạy được trên Windows.</p>
+      <p>Nút <b>Tải cho Windows</b> lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
       <p>Nhãn <b>Nên thử</b> là những app được gợi ý cho người mới. Một số app cần gõ lệnh.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </div>
@@ -416,7 +423,7 @@ function useData(d) {
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
   $("meta").innerHTML = `<b>${APPS.length}</b> app · <b>${CATS.length}</b> nhóm · <b>${APPS.filter(a => a.win).length}</b> có bản Windows · số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}`;
-  renderChips(); render(); renderRank(); renderAll();
+  renderChips(); render(); renderRank(); renderAll(); checkStale();
 }
 const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
 const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" : String(n);
@@ -439,6 +446,11 @@ function renderChips() {
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
 
+// Chỉ nhận link tải nằm trong trang phát hành trên GitHub.
+const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
+const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
+const version = v => { const m = /\d+(\.\d+)+/.exec(v ?? ""); return m ? "v" + m[0] : ""; };
+const dlHtml = a => okDl(a.dl) ? `<a class="dl" href="${esc(a.dl.url)}" rel="noopener" title="${esc(a.dl.name)}"><b>${/\.(zip|tar\.gz)$/i.test(a.dl.name) ? "Tải file nén Windows" : "Tải cho Windows"}</b><span>${[version(a.version), mb(a.dl.size)].filter(Boolean).join(" · ")}</span></a>` : "";
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
 function card(a) {
   const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (isNew(a) ? `<span class="badge b-new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
@@ -453,6 +465,7 @@ function card(a) {
       <span class="badges">${badges}</span>
     </div>
     ${a.stars == null ? "" : `<div class="stats"><span>★ ${num(a.stars)}</span><span>Cập nhật ${day(a.updated)}</span>${a.archived ? '<span class="dead">Ngừng phát triển</span>' : ""}</div>`}
+    ${dlHtml(a)}
   </article>`;
 }
 
@@ -590,7 +603,7 @@ async function startAll() {
   for (const base of [ALL, "all/"]) {
     try {
       const r = await fetch(base + "index.json", { cache: "no-cache" }); if (!r.ok) continue;
-      every.meta = await r.json(); every.base = base; return renderAll();
+      every.meta = await r.json(); every.base = base; checkStale(); return renderAll();
     } catch { /* thử nguồn sau */ }
   }
   every.failed = true; renderAll();
@@ -662,8 +675,16 @@ $("all").addEventListener("click", e => {
 
 function useRank(d) {
   if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
-  rank.data = d; renderRank();
+  rank.data = d; renderRank(); checkStale();
 }
+const STALE_HOURS = 24;
+function checkStale() {
+  const t = !$("rank").hidden ? rank.data?.generated : !$("all").hidden ? every.meta?.generated : loadedAt;
+  const h = t ? (Date.now() - Date.parse(t)) / 36e5 : 0;
+  $("stale").hidden = !(h > STALE_HOURS);
+  if (h > STALE_HOURS) $("stale").textContent = `Số liệu trang này đang cũ: lần cập nhật gần nhất là ${when(t)}, cách đây ${h < 48 ? Math.floor(h) + " giờ" : Math.floor(h / 24) + " ngày"}. Bình thường trang cập nhật 6 tiếng một lần.`;
+}
+setInterval(checkStale, 6e5);
 function showView() {
   const on = location.hash === "#xep-hang", onAll = location.hash === "#tat-ca";
   for (const el of [document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
@@ -674,7 +695,7 @@ function showView() {
     Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
   if (onAll && !every.asked) { every.asked = true; startAll(); }
-  renderRank(); renderAll();
+  renderRank(); renderAll(); checkStale();
 }
 $("rank").addEventListener("click", e => {
   const b = e.target.closest("[data-scope], [data-board]"); if (!b) return;

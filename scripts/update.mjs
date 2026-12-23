@@ -1,6 +1,7 @@
 // Lấy số liệu mới từ GitHub/GitLab cho các app trong apps.json, ghi ra site/data.json.
 // App mới tìm thấy chỉ ghi vào candidates.md để người duyệt, không tự lên trang.
 import fs from 'node:fs/promises';
+import { pickWindows } from './download.mjs';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) { console.error('Thiếu GITHUB_TOKEN'); process.exit(1); }
@@ -44,12 +45,22 @@ const old = new Map((await readJson('site/data.json', { apps: [] })).apps.map(a 
 const isWin = n => /windows|win(32|64)|\.msi$|\.exe$/i.test(n) && !/darwin/i.test(n);
 
 const gh = await github(apps.filter(a => !a.repo.startsWith('http')).map(a => a.repo),
-  'nameWithOwner stargazerCount createdAt pushedAt isArchived latestRelease { tagName publishedAt releaseAssets(first: 100) { nodes { name } } }');
+  'nameWithOwner stargazerCount createdAt pushedAt isArchived latestRelease { tagName publishedAt releaseAssets(first: 100) { totalCount nodes { name downloadUrl size } } }');
 const gl = new Map(await Promise.all(apps.filter(a => a.repo.startsWith('http')).map(async a => {
   const u = new URL(a.repo);
   try { return [a.repo, await request(`${u.origin}/api/v4/projects/${encodeURIComponent(u.pathname.slice(1))}`)]; }
   catch (e) { console.warn(`Bỏ qua ${a.name}: ${e.message}`); return [a.repo, null]; }
 })));
+
+// Bản phát hành có hơn 100 file: đọc đủ danh sách rồi mới chọn file tải.
+const long = apps.filter(a => a.kind !== 'lib' && gh.get(a.repo)?.latestRelease?.releaseAssets.totalCount > 100);
+await Promise.all(long.map(async a => {
+  try {
+    const rel = await request(`https://api.github.com/repos/${gh.get(a.repo).nameWithOwner}/releases/latest`, { headers: auth });
+    const pages = await Promise.all([1, 2, 3, 4, 5].map(p => request(`https://api.github.com/repos/${gh.get(a.repo).nameWithOwner}/releases/${rel.id}/assets?per_page=100&page=${p}`, { headers: auth })));
+    gh.get(a.repo).latestRelease.releaseAssets.nodes = pages.flat().map(x => ({ name: x.name, downloadUrl: x.browser_download_url, size: x.size }));
+  } catch (e) { console.warn(`Chưa đọc đủ file của ${a.name}: ${e.message}`); }
+}));
 
 const missing = [];
 const out = apps.map(a => {
@@ -59,7 +70,7 @@ const out = apps.map(a => {
     if (g.nameWithOwner.toLowerCase() !== a.repo.toLowerCase()) console.warn(`Đổi địa chỉ: ${a.repo} -> ${g.nameWithOwner}`);
     const rel = g.latestRelease;
     return { ...base, url: `https://github.com/${g.nameWithOwner}`, stars: g.stargazerCount, created: g.createdAt.slice(0, 10), updated: g.pushedAt.slice(0, 10), archived: g.isArchived,
-      version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)) };
+      version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)), dl: rel ? pickWindows(a, rel.releaseAssets.nodes) : null };
   }
   if (l) return { ...base, stars: l.star_count, created: l.created_at.slice(0, 10), updated: l.last_activity_at.slice(0, 10), archived: !!l.archived, version: null, winFile: false };
   missing.push(a.name);

@@ -25,9 +25,10 @@ jobs:
         run: node scripts/update.mjs
       - name: Quét toàn bộ repo
         id: crawl
-        continue-on-error: true
+        if: ${{ !cancelled() }}
         run: node scripts/crawl.mjs
       - name: Lưu kho app và bảng xếp hạng
+        if: ${{ !cancelled() }}
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -36,7 +37,7 @@ jobs:
           git commit -m "Cập nhật dữ liệu app"
           git pull --rebase && git push
       - name: Lưu danh sách tất cả repo (nhánh data, chỉ giữ bản mới nhất)
-        if: steps.crawl.outcome == 'success'
+        if: ${{ !cancelled() && steps.crawl.outcome == 'success' }}
         run: |
           cd all
           git init -q -b data

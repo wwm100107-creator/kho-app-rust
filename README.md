@@ -2,8 +2,9 @@
 
 Trang: https://kho-app-rust.netlify.app
 
-- `apps.json`: danh sách app do người chọn (`win`: có bản Windows, `pick`: nên thử).
+- `apps.json`: danh sách app do người chọn (`win`: có bản Windows, `pick`: nên thử; `asset`: mẫu tên file tải nếu script chọn sai, hoặc `false` để ẩn nút tải).
 - `scripts/update.mjs`: lấy số sao, ngày cập nhật, phiên bản, ghi ra `site/data.json`.
+- `scripts/download.mjs`: chọn file tải cho Windows 64-bit trong bản phát hành mới nhất.
 - `scripts/crawl.mjs`: quét mọi repo Rust từ 50 sao và mọi repo GitHub từ 3000 sao, ghi vào nhánh `data`. Nhánh này chỉ giữ một bản mới nhất, kèm số sao 9 ngày gần nhất trong `hist/`.
 - `scripts/ranking.mjs`: tính bảng xếp hạng từ kết quả quét, ghi ra `site/ranking.json`.
 - `candidates.md`: app mới chờ duyệt, script tự tạo. `ignore.json`: repo không muốn thấy nữa.
