@@ -6,12 +6,12 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36752 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
-| [anthropics/rattle](https://github.com/anthropics/rattle) | 32286 |  |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36757 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
+| [anthropics/rattle](https://github.com/anthropics/rattle) | 32295 |  |
 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24163 |  |
-| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6113 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
-| [sai2fast/zword](https://github.com/sai2fast/zword) | 6020 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5789 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6115 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
+| [sai2fast/zword](https://github.com/sai2fast/zword) | 6029 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5793 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5216 | Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot |
 
 ## Dự án mới trong 6 tháng, trên 1000 sao
@@ -28,9 +28,9 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | [hardbeat920/monocode](https://github.com/hardbeat920/monocode) | 4537 | A GUI for your coding agents |
 | [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) | 4432 | Local-first search across your workspace, built for humans and AI agents. |
 | [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4347 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
-| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4329 | herdr desktop app |
+| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4330 | herdr desktop app |
 | [openai/mcpfs](https://github.com/openai/mcpfs) | 4202 | MCP Filesystem Tools |
-| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4182 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
+| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4183 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
 | [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | 4156 | A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust. |
 | [aimod-cc/Agent2API](https://github.com/aimod-cc/Agent2API) | 4077 | Local AI routing gateway with Agent client takeover — reuse existing client logins, call 50+ AI clients through one base URL, with unified OpenAI / Anthropic /  |
 | [xevrion/hatchzip](https://github.com/xevrion/hatchzip) | 4006 | HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free spa |
@@ -43,12 +43,12 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | [yhan-sun/p2wlan](https://github.com/yhan-sun/p2wlan) | 3678 | 跨平台 P2P 虚拟局域网(VirtualLAN)工具，让异地设备像在同一局域网中互联。支持 NAT 穿透、IPv6 直连、房间组网与 Relay 回退，覆盖 Windows / macOS / Linux / Android。 |
 | [opengeos/RustGIS](https://github.com/opengeos/RustGIS) | 3582 | A fast, free and open-source GIS in pure Rust. |
 | [t4t5/owly](https://github.com/t4t5/owly) | 3522 | airdrop for non-apple devices |
-| [indexable-inc/blaze](https://github.com/indexable-inc/blaze) | 3466 | A programming system for machines that write code. Backed by Y Combinator (F26). |
+| [indexable-inc/blaze](https://github.com/indexable-inc/blaze) | 3467 | A programming system for machines that write code. Backed by Y Combinator (F26). |
 | [Ephemeral-AI-Lab/layerfs](https://github.com/Ephemeral-AI-Lab/layerfs) | 3410 | Ephemeral Workspaces, durable shared history. LayerFS gives every agent a complete, writable filesystem Workspace over shared committed history, without copying |
 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | 3380 | UEFI pre-driver NVIDIA GPU unlocker for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -  FWSEC/WPR2 -  signed Booter -  V67 four-wr |
 | [Avaneesh-Inamdar/Stream-Tube-Desktop](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) | 3126 | Native YouTube client for Windows, Linux and Android, with SponsorBlock, DeArrow and Return YouTube Dislike built in. No ads, no tracking. |
-| [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) | 3065 | A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI. |
-| [deepseek-ai/deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe) | 3062 |  |
+| [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) | 3066 | A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI. |
+| [deepseek-ai/deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe) | 3063 |  |
 | [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) | 3055 | Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players. |
 | [stencil-hq/tern](https://github.com/stencil-hq/tern) | 3009 | ⌥ Terminal with the workspace wired in. Built by Stencil Labs. |
 | [ooolabdev/ooosplat](https://github.com/ooolabdev/ooosplat) | 2968 | A local desktop app that turns videos and images into 3D Gaussian Splats in one click. |
@@ -59,5 +59,5 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5789 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5793 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) | 3694 | KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android) |
