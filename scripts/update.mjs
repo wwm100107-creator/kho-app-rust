@@ -1,7 +1,6 @@
 // Lấy số liệu mới từ GitHub/GitLab cho các app trong apps.json, ghi ra site/data.json.
 // App mới tìm thấy chỉ ghi vào candidates.md để người duyệt, không tự lên trang.
 import fs from 'node:fs/promises';
-import { ranking } from './ranking.mjs';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) { console.error('Thiếu GITHUB_TOKEN'); process.exit(1); }
@@ -74,7 +73,7 @@ await fs.writeFile(new URL('site/data.json', root),
   '{"generated":' + JSON.stringify(new Date().toISOString()) + ',"apps":[\n' + out.map(a => JSON.stringify(a)).join(',\n') + '\n]}\n');
 console.log(`Đã cập nhật ${out.length - missing.length}/${out.length} app`);
 
-// ---- Tìm repo nhiều sao, dùng chung cho xếp hạng và ứng viên ----
+// ---- Tìm repo nhiều sao, để tìm ứng viên ----
 const find = (q, page = 1) => request(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&per_page=100&page=${page}`, { headers: auth });
 let popular;
 try {
@@ -82,12 +81,7 @@ try {
   const first = await find(RUST_TOP);
   const pages = Math.min(10, Math.ceil(first.total_count / 100));
   popular = [first, ...await Promise.all(Array.from({ length: pages - 1 }, (_, i) => find(RUST_TOP, i + 2)))].flatMap(p => p.items);
-  const r = await ranking({ find, rustTop: popular, history: await readJson('history.json', []) });
-  const lines = a => '[\n' + a.map(x => JSON.stringify(x)).join(',\n') + '\n]';
-  await fs.writeFile(new URL('site/ranking.json', root), JSON.stringify(r.board) + '\n');
-  await fs.writeFile(new URL('history.json', root), lines(r.history) + '\n');
-  console.log(`Xếp hạng: Rust ${r.board.rust.stars.length}, GitHub ${r.board.all.stars.length}; mốc so sánh: ${r.board.since.day ?? 'chưa có'}`);
-} catch (e) { console.warn('Không cập nhật được bảng xếp hạng:', e.message); }
+} catch (e) { console.warn('Không lấy được repo nhiều sao:', e.message); }
 
 // ---- Ứng viên mới ----
 try {

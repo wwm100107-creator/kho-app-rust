@@ -1,9 +1,10 @@
 name: Cập nhật dữ liệu
 on:
   schedule:
-    - cron: "17 23 * * *"   # 6:17 sáng giờ Việt Nam
+    - cron: "17 5,11,17,23 * * *"   # 0:17, 6:17, 12:17, 18:17 giờ Việt Nam
   workflow_dispatch:
   push:
+    branches: [main]
     paths: [apps.json, ignore.json, "scripts/**"]
 permissions:
   contents: write
@@ -11,14 +12,34 @@ concurrency: update
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 50
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/update.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data.json site/ranking.json history.json candidates.md
-          git diff --cached --quiet || { git commit -m "Cập nhật dữ liệu app" && git push; }
+      - name: Lấy kết quả quét lần trước
+        run: |
+          mkdir -p all
+          if git fetch --depth 1 origin data; then git archive FETCH_HEAD | tar x -C all; fi
+      - name: Cập nhật kho app
+        run: node scripts/update.mjs
+      - name: Quét toàn bộ repo
+        id: crawl
+        continue-on-error: true
+        run: node scripts/crawl.mjs
+      - name: Lưu kho app và bảng xếp hạng
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data.json site/ranking.json candidates.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Cập nhật dữ liệu app"
+          git pull --rebase && git push
+      - name: Lưu danh sách tất cả repo (nhánh data, chỉ giữ bản mới nhất)
+        if: steps.crawl.outcome == 'success'
+        run: |
+          cd all
+          git init -q -b data
+          git add .
+          git commit -q -m "Danh sách tất cả repo"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data

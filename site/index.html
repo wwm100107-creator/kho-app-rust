@@ -191,7 +191,16 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
 .filters { scroll-margin-top: 130px; }
 
 /* Bảng xếp hạng */
-.views { display: flex; gap: 22px; margin-top: 8px; }
+.find { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+#a-q { width: 100%; font: 500 15px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; }
+#a-q::placeholder { color: var(--muted); }
+#a-q:focus { border-color: var(--oxide); outline: none; }
+.go { background: var(--oxide); color: var(--oxide-ink); border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; }
+.go:disabled { opacity: .6; cursor: default; }
+#all .ranks li { grid-template-columns: 62px minmax(0, 1fr) auto; }
+#a-live .ranks li { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0 12px; }
+#a-live:not(:empty) { margin-bottom: 34px; }
+.views { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
 .views a { font-family: var(--f-display); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--muted); padding-block: 6px; border-bottom: 3px solid transparent; }
 .views a:hover { color: var(--ink); }
 .views a[aria-current] { color: var(--ink); border-color: var(--oxide); }
@@ -237,6 +246,9 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
   .ranks li { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; padding: 12px; }
   .who a { font-size: 14.5px; }
+  .go { flex: 1 1 100%; }
+  #all .pos { font-size: 13px; line-height: 1.7; }
+  #all #a-list .ranks li { grid-template-columns: 42px minmax(0, 1fr) auto; }
   .val { font-size: 13px; }
   .group-head { flex-wrap: wrap; }
   .group-head .blurb { margin-left: 0; text-align: left; width: 100%; }
@@ -257,6 +269,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <nav class="views" aria-label="Chọn trang">
     <a href="#kho" id="v-kho">Kho app</a>
     <a href="#xep-hang" id="v-rank">Bảng xếp hạng</a>
+    <a href="#tat-ca" id="v-all">Tất cả repo</a>
   </nav>
 </header>
 
@@ -313,6 +326,28 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <div class="rank-head"><h2 id="r-title"></h2><p id="r-note"></p></div>
   <div id="r-list"></div>
   <p class="warn">Bảng này lấy tự động từ GitHub, chưa có ai duyệt từng dự án. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài.</p>
+</section>
+
+<section class="wrap rank" id="all" aria-label="Tất cả repo" hidden>
+  <form class="find" id="a-form">
+    <label class="search" for="a-q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="a-q" type="search" placeholder="Tên hoặc từ khóa tiếng Anh" autocomplete="off" aria-label="Tìm repo">
+    </label>
+    <button class="go" type="submit">Tìm trực tiếp trên GitHub</button>
+  </form>
+  <div class="frow">
+    <span class="flabel">Phạm vi</span>
+    <div class="chips scroll" id="a-scope" role="group" aria-label="Phạm vi"></div>
+  </div>
+  <div class="frow">
+    <span class="flabel">Xếp theo</span>
+    <div class="chips scroll" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
+  </div>
+  <div id="a-live" aria-live="polite"></div>
+  <div class="rank-head"><h2 id="a-title"></h2><p id="a-note"></p></div>
+  <div id="a-list"></div>
+  <p class="warn">Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub.</p>
 </section>
 
 <footer class="wrap">
@@ -381,7 +416,7 @@ function useData(d) {
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
   $("meta").innerHTML = `<b>${APPS.length}</b> app · <b>${CATS.length}</b> nhóm · <b>${APPS.filter(a => a.win).length}</b> có bản Windows · số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}`;
-  renderChips(); render(); renderRank();
+  renderChips(); render(); renderRank(); renderAll();
 }
 const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
 const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" : String(n);
@@ -486,8 +521,9 @@ $("results").addEventListener("click", e => {
   $("cats").scrollLeft = on.offsetLeft - $("cats").offsetLeft;
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && $("rank").hidden && document.activeElement !== $("q") && !e.ctrlKey && !e.metaKey) {
-    e.preventDefault(); $("q").focus();
+  const box = !$("all").hidden ? $("a-q") : $("rank").hidden ? $("q") : null;
+  if (e.key === "/" && box && document.activeElement !== box && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault(); box.focus();
   }
 });
 
@@ -527,20 +563,118 @@ function renderRank() {
       <span class="val">${rising ? `<span class="up">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small>${plus}</small>` : ""}`}</span></li>`;
   }).join("")}</ol>`;
 }
+// ---- Tất cả repo ----
+const ALL = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/data/";
+const A_SORTS = [["stars", "Nhiều sao"], ["pushed", "Mới cập nhật"], ["created", "Mới tạo"]];
+const every = { scope: "rust", sort: "stars", q: "", show: 50, meta: null, base: "", asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
+const toRow = ([repo, stars, desc, lang, pushed, created, dead], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, pos: i + 1 });
+
+function rowHtml(r, mine, tag) {
+  const app = mine.get(r.repo.toLowerCase());
+  return `<li><span class="pos">${r.pos ? full(r.pos) : ""}</span>
+    <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
+      <p>${esc(app ? app.desc : r.desc || "Chưa có mô tả.")}</p>
+      <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}<span>${tag === "created" ? "Tạo ngày" : "Cập nhật"} ${day(tag === "created" ? r.created : r.pushed)}</span>${r.dead ? "<b>Ngừng phát triển</b>" : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
+    <span class="val">★ ${full(r.stars)}</span></li>`;
+}
+const myApps = () => new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
+const safeRepo = r => /^[\w.-]+\/[\w.-]+$/.test(r.repo);
+
+// Tải từng phần; tìm kiếm và sắp xếp khác cần đủ mọi phần.
+function need(scope, parts) {
+  const files = every.meta[scope].files.slice(0, parts);
+  return Promise.all(files.map(f => every.wait[f] ??= fetch(every.base + f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => { delete every.wait[f]; throw e; }))).then(got => { const rows = got.flat(); if (rows.length > every.rows[scope].length) every.rows[scope] = rows.map(toRow).filter(safeRepo); });
+}
+async function startAll() {
+  for (const base of [ALL, "all/"]) {
+    try {
+      const r = await fetch(base + "index.json", { cache: "no-cache" }); if (!r.ok) continue;
+      every.meta = await r.json(); every.base = base; return renderAll();
+    } catch { /* thử nguồn sau */ }
+  }
+  every.failed = true; renderAll();
+}
+let turn = 0;
+async function renderAll() {
+  if ($("all").hidden) return;
+  for (const [id, list, key] of [["a-scope", SCOPES, "scope"], ["a-sort", A_SORTS, "sort"]]) {
+    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => chip(k, label, null, false, "a" + key)).join("");
+    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset["a" + key] === every[key]);
+  }
+  const what = every.scope === "rust" ? "repo Rust" : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  const m = every.meta;
+  if (!m) { $("a-title").textContent = `Tất cả ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được." : "Đang tải danh sách…"); }
+  const set = m[every.scope], q = norm(every.q.trim()), my = ++turn;
+  const parts = q || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
+  $("a-title").textContent = `${full(set.count)} ${what} từ ${full(set.min)} sao`;
+  $("a-note").textContent = `Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp.`;
+  if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Đang tải danh sách…");
+  try { await need(every.scope, parts); } catch { if (my === turn) box("Mạng bị gián đoạn, chưa tải đủ danh sách. Bấm lại bộ lọc để thử lại."); return; }
+  if (my !== turn) return;
+  let rows = every.rows[every.scope];
+  if (q) { const ws = q.split(/\s+/); rows = rows.filter(r => { r.hay ??= norm(r.repo + " " + r.desc); return ws.every(w => r.hay.includes(w)); }); }
+  if (every.sort !== "stars") rows = [...rows].sort((a, b) => b[every.sort].localeCompare(a[every.sort]) || b.stars - a.stars);
+  if (q) $("a-title").textContent = `${full(rows.length)} ${what} khớp “${every.q.trim()}”`;
+  if (!rows.length) return box("Không có repo nào khớp trong danh sách đã quét. Thử nút tìm trực tiếp trên GitHub.");
+  const mine = myApps(), more = (q || every.sort !== "stars" ? rows.length : set.count) - every.show;
+  $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
+}
+
+// Hỏi thẳng GitHub, phủ mọi repo công khai. GitHub cho khoảng 10 lượt mỗi phút.
+async function liveSearch(page) {
+  const text = every.q.trim(), out = $("a-live"), btn = document.querySelector(".go");
+  if (text.length < 2) { out.innerHTML = '<div class="empty"><p>Nhập ít nhất 2 chữ rồi bấm tìm.</p></div>'; return $("a-q").focus(); }
+  if (page === 1) { every.live = { text, scope: every.scope, rows: [], total: 0 }; out.innerHTML = '<div class="empty"><p>Đang hỏi GitHub…</p></div>'; }
+  const live = every.live; btn.disabled = true;
+  try {
+    const clean = live.text.replace(/\b[\w-]+:/g, " ").trim() || live.text;
+    const sort = every.sort === "pushed" ? "&sort=updated" : every.sort === "stars" ? "&sort=stars" : "";
+    const r = await fetch(`https://api.github.com/search/repositories?q=${encodeURIComponent(clean + (live.scope === "rust" ? " language:rust" : ""))}${sort}&per_page=50&page=${page}`);
+    if (r.status === 403 || r.status === 429) {
+      const s = Math.max(5, Math.ceil(Number(r.headers.get("x-ratelimit-reset")) - Date.now() / 1000) || 60);
+      throw new Error(`GitHub giới hạn số lượt tìm mỗi phút. Thử lại sau khoảng ${Math.min(s, 60)} giây.`);
+    }
+    if (!r.ok) throw new Error("GitHub không nhận từ khóa này. Thử từ khóa khác.");
+    const d = await r.json();
+    if (live !== every.live) return;
+    live.total = d.total_count; live.page = page;
+    live.rows.push(...d.items.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
+    const mine = myApps(), canMore = live.rows.length < Math.min(live.total, 1000) && d.items.length;
+    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}</p></div>` +
+      (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
+  } catch (e) {
+    const msg = e instanceof TypeError ? "Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại." : e.message;
+    out.querySelector(".fail")?.remove();
+    if (page === 1) out.innerHTML = `<div class="empty"><p>${esc(msg)}</p></div>`; else out.insertAdjacentHTML("beforeend", `<p class="warn fail">${esc(msg)}</p>`);
+  } finally { btn.disabled = false; }
+}
+let typing;
+$("a-q").addEventListener("input", e => { clearTimeout(typing); typing = setTimeout(() => { every.q = e.target.value; every.show = 50; if (every.live && every.live.text !== every.q.trim()) { every.live = null; $("a-live").innerHTML = ""; } renderAll(); }, 250); });
+$("a-form").addEventListener("submit", e => { e.preventDefault(); clearTimeout(typing); every.q = $("a-q").value; renderAll(); liveSearch(1); });
+$("all").addEventListener("click", e => {
+  const b = e.target.closest("[data-ascope], [data-asort], [data-grow], [data-live]"); if (!b) return;
+  if (b.dataset.live != null) return liveSearch(every.live.page + 1);
+  if (b.dataset.grow != null) { every.show += 100; return renderAll(); }
+  if (b.dataset.ascope) every.scope = b.dataset.ascope; else every.sort = b.dataset.asort;
+  every.show = 50; every.live = null; $("a-live").innerHTML = ""; renderAll();
+});
+
 function useRank(d) {
   if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
   rank.data = d; renderRank();
 }
 function showView() {
-  const on = location.hash === "#xep-hang";
-  for (const el of [document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on;
-  $("rank").hidden = !on;
-  $("v-kho").toggleAttribute("aria-current", !on); $("v-rank").toggleAttribute("aria-current", on);
+  const on = location.hash === "#xep-hang", onAll = location.hash === "#tat-ca";
+  for (const el of [document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
+  $("rank").hidden = !on; $("all").hidden = !onAll;
+  $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-all").toggleAttribute("aria-current", onAll); $("v-rank").toggleAttribute("aria-current", on);
   if (on && !rank.asked) {
     rank.asked = true;
     Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
-  renderRank();
+  if (onAll && !every.asked) { every.asked = true; startAll(); }
+  renderRank(); renderAll();
 }
 $("rank").addEventListener("click", e => {
   const b = e.target.closest("[data-scope], [data-board]"); if (!b) return;
