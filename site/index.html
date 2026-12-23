@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Kho App Rust</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bàn thợ thép gỉ — thanh tìm kiếm dính trên cùng, bộ lọc, rồi lưới thẻ app gom theo nhóm */
+:root {
+  --bg: #EEF1F3;
+  --surface: #FFFFFF;
+  --ink: #161B20;
+  --muted: #56626C;
+  --line: #D4DAE0;
+  --chip: #E2E7EB;
+  --oxide: #B2431A;
+  --oxide-ink: #FFFFFF;
+  --oxide-soft: #F7E3D8;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
+    --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
+  --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--oxide); outline-offset: 2px; }
+
+/* Header */
+.top { padding-block: 48px 24px; display: grid; gap: 14px; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--oxide); margin: 0;
+}
+h1 {
+  font-family: var(--f-display); font-weight: 800;
+  font-size: clamp(42px, 8vw, 84px); line-height: .92; letter-spacing: -0.025em;
+  margin: 0; text-wrap: balance;
+}
+.lede { max-width: 64ch; color: var(--muted); margin: 0; font-size: 16px; }
+.meta { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
+.meta b { color: var(--ink); font-weight: 500; }
+
+/* Thanh tìm kiếm dính */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar .wrap { padding-block: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.search {
+  flex: 1 1 280px; min-width: 0; position: relative; display: flex; align-items: center;
+}
+.search svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+#q {
+  width: 100%; font: 500 15px var(--f-body); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 44px 10px 36px;
+}
+#q::placeholder { color: var(--muted); }
+#q:focus { border-color: var(--oxide); outline: none; }
+.kbd {
+  position: absolute; right: 10px; font-family: var(--f-mono); font-size: 11px;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
+}
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+.toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 12px; font-size: 14px; font-weight: 500;
+}
+.toggle .box {
+  width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--muted);
+  display: grid; place-items: center; flex: none;
+}
+.toggle .box svg { width: 11px; height: 11px; opacity: 0; }
+.toggle[aria-pressed="true"] { border-color: var(--oxide); }
+.toggle[aria-pressed="true"] .box { background: var(--oxide); border-color: var(--oxide); color: var(--oxide-ink); }
+.toggle[aria-pressed="true"] .box svg { opacity: 1; }
+
+/* Bộ lọc */
+.filters { padding-block: 18px 6px; display: grid; gap: 12px; }
+.frow { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; }
+.flabel {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding-top: 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chip {
+  font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); white-space: nowrap;
+  display: inline-flex; gap: 6px; align-items: baseline;
+}
+.chip .n { font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: var(--bg); opacity: .7; }
+
+.status {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline;
+  padding-block: 14px 4px; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.linkbtn { background: none; border: 0; padding: 0; color: var(--oxide); text-decoration: underline; text-underline-offset: 3px; font-family: var(--f-mono); font-size: 12.5px; }
+
+/* Nhóm và thẻ */
+main { padding-block: 8px 40px; display: grid; gap: 36px; }
+.group-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.group-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; margin: 0; }
+.group-head .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.group-head .blurb { color: var(--muted); font-size: 13.5px; margin-left: auto; text-align: right; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.card:hover { border-color: var(--oxide); transform: translateY(-1px); }
+.card:focus-within { border-color: var(--oxide); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.card h3 a { text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.card h3 a:focus-visible { outline: none; }
+.kind {
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--chip); color: var(--muted); border-radius: 5px; padding: 2px 7px; white-space: nowrap; flex: none;
+}
+.desc { margin: 0; color: var(--muted); font-size: 14px; }
+.card-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.repo {
+  font-family: var(--f-mono); font-size: 11.5px; color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.badges { display: flex; gap: 5px; flex: none; }
+.badge { font-size: 11.5px; font-weight: 600; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+.b-win { background: var(--chip); color: var(--ink); }
+.b-pick { background: var(--oxide-soft); color: var(--oxide); }
+
+.stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stats .dead { color: var(--oxide); font-weight: 500; }
+
+.empty {
+  border: 1px dashed var(--line); border-radius: 10px; padding: 40px 20px; text-align: center; color: var(--muted);
+}
+.empty p { margin: 0 0 10px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--muted); font-size: 13.5px; }
+footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+footer h4 { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; font-weight: 500; }
+footer p { margin: 0 0 8px; max-width: 62ch; }
+footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+footer a { color: var(--oxide); text-underline-offset: 3px; }
+footer code { font-family: var(--f-mono); font-size: 12px; }
+
+@media (max-width: 640px) {
+  .top { padding-block: 32px 18px; }
+  .frow { grid-template-columns: 1fr; gap: 6px; }
+  .flabel { padding-top: 0; }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .group-head { flex-wrap: wrap; }
+  .group-head .blurb { margin-left: 0; text-align: left; width: 100%; }
+  .kbd { display: none; }
+  #q { padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
+</style>
+
+<header class="wrap top">
+  <p class="eyebrow">Rust · ứng dụng mã nguồn mở</p>
+  <h1>Kho App Rust</h1>
+  <p class="lede">Những ứng dụng và công cụ nổi bật viết bằng Rust, chọn lọc từ danh sách awesome-rust và các dự án lớn trên GitHub. Đây không phải toàn bộ: cả hệ sinh thái có hàng trăm nghìn dự án, phần lớn là thư viện nhỏ.</p>
+  <p class="meta" id="meta"></p>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm app: terminal, nén ảnh, Minecraft…" autocomplete="off" aria-label="Tìm ứng dụng">
+      <span class="kbd" aria-hidden="true">/</span>
+    </label>
+    <div class="toggles">
+      <button class="toggle" id="t-win" type="button" aria-pressed="false">
+        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
+        Có bản Windows
+      </button>
+      <button class="toggle" id="t-pick" type="button" aria-pressed="false">
+        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
+        Nên thử trước
+      </button>
+    </div>
+  </div>
+</div>
+
+<section class="wrap filters" aria-label="Bộ lọc">
+  <div class="frow">
+    <span class="flabel">Nhóm</span>
+    <div class="chips scroll" id="cats" role="group" aria-label="Lọc theo nhóm"></div>
+  </div>
+  <div class="frow">
+    <span class="flabel">Loại</span>
+    <div class="chips scroll" id="kinds" role="group" aria-label="Lọc theo loại"></div>
+  </div>
+  <div class="frow">
+    <span class="flabel">Xếp theo</span>
+    <div class="chips scroll" id="sorts" role="group" aria-label="Cách sắp xếp"></div>
+  </div>
+  <div class="status">
+    <span id="count" aria-live="polite"></span>
+    <button class="linkbtn" id="reset" type="button" hidden>Bỏ hết bộ lọc</button>
+  </div>
+</section>
+
+<main class="wrap" id="results"></main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Về danh sách này</h4>
+      <p>Danh sách và mô tả do người chọn, có AI hỗ trợ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
+      <p>Nhãn <b>Windows</b> được gắn khi bản phát hành mới nhất có file cho Windows, hoặc theo hiểu biết chung về app nên có thể sai. Không có nhãn không có nghĩa là app không chạy được trên Windows.</p>
+      <p>Nhãn <b>Nên thử</b> là những app được gợi ý cho người mới. Một số app cần gõ lệnh.</p>
+    </div>
+    <div>
+      <h4>Xem đầy đủ hơn</h4>
+      <ul>
+        <li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a>: danh sách tổng hợp lớn nhất, hơn 700 ứng dụng</li>
+        <li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a>: duyệt thư viện và app Rust theo chủ đề</li>
+        <li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a>: kho gói chính thức của Rust</li>
+        <li><a href="https://github.com/search?q=language%3Arust&amp;type=repositories&amp;s=stars" target="_blank" rel="noopener">GitHub</a>: tìm <code>language:rust</code>, xếp theo số sao</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+const CATS = [
+  ["desktop", "Ứng dụng hằng ngày", "Cài là dùng, không cần biết code"],
+  ["term", "Terminal & shell", "Cửa sổ dòng lệnh và dấu nhắc lệnh"],
+  ["cli", "Công cụ dòng lệnh", "Bản nâng cấp nhanh hơn của các lệnh quen thuộc"],
+  ["dev", "Lập trình", "Trình soạn code, ngôn ngữ, framework"],
+  ["ai", "AI & LLM", "Agent, chạy mô hình, hạ tầng AI"],
+  ["web", "Web & hạ tầng", "Server, proxy, giám sát hệ thống"],
+  ["db", "Cơ sở dữ liệu", "Database và công cụ tìm kiếm"],
+  ["game", "Game & giả lập", "Game, engine làm game, giả lập máy cũ"],
+  ["media", "Nhạc, ảnh & video", "Nghe nhạc, xử lý ảnh, quay màn hình"],
+  ["sec", "Bảo mật & mạng", "Mã hóa, VPN, kiểm thử bảo mật"],
+  ["os", "Hệ điều hành & nhúng", "Kernel, firmware, vi điều khiển"],
+  ["chain", "Blockchain", "Ethereum, Solana, Bitcoin"]
+];
+const KINDS = [
+  ["gui", "Có giao diện"],
+  ["cli", "Dòng lệnh"],
+  ["server", "Server"],
+  ["lib", "Thư viện / framework"],
+  ["os", "Hệ điều hành"]
+];
+const SORTS = [["pick", "Gợi ý"], ["stars", "Nhiều sao"], ["updated", "Mới cập nhật"]];
+const KIND_SHORT = { gui: "Giao diện", cli: "Dòng lệnh", server: "Server", lib: "Thư viện", os: "Hệ điều hành" };
+
+const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json";
+let APPS = [];
+
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const state = { cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
+const $ = id => document.getElementById(id);
+
+let loadedAt = "";
+function useData(d) {
+  if (!Array.isArray(d.apps) || !d.apps.length || !(d.generated > loadedAt)) return;
+  loadedAt = d.generated;
+  APPS = d.apps.filter(a => /^https:\/\//.test(a.url) && KIND_SHORT[a.kind]).map(a => {
+    const slug = a.url.replace("https://", "");
+    return { ...a, slug, win: a.win || a.winFile, hay: norm(a.name + " " + a.desc + " " + slug) };
+  });
+  $("meta").innerHTML = `<b>${APPS.length}</b> app · <b>${CATS.length}</b> nhóm · <b>${APPS.filter(a => a.win).length}</b> có bản Windows · số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}`;
+  renderChips(); render();
+}
+const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(useData);
+const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" : String(n);
+const day = s => s.split("-").reverse().join("/");
+
+function chip(value, label, count, pressed, attr) {
+  return `<button class="chip" type="button" data-${attr}="${value}" aria-pressed="${pressed}">${esc(label)}${count != null ? `<span class="n">${count}</span>` : ""}</button>`;
+}
+function renderChips() {
+  $("cats").innerHTML =
+    chip("all", "Tất cả", APPS.length, state.cat === "all", "cat") +
+    CATS.map(([k, label]) => chip(k, label, APPS.filter(a => a.cat === k).length, state.cat === k, "cat")).join("");
+  $("kinds").innerHTML =
+    chip("all", "Tất cả", null, state.kind === "all", "kind") +
+    KINDS.map(([k, label]) => chip(k, label, null, state.kind === k, "kind")).join("");
+  $("sorts").innerHTML = SORTS.map(([k, label]) => chip(k, label, null, state.sort === k, "sort")).join("");
+  $("t-win").setAttribute("aria-pressed", state.win);
+  $("t-pick").setAttribute("aria-pressed", state.pick);
+}
+
+function card(a) {
+  const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
+  return `<article class="card">
+    <div class="card-head">
+      <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a></h3>
+      <span class="kind">${KIND_SHORT[a.kind]}</span>
+    </div>
+    <p class="desc">${esc(a.desc)}</p>
+    <div class="card-foot">
+      <span class="repo" title="${esc(a.slug)}">${esc(a.slug)}</span>
+      <span class="badges">${badges}</span>
+    </div>
+    ${a.stars == null ? "" : `<div class="stats"><span>★ ${num(a.stars)}</span><span>Cập nhật ${day(a.updated)}</span>${a.archived ? '<span class="dead">Ngừng phát triển</span>' : ""}</div>`}
+  </article>`;
+}
+
+function render() {
+  const q = norm(state.q.trim());
+  const list = APPS.filter(a =>
+    (state.cat === "all" || a.cat === state.cat) &&
+    (state.kind === "all" || a.kind === state.kind) &&
+    (!state.win || a.win) &&
+    (!state.pick || a.pick) &&
+    (!q || q.split(/\s+/).every(w => a.hay.includes(w)))
+  );
+  const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || q;
+  $("reset").hidden = !active;
+  $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `Đang hiện tất cả ${APPS.length} app`;
+
+  if (!list.length) {
+    $("results").innerHTML = `<div class="empty"><p>Không có app nào khớp với bộ lọc này.</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
+    return;
+  }
+  $("results").innerHTML = CATS.map(([k, label, blurb]) => {
+    const items = list.filter(a => a.cat === k);
+    if (state.sort === "stars") items.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
+    if (state.sort === "updated") items.sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
+    if (!items.length) return "";
+    return `<section aria-label="${esc(label)}">
+      <div class="group-head"><h2>${esc(label)}</h2><span class="n">${items.length}</span><span class="blurb">${esc(blurb)}</span></div>
+      <div class="grid">${items.map(card).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+function resetAll() {
+  Object.assign(state, { cat: "all", kind: "all", win: false, pick: false, q: "" });
+  $("q").value = "";
+  renderChips(); render();
+}
+
+$("cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  state.cat = b.dataset.cat; renderChips(); render();
+});
+$("kinds").addEventListener("click", e => {
+  const b = e.target.closest("[data-kind]"); if (!b) return;
+  state.kind = b.dataset.kind; renderChips(); render();
+});
+$("sorts").addEventListener("click", e => {
+  const b = e.target.closest("[data-sort]"); if (!b) return;
+  state.sort = b.dataset.sort; renderChips(); render();
+});
+$("t-win").addEventListener("click", () => { state.win = !state.win; renderChips(); render(); });
+$("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("reset").addEventListener("click", resetAll);
+$("results").addEventListener("click", e => { if (e.target.closest("[data-reset]")) resetAll(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("q") && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault(); $("q").focus();
+  }
+});
+
+$("results").innerHTML = '<div class="empty"><p>Đang tải danh sách…</p></div>';
+// Bản kèm theo trang hiện trước, bản mới nhất trên GitHub thay vào nếu mới hơn.
+Promise.allSettled([load("data.json"), load(REMOTE)]).then(() => {
+  if (!APPS.length) $("results").innerHTML = '<div class="empty"><p>Không tải được danh sách. Kiểm tra mạng rồi tải lại trang.</p></div>';
+});
+</script>
+
+</html>

@@ -1,0 +1,98 @@
+// Lấy số liệu mới từ GitHub/GitLab cho các app trong apps.json, ghi ra site/data.json.
+// App mới tìm thấy chỉ ghi vào candidates.md để người duyệt, không tự lên trang.
+import fs from 'node:fs/promises';
+
+const token = process.env.GITHUB_TOKEN;
+if (!token) { console.error('Thiếu GITHUB_TOKEN'); process.exit(1); }
+const root = new URL('../', import.meta.url);
+const readJson = async (p, d) => { try { return JSON.parse(await fs.readFile(new URL(p, root), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return d; throw e; } };
+const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+
+// Đọc luôn nội dung trong vòng thử lại, vì kết nối có thể treo giữa chừng.
+async function request(url, opts = {}, as = 'json') {
+  let err;
+  for (let k = 0; k < 3; k++) {
+    if (k) await new Promise(r => setTimeout(r, 2000 * k));
+    try {
+      const r = await fetch(url, { ...opts, signal: AbortSignal.timeout(10000) });
+      if (r.ok) return await r[as]();
+      err = new Error(`${r.status} ${url}`);
+      if (r.status < 500 && r.status !== 429 && r.status !== 403) break;
+    } catch (e) { err = e; }
+  }
+  throw err;
+}
+const auth = { authorization: `Bearer ${token}`, 'user-agent': 'kho-app-rust' };
+
+async function github(repos, fields) {
+  const found = new Map();
+  const parts = chunk(repos, 25);
+  for (const group of chunk(parts, 4)) await Promise.all(group.map(async part => {
+    const query = '{' + part.map((r, i) => {
+      const [owner, name] = r.split('/');
+      return `r${i}: repository(owner:${JSON.stringify(owner)}, name:${JSON.stringify(name)}) { ${fields} }`;
+    }).join('\n') + '}';
+    const body = await request('https://api.github.com/graphql', { method: 'POST', headers: auth, body: JSON.stringify({ query }) });
+    if (!body.data) throw new Error(JSON.stringify(body.errors));
+    part.forEach((r, i) => body.data[`r${i}`] && found.set(r, body.data[`r${i}`]));
+  }));
+  return found;
+}
+
+const apps = await readJson('apps.json');
+const old = new Map((await readJson('site/data.json', { apps: [] })).apps.map(a => [a.repo, a]));
+const isWin = n => /windows|win(32|64)|\.msi$|\.exe$/i.test(n) && !/darwin/i.test(n);
+
+const gh = await github(apps.filter(a => !a.repo.startsWith('http')).map(a => a.repo),
+  'nameWithOwner stargazerCount pushedAt isArchived latestRelease { tagName publishedAt releaseAssets(first: 100) { nodes { name } } }');
+const gl = new Map(await Promise.all(apps.filter(a => a.repo.startsWith('http')).map(async a => {
+  const u = new URL(a.repo);
+  try { return [a.repo, await request(`${u.origin}/api/v4/projects/${encodeURIComponent(u.pathname.slice(1))}`)]; }
+  catch (e) { console.warn(`Bỏ qua ${a.name}: ${e.message}`); return [a.repo, null]; }
+})));
+
+const missing = [];
+const out = apps.map(a => {
+  const base = { ...a, url: a.repo.startsWith('http') ? a.repo : `https://github.com/${a.repo}` };
+  const g = gh.get(a.repo), l = gl.get(a.repo);
+  if (g) {
+    if (g.nameWithOwner.toLowerCase() !== a.repo.toLowerCase()) console.warn(`Đổi địa chỉ: ${a.repo} -> ${g.nameWithOwner}`);
+    const rel = g.latestRelease;
+    return { ...base, url: `https://github.com/${g.nameWithOwner}`, stars: g.stargazerCount, updated: g.pushedAt.slice(0, 10), archived: g.isArchived,
+      version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)) };
+  }
+  if (l) return { ...base, stars: l.star_count, updated: l.last_activity_at.slice(0, 10), archived: !!l.archived, version: null, winFile: false };
+  missing.push(a.name);
+  const o = old.get(a.repo);   // lỗi tạm thời: giữ số liệu lần trước
+  return o ? { ...o, ...base, url: o.url } : base;
+});
+if (missing.length) console.warn('Không lấy được:', missing.join(', '));
+if (missing.length > apps.length * 0.1) { console.error('Lỗi quá nhiều, giữ nguyên dữ liệu cũ.'); process.exit(1); }
+
+await fs.writeFile(new URL('site/data.json', root),
+  '{"generated":' + JSON.stringify(new Date().toISOString()) + ',"apps":[\n' + out.map(a => JSON.stringify(a)).join(',\n') + '\n]}\n');
+console.log(`Đã cập nhật ${out.length - missing.length}/${out.length} app`);
+
+// ---- Ứng viên mới ----
+try {
+  const ignore = await readJson('ignore.json', []);
+  const known = new Set([...apps.map(a => a.repo), ...out.map(a => a.url.replace('https://github.com/', '')), ...ignore].map(s => s.toLowerCase()));
+  const since = new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10);
+  const [search, md] = await Promise.all([
+    request(`https://api.github.com/search/repositories?q=${encodeURIComponent(`language:rust created:>${since} stars:>1000`)}&sort=stars&per_page=50`, { headers: auth }),
+    request('https://raw.githubusercontent.com/rust-unofficial/awesome-rust/main/README.md', {}, 'text')
+  ]);
+  const section = md.split(/^## Applications/m)[1]?.split(/^## /m)[0] ?? '';
+  const listed = [...new Set([...section.matchAll(/\]\(https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)\/?\)/g)].map(m => m[1]))].filter(r => !known.has(r.toLowerCase()));
+  const info = await github(listed, 'nameWithOwner stargazerCount description isArchived');
+  const clean = s => (s ?? '').replace(/[|\r\n<>`\[\]]/g, ' ').replace(/@/g, '@\u200b').slice(0, 160);
+  const row = (r, s, d) => `| [${r}](https://github.com/${r}) | ${s} | ${clean(d)} |`;
+  const head = '| Repo | Sao | Mô tả gốc |\n|---|---|---|\n';
+  const fresh = search.items.filter(r => !known.has(r.full_name.toLowerCase())).map(r => row(r.full_name, r.stargazers_count, r.description));
+  const awesome = [...info.values()].filter(r => !r.isArchived && r.stargazerCount >= 3000 && !known.has(r.nameWithOwner.toLowerCase()))
+    .sort((a, b) => b.stargazerCount - a.stargazerCount).map(r => row(r.nameWithOwner, r.stargazerCount, r.description));
+  await fs.writeFile(new URL('candidates.md', root),
+    `# App chờ duyệt\n\nMuốn đưa lên trang: thêm vào \`apps.json\`. Không muốn thấy nữa: thêm tên repo vào \`ignore.json\`.\n\n` +
+    `## Dự án mới trong 6 tháng, trên 1000 sao\n\n${head}${fresh.join('\n')}\n\n## Có trong awesome-rust, từ 3000 sao\n\n${head}${awesome.join('\n')}\n`);
+  console.log(`Ứng viên: ${fresh.length} dự án mới, ${awesome.length} từ awesome-rust`);
+} catch (e) { console.warn('Không cập nhật được danh sách chờ duyệt:', e.message); }
