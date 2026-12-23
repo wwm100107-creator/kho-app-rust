@@ -6,12 +6,12 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36717 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
-| [anthropics/rattle](https://github.com/anthropics/rattle) | 32239 |  |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36719 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
+| [anthropics/rattle](https://github.com/anthropics/rattle) | 32240 |  |
 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24162 |  |
-| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6103 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
+| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6104 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
 | [sai2fast/zword](https://github.com/sai2fast/zword) | 5998 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5764 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5765 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5214 | Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot |
 
 ## Dự án mới trong 6 tháng, trên 1000 sao
@@ -59,5 +59,5 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5764 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5765 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) | 3693 | KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android) |
