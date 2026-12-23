@@ -179,10 +179,15 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
 .badges { display: flex; gap: 5px; flex: none; }
 .badge { font-size: 11.5px; font-weight: 600; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
 .b-win { background: var(--chip); color: var(--ink); }
+.b-new { border: 1px solid var(--line); color: var(--muted); padding-block: 1px; }
 .b-pick { background: var(--oxide-soft); color: var(--oxide); }
 
 .stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .stats .dead { color: var(--oxide); font-weight: 500; }
+
+.more { justify-self: start; margin-top: 12px; padding: 9px 16px; font-size: 14px; font-weight: 500; background: transparent; color: var(--oxide); border: 1px solid var(--line); border-radius: 10px; }
+.more:hover { border-color: var(--oxide); }
+.filters { scroll-margin-top: 130px; }
 
 .empty {
   border: 1px dashed var(--line); border-radius: 10px; padding: 40px 20px; text-align: center; color: var(--muted);
@@ -216,7 +221,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 <header class="wrap top">
   <p class="eyebrow">Rust · ứng dụng mã nguồn mở</p>
   <h1>Kho App Rust</h1>
-  <p class="lede">Những ứng dụng và công cụ nổi bật viết bằng Rust, chọn lọc từ danh sách awesome-rust và các dự án lớn trên GitHub. Đây không phải toàn bộ: cả hệ sinh thái có hàng trăm nghìn dự án, phần lớn là thư viện nhỏ.</p>
+  <p class="lede">Các ứng dụng và công cụ phổ biến viết bằng Rust, có mô tả tiếng Việt. Danh sách chọn từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ.</p>
   <p class="meta" id="meta"></p>
 </header>
 
@@ -268,6 +273,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       <p>Danh sách và mô tả do người chọn, có AI hỗ trợ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
       <p>Nhãn <b>Windows</b> được gắn khi bản phát hành mới nhất có file cho Windows, hoặc theo hiểu biết chung về app nên có thể sai. Không có nhãn không có nghĩa là app không chạy được trên Windows.</p>
       <p>Nhãn <b>Nên thử</b> là những app được gợi ý cho người mới. Một số app cần gõ lệnh.</p>
+      <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </div>
     <div>
       <h4>Xem đầy đủ hơn</h4>
@@ -284,6 +290,8 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 <script>
 const CATS = [
   ["desktop", "Ứng dụng hằng ngày", "Tiện ích cho máy tính, phần lớn có giao diện"],
+  ["file", "File & tải xuống", "Quản lý, tìm, gửi, tải và dọn file"],
+  ["office", "Văn phòng & ghi chú", "Soạn thảo, học tập, họp, email"],
   ["term", "Terminal & shell", "Cửa sổ dòng lệnh và dấu nhắc lệnh"],
   ["cli", "Công cụ dòng lệnh", "Bản nâng cấp nhanh hơn của các lệnh quen thuộc"],
   ["dev", "Lập trình", "Trình soạn code, ngôn ngữ, framework"],
@@ -291,10 +299,10 @@ const CATS = [
   ["web", "Web & hạ tầng", "Server, proxy, giám sát hệ thống"],
   ["db", "Cơ sở dữ liệu", "Database và công cụ tìm kiếm"],
   ["game", "Game & giả lập", "Game, engine làm game, giả lập máy cũ"],
-  ["media", "Nhạc, ảnh & video", "Nghe nhạc, xử lý ảnh, quay màn hình"],
+  ["media", "Nhạc, ảnh, video & thiết kế", "Nghe nhạc, chỉnh ảnh, dựng phim, vẽ, CAD"],
   ["sec", "Bảo mật & mạng", "Mã hóa, VPN, kiểm thử bảo mật"],
   ["os", "Hệ điều hành & nhúng", "Kernel, firmware, vi điều khiển"],
-  ["chain", "Blockchain", "Ethereum, Solana, Bitcoin"]
+  ["chain", "Blockchain & tài chính", "Ethereum, Solana, Bitcoin, giao dịch"]
 ];
 const KINDS = [
   ["gui", "Có giao diện"],
@@ -347,8 +355,9 @@ function renderChips() {
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
 
+const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
 function card(a) {
-  const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
+  const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (isNew(a) ? `<span class="badge b-new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
   return `<article class="card">
     <div class="card-head">
       <h3><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a></h3>
@@ -370,24 +379,27 @@ function render() {
     (state.kind === "all" || a.kind === state.kind) &&
     (!state.win || a.win) &&
     (!state.pick || a.pick) &&
-    (!q || q.split(/\s+/).every(w => a.nameKey.includes(w) || a.words.some(x => x.startsWith(w)) || (w.length > 3 && a.repoKey.includes(w))))
+    (!q || q.split(/\s+/).every((w, _, all) => (w.length === 1 && all.length > 1) ? a.words.includes(w) : a.nameKey.includes(w) || a.words.some(x => x.startsWith(w)) || (w.length > 3 && a.repoKey.includes(w))))
   );
   const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || q;
   $("reset").hidden = !active;
-  $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `Đang hiện tất cả ${APPS.length} app`;
+  $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `${APPS.length} app, mỗi nhóm hiện trước tối đa 12 app`;
 
   if (!list.length) {
     $("results").innerHTML = `<div class="empty"><p>Không có app nào khớp với bộ lọc này.</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
     return;
   }
+  const limit = active ? Infinity : 12;
   $("results").innerHTML = CATS.map(([k, label, blurb]) => {
     const items = list.filter(a => a.cat === k);
+    if (state.sort === "pick") items.sort((a, b) => b.pick - a.pick || (b.stars ?? 0) - (a.stars ?? 0));
     if (state.sort === "stars") items.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
     if (state.sort === "updated") items.sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
     if (!items.length) return "";
     return `<section aria-label="${esc(label)}">
       <div class="group-head"><h2>${esc(label)}</h2><span class="n">${items.length}</span><span class="blurb">${esc(blurb)}</span></div>
-      <div class="grid">${items.map(card).join("")}</div>
+      <div class="grid">${items.slice(0, limit).map(card).join("")}</div>
+      ${items.length > limit ? `<button class="more" type="button" data-more="${k}">Xem cả ${items.length} app nhóm ${esc(label)}</button>` : ""}
     </section>`;
   }).join("");
 }
@@ -415,7 +427,15 @@ $("t-win").addEventListener("click", () => { state.win = !state.win; renderChips
 $("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 $("reset").addEventListener("click", resetAll);
-$("results").addEventListener("click", e => { if (e.target.closest("[data-reset]")) resetAll(); });
+$("results").addEventListener("click", e => {
+  if (e.target.closest("[data-reset]")) return resetAll();
+  const more = e.target.closest("[data-more]"); if (!more) return;
+  state.cat = more.dataset.more; renderChips(); render();
+  const on = document.querySelector(`[data-cat="${state.cat}"]`);
+  document.querySelector(".top").nextElementSibling.nextElementSibling.scrollIntoView();
+  on.focus({ preventScroll: true });
+  $("cats").scrollLeft = on.offsetLeft - $("cats").offsetLeft;
+});
 document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("q") && !e.ctrlKey && !e.metaKey) {
     e.preventDefault(); $("q").focus();
