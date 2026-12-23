@@ -7,6 +7,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 v
 a { color: var(--oxide); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--oxide); outline-offset: 2px; }
 .crumb { font-size: 14px; color: var(--muted); }
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.brand:hover { color: var(--oxide); }
 .crumb span { margin-inline: 4px; }
 header { padding-block: 28px 32px; }
 h1 { font: 800 clamp(38px, 8vw, 68px)/1 var(--f-display); letter-spacing: -0.025em; margin: 0 0 14px; overflow-wrap: anywhere; }

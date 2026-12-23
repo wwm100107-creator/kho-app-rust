@@ -79,7 +79,10 @@ const head = (title, desc, path) => `<!doctype html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -122,7 +125,7 @@ function page(a) {
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumb" aria-label="Đường dẫn"><a href="/">Kho App Rust</a> <span>/</span> <a href="/app/#${a.cat}">${esc(cat)}</a></nav>
+  <nav class="crumb" aria-label="Đường dẫn"><a class="brand" href="/"><img src="/icon.svg" width="26" height="26" alt="">Kho App Rust</a> <span>/</span> <a href="/app/#${a.cat}">${esc(cat)}</a></nav>
   <header>
     <h1>${esc(a.name)}</h1>
     <p class="lede">${esc(a.desc)}</p>
@@ -164,7 +167,7 @@ await fs.writeFile(new URL('index.html', dir), `${head('Danh sách tất cả ap
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumb" aria-label="Đường dẫn"><a href="/">Kho App Rust</a></nav>
+  <nav class="crumb" aria-label="Đường dẫn"><a class="brand" href="/"><img src="/icon.svg" width="26" height="26" alt="">Kho App Rust</a></nav>
   <header><h1>Tất cả app</h1><p class="lede">${apps.length} ứng dụng và công cụ viết bằng Rust, xếp theo nhóm.</p></header>
   ${groups.map(([k, label, list]) => `<section id="${k}"><h2>${esc(label)}</h2><ul class="like">${list.map(b => `<li><a href="/app/${b.page}/">${esc(b.name)}</a><p>${esc(b.desc)}</p></li>`).join('')}</ul></section>`).join('\n  ')}
   <footer><p><a href="/">Về trang chính</a></p></footer>
@@ -177,7 +180,7 @@ const simple = (title, desc, path, h1, lede, body, crumb) => `${head(title, desc
 </head>
 <body>
 <div class="wrap">
-  <nav class="crumb" aria-label="Đường dẫn"><a href="/">Kho App Rust</a>${crumb ? ` <span>/</span> ${crumb}` : ''}</nav>
+  <nav class="crumb" aria-label="Đường dẫn"><a class="brand" href="/"><img src="/icon.svg" width="26" height="26" alt="">Kho App Rust</a>${crumb ? ` <span>/</span> ${crumb}` : ''}</nav>
   <header><h1 class="mid">${esc(h1)}</h1><p class="lede">${esc(lede)}</p></header>
   ${body}
   ${foot}
