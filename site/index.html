@@ -3,12 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0}
-img{max-width:100%}
-[hidden]{display:none!important}
-</style>
 <title>Kho App Rust</title>
 <meta name="description" content="Danh sách ứng dụng và công cụ nổi bật viết bằng Rust, có mô tả tiếng Việt, lọc theo nhóm và bản Windows.">
 <meta property="og:title" content="Kho App Rust">
@@ -25,365 +19,64 @@ img{max-width:100%}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: bàn thợ thép gỉ — thanh tìm kiếm dính trên cùng, bộ lọc, rồi lưới thẻ app gom theo nhóm */
-:root {
-  --bg: #EEF1F3;
-  --surface: #FFFFFF;
-  --ink: #161B20;
-  --muted: #56626C;
-  --line: #D4DAE0;
-  --chip: #E2E7EB;
-  --oxide: #B2431A;
-  --oxide-ink: #FFFFFF;
-  --oxide-soft: #F7E3D8;
-  --up: #1F7A4D;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
-    --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217; --up: #5CC48D;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
-  --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217; --up: #5CC48D;
-  color-scheme: dark;
-}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="/app.css">
 
-* { box-sizing: border-box; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--f-body);
-  font-size: 15px;
-  line-height: 1.55;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg);
-}
-.wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--oxide); outline-offset: 2px; }
+<!--MENU--><header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt="">Kho App Rust</a>
+  <nav class="menu" aria-label="Menu chính"><a href="#kho" id="v-kho">Kho app</a><a href="/thay-the/">Thay thế phần mềm</a><a href="#xep-hang" id="v-rank">Bảng xếp hạng</a><a href="#tat-ca" id="v-all">Tất cả repo</a></nav>
+</div></header><!--/MENU-->
 
-/* Header */
-.top { padding-block: 48px 24px; display: grid; gap: 14px; }
-.eyebrow {
-  font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--oxide); margin: 0;
-}
-h1 {
-  font-family: var(--f-display); font-weight: 800;
-  font-size: clamp(42px, 8vw, 84px); line-height: .92; letter-spacing: -0.025em;
-  margin: 0; text-wrap: balance;
-  display: flex; align-items: center; gap: .24em;
-}
-.logo { width: .86em; height: .86em; flex: none; }
-.lede { max-width: 64ch; color: var(--muted); margin: 0; font-size: 16px; }
-.meta { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); margin: 0; font-variant-numeric: tabular-nums; }
-.meta b { color: var(--ink); font-weight: 500; }
-
-/* Thanh tìm kiếm dính */
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: var(--bg); border-bottom: 1px solid var(--line);
-}
-.bar .wrap { padding-block: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.search {
-  flex: 1 1 280px; min-width: 0; position: relative; display: flex; align-items: center;
-}
-.search svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
-#q {
-  width: 100%; font: 500 15px var(--f-body); color: var(--ink);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-  padding: 10px 44px 10px 36px;
-}
-#q::placeholder { color: var(--muted); }
-#q:focus { border-color: var(--oxide); outline: none; }
-.kbd {
-  position: absolute; right: 10px; font-family: var(--f-mono); font-size: 11px;
-  color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
-}
-.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
-.toggle {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-  padding: 9px 12px; font-size: 14px; font-weight: 500;
-}
-.toggle .box {
-  width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--muted);
-  display: grid; place-items: center; flex: none;
-}
-.toggle .box svg { width: 11px; height: 11px; opacity: 0; }
-.toggle[aria-pressed="true"] { border-color: var(--oxide); }
-.toggle[aria-pressed="true"] .box { background: var(--oxide); border-color: var(--oxide); color: var(--oxide-ink); }
-.toggle[aria-pressed="true"] .box svg { opacity: 1; }
-
-/* Bộ lọc */
-.filters { padding-block: 18px 6px; display: grid; gap: 12px; }
-.frow { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; }
-.flabel {
-  font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--muted); padding-top: 8px;
-}
-.chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.chip {
-  font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surface); white-space: nowrap;
-  display: inline-flex; gap: 6px; align-items: baseline;
-}
-.chip .n { font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip:hover { border-color: var(--muted); }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.chip[aria-pressed="true"] .n { color: var(--bg); opacity: .7; }
-
-.status {
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline;
-  padding-block: 14px 4px; font-family: var(--f-mono); font-size: 12.5px; color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.linkbtn { background: none; border: 0; padding: 0; color: var(--oxide); text-decoration: underline; text-underline-offset: 3px; font-family: var(--f-mono); font-size: 12.5px; }
-
-/* Nhóm và thẻ */
-main { padding-block: 8px 40px; display: grid; gap: 36px; }
-#results { min-height: 100vh; align-content: start; }
-.group-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-.group-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; margin: 0; }
-.group-head .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
-.group-head .blurb { color: var(--muted); font-size: 13.5px; margin-left: auto; text-align: right; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-
-.card {
-  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-  padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  transition: border-color .15s ease, transform .15s ease;
-}
-.card:hover { border-color: var(--oxide); transform: translateY(-1px); }
-.card:focus-within { border-color: var(--oxide); }
-.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.card h3 { font-family: var(--f-display); font-weight: 600; font-size: 19px; line-height: 1.2; margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.card h3 a { text-decoration: none; }
-.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
-.card h3 a:focus-visible { outline: none; }
-.kind {
-  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
-  background: var(--chip); color: var(--muted); border-radius: 5px; padding: 2px 7px; white-space: nowrap; flex: none;
-}
-.desc { margin: 0; color: var(--muted); font-size: 14px; }
-.card-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.repo {
-  font-family: var(--f-mono); font-size: 11.5px; color: var(--muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
-}
-a.repo { position: relative; z-index: 1; text-decoration: none; }
-a.repo:hover { color: var(--oxide); text-decoration: underline; }
-.save { position: relative; z-index: 1; flex: none; align-self: center; margin: -8px -8px -8px 0; width: 34px; height: 34px; padding: 8px; border: 0; background: none; color: var(--muted); }
-.save svg { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.save:hover, .save[aria-pressed="true"] { color: var(--oxide); }
-.save[aria-pressed="true"] svg { fill: currentColor; }
-.card-head h3 { flex: 1; }
-.badges { display: flex; gap: 5px; flex: none; }
-.badge { font-size: 11.5px; font-weight: 600; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
-.b-win { background: var(--chip); color: var(--ink); }
-.b-new { border: 1px solid var(--line); color: var(--muted); padding-block: 1px; }
-.b-pick { background: var(--oxide-soft); color: var(--oxide); }
-
-.stats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.stats .dead { color: var(--oxide); font-weight: 500; }
-
-.more { justify-self: start; margin-top: 12px; padding: 9px 16px; font-size: 14px; font-weight: 500; background: transparent; color: var(--oxide); border: 1px solid var(--line); border-radius: 10px; }
-.more:hover { border-color: var(--oxide); }
-.filters { scroll-margin-top: 130px; }
-
-/* Bảng xếp hạng */
-.find { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-#a-q { width: 100%; font: 500 15px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 36px; }
-#a-q::placeholder { color: var(--muted); }
-#a-q:focus { border-color: var(--oxide); outline: none; }
-.go { background: var(--oxide); color: var(--oxide-ink); border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px; }
-.go:disabled { opacity: .6; cursor: default; }
-#all .ranks li { grid-template-columns: 62px minmax(0, 1fr) auto; }
-#a-live .ranks li { grid-template-columns: 0 minmax(0, 1fr) auto; gap: 0 12px; }
-#a-lang { justify-self: start; max-width: 100%; font: 500 14px var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-#a-live:not(:empty) { margin-bottom: 34px; }
-.stale { margin: 4px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--oxide-soft); color: var(--ink); font-size: 14px; max-width: 68ch; }
-.dl { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--oxide); }
-.dl:hover { border-color: var(--oxide); background: var(--oxide-soft); }
-.dl span { font: 400 11.5px var(--f-mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.dl b { white-space: nowrap; font-weight: 600; }
-#f-toggle { display: none; }
-.f-rows { display: grid; gap: 12px; }
-.home { padding-block: 22px 26px; }
-.home h2 { font-family: var(--f-display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; margin: 0 0 12px; }
-.home h2 + .needs { margin-bottom: 26px; }
-.needs { display: flex; flex-wrap: wrap; gap: 8px; }
-.needs a { padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; }
-.needs a:hover { border-color: var(--oxide); color: var(--oxide); }
-.feat { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
-.feat a { text-decoration: none; min-width: 0; }
-.feat img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
-.feat b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 17px; margin-top: 8px; }
-.feat span { font-size: 13.5px; color: var(--muted); }
-.feat a:hover b { color: var(--oxide); }
-.views { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
-.views a { font-family: var(--f-display); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--muted); padding-block: 6px; border-bottom: 3px solid transparent; }
-.views a:hover { color: var(--ink); }
-.views a[aria-current] { color: var(--ink); border-color: var(--oxide); }
-.rank { padding-block: 18px 40px; border-top: 1px solid var(--line); }
-.rank .frow { margin-bottom: 12px; }
-.rank-head { margin: 24px 0 12px; }
-.rank-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
-.rank-head p, .warn { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; max-width: 68ch; }
-.warn { margin-top: 18px; }
-.ranks { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.ranks li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; align-items: start; }
-.ranks li + li { border-top: 1px solid var(--line); }
-.pos { font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; }
-.pos small { display: block; font: 500 11px var(--f-mono); color: var(--muted); }
-.pos small.up { color: var(--up); }
-.pos small.down { color: var(--oxide); }
-.who a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-.who a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.who p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.who .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font: 400 11.5px var(--f-mono); color: var(--muted); }
-.who .tags b { color: var(--oxide); font-weight: 500; }
-.val { text-align: right; font: 500 14px var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.val small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
-.val .up { color: var(--up); }
-
-.empty {
-  border: 1px dashed var(--line); border-radius: 10px; padding: 40px 20px; text-align: center; color: var(--muted);
-}
-.empty p { margin: 0 0 10px; }
-
-footer { border-top: 1px solid var(--line); padding-block: 28px 96px; color: var(--muted); font-size: 13.5px; }
-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-footer h4 { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin: 0 0 8px; font-weight: 500; }
-footer p { margin: 0 0 8px; max-width: 62ch; }
-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-footer a { color: var(--oxide); text-underline-offset: 3px; }
-footer code { font-family: var(--f-mono); font-size: 12px; }
-
-@media (max-width: 640px) {
-  .top { padding-block: 16px 6px; gap: 6px; }
-  .eyebrow, .meta { display: none; }
-  h1 { font-size: 36px; }
-  .lede { font-size: 14.5px; line-height: 1.45; }
-  .views { flex-wrap: nowrap; overflow-x: auto; gap: 18px; margin-top: 2px; scrollbar-width: none; }
-  .views a { white-space: nowrap; font-size: 17px; }
-  .bar .wrap { padding-block: 8px; gap: 8px; }
-  #f-toggle { display: inline-flex; }
-  #f-toggle[aria-expanded="true"] { border-color: var(--oxide); color: var(--oxide); }
-  .f-rows { display: none; }
-  .f-rows.open { display: grid; }
-  .filters { padding-block: 2px 0; }
-  .home { padding-block: 12px 14px; }
-  .home h2 { font-size: 18px; margin-bottom: 8px; }
-  .home h2 + .needs { margin-bottom: 16px; }
-  .needs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
-  .feat { grid-auto-columns: 200px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
-  .frow { grid-template-columns: 1fr; gap: 6px; }
-  .flabel { padding-top: 0; }
-  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-  .ranks li { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; padding: 12px; }
-  .who a { font-size: 14.5px; }
-  .go { flex: 1 1 100%; }
-  #all .pos { font-size: 13px; line-height: 1.7; }
-  #all #a-list .ranks li { grid-template-columns: 42px minmax(0, 1fr) auto; }
-  .val { font-size: 13px; }
-  .group-head { flex-wrap: wrap; }
-  .group-head .blurb { margin-left: 0; text-align: left; width: 100%; }
-  .toggles { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-  .toggle { flex: none; white-space: nowrap; padding: 8px 11px; font-size: 13.5px; }
-  .kbd { display: none; }
-  #q { padding-right: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-  .card:hover { transform: none; }
-}
-</style>
-
-<header class="wrap top">
-  <p class="eyebrow">Rust · ứng dụng mã nguồn mở</p>
-  <h1><img class="logo" src="/icon.svg" width="64" height="64" alt="">Kho App Rust</h1>
-  <p class="lede">App và công cụ viết bằng Rust, có mô tả tiếng Việt, cách cài và link tải.</p>
-  <p class="meta" id="meta"></p>
-  <p class="stale" id="stale" role="status" hidden></p>
-  <nav class="views" aria-label="Chọn trang">
-    <a href="#kho" id="v-kho">Kho app</a>
-    <a href="/thay-the/">Thay thế phần mềm</a>
-    <a href="#xep-hang" id="v-rank">Bảng xếp hạng</a>
-    <a href="#tat-ca" id="v-all">Tất cả repo</a>
-  </nav>
-</header>
+<div class="wrap hero" id="hero">
+  <h1>App viết bằng Rust, có hướng dẫn tiếng Việt</h1>
+  <p class="lede">Chọn việc cần làm hoặc gõ tên app. Mỗi app có mô tả, cách cài và link tải.</p>
+</div>
+<div class="wrap"><p class="stale" id="stale" role="status" hidden></p></div>
 
 <div class="bar">
   <div class="wrap">
     <label class="search" for="q">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm app: terminal, nén ảnh, Minecraft…" autocomplete="off" aria-label="Tìm ứng dụng">
+      <input id="q" type="search" placeholder="Tìm app, ví dụ: ghi chú" autocomplete="off" aria-label="Tìm ứng dụng">
       <span class="kbd" aria-hidden="true">/</span>
     </label>
     <div class="toggles">
       <button class="toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="f-rows">Bộ lọc</button>
-      <button class="toggle" id="t-win" type="button" aria-pressed="false">
-        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
-        Có bản Windows
-      </button>
-      <button class="toggle" id="t-pick" type="button" aria-pressed="false">
-        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
-        Nên thử trước
-      </button>
-      <button class="toggle" id="t-fav" type="button" aria-pressed="false">
-        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
-        <span id="fav-label">Đã lưu</span>
-      </button>
+      <button class="toggle" id="t-win" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>Có bản Windows</button>
+      <button class="toggle" id="t-fav" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span><span id="fav-label">Đã lưu</span></button>
     </div>
   </div>
 </div>
 
 <section class="wrap home" id="home">
-  <h2>Bạn cần làm gì?</h2>
+  <div class="h-row"><h2>Bạn cần làm gì?</h2></div>
   <div class="needs">
-    <a href="/nhu-cau/don-may/">Dọn máy, giải phóng ổ cứng</a>
-    <a href="/nhu-cau/chinh-anh/">Chỉnh sửa ảnh</a>
-    <a href="/nhu-cau/lam-video/">Quay và dựng video</a>
-    <a href="/nhu-cau/gui-file/">Gửi file giữa các máy</a>
-    <a href="/nhu-cau/tai-file/">Tải file, tải video</a>
-    <a href="/nhu-cau/hoc-tap/">Học tập</a>
-    <a href="/nhu-cau/ghi-chu/">Ghi chú và quản lý việc</a>
-    <a href="/nhu-cau/van-phong/">Làm việc văn phòng</a>
-    <a href="/nhu-cau/giong-noi/">Gõ và chép lời bằng giọng nói</a>
-    <a href="/nhu-cau/dieu-khien-tu-xa/">Điều khiển máy từ xa</a>
-    <a href="/nhu-cau/tuy-bien-windows/">Tùy biến Windows</a>
-    <a href="/nhu-cau/theo-doi-may/">Theo dõi máy và mạng</a>
-    <a href="/nhu-cau/choi-game/">Chơi game và giả lập</a>
-    <a href="/nhu-cau/nghe-nhac/">Nghe nhạc</a>
-    <a href="/nhu-cau/chat-ai/">Dùng AI trên máy</a>
-    <a href="/nhu-cau/code-voi-ai/">Lập trình cùng AI</a>
-    <a href="/nhu-cau/moi-hoc-code/">Mới học lập trình</a>
-    <a href="/nhu-cau/dep-terminal/">Terminal đẹp và nhanh</a>
-    <a href="/nhu-cau/bao-mat/">Riêng tư và bảo mật</a>
-    <a href="/nhu-cau/lam-web/">Làm website</a>
+    <a class="pill" href="/nhu-cau/don-may/">Dọn máy, giải phóng ổ cứng</a>
+    <a class="pill" href="/nhu-cau/chinh-anh/">Chỉnh sửa ảnh</a>
+    <a class="pill" href="/nhu-cau/lam-video/">Quay và dựng video</a>
+    <a class="pill" href="/nhu-cau/gui-file/">Gửi file giữa các máy</a>
+    <a class="pill" href="/nhu-cau/tai-file/">Tải file, tải video</a>
+    <a class="pill" href="/nhu-cau/hoc-tap/">Học tập</a>
+    <a class="pill" href="/nhu-cau/ghi-chu/">Ghi chú và quản lý việc</a>
+    <a class="pill" href="/nhu-cau/van-phong/">Làm việc văn phòng</a>
+    <a class="pill" href="/nhu-cau/giong-noi/">Gõ và chép lời bằng giọng nói</a>
+    <a class="pill extra" href="/nhu-cau/dieu-khien-tu-xa/">Điều khiển máy từ xa</a>
+    <a class="pill extra" href="/nhu-cau/tuy-bien-windows/">Tùy biến Windows</a>
+    <a class="pill extra" href="/nhu-cau/theo-doi-may/">Theo dõi máy và mạng</a>
+    <a class="pill extra" href="/nhu-cau/choi-game/">Chơi game và giả lập</a>
+    <a class="pill extra" href="/nhu-cau/nghe-nhac/">Nghe nhạc</a>
+    <a class="pill extra" href="/nhu-cau/chat-ai/">Dùng AI trên máy</a>
+    <a class="pill extra" href="/nhu-cau/code-voi-ai/">Lập trình cùng AI</a>
+    <a class="pill extra" href="/nhu-cau/moi-hoc-code/">Mới học lập trình</a>
+    <a class="pill extra" href="/nhu-cau/dep-terminal/">Terminal đẹp và nhanh</a>
+    <a class="pill extra" href="/nhu-cau/bao-mat/">Riêng tư và bảo mật</a>
+    <a class="pill extra" href="/nhu-cau/lam-web/">Làm website</a>
+    <a class="pill" href="/nhu-cau/">Xem cả 20 nhu cầu</a>
   </div>
-  <h2>Nổi bật</h2>
-  <div class="feat">
+  <div class="h-row"><h2>Nổi bật</h2><div class="arrows"><button type="button" id="f-prev" aria-label="Xem app trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="f-next" aria-label="Xem app tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <div class="feat" id="feat">
     <a href="/app/rapidraw/"><img src="/anh/rapidraw-nho.webp" width="480" height="300" alt=""><b>RapidRAW</b><span>Chỉnh ảnh RAW</span></a>
     <a href="/app/sniffnet/"><img src="/anh/sniffnet-nho.webp" width="480" height="300" alt=""><b>Sniffnet</b><span>Xem máy kết nối tới đâu</span></a>
     <a href="/app/rnote/"><img src="/anh/rnote-nho.webp" width="480" height="300" alt=""><b>Rnote</b><span>Ghi chú viết tay</span></a>
@@ -398,20 +91,12 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 
 <section class="wrap filters" aria-label="Bộ lọc">
   <div class="f-rows" id="f-rows">
-  <div class="frow">
-    <span class="flabel">Nhóm</span>
-    <div class="chips scroll" id="cats" role="group" aria-label="Lọc theo nhóm"></div>
+    <div class="frow"><span class="flabel">Nhóm</span><div class="chips" id="cats" role="group" aria-label="Lọc theo nhóm"></div></div>
+    <div class="frow"><span class="flabel">Loại</span><div class="chips" id="kinds" role="group" aria-label="Lọc theo loại"></div></div>
+    <div class="frow"><span class="flabel">Xếp theo</span><div class="chips" id="sorts" role="group" aria-label="Cách sắp xếp"></div></div>
+    <div class="frow"><span class="flabel">Chỉ hiện</span><div class="chips"><button class="chip" id="t-pick" type="button" aria-pressed="false">Dễ dùng, nên thử trước</button></div></div>
   </div>
-  <div class="frow">
-    <span class="flabel">Loại</span>
-    <div class="chips scroll" id="kinds" role="group" aria-label="Lọc theo loại"></div>
-  </div>
-  <div class="frow">
-    <span class="flabel">Xếp theo</span>
-    <div class="chips scroll" id="sorts" role="group" aria-label="Cách sắp xếp"></div>
-  </div>
-  </div>
-  <div class="status">
+  <div class="status" id="status">
     <span id="count" aria-live="polite">Đang tải danh sách…</span>
     <button class="linkbtn" id="reset" type="button" hidden>Bỏ hết bộ lọc</button>
   </div>
@@ -422,11 +107,11 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 <section class="wrap rank" id="rank" aria-label="Bảng xếp hạng" hidden>
   <div class="frow">
     <span class="flabel">Phạm vi</span>
-    <div class="chips scroll" id="r-scope" role="group" aria-label="Phạm vi xếp hạng"></div>
+    <div class="chips" id="r-scope" role="group" aria-label="Phạm vi xếp hạng"></div>
   </div>
   <div class="frow">
     <span class="flabel">Xếp theo</span>
-    <div class="chips scroll" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
+    <div class="chips" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
   </div>
   <div class="rank-head"><h2 id="r-title"></h2><p id="r-note"></p></div>
   <div id="r-list"></div>
@@ -439,15 +124,15 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="a-q" type="search" placeholder="Tên hoặc từ khóa tiếng Anh" autocomplete="off" aria-label="Tìm repo">
     </label>
-    <button class="go" type="submit">Tìm trực tiếp trên GitHub</button>
+    <button class="btn dark" type="submit">Tìm trực tiếp trên GitHub</button>
   </form>
   <div class="frow">
     <span class="flabel">Phạm vi</span>
-    <div class="chips scroll" id="a-scope" role="group" aria-label="Phạm vi"></div>
+    <div class="chips" id="a-scope" role="group" aria-label="Phạm vi"></div>
   </div>
   <div class="frow">
     <span class="flabel">Xếp theo</span>
-    <div class="chips scroll" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
+    <div class="chips" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
   </div>
   <div class="frow" id="a-langrow" hidden>
     <label class="flabel" for="a-lang">Ngôn ngữ</label>
@@ -459,18 +144,19 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <p class="warn">Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub.</p>
 </section>
 
-<footer class="wrap">
-  <div class="cols">
+<footer>
+<div class="wrap">
+  <div class="fcols">
     <div>
-      <h4>Về danh sách này</h4>
+      <h2>Về danh sách này</h2>
       <p>Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub và bỏ bớt thư viện nhỏ, tài liệu học, dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
-      <p>Nhãn <b>Windows</b> được gắn khi bản phát hành mới nhất có file cho Windows, hoặc theo hiểu biết chung về app nên có thể sai. Không có nhãn không có nghĩa là app không chạy được trên Windows.</p>
+      <p>Mục <b>Có bản Windows</b> gồm app có file Windows trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app.</p>
       <p>Nút <b>Tải</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
-      <p>Nhãn <b>Nên thử</b> là những app được gợi ý cho người mới. Một số app cần gõ lệnh.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
+      <p id="meta"></p>
     </div>
     <div>
-      <h4>Xem đầy đủ hơn</h4>
+      <h2>Xem đầy đủ hơn</h2>
       <ul>
         <li><a href="/nhu-cau/">Chọn theo nhu cầu</a>: dọn máy, chỉnh ảnh, học tập và nhiều việc khác</li>
         <li><a href="/app/">Danh sách tất cả app</a>: mỗi app có một trang riêng, kèm cách cài</li>
@@ -481,6 +167,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       </ul>
     </div>
   </div>
+</div>
 </footer>
 
 <script>
@@ -508,7 +195,11 @@ const KINDS = [
   ["os", "Hệ điều hành"]
 ];
 const SORTS = [["pick", "Gợi ý"], ["stars", "Nhiều sao"], ["updated", "Mới cập nhật"]];
-const KIND_SHORT = { gui: "Giao diện", cli: "Dòng lệnh", server: "Server", lib: "Thư viện", os: "Hệ điều hành" };
+/*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy ardia arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bevy binwalk biome boa bongocat bottlerocket browseros brush bun burn buzz cadcraft cap cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat cross cua cube daft dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel dioxus dora dotenvx dynamo easytier effectcraft encore espanso exact extism eza falkordb fallow farm fast-anything ferium figcraft filmcraft firecracker fish flectar-mail floral-notepaper fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitui gleam gluesql godot-rust goose gopher64 graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hydradb hyperspeedcube hyperswitch iced influxdb innernet iroh ironclaw jacobi jan jujutsu-jj kaku kanidm kata-containers kingfisher koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse liteparse lockbook loco lore loro lsd ludusavi macro magnitude mangodisk materialize maturin meetily meilisearch memvid microsandbox mirrord misterdownloadmanager moli monty mullvad-vpn nannou napi-rs nautilustrader nectarlink nemoclaw neon neovide niri nono nushell obliteration obscura op-studio open-video-downloader openbitfun opendisplay openhuman openidea openlogi openobserve openresearch openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog photocraft pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch rerun resvg reth revm rhai rig risingwave rivet rmk rocket rolldown rscode rspack rtic rtk ruffle rust rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustfs rustic rustls rustpython rustyfiles sandstorm scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin sqlx stalwart starship stoat sui surrealdb swc tabby tabularis tai tauri tealdeer tensorzero terminal-browser theseus tikv tock tokio touchhle trailbase tree-sitter turborepo turso typst uad-ng uutils-coreutils vector vectorcraft vibe viddy voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill winrust wordcraft xberg yaak yazi yew youki ytm-rs zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
+const HUE = { desktop: 250, file: 205, office: 155, term: 290, cli: 265, dev: 230, ai: 310, web: 190, db: 170, game: 340, media: 0, sec: 135, os: 100, chain: 85 };
+const icon = (a, cls = "") => a && ICONS.has(a.page) ? `<img class="ic ${cls}" src="/bieu-tuong/${a.page}.webp" width="48" height="48" loading="lazy" alt="">` : `<span class="ic l ${cls}" style="--h:${a ? HUE[a.cat] ?? 230 : 230}" aria-hidden="true">${esc((a?.name ?? a?.letter ?? "?")[0].toUpperCase())}</span>`;
+const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
+const KIND_SHORT = { gui: "Có giao diện", cli: "Dòng lệnh", server: "Phần mềm máy chủ", lib: "Thư viện cho lập trình viên", os: "Hệ điều hành, firmware" };
 
 const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/";
 let APPS = [];
@@ -531,7 +222,7 @@ function useData(d) {
     const slug = a.url.replace("https://", "");
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
-  $("meta").innerHTML = `<b>${APPS.length}</b> app · <b>${CATS.length}</b> nhóm · <b>${APPS.filter(a => a.win).length}</b> có bản Windows · số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}`;
+  $("meta").textContent = `Hiện có ${APPS.length} app trong ${CATS.length} nhóm, ${APPS.filter(a => a.win).length} app có bản Windows. Số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}.`;
   renderChips(); render(); renderRank(); renderAll(); checkStale();
 }
 const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
@@ -553,7 +244,7 @@ function renderChips() {
   $("t-win").setAttribute("aria-pressed", state.win);
   $("t-pick").setAttribute("aria-pressed", state.pick);
   $("t-fav").setAttribute("aria-pressed", state.fav);
-  const used = (state.cat !== "all") + (state.kind !== "all") + (state.sort !== "pick");
+  const used = (state.cat !== "all") + (state.kind !== "all") + (state.sort !== "pick") + state.pick;
   $("f-toggle").textContent = used ? `Bộ lọc (${used})` : "Bộ lọc";
   const saved = APPS.filter(a => favs.has(a.repo)).length;
   $("fav-label").textContent = saved ? `Đã lưu (${saved})` : "Đã lưu";
@@ -563,30 +254,22 @@ function renderChips() {
 // Chỉ nhận link tải nằm trong trang phát hành trên GitHub.
 const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
-const version = v => { const m = /\d+(\.\d+)+/.exec(v ?? ""); return m ? "v" + m[0] : ""; };
 const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
 const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
-const dlHtml = a => {
-  const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return "";
-  const d = a[k], zip = /\.(zip|tar\.gz|tgz)$/i.test(d.name);
-  return `<a class="dl" href="${esc(d.url)}" rel="noopener" title="${esc(d.name)}"><b>${zip ? "Tải file nén" : "Tải cho"} ${OS_NAME[k]}</b><span>${[d.chip, version(a.version), mb(d.size)].filter(Boolean).join(" · ")}</span></a>`;
+const getHtml = a => {
+  const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return "<span>Xem cách cài</span>";
+  return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}">${k === MY_OS ? "Tải về" : "Bản " + OS_NAME[k]}<small>${mb(a[k].size)}</small></a>`;
 };
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
 function card(a) {
-  const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (isNew(a) ? `<span class="badge b-new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
   return `<article class="card">
-    <div class="card-head">
-      <h3>${/^[a-z0-9-]+$/.test(a.page ?? "") ? `<a href="/app/${a.page}/">` : `<a href="${esc(a.url)}" target="_blank" rel="noopener">`}${esc(a.name)}</a></h3>
-      <span class="kind">${KIND_SHORT[a.kind]}</span>
+    <div class="card-head">${icon(a)}
+      <div><h3><a ${pageOf(a)}>${esc(a.name)}</a></h3>
+      <span class="kind">${a.archived ? "Ngừng phát triển" : KIND_SHORT[a.kind]}</span>${isNew(a) ? ' <span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}</div>
       <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg></button>
     </div>
-    <p class="desc">${esc(a.desc)}</p>
-    <div class="card-foot">
-      <a class="repo" href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.slug)}">${esc(a.slug)}</a>
-      <span class="badges">${badges}</span>
-    </div>
-    ${a.stars == null ? "" : `<div class="stats"><span>★ ${num(a.stars)}</span><span>Cập nhật ${day(a.updated)}</span>${a.archived ? '<span class="dead">Ngừng phát triển</span>' : ""}</div>`}
-    ${dlHtml(a)}
+    <p>${esc(a.desc)}</p>
+    <div class="card-foot">${getHtml(a)}${a.stars == null ? "" : `<span class="stars" title="Số sao trên GitHub">★ ${num(a.stars)}</span>`}</div>
   </article>`;
 }
 
@@ -601,9 +284,9 @@ function render() {
     (!q || q.split(/\s+/).every((w, _, all) => (w.length === 1 && all.length > 1) ? a.words.includes(w) : a.nameKey.includes(w) || a.words.some(x => x.startsWith(w)) || (w.length > 3 && a.repoKey.includes(w))))
   );
   const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || state.fav || q;
-  $("reset").hidden = !active;
+  $("reset").hidden = !active; $("status").hidden = !active;
   syncHome();
-  $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `${APPS.length} app, mỗi nhóm hiện trước tối đa 12 app`;
+  $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : "";
 
   if (!list.length) {
     $("results").innerHTML = `<div class="empty"><p>${state.fav && !APPS.some(a => favs.has(a.repo)) ? "Bạn chưa lưu app nào. Bấm biểu tượng dấu trang trên thẻ app để lưu." : "Không có app nào khớp với bộ lọc này."}</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
@@ -617,23 +300,22 @@ function render() {
     if (state.sort === "updated") items.sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
     if (!items.length) return "";
     return `<section aria-label="${esc(label)}">
-      <div class="group-head"><h2>${esc(label)}</h2><span class="n">${items.length}</span><span class="blurb">${esc(blurb)}</span></div>
+      <div class="group-head"><h2>${esc(label)}</h2><span>${items.length} app. ${esc(blurb)}.</span></div>
       <div class="grid">${items.slice(0, limit).map(card).join("")}</div>
-      ${items.length > limit ? `<button class="more" type="button" data-more="${k}">Xem cả ${items.length} app nhóm ${esc(label)}</button>` : ""}
+      ${items.length > limit ? `<button class="btn more" type="button" data-more="${k}">Xem cả ${items.length} app nhóm ${esc(label)}</button>` : ""}
     </section>`;
   }).join("");
 }
 
 // Phần "Bạn cần làm gì?" chỉ hiện ở kho app khi chưa lọc hay tìm gì.
 function syncHome() {
-  const filtering = $("f-rows").classList.contains("open") && getComputedStyle($("f-toggle")).display !== "none";
+  const filtering = $("f-rows").classList.contains("open");
   $("home").hidden = !$("reset").hidden || !$("rank").hidden || !$("all").hidden || filtering;
 }
 
 function resetAll() {
   Object.assign(state, { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "" });
   $("q").value = "";
-  document.querySelectorAll(".chips").forEach(c => { c.scrollLeft = 0; });
   renderChips(); render();
 }
 
@@ -656,6 +338,12 @@ $("f-toggle").addEventListener("click", () => {
   $("f-toggle").setAttribute("aria-expanded", open);
   syncHome();
 });
+// Nút cuộn dải Nổi bật
+const feat = $("feat"), step = d => feat.scrollBy({ left: d * feat.clientWidth });
+$("f-prev").addEventListener("click", () => step(-1));
+$("f-next").addEventListener("click", () => step(1));
+const syncFeat = () => { $("f-prev").disabled = feat.scrollLeft < 4; $("f-next").disabled = feat.scrollLeft + feat.clientWidth > feat.scrollWidth - 4; };
+feat.addEventListener("scroll", syncFeat, { passive: true }); window.addEventListener("resize", syncFeat); syncFeat();
 $("t-fav").addEventListener("click", () => { state.fav = !state.fav; renderChips(); render(); });
 const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
@@ -675,10 +363,8 @@ $("results").addEventListener("click", e => {
   }
   const more = e.target.closest("[data-more]"); if (!more) return;
   state.cat = more.dataset.more; renderChips(); render();
-  const on = document.querySelector(`[data-cat="${state.cat}"]`);
-  document.querySelector(".filters").scrollIntoView();
-  on.focus({ preventScroll: true });
-  $("cats").scrollLeft = on.offsetLeft - $("cats").offsetLeft;
+  window.scrollTo(0, document.querySelector(".bar").offsetTop);
+  $("results").querySelector("h3 a")?.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", e => {
   const box = !$("all").hidden ? $("a-q") : $("rank").hidden ? $("q") : null;
@@ -696,6 +382,11 @@ function loadVi() {
   const use = d => { VI = { ...VI, ...d }; renderRank(); renderAll(); };
   load("vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
 }
+
+// App có trong kho thì mở trang tiếng Việt, còn lại mở GitHub.
+const whoHtml = (r, app, tags) => `${icon(app ?? { letter: r.repo.split("/")[1] }, "sm")}
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a><span class="path">${esc(r.repo)}</span>` : `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)} <span aria-label="mở GitHub">↗</span></a>`}
+      <p>${esc(say(app, r))}</p>${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>`;
 
 // ---- Bảng xếp hạng ----
 const SCOPES = [["rust", "Repo Rust"], ["all", "Toàn bộ GitHub"]];
@@ -727,9 +418,7 @@ function renderRank() {
     const move = r.move ? `<small class="${r.move > 0 ? "up" : "down"}" title="${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng">${r.move > 0 ? "▲" : "▼"} ${Math.abs(r.move)}</small>` : "";
     const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "";
     return `<li><span class="pos">${i + 1}${move}</span>
-      <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
-        <p>${esc(say(app, r))}</p>
-        <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}${rank.board === "fresh" ? `<span>Tạo ngày ${day(r.created)}</span>` : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
+      ${whoHtml(r, app, [rank.scope === "all" && r.lang, rank.board === "fresh" && `Tạo ngày ${day(r.created)}`].filter(Boolean))}
       <span class="val">${rising ? `<span class="up">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small>${plus}</small>` : ""}`}</span></li>`;
   }).join("")}</ol>`;
 }
@@ -749,10 +438,8 @@ const toRow = ([repo, stars, desc, lang, pushed, created, dead], i) => ({ repo, 
 
 function rowHtml(r, mine, tag) {
   const app = mine.get(r.repo.toLowerCase());
-  return `<li><span class="pos">${r.pos ? full(r.pos) : ""}</span>
-    <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
-      <p>${esc(say(app, r))}</p>
-      <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}<span>${tag === "created" ? "Tạo ngày" : "Cập nhật"} ${day(tag === "created" ? r.created : r.pushed)}</span>${r.dead ? "<b>Ngừng phát triển</b>" : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
+  return `<li>${r.pos ? `<span class="pos">${full(r.pos)}</span>` : ""}
+    ${whoHtml(r, app, [every.scope === "all" && r.lang, `${tag === "created" ? "Tạo ngày" : "Cập nhật"} ${day(tag === "created" ? r.created : r.pushed)}`, r.dead && "Ngừng phát triển"].filter(Boolean))}
     <span class="val">★ ${full(r.stars)}</span></li>`;
 }
 const myApps = () => new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
@@ -805,12 +492,12 @@ async function renderAll() {
   if (q) $("a-title").textContent = `${full(rows.length)} ${what} khớp “${every.q.trim()}”`;
   if (!rows.length) return box("Không có repo nào khớp trong danh sách đã quét. Thử nút tìm trực tiếp trên GitHub.");
   const mine = myApps(), more = (q || lang || every.sort !== "stars" ? rows.length : set.count) - every.show;
-  $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
+  $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
 }
 
 // Hỏi thẳng GitHub, phủ mọi repo công khai. GitHub cho khoảng 10 lượt mỗi phút.
 async function liveSearch(page) {
-  const text = every.q.trim(), out = $("a-live"), btn = document.querySelector(".go");
+  const text = every.q.trim(), out = $("a-live"), btn = document.querySelector(".find .btn");
   if (text.length < 2) { out.innerHTML = '<div class="empty"><p>Nhập ít nhất 2 chữ rồi bấm tìm.</p></div>'; return $("a-q").focus(); }
   if (page === 1) { every.live = { text, lang: every.lang, scope: every.scope, rows: [], total: 0 }; out.innerHTML = '<div class="empty"><p>Đang hỏi GitHub…</p></div>'; }
   const live = every.live; btn.disabled = true;
@@ -829,7 +516,7 @@ async function liveSearch(page) {
     live.rows.push(...d.items.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
     const mine = myApps(), canMore = live.rows.length < Math.min(live.total, 1000) && d.items.length;
     out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : live.lang ? `mọi repo ${esc(live.lang)}` : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}</p></div>` +
-      (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
+      (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="btn more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
   } catch (e) {
     const msg = e instanceof TypeError ? "Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại." : e.message;
     out.querySelector(".fail")?.remove();
@@ -862,13 +549,14 @@ function checkStale() {
 setInterval(checkStale, 6e5);
 function showView() {
   const on = location.hash === "#xep-hang", onAll = location.hash === "#tat-ca";
-  for (const el of [document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
+  for (const el of [$("hero"), document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
   $("rank").hidden = !on; $("all").hidden = !onAll;
   $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-all").toggleAttribute("aria-current", onAll); $("v-rank").toggleAttribute("aria-current", on);
   if (on && !rank.asked) {
     rank.asked = true;
     Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
+  const now = document.querySelector(".menu [aria-current]"); now.parentNode.scrollLeft = now.offsetLeft - 60;
   syncHome();
   if (on || onAll) loadVi();
   if (onAll && !every.asked) { every.asked = true; startAll(); }

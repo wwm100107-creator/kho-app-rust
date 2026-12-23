@@ -7,6 +7,7 @@ Trang: https://kho-app-rust.netlify.app
 - `scripts/download.mjs`: chọn file tải cho Windows 64-bit trong bản phát hành mới nhất.
 - `scripts/pages.mjs`: tạo trang riêng cho từng app vào `site/app/` và `site/sitemap.xml`. Chạy trước khi đăng lên Netlify; hai phần này không lưu trong repo.
 - `content/`: nội dung viết tay. `bai-viet.txt` là bài kỹ cho app nổi bật, `thay-the.txt` là trang thay thế phần mềm, `nhu-cau.txt` là trang theo nhu cầu, `anh.json` ghi nguồn và giấy phép của ảnh trong `site/anh/`.
+- `site/app.css`: kiểu dùng chung cho mọi trang. `site/bieu-tuong/`: biểu tượng app, nguồn ghi trong `content/bieu-tuong.json`; app không có biểu tượng thì hiện chữ cái.
 - `site/vi.json`: mô tả tiếng Việt cho repo top không nằm trong kho app.
 - `scripts/crawl.mjs`: quét mọi repo Rust từ 50 sao và mọi repo GitHub từ 3000 sao, ghi vào nhánh `data`. Nhánh này chỉ giữ một bản mới nhất, kèm số sao 9 ngày gần nhất trong `hist/`.
 - `scripts/ranking.mjs`: tính bảng xếp hạng từ kết quả quét, ghi ra `site/ranking.json`.
