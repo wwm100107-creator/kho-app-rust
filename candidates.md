@@ -7,10 +7,10 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
 | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36694 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
-| [anthropics/rattle](https://github.com/anthropics/rattle) | 32204 |  |
-| [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24161 |  |
-| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6096 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
-| [sai2fast/zword](https://github.com/sai2fast/zword) | 5980 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
+| [anthropics/rattle](https://github.com/anthropics/rattle) | 32207 |  |
+| [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24162 |  |
+| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6098 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
+| [sai2fast/zword](https://github.com/sai2fast/zword) | 5982 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
 | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5756 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5209 | Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot |
 
@@ -29,8 +29,8 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) | 4432 | Local-first search across your workspace, built for humans and AI agents. |
 | [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4344 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
 | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4329 | herdr desktop app |
-| [openai/mcpfs](https://github.com/openai/mcpfs) | 4200 | MCP Filesystem Tools |
-| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4166 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
+| [openai/mcpfs](https://github.com/openai/mcpfs) | 4201 | MCP Filesystem Tools |
+| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4167 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
 | [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | 4156 | A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust. |
 | [aimod-cc/Agent2API](https://github.com/aimod-cc/Agent2API) | 4076 | Local AI routing gateway with Agent client takeover — reuse existing client logins, call 50+ AI clients through one base URL, with unified OpenAI / Anthropic /  |
 | [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4006 | A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents. |
