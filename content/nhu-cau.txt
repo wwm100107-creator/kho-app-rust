@@ -1,0 +1,41 @@
+# Chọn theo nhu cầu. @địa-chỉ | tên ngắn | câu giới thiệu, rồi danh sách app
+@don-may | Dọn máy, giải phóng ổ cứng | Ổ đầy, máy nhiều file trùng? Bắt đầu với MangoDisk hoặc Czkawka, xem kỹ danh sách trước khi xóa.
+MangoDisk, Czkawka, LightC, Windows Cleaner, dust, dua
+@chinh-anh | Chỉnh sửa ảnh | Từ chỉnh màu ảnh chụp tới nén ảnh cho web.
+RapidRAW, PhotoCraft, LightCraft, Graphite, VTracer, oxipng, gifski
+@lam-video | Quay và dựng video | Quay màn hình, chống rung, dựng và làm hiệu ứng.
+Cap, Gyroflow, Concat, FilmCraft, EffectCraft, Vibe
+@gui-file | Gửi file giữa các máy | Chuyển ảnh, video, tài liệu giữa điện thoại và máy tính mà không cần dây.
+Flying Carpet, DashBeam, NekoDrop, NectarLink, dufs, miniserve
+@tai-file | Tải file, tải video | Tải nhanh hơn trình duyệt và tiếp tục được khi mất mạng. Chỉ tải nội dung bạn có quyền tải.
+Prism Download Manager, FluxDown, misterdownloadmanager, Open Video Downloader
+@hoc-tap | Học tập | Ghi nhớ lâu, viết tay trên máy, tập trung và làm báo cáo.
+Anki, Rnote, Pomotroid, Typst, Vibe, Harper
+@ghi-chu | Ghi chú và quản lý việc | Chọn theo cách bạn ghi: gõ phím, viết tay hay ghi cuộc họp.
+AppFlowy, Lockbook, Rnote, Floral Notepaper, Meetily, Anarlog
+@van-phong | Làm việc văn phòng | Soạn văn bản, bảng tính, slide, PDF, email. Bộ Craft còn rất mới, nên thử trước khi dùng cho việc quan trọng.
+WordCraft, GridCraft, DeckCraft, PdfCraft, Flectar Mail, Espanso
+@giong-noi | Gõ và chép lời bằng giọng nói | Nói để gõ, hoặc biến ghi âm thành văn bản ngay trên máy.
+Handy, Hex, Vibe, Meetily, Anarlog
+@dieu-khien-tu-xa | Điều khiển máy từ xa | Hỗ trợ người thân, dùng máy ở nhà từ nơi khác, dùng chung chuột bàn phím.
+RustDesk, RustDesk Server, Lan Mouse, OpenDisplay, Weylus
+@tuy-bien-windows | Tùy biến Windows | Đổi taskbar, xếp cửa sổ, đổi phím, thêm thú cưng.
+Windhawk, Seelen UI, GlazeWM, Komorebi, WinRust, Kanata, BongoCat
+@theo-doi-may | Theo dõi máy và mạng | Xem app nào ngốn máy, máy đang kết nối tới đâu, bạn dùng máy bao lâu.
+Sniffnet, Argus, Tai, bottom, RustNet, gping, Trippy
+@choi-game | Chơi game và giả lập | Mở lại game cũ, giữ file save, tạo thế giới Minecraft.
+Ruffle, Ludusavi, Arnis, Veloren, OpenSC2K, ALVR, gopher64, touchHLE
+@nghe-nhac | Nghe nhạc | App nhẹ thay cho bản chính thức. App Spotify ở đây không chính thức và thường cần tài khoản trả phí.
+Spotifast, Psst, spotify-player, ncspot, ytm-rs, Polaris
+@chat-ai | Dùng AI trên máy | Chạy AI không cần mạng và giữ nội dung riêng tư.
+Jan, llmfit, AIChat, Magnitude, Shimmy
+@code-voi-ai | Lập trình cùng AI | Agent viết code, theo dõi chi phí và quản lý nhiều phiên.
+Codex CLI, OpenCode, Goose, CC Switch, ccusage, Vibe Kanban, rtk, Destructive Command Guard
+@moi-hoc-code | Mới học lập trình | Bộ công cụ gọn để bắt đầu mà không phải cấu hình nhiều.
+Zed, uv, rustup, rustlings, Bun, GitButler, Yaak
+@dep-terminal | Terminal đẹp và nhanh | Đổi terminal, dấu nhắc lệnh và các lệnh hay dùng.
+WezTerm, Alacritty, Starship, Nushell, zoxide, bat, eza, yazi
+@bao-mat | Riêng tư và bảo mật | Giữ mật khẩu, mã hóa file, xem kết nối lạ, gỡ app rác.
+Vaultwarden, Sniffnet, rage, Mullvad VPN, UAD-ng, RustDesk
+@lam-web | Làm website | Từ blog đơn giản tới ô tìm kiếm và tự dựng máy chủ.
+Zola, mdBook, Pagefind, Tauri, Meilisearch, TrailBase, Stalwart

@@ -1,0 +1,150 @@
+# Thay thế phần mềm quen thuộc. @địa-chỉ | tên phần mềm | loại, rồi mỗi dòng: tên app: lý do. !: lưu ý chung
+@teamviewer | TeamViewer, AnyDesk | điều khiển máy từ xa
+RustDesk: Điều khiển máy từ xa trên Windows, macOS, Linux, Android. Tự dựng máy chủ được.
+! Dù dùng app nào, đừng đưa mã truy cập cho người lạ gọi điện nhận là nhân viên hỗ trợ.
+@notion | Notion | ghi chú và quản lý công việc
+AppFlowy: Gần với Notion nhất: có trang, bảng, lịch, Kanban và dữ liệu nằm trên máy bạn.
+Lockbook: Gọn hơn, chỉ ghi chú Markdown, mã hóa đầu cuối.
+Rnote: Dành cho ghi chú viết tay.
+! Chưa app nào có đủ kho mẫu và tích hợp như Notion. Nên thử với một phần ghi chú trước khi chuyển hết.
+@lightroom | Adobe Lightroom | chỉnh ảnh RAW
+RapidRAW: Chỉnh ảnh RAW không phá ảnh gốc, nhẹ và dùng GPU.
+LightCraft: Quản lý và chỉnh màu ảnh. Dự án rất mới.
+! Thông số chỉnh của Lightroom không mang sang được, chỉ có ảnh gốc.
+@photoshop | Adobe Photoshop | chỉnh sửa ảnh
+PhotoCraft: Có lớp, bút vẽ, đường cong màu. Dự án rất mới nên có thể còn lỗi.
+Graphite: Thiên về đồ họa vector, mở ngay trên trình duyệt.
+! Nếu cần ổn định cho công việc, GIMP hoặc Krita vẫn chín hơn, dù không viết bằng Rust.
+@illustrator | Adobe Illustrator | vẽ vector
+Graphite: Vẽ vector theo sơ đồ nối khối, chạy trên trình duyệt. Đang ở bản thử nghiệm.
+VectorCraft: App vẽ vector cho máy tính. Dự án rất mới.
+VTracer: Chuyển ảnh thường sang SVG.
+! Inkscape là lựa chọn lâu năm và đầy đủ hơn nếu bạn không cần app Rust.
+@premiere-capcut | Premiere, CapCut | dựng video
+Concat: Dựng video mã nguồn mở, làm theo hướng của CapCut.
+FilmCraft: Dựng phim nhiều lớp. Dự án rất mới.
+Gyroflow: Không dựng phim, nhưng chống rung rất tốt trước khi đưa vào dựng.
+! Các app dựng phim ở đây còn trẻ. Hãy xuất thử một đoạn ngắn trước khi làm dự án thật.
+@after-effects | Adobe After Effects | hiệu ứng chuyển động
+EffectCraft: Làm hiệu ứng và đồ họa chuyển động. Dự án rất mới.
+fframes: Tạo video bằng code, dành cho lập trình viên.
+@indesign | Adobe InDesign | dàn trang
+DesignCraft: Dàn trang sách, tờ rơi. Dự án rất mới.
+Typst: Viết bằng cú pháp chữ rồi xuất PDF, hợp với báo cáo và sách.
+@acrobat | Adobe Acrobat | đọc và sửa PDF
+PdfCraft: Đọc và chỉnh sửa PDF. Dự án rất mới.
+Rnote: Mở PDF để viết tay, ghi chú lên trên.
+! Chỉ cần đọc PDF thì trình duyệt có sẵn trên máy là đủ.
+@figma | Figma | thiết kế giao diện
+OP Studio: Thiết kế vector và bản mẫu, có AI hỗ trợ.
+FigCraft: Thiết kế giao diện, làm bản mẫu. Dự án rất mới.
+! Làm việc nhóm theo thời gian thực vẫn là điểm mạnh của Figma.
+@autocad-solidworks | AutoCAD, SolidWorks | vẽ kỹ thuật và 3D
+CADCraft: Vẽ kỹ thuật 2D. Dự án rất mới.
+SolidCraft: Thiết kế chi tiết 3D theo tham số. Dự án rất mới.
+! Trước khi giao file cho xưởng hoặc khách, hãy kiểm tra lại kích thước bằng phần mềm họ dùng.
+@word | Microsoft Word | soạn văn bản
+WordCraft: Soạn thảo có giao diện quen thuộc. Dự án rất mới.
+Typst: Hợp với luận văn, báo cáo có công thức.
+! Mở file Word phức tạp có thể bị lệch bố cục. LibreOffice ổn định hơn nếu bạn trao đổi file nhiều.
+@excel | Microsoft Excel | bảng tính
+GridCraft: Bảng tính mã nguồn mở. Dự án rất mới.
+qsv: Lọc, gộp, thống kê file CSV rất lớn bằng dòng lệnh.
+Tabiew: Xem nhanh file CSV, Parquet trong terminal.
+! File có macro thường không chạy được ở phần mềm khác.
+@powerpoint | Microsoft PowerPoint | thuyết trình
+DeckCraft: Làm slide có giao diện. Dự án rất mới.
+presenterm: Trình chiếu slide Markdown trong terminal, hợp với buổi nói về lập trình.
+@ccleaner | CCleaner | dọn máy
+MangoDisk: Dọn ổ, tìm file trùng, gỡ app, xem thư mục nặng.
+Czkawka: Tìm file và ảnh trùng, thư mục rỗng.
+LightC: Dọn ổ C gọn nhẹ cho Windows.
+Windows Cleaner: Dọn ổ C bị đầy. Giao diện gốc tiếng Trung.
+! Windows có sẵn mục Storage Sense để dọn file tạm. Hãy xem kỹ danh sách trước khi bấm xóa.
+@idm | Internet Download Manager (IDM) | tải file
+Prism Download Manager: Tải nhiều luồng, gắn với trình duyệt.
+FluxDown: Tải HTTP, BitTorrent và luồng video.
+misterdownloadmanager: Quản lý tải xuống cho Windows, Mac, Linux.
+! Cả ba đều là dự án mới. Chỉ tải nội dung bạn có quyền tải.
+@airdrop | AirDrop | gửi file giữa các máy
+Flying Carpet: Gửi trực tiếp giữa Android, iPhone, Windows, Mac, Linux.
+DashBeam: Gửi file cả khi hai máy ở xa nhau.
+NekoDrop: Nhận và gửi AirDrop ngay trên Windows. Dự án rất mới.
+NectarLink: Nối điện thoại Android với máy tính.
+@postman | Postman | thử API
+Yaak: App có giao diện, gọn, không bắt đăng nhập.
+Hurl: Viết kiểm thử API bằng file văn bản.
+xh: Gửi request nhanh từ dòng lệnh.
+@vs-code | Visual Studio Code | soạn code
+Zed: Rất nhanh, có AI và làm việc nhóm.
+Lapce: Nhẹ, có giao diện đồ họa.
+Helix: Chạy trong terminal, có sẵn gợi ý code.
+RSCode: Bản viết lại VS Code bằng Rust. Dự án rất mới.
+! Kiểm tra trước các tiện ích mở rộng bạn không thể thiếu, vì mỗi trình soạn code có kho riêng.
+@chatgpt | ChatGPT | chat AI
+Jan: Chạy mô hình AI ngay trên máy, có giao diện chat.
+AIChat: Chat với nhiều mô hình trong terminal.
+llmfit: Xem máy bạn chạy nổi mô hình nào.
+! Mô hình chạy trên máy cá nhân thường kém hơn dịch vụ trả phí, đổi lại là riêng tư.
+@loom | Loom | quay màn hình
+Cap: Quay, chỉnh sơ và chia sẻ bằng link.
+@otter-ai | Otter.ai | ghi chú cuộc họp
+Meetily: Ghi âm, chép lời, tóm tắt cuộc họp trên máy.
+Anarlog: Ghi chú cuộc họp riêng tư, dữ liệu lưu trên máy.
+Vibe: Chép lời từ file ghi âm có sẵn.
+@textexpander | TextExpander | gõ tắt
+Espanso: Gõ từ khóa ngắn, tự bung ra cả đoạn.
+@grammarly | Grammarly | kiểm tra ngữ pháp tiếng Anh
+Harper: Kiểm tra ngữ pháp ngay trên máy, không gửi văn bản đi. Chỉ hỗ trợ tiếng Anh.
+@quizlet | Quizlet | học bằng thẻ ghi nhớ
+Anki: Tự tính lịch ôn từng thẻ, hợp với học lâu dài.
+@logitech-options | Logitech Options+ | chỉnh chuột và bàn phím
+OpenLogi: Đổi nút, DPI, cuộn cho thiết bị Logitech, không cần tài khoản.
+Kanata: Đổi chức năng phím cho mọi bàn phím.
+@task-manager | Task Manager của Windows | xem tiến trình
+Argus: Giao diện hiện đại, xem CPU, RAM, ổ đĩa, mạng. Dự án rất mới.
+bottom: Xem trong terminal, chạy trên mọi hệ điều hành.
+@file-explorer | File Explorer | quản lý file
+Arke: Trình duyệt file nhanh cho Windows. Dự án rất mới.
+RustyFiles: Có tab và hai khung. Dự án rất mới.
+yazi: Duyệt file bằng bàn phím trong terminal.
+@duet-display | Duet Display, Spacedesk | dùng máy khác làm màn hình phụ
+OpenDisplay: Dùng iPhone, iPad, Android hoặc laptop cũ làm màn hình phụ.
+Weylus: Biến máy tính bảng thành bảng vẽ cho máy tính.
+@flash-player | Adobe Flash Player | mở game, hoạt hình Flash
+Ruffle: Mở lại file Flash cũ an toàn hơn, không cần cài Flash Player.
+@bitwarden | Bitwarden (phần máy chủ) | tự giữ kho mật khẩu
+Vaultwarden: Máy chủ nhẹ, dùng với app Bitwarden chính thức.
+! Tự dựng nghĩa là tự sao lưu và bảo mật. Không rành server thì nên dùng dịch vụ gốc.
+@discord-slack | Discord, Slack | chat nhóm
+Stoat: Nền tảng chat mã nguồn mở, tự dựng được.
+Buzz: Nền tảng trao đổi nhóm do Block phát triển.
+@ngrok | ngrok | đưa máy ở nhà ra Internet
+bore: Mở một cổng ra ngoài bằng một lệnh.
+rathole: Bền hơn cho dịch vụ chạy lâu dài, cần server có IP công khai.
+! Mở cổng ra Internet là để người ngoài truy cập được. Chỉ mở thứ bạn hiểu rõ và có mật khẩu.
+@tmux | tmux | chia màn hình terminal
+Zellij: Có gợi ý phím ngay trên màn hình, dễ học hơn tmux.
+WezTerm: Terminal có sẵn chia màn hình.
+@pip-pyenv | pip, pyenv, virtualenv | quản lý Python
+uv: Gộp nhiều công cụ Python vào một và nhanh hơn nhiều.
+pixi: Hợp khi cần gói từ Conda.
+@nodejs-npm | Node.js, npm | chạy JavaScript và cài gói
+Bun: Chạy code, cài gói, đóng gói trong một công cụ.
+Deno: Chạy TypeScript trực tiếp, an toàn mặc định.
+pnpm: Chỉ thay npm, giữ nguyên Node.js.
+@electron | Electron | làm app máy tính bằng web
+Tauri: File cài nhỏ hơn nhiều, dùng trình duyệt có sẵn của máy.
+Pake: Đóng gói nhanh một trang web có sẵn, không cần viết code.
+@latex | LaTeX | soạn tài liệu khoa học
+Typst: Cú pháp ngắn, báo lỗi rõ, xem kết quả gần như ngay.
+@elasticsearch | Elasticsearch | tìm kiếm cho website, log
+Meilisearch: Tìm kiếm cho website, chịu được gõ sai chính tả.
+Quickwit: Tìm trong lượng log lớn.
+Sonic: Rất nhẹ, hợp với server nhỏ.
+@amazon-s3 | Amazon S3 | lưu trữ file
+Garage: Tự dựng trên vài máy nhỏ.
+RustFS: Hiệu năng cao, tương thích S3.
+@firebase | Firebase | backend cho app
+TrailBase: Gói trong một file chạy, có đăng nhập và API.
+SurrealDB: Database có API thời gian thực.

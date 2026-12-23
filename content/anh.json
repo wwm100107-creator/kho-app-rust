@@ -1,0 +1,242 @@
+{
+ "rnote": {
+  "w": 1070,
+  "h": 817,
+  "src": "https://github.com/flxzt/rnote/blob/HEAD/crates/rnote-ui/data/screenshots/overview.png",
+  "license": "GPL-3.0"
+ },
+ "lockbook": {
+  "w": 1120,
+  "h": 611,
+  "src": "https://github.com/lockbook/lockbook/blob/HEAD/utils/dev/flatpak-package/screenshots/flatpak-light-theme-screenshot.png",
+  "license": "Unlicense"
+ },
+ "bottom": {
+  "w": 1120,
+  "h": 731,
+  "src": "https://github.com/ClementTsang/bottom/blob/HEAD/docs/content/assets/screenshots/basic.webp",
+  "license": "MIT"
+ },
+ "gitui": {
+  "w": 1120,
+  "h": 644,
+  "src": "https://github.com/gitui-org/gitui/blob/HEAD/assets/screenshots/s00-diff.png",
+  "license": "MIT"
+ },
+ "helix": {
+  "w": 1120,
+  "h": 847,
+  "src": "https://github.com/helix-editor/helix/blob/HEAD/screenshot.png",
+  "license": "MPL-2.0"
+ },
+ "lapce": {
+  "w": 1120,
+  "h": 789,
+  "src": "https://github.com/lapce/lapce/blob/HEAD/extra/images/screenshot.png",
+  "license": "Apache-2.0"
+ },
+ "alacritty": {
+  "w": 1120,
+  "h": 603,
+  "src": "https://github.com/alacritty/alacritty/blob/HEAD/extra/promo/alacritty-readme.png",
+  "license": "Apache-2.0"
+ },
+ "arnis": {
+  "w": 1120,
+  "h": 594,
+  "src": "https://github.com/louis-e/arnis/blob/HEAD/assets/git/preview.jpg",
+  "license": "Apache-2.0"
+ },
+ "argus": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/Ray-lea/Argus/blob/HEAD/docs/images/screenshot-en-light.png",
+  "license": "AGPL-3.0"
+ },
+ "windhawk": {
+  "w": 867,
+  "h": 625,
+  "src": "https://github.com/ramensoftware/windhawk/blob/HEAD/screenshot.png",
+  "license": "GPL-3.0"
+ },
+ "uad-ng": {
+  "w": 813,
+  "h": 667,
+  "src": "https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation/blob/HEAD/resources/screenshots/v1.0.2.png",
+  "license": "GPL-3.0"
+ },
+ "lan-mouse": {
+  "w": 670,
+  "h": 1000,
+  "src": "https://github.com/feschber/lan-mouse/blob/HEAD/screenshots/light.png",
+  "license": "GPL-3.0"
+ },
+ "tai": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/woijfwefw/Tai/blob/HEAD/docs/screenshots/en/overview.png",
+  "license": "MIT"
+ },
+ "flying-carpet": {
+  "w": 616,
+  "h": 1000,
+  "src": "https://github.com/spieglt/FlyingCarpet/blob/HEAD/screenshots/windows.png",
+  "license": "GPL-3.0"
+ },
+ "nectarlink": {
+  "w": 1120,
+  "h": 675,
+  "src": "https://github.com/thtbee/nectarlink/blob/HEAD/docs/screenshots/desktop-hive-light.png",
+  "license": "GPL-3.0"
+ },
+ "nekodrop": {
+  "w": 587,
+  "h": 836,
+  "src": "https://github.com/zheznanohana/nekodrop/blob/HEAD/docs/screenshots/gpui-home-en.png",
+  "license": "GPL-2.0"
+ },
+ "prism-download-manager": {
+  "w": 1120,
+  "h": 884,
+  "src": "https://github.com/FortoGraphy/prism-download-manager/blob/HEAD/docs/screenshots/details-window.png",
+  "license": "MIT"
+ },
+ "flectar-mail": {
+  "w": 1120,
+  "h": 679,
+  "src": "https://github.com/flectar/mail/blob/HEAD/resources/screenshots/desktop-light.png",
+  "license": "AGPL-3.0"
+ },
+ "vibe": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/thewh1teagle/vibe/blob/HEAD/design/app-preview-light.png",
+  "license": "MIT"
+ },
+ "harper": {
+  "w": 1120,
+  "h": 657,
+  "src": "https://github.com/Automattic/harper/blob/HEAD/harper-desktop/screenshot.png",
+  "license": "Apache-2.0"
+ },
+ "buzz": {
+  "w": 1120,
+  "h": 876,
+  "src": "https://github.com/block/buzz/blob/HEAD/docs/assets/screenshots/channel-thread.png",
+  "license": "Apache-2.0"
+ },
+ "fresh": {
+  "w": 1120,
+  "h": 611,
+  "src": "https://github.com/sinelaw/fresh/blob/HEAD/docs/public/images/screenshot1.png",
+  "license": "GPL-3.0"
+ },
+ "rscode": {
+  "w": 1120,
+  "h": 840,
+  "src": "https://github.com/rokartur/rscode/blob/HEAD/port/assets/screenshot-light.png",
+  "license": "Apache-2.0"
+ },
+ "cc-switch": {
+  "w": 1120,
+  "h": 747,
+  "src": "https://github.com/farion1231/cc-switch/blob/HEAD/assets/screenshots/main-en.png",
+  "license": "MIT"
+ },
+ "skills-manager": {
+  "w": 1120,
+  "h": 669,
+  "src": "https://github.com/xingkongliang/skills-manager/blob/HEAD/assets/demo/library.png",
+  "license": "MIT"
+ },
+ "dbx": {
+  "w": 1120,
+  "h": 701,
+  "src": "https://github.com/t8y2/dbx/blob/HEAD/docs/screenshot-light.png",
+  "license": "Apache-2.0"
+ },
+ "photocraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/photocraft/blob/HEAD/docs/images/photocraft-demo.jpg",
+  "license": "Apache-2.0"
+ },
+ "lightcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/lightcraft/blob/HEAD/docs/images/grid-demo.jpg",
+  "license": "Apache-2.0"
+ },
+ "solidcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/tangency-labs/solidcraft/blob/HEAD/docs/screenshots/class-a-crown.png",
+  "license": "Apache-2.0"
+ },
+ "op-studio": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/ZSeven-W/op-studio/blob/HEAD/screenshot/stage.png",
+  "license": "MIT"
+ },
+ "gyroflow": {
+  "w": 1120,
+  "h": 673,
+  "src": "https://github.com/gyroflow/gyroflow/blob/HEAD/resources/screenshot.jpg",
+  "license": "GPL-3.0"
+ },
+ "sniffnet": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/GyulyVGC/sniffnet/blob/HEAD/resources/repository/pages/overview.png",
+  "license": "Apache-2.0"
+ },
+ "clash-verge-rev": {
+  "w": 934,
+  "h": 1000,
+  "src": "https://github.com/clash-verge-rev/clash-verge-rev/blob/HEAD/docs/preview_light.png",
+  "license": "GPL-3.0"
+ },
+ "zed": {
+  "w": 1120,
+  "h": 703,
+  "src": "https://github.com/zed-industries/zed/blob/HEAD/assets/readme/screenshot.png",
+  "license": "GPL-3.0-or-later"
+ },
+ "wezterm": {
+  "w": 1120,
+  "h": 749,
+  "src": "https://github.com/wezterm/wezterm/blob/HEAD/docs/screenshots/two.png",
+  "license": "MIT"
+ },
+ "pomotroid": {
+  "w": 1080,
+  "h": 630,
+  "src": "https://github.com/Splode/pomotroid/blob/HEAD/.github/images/pomotroid-screens.png",
+  "license": "MIT"
+ },
+ "meetily": {
+  "w": 1120,
+  "h": 770,
+  "src": "https://github.com/Zackriya-Solutions/meetily/blob/HEAD/docs/home.png",
+  "license": "MIT"
+ },
+ "rapidraw": {
+  "w": 1120,
+  "h": 649,
+  "src": "https://github.com/CyberTimon/RapidRAW/blob/assets/.github/assets/editor.jpg",
+  "license": "AGPL-3.0"
+ },
+ "lact": {
+  "w": 1120,
+  "h": 779,
+  "src": "https://github.com/ilya-zlobintsev/LACT/blob/HEAD/res/screenshots/1.png",
+  "license": "MIT"
+ },
+ "apache-maka": {
+  "w": 1120,
+  "h": 820,
+  "src": "https://github.com/apache/maka/blob/HEAD/assets/screenshots/hero-workbench.png",
+  "license": "Apache-2.0"
+ }
+}

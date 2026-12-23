@@ -156,6 +156,7 @@ h1 {
 
 /* Nhóm và thẻ */
 main { padding-block: 8px 40px; display: grid; gap: 36px; }
+#results { min-height: 100vh; align-content: start; }
 .group-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .group-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; margin: 0; }
 .group-head .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
@@ -220,6 +221,20 @@ a.repo:hover { color: var(--oxide); text-decoration: underline; }
 .dl:hover { border-color: var(--oxide); background: var(--oxide-soft); }
 .dl span { font: 400 11.5px var(--f-mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .dl b { white-space: nowrap; font-weight: 600; }
+#f-toggle { display: none; }
+.f-rows { display: grid; gap: 12px; }
+.home { padding-block: 22px 26px; }
+.home h2 { font-family: var(--f-display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; margin: 0 0 12px; }
+.home h2 + .needs { margin-bottom: 26px; }
+.needs { display: flex; flex-wrap: wrap; gap: 8px; }
+.needs a { padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.needs a:hover { border-color: var(--oxide); color: var(--oxide); }
+.feat { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+.feat a { text-decoration: none; min-width: 0; }
+.feat img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.feat b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 17px; margin-top: 8px; }
+.feat span { font-size: 13.5px; color: var(--muted); }
+.feat a:hover b { color: var(--oxide); }
 .views { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
 .views a { font-family: var(--f-display); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--muted); padding-block: 6px; border-bottom: 3px solid transparent; }
 .views a:hover { color: var(--ink); }
@@ -260,7 +275,23 @@ footer a { color: var(--oxide); text-underline-offset: 3px; }
 footer code { font-family: var(--f-mono); font-size: 12px; }
 
 @media (max-width: 640px) {
-  .top { padding-block: 32px 18px; }
+  .top { padding-block: 16px 6px; gap: 6px; }
+  .eyebrow, .meta { display: none; }
+  h1 { font-size: 36px; }
+  .lede { font-size: 14.5px; line-height: 1.45; }
+  .views { flex-wrap: nowrap; overflow-x: auto; gap: 18px; margin-top: 2px; scrollbar-width: none; }
+  .views a { white-space: nowrap; font-size: 17px; }
+  .bar .wrap { padding-block: 8px; gap: 8px; }
+  #f-toggle { display: inline-flex; }
+  #f-toggle[aria-expanded="true"] { border-color: var(--oxide); color: var(--oxide); }
+  .f-rows { display: none; }
+  .f-rows.open { display: grid; }
+  .filters { padding-block: 2px 0; }
+  .home { padding-block: 12px 14px; }
+  .home h2 { font-size: 18px; margin-bottom: 8px; }
+  .home h2 + .needs { margin-bottom: 16px; }
+  .needs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .feat { grid-auto-columns: 200px; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
   .frow { grid-template-columns: 1fr; gap: 6px; }
   .flabel { padding-top: 0; }
   .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
@@ -286,11 +317,12 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 <header class="wrap top">
   <p class="eyebrow">Rust · ứng dụng mã nguồn mở</p>
   <h1>Kho App Rust</h1>
-  <p class="lede">Các ứng dụng và công cụ phổ biến viết bằng Rust, có mô tả tiếng Việt. Danh sách chọn từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ.</p>
+  <p class="lede">App và công cụ viết bằng Rust, có mô tả tiếng Việt, cách cài và link tải.</p>
   <p class="meta" id="meta"></p>
   <p class="stale" id="stale" role="status" hidden></p>
   <nav class="views" aria-label="Chọn trang">
     <a href="#kho" id="v-kho">Kho app</a>
+    <a href="/thay-the/">Thay thế phần mềm</a>
     <a href="#xep-hang" id="v-rank">Bảng xếp hạng</a>
     <a href="#tat-ca" id="v-all">Tất cả repo</a>
   </nav>
@@ -304,6 +336,7 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
       <span class="kbd" aria-hidden="true">/</span>
     </label>
     <div class="toggles">
+      <button class="toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="f-rows">Bộ lọc</button>
       <button class="toggle" id="t-win" type="button" aria-pressed="false">
         <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>
         Có bản Windows
@@ -320,7 +353,46 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   </div>
 </div>
 
+<section class="wrap home" id="home">
+  <h2>Bạn cần làm gì?</h2>
+  <div class="needs">
+    <a href="/nhu-cau/don-may/">Dọn máy, giải phóng ổ cứng</a>
+    <a href="/nhu-cau/chinh-anh/">Chỉnh sửa ảnh</a>
+    <a href="/nhu-cau/lam-video/">Quay và dựng video</a>
+    <a href="/nhu-cau/gui-file/">Gửi file giữa các máy</a>
+    <a href="/nhu-cau/tai-file/">Tải file, tải video</a>
+    <a href="/nhu-cau/hoc-tap/">Học tập</a>
+    <a href="/nhu-cau/ghi-chu/">Ghi chú và quản lý việc</a>
+    <a href="/nhu-cau/van-phong/">Làm việc văn phòng</a>
+    <a href="/nhu-cau/giong-noi/">Gõ và chép lời bằng giọng nói</a>
+    <a href="/nhu-cau/dieu-khien-tu-xa/">Điều khiển máy từ xa</a>
+    <a href="/nhu-cau/tuy-bien-windows/">Tùy biến Windows</a>
+    <a href="/nhu-cau/theo-doi-may/">Theo dõi máy và mạng</a>
+    <a href="/nhu-cau/choi-game/">Chơi game và giả lập</a>
+    <a href="/nhu-cau/nghe-nhac/">Nghe nhạc</a>
+    <a href="/nhu-cau/chat-ai/">Dùng AI trên máy</a>
+    <a href="/nhu-cau/code-voi-ai/">Lập trình cùng AI</a>
+    <a href="/nhu-cau/moi-hoc-code/">Mới học lập trình</a>
+    <a href="/nhu-cau/dep-terminal/">Terminal đẹp và nhanh</a>
+    <a href="/nhu-cau/bao-mat/">Riêng tư và bảo mật</a>
+    <a href="/nhu-cau/lam-web/">Làm website</a>
+  </div>
+  <h2>Nổi bật</h2>
+  <div class="feat">
+    <a href="/app/rapidraw/"><img src="/anh/rapidraw-nho.webp" width="480" height="300" alt=""><b>RapidRAW</b><span>Chỉnh ảnh RAW</span></a>
+    <a href="/app/sniffnet/"><img src="/anh/sniffnet-nho.webp" width="480" height="300" alt=""><b>Sniffnet</b><span>Xem máy kết nối tới đâu</span></a>
+    <a href="/app/rnote/"><img src="/anh/rnote-nho.webp" width="480" height="300" alt=""><b>Rnote</b><span>Ghi chú viết tay</span></a>
+    <a href="/app/pomotroid/"><img src="/anh/pomotroid-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Pomotroid</b><span>Hẹn giờ tập trung</span></a>
+    <a href="/app/gyroflow/"><img src="/anh/gyroflow-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Gyroflow</b><span>Chống rung video</span></a>
+    <a href="/app/windhawk/"><img src="/anh/windhawk-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Windhawk</b><span>Tùy biến Windows</span></a>
+    <a href="/app/vibe/"><img src="/anh/vibe-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Vibe</b><span>Chép lời ghi âm</span></a>
+    <a href="/app/arnis/"><img src="/anh/arnis-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Arnis</b><span>Thành phố thật trong Minecraft</span></a>
+    <a href="/app/zed/"><img src="/anh/zed-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Zed</b><span>Soạn code nhanh</span></a>
+  </div>
+</section>
+
 <section class="wrap filters" aria-label="Bộ lọc">
+  <div class="f-rows" id="f-rows">
   <div class="frow">
     <span class="flabel">Nhóm</span>
     <div class="chips scroll" id="cats" role="group" aria-label="Lọc theo nhóm"></div>
@@ -333,8 +405,9 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
     <span class="flabel">Xếp theo</span>
     <div class="chips scroll" id="sorts" role="group" aria-label="Cách sắp xếp"></div>
   </div>
+  </div>
   <div class="status">
-    <span id="count" aria-live="polite"></span>
+    <span id="count" aria-live="polite">Đang tải danh sách…</span>
     <button class="linkbtn" id="reset" type="button" hidden>Bỏ hết bộ lọc</button>
   </div>
 </section>
@@ -385,15 +458,16 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <div class="cols">
     <div>
       <h4>Về danh sách này</h4>
-      <p>Danh sách và mô tả do người chọn, có AI hỗ trợ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
+      <p>Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub và bỏ bớt thư viện nhỏ, tài liệu học, dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
       <p>Nhãn <b>Windows</b> được gắn khi bản phát hành mới nhất có file cho Windows, hoặc theo hiểu biết chung về app nên có thể sai. Không có nhãn không có nghĩa là app không chạy được trên Windows.</p>
-      <p>Nút <b>Tải cho Windows</b> lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
+      <p>Nút <b>Tải</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
       <p>Nhãn <b>Nên thử</b> là những app được gợi ý cho người mới. Một số app cần gõ lệnh.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </div>
     <div>
       <h4>Xem đầy đủ hơn</h4>
       <ul>
+        <li><a href="/nhu-cau/">Chọn theo nhu cầu</a>: dọn máy, chỉnh ảnh, học tập và nhiều việc khác</li>
         <li><a href="/app/">Danh sách tất cả app</a>: mỗi app có một trang riêng, kèm cách cài</li>
         <li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a>: danh sách tổng hợp lớn nhất, hơn 700 ứng dụng</li>
         <li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a>: duyệt thư viện và app Rust theo chủ đề</li>
@@ -474,6 +548,8 @@ function renderChips() {
   $("t-win").setAttribute("aria-pressed", state.win);
   $("t-pick").setAttribute("aria-pressed", state.pick);
   $("t-fav").setAttribute("aria-pressed", state.fav);
+  const used = (state.cat !== "all") + (state.kind !== "all") + (state.sort !== "pick");
+  $("f-toggle").textContent = used ? `Bộ lọc (${used})` : "Bộ lọc";
   const saved = APPS.filter(a => favs.has(a.repo)).length;
   $("fav-label").textContent = saved ? `Đã lưu (${saved})` : "Đã lưu";
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
@@ -483,7 +559,13 @@ function renderChips() {
 const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const version = v => { const m = /\d+(\.\d+)+/.exec(v ?? ""); return m ? "v" + m[0] : ""; };
-const dlHtml = a => okDl(a.dl) ? `<a class="dl" href="${esc(a.dl.url)}" rel="noopener" title="${esc(a.dl.name)}"><b>${/\.(zip|tar\.gz)$/i.test(a.dl.name) ? "Tải file nén Windows" : "Tải cho Windows"}</b><span>${[version(a.version), mb(a.dl.size)].filter(Boolean).join(" · ")}</span></a>` : "";
+const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
+const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
+const dlHtml = a => {
+  const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return "";
+  const d = a[k], zip = /\.(zip|tar\.gz|tgz)$/i.test(d.name);
+  return `<a class="dl" href="${esc(d.url)}" rel="noopener" title="${esc(d.name)}"><b>${zip ? "Tải file nén" : "Tải cho"} ${OS_NAME[k]}</b><span>${[d.chip, version(a.version), mb(d.size)].filter(Boolean).join(" · ")}</span></a>`;
+};
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
 function card(a) {
   const badges = (a.win ? `<span class="badge b-win">Windows</span>` : "") + (isNew(a) ? `<span class="badge b-new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>` : "") + (a.pick ? `<span class="badge b-pick">Nên thử</span>` : "");
@@ -515,6 +597,7 @@ function render() {
   );
   const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || state.fav || q;
   $("reset").hidden = !active;
+  syncHome();
   $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : `${APPS.length} app, mỗi nhóm hiện trước tối đa 12 app`;
 
   if (!list.length) {
@@ -534,6 +617,12 @@ function render() {
       ${items.length > limit ? `<button class="more" type="button" data-more="${k}">Xem cả ${items.length} app nhóm ${esc(label)}</button>` : ""}
     </section>`;
   }).join("");
+}
+
+// Phần "Bạn cần làm gì?" chỉ hiện ở kho app khi chưa lọc hay tìm gì.
+function syncHome() {
+  const filtering = $("f-rows").classList.contains("open") && getComputedStyle($("f-toggle")).display !== "none";
+  $("home").hidden = !$("reset").hidden || !$("rank").hidden || !$("all").hidden || filtering;
 }
 
 function resetAll() {
@@ -557,6 +646,11 @@ $("sorts").addEventListener("click", e => {
 });
 $("t-win").addEventListener("click", () => { state.win = !state.win; renderChips(); render(); });
 $("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
+$("f-toggle").addEventListener("click", () => {
+  const open = $("f-rows").classList.toggle("open");
+  $("f-toggle").setAttribute("aria-expanded", open);
+  syncHome();
+});
 $("t-fav").addEventListener("click", () => { state.fav = !state.fav; renderChips(); render(); });
 const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
@@ -770,6 +864,7 @@ function showView() {
     rank.asked = true;
     Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
+  syncHome();
   if (on || onAll) loadVi();
   if (onAll && !every.asked) { every.asked = true; startAll(); }
   renderRank(); renderAll(); checkStale();

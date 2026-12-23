@@ -1,0 +1,309 @@
+# Bài viết kỹ cho app nổi bật. @địa-chỉ-trang, h: hợp với ai, +: điểm tốt, -: cần lưu ý, s: so với lựa chọn khác
+@rustdesk
+h: Người cần hỗ trợ máy cho người thân, sửa máy từ xa hoặc truy cập máy ở nhà khi đi làm.
++ Dùng được ngay, không bắt buộc tạo tài khoản: hai bên cài app rồi nhập mã.
++ Có thể tự dựng máy chủ riêng nếu không muốn dữ liệu đi qua máy chủ chung.
++ Chạy trên Windows, macOS, Linux và Android.
+- Tốc độ phụ thuộc vào máy chủ trung gian. Muốn ổn định nên tự dựng máy chủ gần bạn.
+- Chỉ đưa mã cho người bạn tin. Kẻ lừa đảo hay dụ nạn nhân cài app điều khiển từ xa.
+s: So với TeamViewer hay AnyDesk, RustDesk là mã nguồn mở và tự dựng máy chủ được. Đổi lại, bạn phải tự lo phần cài đặt nếu muốn dùng máy chủ riêng.
+@czkawka
+h: Người có ổ cứng đầy ảnh, video, tài liệu trùng nhau sau nhiều năm sao chép.
++ Tìm được file trùng, ảnh gần giống nhau, video giống nhau, thư mục rỗng, file tạm.
++ Quét nhanh vì dùng nhiều nhân máy cùng lúc.
++ Hoàn toàn chạy trên máy, không cần mạng.
+- Giao diện mới tên là Krokiet. Giao diện Czkawka cũ không còn được phát hành bản mới, nên nút tải ở đây lấy Krokiet.
+- App chỉ chỉ ra file giống nhau, bạn vẫn phải tự chọn file nào xóa. Nên xem kỹ và chuyển vào thùng rác trước.
+s: Nếu chỉ cần xem thư mục nào chiếm chỗ, dùng dust hoặc dua sẽ nhanh hơn. Czkawka mạnh nhất ở việc tìm đồ trùng.
+@espanso
+h: Người hay gõ đi gõ lại cùng một nội dung: trả lời khách, chữ ký, địa chỉ, đoạn code.
++ Gõ một từ khóa ngắn là bung ra cả đoạn, dùng được trong hầu hết ứng dụng.
++ Có kho gói mẫu làm sẵn, chèn được ngày giờ và chạy script.
++ Dữ liệu nằm trong file trên máy bạn.
+- Chỉnh bằng file văn bản dạng YAML, không có nhiều màn hình cài đặt.
+- Nếu dùng bộ gõ tiếng Việt, nên thử từ khóa trước vì có thể bị ảnh hưởng lẫn nhau.
+s: So với các app gõ tắt trả phí, Espanso miễn phí và tùy biến sâu hơn, nhưng cần làm quen với file cấu hình.
+@rnote
+h: Học sinh, sinh viên, giáo viên và người có bảng vẽ hoặc màn hình cảm ứng.
++ Viết tay có nhận lực nhấn bút, trang giấy kéo dài vô hạn.
++ Mở PDF và hình để ghi chú lên trên, xuất ra PDF.
++ Miễn phí và không có quảng cáo.
+- Làm chủ yếu cho Linux, bản Windows có thể có vài chỗ hiển thị chưa quen mắt.
+- Không có đồng bộ đám mây sẵn, bạn tự lưu file vào nơi mình muốn.
+s: Nếu cần ghi chú bằng bàn phím và chia thư mục, AppFlowy hợp hơn. Rnote tập trung vào viết tay.
+@appflowy
+h: Người thích cách tổ chức của Notion nhưng muốn dữ liệu nằm trên máy mình.
++ Có trang, bảng, lịch và bảng Kanban trong cùng một app.
++ Có bản cho máy tính, iPhone và Android.
++ Tự dựng máy chủ được nếu muốn đồng bộ riêng.
+- Giao diện viết bằng Flutter, chỉ phần lõi là Rust.
+- Kho mẫu và tích hợp với dịch vụ khác còn ít hơn Notion.
+s: Notion tiện hơn khi làm việc nhóm lớn. AppFlowy hợp khi bạn ưu tiên quyền giữ dữ liệu.
+@handy
+h: Người gõ chậm, đau tay hoặc muốn viết nháp nhanh bằng giọng nói.
++ Bấm phím tắt, nói, chữ hiện ngay tại ô đang gõ.
++ Xử lý trên máy, không gửi giọng nói lên mạng.
++ Miễn phí, chạy trên Windows, macOS, Linux.
+- Phải tải mô hình nhận dạng lần đầu và máy yếu sẽ xử lý chậm.
+- Độ chính xác với tiếng Việt tùy mô hình bạn chọn, nên thử trước khi dùng cho việc quan trọng.
+s: Vibe hợp hơn khi bạn có sẵn file ghi âm hoặc video cần chép lời. Handy dành cho việc nói để gõ ngay.
+@anki
+h: Người học ngoại ngữ, y khoa, luật hoặc bất cứ thứ gì cần nhớ lâu.
++ Tự tính ngày ôn lại từng thẻ, nên học ít mà nhớ lâu.
++ Có rất nhiều bộ thẻ do cộng đồng chia sẻ, gồm cả từ vựng tiếng Anh, Nhật, Hàn.
++ Miễn phí trên máy tính, có tiện ích mở rộng.
+- Giao diện hơi cũ và mất một hai buổi để quen.
+- Cần ôn đều mỗi ngày. Bỏ vài tuần là số thẻ dồn lại rất nhiều.
+s: Quizlet đẹp và dễ bắt đầu hơn. Anki mạnh hơn khi học lâu dài vì lịch ôn được tính cho từng thẻ. Phần lõi của Anki viết bằng Rust, còn giao diện dùng ngôn ngữ khác.
+@zed
+h: Lập trình viên muốn một trình soạn code mở nhanh, gõ không trễ.
++ Mở dự án và cuộn file rất mượt vì vẽ giao diện bằng GPU.
++ Có AI và tính năng nhiều người cùng sửa một file.
++ Chạy trên macOS, Linux và Windows.
+- Số tiện ích mở rộng ít hơn VS Code.
+- Một số ngôn ngữ và công cụ gỡ lỗi có thể chưa đầy đủ như bạn quen dùng.
+s: VS Code vẫn là lựa chọn an toàn nếu bạn phụ thuộc nhiều tiện ích. Zed hợp khi bạn ưu tiên tốc độ.
+@wezterm
+h: Người dùng terminal nhiều và muốn tự chỉnh mọi thứ.
++ Có sẵn tab, chia màn hình, nối máy từ xa mà không cần thêm công cụ.
++ Cấu hình bằng Lua nên làm được cả logic, không chỉ đổi màu.
+- Bản phát hành chính thức gần nhất đã lâu, dù mã nguồn vẫn được cập nhật.
+- Người mới có thể thấy file cấu hình hơi khó.
+s: Alacritty gọn và ít tính năng hơn. WezTerm hợp khi bạn muốn mọi thứ trong một app.
+@alacritty
+h: Người cần một terminal nhẹ, nhanh, không thừa tính năng.
++ Khởi động và cuộn rất nhanh.
++ Chạy trên Windows, macOS, Linux và BSD với cùng một file cấu hình.
+- Không có tab và chia màn hình, bạn phải dùng thêm Zellij hoặc tmux.
+- Chỉnh bằng file, không có màn hình cài đặt.
+s: Muốn có tab sẵn thì chọn WezTerm hoặc Rio.
+@nushell
+h: Người hay lọc, thống kê file, JSON, CSV ngay trong terminal.
++ Kết quả lệnh là bảng, nên lọc và sắp xếp không cần cắt chữ thủ công.
++ Cú pháp giống nhau trên Windows, macOS, Linux.
++ Báo lỗi dễ hiểu.
+- Cú pháp khác Bash, nên lệnh chép trên mạng có thể không chạy.
+- Còn thay đổi giữa các phiên bản, script cũ có lúc phải sửa.
+s: Nếu chỉ muốn shell thân thiện mà gần với kiểu cũ, fish dễ chuyển sang hơn, nhưng fish không chạy trực tiếp trên Windows.
+@starship
+h: Người muốn dấu nhắc lệnh gọn đẹp và biết mình đang ở nhánh git nào.
++ Dùng được với hầu hết shell, kể cả PowerShell.
++ Một file cấu hình dùng chung cho mọi máy.
+- Cần cài một font loại Nerd Font, nếu không biểu tượng sẽ hiện thành ô vuông.
+s: Starship chỉ đổi dấu nhắc lệnh, không thay shell hay terminal bạn đang dùng.
+@ripgrep
+h: Lập trình viên và người cần tìm một đoạn chữ trong hàng nghìn file.
++ Rất nhanh, tự bỏ qua file ẩn và file đã khai báo trong .gitignore.
++ Có bản chạy sẵn cho Windows, macOS, Linux.
+- Là công cụ dòng lệnh, không có cửa sổ.
+- Không tìm thấy gì? Có thể file đang bị bỏ qua, thêm -uuu để tìm cả.
+s: Cần tìm trong PDF hoặc Word thì dùng ripgrep-all. Muốn tìm theo tên file thì dùng fd.
+@bat
+h: Người hay mở nhanh file code, file cấu hình trong terminal.
++ Tô màu theo ngôn ngữ, có số dòng và dấu các dòng vừa sửa trong Git.
++ Dùng thay lệnh cat gần như không phải học lại.
+- Khi đưa kết quả sang lệnh khác, bat tự bỏ phần trang trí, nên không phải lỗi.
+s: bat để xem. Muốn sửa file ngay trong terminal thì dùng Helix hoặc Edit.
+@yazi
+h: Người thích dùng bàn phím để duyệt, sao chép, xem trước file.
++ Thao tác không bị đứng khi thư mục có rất nhiều file.
++ Xem trước ảnh, video, code ngay trong terminal nếu terminal hỗ trợ.
+- Phải nhớ phím tắt, mất vài ngày để quen.
+- Xem trước một số loại file cần cài thêm công cụ khác.
+s: Không quen terminal thì Arke hoặc RustyFiles, có cửa sổ và chuột, sẽ dễ hơn.
+@typst
+h: Sinh viên, giáo viên, người viết báo cáo, luận văn, đề thi có công thức.
++ Cú pháp ngắn hơn LaTeX nhiều, lỗi được báo rõ ràng.
++ Kết quả hiện gần như ngay khi sửa.
++ Xử lý được công thức toán và tài liệu tham khảo.
+- Một số trường, tạp chí chỉ nhận file LaTeX hoặc Word.
+- File ở đây là công cụ dòng lệnh. Muốn giao diện soạn thảo thì dùng trang web của Typst.
+s: LaTeX có nhiều mẫu sẵn hơn. Typst dễ học và nhanh hơn cho tài liệu mới.
+@uv
+h: Người lập trình Python, kể cả mới học.
++ Thay được pip, virtualenv, pyenv và pipx bằng một công cụ.
++ Cài thư viện nhanh hơn pip nhiều lần.
++ Tự tải đúng phiên bản Python cho dự án.
+- Dự án cũ dùng công cụ khác có thể cần chỉnh lại file khai báo.
+s: Nếu bạn cần thư viện khoa học kèm phần ngoài Python, pixi dựa trên Conda có thể hợp hơn.
+@deno
+h: Người viết JavaScript, TypeScript muốn chạy ngay mà không cần cấu hình.
++ Chạy TypeScript trực tiếp, có sẵn định dạng code, kiểm lỗi, kiểm thử.
++ Mặc định chặn quyền đọc file và mạng cho tới khi bạn cho phép.
+- Một số gói Node.js cũ có thể chưa chạy đúng.
+s: Bun ưu tiên tốc độ và thay thế Node.js. Deno ưu tiên an toàn và công cụ có sẵn.
+@bun
+h: Người làm dự án JavaScript, TypeScript muốn mọi thứ chạy nhanh hơn.
++ Một file gồm chạy code, cài gói, đóng gói và kiểm thử.
++ Được thiết kế để thay Node.js mà ít phải sửa code.
+- Dự án lớn nên thử kỹ trước khi chuyển, vì vẫn có khác biệt nhỏ với Node.js.
+s: Chỉ cần cài gói nhanh và ổn định thì pnpm là đủ.
+@helix
+h: Người thích soạn code bằng bàn phím trong terminal nhưng ngại cấu hình Vim.
++ Có sẵn gợi ý code, tô màu, nhiều con trỏ mà không cần cài thêm.
++ Chọn trước rồi mới thao tác, nên nhìn thấy mình sắp sửa gì.
+- Phím tắt khác Vim, người quen Vim phải tập lại.
+- Hệ thống tiện ích mở rộng còn hạn chế.
+s: Muốn có chuột, menu trong terminal thì Fresh dễ làm quen hơn.
+@tauri
+h: Người biết làm web và muốn đóng gói thành app máy tính hoặc điện thoại.
++ File cài nhỏ vì dùng trình duyệt có sẵn của hệ điều hành.
++ Dùng được với hầu hết framework web.
+- Phần xử lý sâu phải viết bằng Rust.
+- Giao diện có thể khác nhau đôi chút giữa Windows, macOS, Linux.
+s: Electron nặng hơn nhưng giao diện giống nhau ở mọi máy và có nhiều tài liệu hơn.
+@ruffle
+h: Người muốn xem lại game, hoạt hình Flash thời xưa.
++ Mở được file .swf trên máy, có cả tiện ích cho trình duyệt.
++ Không cần cài lại Flash Player cũ vốn không còn được vá lỗi bảo mật.
+- Vẫn đang hoàn thiện, một số game phức tạp có thể lỗi hoặc thiếu hình.
+s: Cứ thử với Ruffle trước. Game nào không chạy thì có thể tìm bản làm lại của cộng đồng.
+@ludusavi
+h: Người chơi game PC sợ mất file save khi cài lại máy.
++ Nhận ra file save của hơn 19.000 game và cho thêm game riêng.
++ Hỗ trợ Steam, GOG, Epic và nhiều kho game khác.
++ Có cả giao diện lẫn dòng lệnh để đặt lịch tự chạy.
+- App sao lưu vào thư mục bạn chọn. Muốn an toàn khi hỏng ổ, hãy đặt ở ổ khác hoặc thư mục đám mây.
+s: Steam Cloud chỉ có ở game hỗ trợ. Ludusavi lo được cả game không có đồng bộ.
+@jan
+h: Người muốn chat với AI mà không gửi nội dung lên mạng.
++ Tải mô hình về và chạy ngay trên máy, dùng được khi không có Internet.
++ Có giao diện quen thuộc như các trang chat AI.
++ Nối được với dịch vụ AI trên mạng nếu bạn muốn.
+- Mô hình tốt cần nhiều RAM, nên có 16 GB trở lên. Dùng llmfit để xem máy chạy nổi mô hình nào.
+- Mô hình chạy trên máy thường kém hơn các dịch vụ trả phí.
+s: ChatGPT trả lời tốt hơn và không kén máy. Jan hợp với nội dung riêng tư hoặc khi không có mạng.
+@sniffnet
+h: Người muốn biết máy mình đang gửi dữ liệu đi đâu.
++ Xem trực quan app, quốc gia và tên miền mà máy đang kết nối.
++ Đặt cảnh báo khi có lưu lượng bất thường.
+- Trên Windows cần cài thêm Npcap để bắt gói tin.
+- App chỉ theo dõi, không chặn kết nối. Muốn chặn phải dùng tường lửa.
+s: Wireshark chi tiết hơn nhưng khó dùng. Thích xem trong terminal thì có RustNet.
+@rapidraw
+h: Người chụp ảnh RAW muốn chỉnh màu mà không trả phí hằng tháng.
++ Chỉnh không phá ảnh gốc, dùng GPU nên xem trước nhanh.
++ File cài nhẹ, chạy trên Windows, macOS, Linux và Android.
+- Dự án còn trẻ, một số máy ảnh hoặc ống kính mới có thể chưa được hỗ trợ đủ.
+- Nên có card đồ họa khá để chỉnh mượt.
+s: Lightroom có quản lý ảnh và đồng bộ tốt hơn. RapidRAW đủ dùng cho việc chỉnh từng bộ ảnh.
+@gyroflow
+h: Người quay bằng GoPro, Insta360, Sony hoặc flycam và muốn video mượt hơn.
++ Chống rung dựa trên dữ liệu chuyển động thật của máy quay nên ít bị méo hình.
++ Xem trước theo thời gian thực, có plugin cho phần mềm dựng phim.
+- Chỉ hiệu quả khi video có dữ liệu con quay. Video điện thoại thường có thể không có.
+- Phải chọn đúng cấu hình ống kính để có kết quả tốt.
+s: Chống rung có sẵn trong app dựng phim dễ bấm hơn, nhưng thường cắt hình và méo nhiều hơn.
+@komorebi
+h: Người dùng Windows nhiều cửa sổ và thích điều khiển bằng bàn phím.
++ Tự xếp cửa sổ lấp đầy màn hình, chia nhiều không gian làm việc.
++ Tùy biến rất sâu, hỗ trợ nhiều màn hình.
+- Giấy phép chỉ miễn phí cho mục đích cá nhân. Dùng cho công việc phải mua giấy phép.
+- Cần chỉnh file cấu hình và học phím tắt.
+s: GlazeWM dễ bắt đầu hơn và dùng giấy phép GPL.
+@glazewm
+h: Người muốn thử kiểu xếp cửa sổ tự động trên Windows.
++ Cấu hình bằng một file YAML dễ đọc.
++ Hỗ trợ nhiều màn hình và đặt luật riêng cho từng app.
+- Vài app có cửa sổ đặc biệt phải thêm luật để không bị xếp sai.
+s: Chỉ thỉnh thoảng chia đôi màn hình thì tính năng Snap có sẵn của Windows là đủ.
+@vaultwarden
+h: Người muốn tự giữ kho mật khẩu của gia đình hoặc nhóm nhỏ trên server riêng.
++ Dùng được với app Bitwarden chính thức trên điện thoại và trình duyệt.
++ Nhẹ, chạy được trên máy nhỏ như Raspberry Pi.
+- Bạn tự chịu trách nhiệm sao lưu, cập nhật và bảo mật. Mất server là mất kho mật khẩu.
+- Không phải sản phẩm của Bitwarden.
+s: Không rành server thì nên dùng thẳng dịch vụ Bitwarden, an toàn và đỡ lo hơn.
+@yaak
+h: Lập trình viên cần gửi thử API hằng ngày.
++ Gọn và nhanh, hỗ trợ REST, GraphQL, gRPC, WebSocket.
++ Dữ liệu lưu trên máy, không bắt đăng nhập.
+- Dự án sống nhờ giấy phép mua, nên xem điều khoản nếu dùng cho công ty.
+- Ít tính năng làm việc nhóm hơn Postman.
+s: Hurl hợp khi bạn muốn viết kiểm thử API bằng file văn bản và chạy tự động.
+@pake
+h: Người muốn biến trang web hay dùng thành app riêng trên máy tính.
++ App tạo ra nhẹ, thường dưới 10 MB.
++ Chỉ cần một lệnh kèm địa chỉ trang.
+- Bản miễn phí ở đây là công cụ dòng lệnh và cần cài Node.js trước.
+- App tạo ra vẫn cần mạng, vì thực chất là trang web trong một cửa sổ riêng.
+s: Chrome và Edge cũng có mục cài trang web thành app, đủ dùng nếu bạn không cần tùy chỉnh.
+@graphite
+h: Người vẽ logo, minh họa và thích thử cách làm việc theo sơ đồ nối khối.
++ Mở bằng trình duyệt là dùng được, không cần cài.
++ Sửa lại được mọi bước vì không phá bản vẽ gốc.
+- Đang ở giai đoạn thử nghiệm (alpha), chưa nên dùng cho việc gấp.
+s: Inkscape đầy đủ và ổn định hơn. Graphite đáng thử vì cách làm mới.
+@arnis
+h: Người chơi Minecraft muốn có thành phố thật trong game.
++ Chọn một vùng trên bản đồ, app tự dựng nhà, đường và địa hình.
++ Hỗ trợ bản Java, Bedrock và vài game tương tự.
+- Dữ liệu lấy từ OpenStreetMap, nên nơi ít người vẽ bản đồ sẽ thiếu nhà.
+- Chọn vùng lớn sẽ chạy lâu và tốn dung lượng. Nên thử một khu nhỏ trước.
+s: Tự xây thì đẹp hơn. Arnis hợp để có nền thành phố rồi chỉnh tiếp.
+@flying-carpet
+h: Người cần gửi file lớn giữa điện thoại và máy tính khác hãng.
++ Gửi trực tiếp giữa Android, iPhone, Windows, macOS, Linux.
++ Không cần Internet, có thể tự tạo mạng WiFi giữa hai máy.
+- Mọi thiết bị phải cùng dùng bản 10 trở lên. Bản cũ và bản mới không gửi được cho nhau.
+s: DashBeam hợp khi hai máy ở xa nhau. Flying Carpet hợp khi hai máy ở cạnh nhau.
+@windhawk
+h: Người thấy taskbar, menu Start của Windows 11 bất tiện.
++ Nhiều bản tùy biến làm sẵn, bấm cài là dùng.
++ Bật tắt từng bản riêng, không hợp thì gỡ ngay.
+- Các bản tùy biến do cộng đồng viết và can thiệp vào chương trình đang chạy. Chỉ nên cài bản có nhiều người dùng.
+- Sau khi Windows cập nhật lớn, một số bản có thể tạm thời hỏng.
+s: Seelen UI thay cả giao diện desktop. Windhawk chỉ sửa đúng chỗ bạn muốn.
+@vibe
+h: Người cần chép lời từ ghi âm, video bài giảng, phỏng vấn.
++ Chạy trên máy, không gửi file lên mạng.
++ Xuất phụ đề SRT, văn bản, Word, PDF và xử lý nhiều file một lượt.
+- Lần đầu phải tải mô hình, file dài sẽ mất thời gian trên máy yếu.
+- Nên đọc lại kết quả, nhất là tên riêng và tiếng Việt có tạp âm.
+s: Muốn vừa họp vừa ghi chú thì xem Meetily. Muốn nói để gõ thì dùng Handy.
+@meetily
+h: Người họp online nhiều và không muốn đưa nội dung họp lên dịch vụ lạ.
++ Ghi âm, chép lời và tóm tắt ngay trên máy.
++ Có bản miễn phí mã nguồn mở.
+- Một số tính năng nằm trong bản PRO trả phí.
+- Nên xin phép mọi người trước khi ghi âm cuộc họp.
+s: Vibe đơn giản hơn nếu bạn chỉ cần chép lời một file có sẵn.
+@cap
+h: Người hay quay màn hình để hướng dẫn, báo lỗi, giới thiệu sản phẩm.
++ Quay, chỉnh sơ và gửi link trong vài phút.
++ Tự lưu ở kho riêng của bạn được.
+- Chia sẻ bằng link cần tài khoản, một số tính năng thuộc gói trả phí.
+s: OBS mạnh hơn khi livestream hoặc quay dài. Cap nhanh hơn cho video ngắn để gửi người khác.
+@bongocat
+h: Người thích có thú cưng dễ thương trên màn hình khi làm việc hoặc livestream.
++ Mèo gõ theo đúng phím, chuột và tay cầm bạn bấm.
++ Đổi được nhân vật bằng mô hình Live2D.
+- App phải đọc phím bạn bấm để mèo cử động. Dự án công bố mã nguồn và nói không thu thập dữ liệu, nhưng bạn nên tải đúng từ trang chính thức.
+s: KuroCat là app tương tự có thêm trò chuyện AI, nhưng còn rất mới.
+@pomotroid
+h: Người dễ mất tập trung và muốn làm việc theo từng quãng ngắn.
++ Giao diện đẹp, có 38 bộ màu và thống kê theo ngày, tuần.
++ Nhẹ, chạy trên Windows, macOS, Linux.
+- Chỉ hẹn giờ, không quản lý danh sách việc và không chặn trang web.
+s: Đồng hồ trên điện thoại cũng làm được, nhưng dễ khiến bạn cầm máy lướt tiếp.
+@dashbeam
+h: Người muốn gửi file lớn cho bạn bè mà không tải lên đám mây.
++ Gửi thẳng từ máy này sang máy kia, kể cả khi ở xa.
++ Không giới hạn bởi dung lượng lưu trữ đám mây.
+- Hai máy phải cùng bật trong lúc gửi.
+- Nhóm phát triển đang chuẩn bị thêm bản Pro trả phí.
+s: Người nhận không cài app được thì gửi qua Google Drive vẫn tiện hơn.
+@seelen-ui
+h: Người muốn đổi hẳn diện mạo Windows 10, 11.
++ Có thanh dock, thanh trên, trình mở app và xếp cửa sổ tự động.
++ Nhiều giao diện do cộng đồng làm, có hơn 70 ngôn ngữ.
+- Tốn thêm RAM vì chạy đè lên giao diện gốc.
+- Máy yếu hoặc máy công ty nên cân nhắc trước khi cài.
+s: Chỉ muốn sửa vài chi tiết của taskbar thì Windhawk nhẹ hơn.
+@zoxide
+h: Người hay phải gõ đường dẫn dài trong terminal.
++ Gõ một phần tên là nhảy tới thư mục hay dùng.
++ Hỗ trợ mọi shell phổ biến, gồm cả PowerShell.
+- Phải thêm một dòng vào file cấu hình shell mới dùng được.
+- Cần vào thư mục ít nhất một lần thì zoxide mới nhớ.
+s: Muốn duyệt cả cây thư mục bằng mắt thì dùng broot hoặc yazi.

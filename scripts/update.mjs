@@ -1,7 +1,7 @@
 // Lấy số liệu mới từ GitHub/GitLab cho các app trong apps.json, ghi ra site/data.json.
 // App mới tìm thấy chỉ ghi vào candidates.md để người duyệt, không tự lên trang.
 import fs from 'node:fs/promises';
-import { pickWindows } from './download.mjs';
+import { pickWindows, pickOther } from './download.mjs';
 import { slugOf } from './slug.mjs';
 
 const token = process.env.GITHUB_TOKEN;
@@ -75,6 +75,7 @@ const out = apps.map(a => {
     const rel = g.latestRelease;
     return { ...base, url: `https://github.com/${g.nameWithOwner}`, stars: g.stargazerCount, created: g.createdAt.slice(0, 10), updated: g.pushedAt.slice(0, 10), archived: g.isArchived,
       version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)), dl: rel ? pickWindows(a, rel.releaseAssets.nodes) : null,
+      mac: rel ? pickOther(a, rel.releaseAssets.nodes, 'mac') : null, linux: rel ? pickOther(a, rel.releaseAssets.nodes, 'linux') : null,
       os: systems(rel), about: (g.description ?? '').replace(/\s+/g, ' ').slice(0, 300), home: /^https:\/\//.test(g.homepageUrl ?? '') ? g.homepageUrl : null,
       license: g.licenseInfo?.spdxId && g.licenseInfo.spdxId !== 'NOASSERTION' ? g.licenseInfo.spdxId : null };
   }

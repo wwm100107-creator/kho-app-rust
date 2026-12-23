@@ -28,3 +28,35 @@ export function pickWindows(app, assets) {
   const best = ranked[0];
   return best ? { url: best.a.downloadUrl, name: best.a.name, size: best.a.size } : null;
 }
+
+// macOS và Linux: cùng cách chấm điểm theo tên, khác đuôi file và loại máy.
+const ARM = /arm64|aarch64|silicon|(^|[^a-z])arm([^a-z]|$)|apple(?!-darwin|_darwin)/;
+const OTHER = {
+  mac: { ext: /\.(dmg|pkg|zip|tar\.gz|tgz)$/i, need: /mac|darwin|osx|apple|\.dmg$|\.pkg$/i, skip: /win(dows|32|64)|linux|android|ios|iphone|debug|symbols?|dsym|\bsrc\b|source|checksum|\.app\.tar\.gz$|update(r)?[-_.]|blockmap/i },
+  linux: { ext: /\.(appimage|deb|tar\.gz|tgz|zip)$/i, need: /linux|\.appimage$|\.deb$/i, skip: /win(dows|32|64)|darwin|mac|android|arm|aarch64|riscv|ppc|powerpc|s390|loong|mips|i[3-6]86|32-?bit|debug|symbols?|\bsrc\b|source|checksum|update(r)?[-_.]|-dev[-_]|freebsd|\bbsd/i }
+};
+export function pickOther(app, assets, os) {
+  if ((app.kind !== 'gui' && app.kind !== 'cli') || app.asset === false) return null;
+  const rule = OTHER[os], repo = app.repo.split('/').pop(), names = [squash(repo), squash(app.name)], gui = app.kind === 'gui';
+  const ranked = assets.filter(a => rule.ext.test(a.name) && rule.need.test(a.name) && !rule.skip.test(a.name) && a.downloadUrl.startsWith('https://github.com/')).map(a => {
+    const n = a.name.toLowerCase(), flat = squash(n);
+    let score = 0;
+    if (names.some(x => flat.startsWith(x))) score += 40; else if (names.some(x => flat.includes(x))) score += 15;
+    if (os === 'mac') {
+      if (/universal/.test(n)) score += 26; else if (ARM.test(n)) score += 24; else if (/x86|x64|amd64|intel/.test(n)) score += 6;
+      if (/\.dmg$/.test(n)) score += gui ? 30 : 6; if (/\.pkg$/.test(n)) score += gui ? 16 : 8;
+    } else {
+      if (/x86[-_]?64|x64|amd64/.test(n)) score += 14;
+      if (/\.appimage$/.test(n)) score += gui ? 30 : 4; if (/\.deb$/.test(n)) score += gui ? 20 : 8;
+      if (/musl/.test(n)) score += 2;
+    }
+    if (/server|helper|sandbox|runner|plugin|cuda|full|nightly|baseline|headless|cli/.test(n.replace(names[0], ''))) score -= gui ? 14 : 8;
+    score -= words(n).filter(w => !names.some(x => x.includes(w)) && !/^(v?\d+|x86|x64|64|amd64|arm64|aarch64|universal|apple|darwin|mac|macos|osx|silicon|linux|unknown|gnu|musl|dmg|pkg|deb|appimage|zip|tar|gz|tgz|release|stable|latest|bit)$/.test(w) && !/\d/.test(w)).length * 5;
+    return { a, score, own: names.some(x => flat.includes(x)) };
+  }).sort((x, y) => y.score - x.score || x.a.name.length - y.a.name.length);
+  const best = ranked[0];
+  if (!best || (!best.own && best.score < 10)) return null;
+  const n = best.a.name.toLowerCase();
+  const chip = os !== 'mac' ? '' : /universal/.test(n) ? '' : ARM.test(n) ? 'Apple Silicon' : /x86|x64|amd64|intel/.test(n) ? 'Intel' : '';
+  return { url: best.a.downloadUrl, name: best.a.name, size: best.a.size, ...(chip ? { chip } : {}) };
+}
