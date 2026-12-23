@@ -31,6 +31,7 @@ img{max-width:100%}
   --oxide: #B2431A;
   --oxide-ink: #FFFFFF;
   --oxide-soft: #F7E3D8;
+  --up: #1F7A4D;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -38,13 +39,13 @@ img{max-width:100%}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
-    --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217;
+    --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217; --up: #5CC48D;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111417; --surface: #191E22; --ink: #E6EAED; --muted: #98A3AC;
-  --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217;
+  --line: #2B3339; --chip: #232A30; --oxide: #F0814F; --oxide-ink: #1A0E08; --oxide-soft: #3A2217; --up: #5CC48D;
   color-scheme: dark;
 }
 
@@ -189,6 +190,33 @@ main { padding-block: 8px 40px; display: grid; gap: 36px; }
 .more:hover { border-color: var(--oxide); }
 .filters { scroll-margin-top: 130px; }
 
+/* Bảng xếp hạng */
+.views { display: flex; gap: 22px; margin-top: 8px; }
+.views a { font-family: var(--f-display); font-weight: 600; font-size: 19px; text-decoration: none; color: var(--muted); padding-block: 6px; border-bottom: 3px solid transparent; }
+.views a:hover { color: var(--ink); }
+.views a[aria-current] { color: var(--ink); border-color: var(--oxide); }
+.rank { padding-block: 18px 40px; border-top: 1px solid var(--line); }
+.rank .frow { margin-bottom: 12px; }
+.rank-head { margin: 24px 0 12px; }
+.rank-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.rank-head p, .warn { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; max-width: 68ch; }
+.warn { margin-top: 18px; }
+.ranks { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.ranks li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; align-items: start; }
+.ranks li + li { border-top: 1px solid var(--line); }
+.pos { font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pos small { display: block; font: 500 11px var(--f-mono); color: var(--muted); }
+.pos small.up { color: var(--up); }
+.pos small.down { color: var(--oxide); }
+.who a { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.who a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.who p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.who .tags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font: 400 11.5px var(--f-mono); color: var(--muted); }
+.who .tags b { color: var(--oxide); font-weight: 500; }
+.val { text-align: right; font: 500 14px var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.val small { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); }
+.val .up { color: var(--up); }
+
 .empty {
   border: 1px dashed var(--line); border-radius: 10px; padding: 40px 20px; text-align: center; color: var(--muted);
 }
@@ -207,6 +235,9 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   .frow { grid-template-columns: 1fr; gap: 6px; }
   .flabel { padding-top: 0; }
   .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .ranks li { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; padding: 12px; }
+  .who a { font-size: 14.5px; }
+  .val { font-size: 13px; }
   .group-head { flex-wrap: wrap; }
   .group-head .blurb { margin-left: 0; text-align: left; width: 100%; }
   .kbd { display: none; }
@@ -223,6 +254,10 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
   <h1>Kho App Rust</h1>
   <p class="lede">Các ứng dụng và công cụ phổ biến viết bằng Rust, có mô tả tiếng Việt. Danh sách chọn từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ.</p>
   <p class="meta" id="meta"></p>
+  <nav class="views" aria-label="Chọn trang">
+    <a href="#kho" id="v-kho">Kho app</a>
+    <a href="#xep-hang" id="v-rank">Bảng xếp hạng</a>
+  </nav>
 </header>
 
 <div class="bar">
@@ -265,6 +300,20 @@ footer code { font-family: var(--f-mono); font-size: 12px; }
 </section>
 
 <main class="wrap" id="results"></main>
+
+<section class="wrap rank" id="rank" aria-label="Bảng xếp hạng" hidden>
+  <div class="frow">
+    <span class="flabel">Phạm vi</span>
+    <div class="chips scroll" id="r-scope" role="group" aria-label="Phạm vi xếp hạng"></div>
+  </div>
+  <div class="frow">
+    <span class="flabel">Xếp theo</span>
+    <div class="chips scroll" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
+  </div>
+  <div class="rank-head"><h2 id="r-title"></h2><p id="r-note"></p></div>
+  <div id="r-list"></div>
+  <p class="warn">Bảng này lấy tự động từ GitHub, chưa có ai duyệt từng dự án. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài.</p>
+</section>
 
 <footer class="wrap">
   <div class="cols">
@@ -314,7 +363,7 @@ const KINDS = [
 const SORTS = [["pick", "Gợi ý"], ["stars", "Nhiều sao"], ["updated", "Mới cập nhật"]];
 const KIND_SHORT = { gui: "Giao diện", cli: "Dòng lệnh", server: "Server", lib: "Thư viện", os: "Hệ điều hành" };
 
-const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json";
+const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/";
 let APPS = [];
 
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
@@ -332,9 +381,9 @@ function useData(d) {
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
   $("meta").innerHTML = `<b>${APPS.length}</b> app · <b>${CATS.length}</b> nhóm · <b>${APPS.filter(a => a.win).length}</b> có bản Windows · số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}`;
-  renderChips(); render();
+  renderChips(); render(); renderRank();
 }
-const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(useData);
+const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
 const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" : String(n);
 const day = s => s.split("-").reverse().join("/");
 
@@ -432,19 +481,78 @@ $("results").addEventListener("click", e => {
   const more = e.target.closest("[data-more]"); if (!more) return;
   state.cat = more.dataset.more; renderChips(); render();
   const on = document.querySelector(`[data-cat="${state.cat}"]`);
-  document.querySelector(".top").nextElementSibling.nextElementSibling.scrollIntoView();
+  document.querySelector(".filters").scrollIntoView();
   on.focus({ preventScroll: true });
   $("cats").scrollLeft = on.offsetLeft - $("cats").offsetLeft;
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== $("q") && !e.ctrlKey && !e.metaKey) {
+  if (e.key === "/" && $("rank").hidden && document.activeElement !== $("q") && !e.ctrlKey && !e.metaKey) {
     e.preventDefault(); $("q").focus();
   }
 });
 
+// ---- Bảng xếp hạng ----
+const SCOPES = [["rust", "Repo Rust"], ["all", "Toàn bộ GitHub"]];
+const BOARDS = [["stars", "Nhiều sao nhất"], ["day", "Tăng trong ngày"], ["week", "Tăng trong tuần"], ["fresh", "Mới nổi"]];
+const rank = { scope: "rust", board: "stars", data: null, asked: false, failed: false };
+const full = n => n.toLocaleString("vi-VN");
+const two = n => String(n).padStart(2, "0");
+const when = t => { const d = new Date(t); return `${two(d.getHours())}:${two(d.getMinutes())} ngày ${two(d.getDate())}/${two(d.getMonth() + 1)}`; };
+
+function renderRank() {
+  if ($("rank").hidden) return;
+  for (const [id, list, key] of [["r-scope", SCOPES, "scope"], ["r-board", BOARDS, "board"]]) {
+    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => chip(k, label, null, false, key)).join("");
+    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === rank[key]);
+  }
+  const where = rank.scope === "rust" ? "repo Rust" : "repo trên GitHub";
+  $("r-title").textContent = { stars: `100 ${where} nhiều sao nhất`, day: `Các ${where} tăng sao nhanh nhất trong ngày`, week: `Các ${where} tăng sao nhanh nhất trong tuần`, fresh: rank.scope === "rust" ? "Repo Rust mới nổi" : "Repo mới nổi trên GitHub" }[rank.board];
+  const d = rank.data, note = t => { $("r-note").textContent = t; };
+  const empty = t => { $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  if (!d) { note(""); return empty(rank.failed ? "Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang." : "Đang tải bảng xếp hạng…"); }
+  const since = d.since[rank.board], upd = `Cập nhật lúc ${when(d.generated)}.`;
+  note({ stars: `${upd}${d.since.day ? ` Mũi tên và số tăng so với lúc ${when(d.since.day)}.` : ""}`, day: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, week: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, fresh: `${upd} Dự án tạo trong 30 ngày qua, xếp theo số sao.` }[rank.board]);
+  const rows = d[rank.scope][rank.board];
+  if (!rows) return empty(rank.board === "day" ? "Chưa đủ số liệu để tính. Bảng này sẽ có sau lượt cập nhật kế tiếp." : "Chưa đủ số liệu để tính. Bảng này cần khoảng 2 ngày để bắt đầu có.");
+  if (!rows.length) return empty("Không có repo nào tăng sao trong khoảng này.");
+  const mine = new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
+  $("r-list").innerHTML = `<ol class="ranks">${rows.filter(r => /^[\w.-]+\/[\w.-]+$/.test(r.repo)).map((r, i) => {
+    const app = mine.get(r.repo.toLowerCase()), rising = rank.board === "day" || rank.board === "week";
+    const move = r.move ? `<small class="${r.move > 0 ? "up" : "down"}" title="${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng">${r.move > 0 ? "▲" : "▼"} ${Math.abs(r.move)}</small>` : "";
+    const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "";
+    return `<li><span class="pos">${i + 1}${move}</span>
+      <div class="who"><a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)}</a>
+        <p>${esc(app ? app.desc : r.desc || "Chưa có mô tả.")}</p>
+        <div class="tags">${r.lang ? `<span>${esc(r.lang)}</span>` : ""}${rank.board === "fresh" ? `<span>Tạo ngày ${day(r.created)}</span>` : ""}${app ? "<b>Có trong kho app</b>" : ""}</div></div>
+      <span class="val">${rising ? `<span class="up">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small>${plus}</small>` : ""}`}</span></li>`;
+  }).join("")}</ol>`;
+}
+function useRank(d) {
+  if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
+  rank.data = d; renderRank();
+}
+function showView() {
+  const on = location.hash === "#xep-hang";
+  for (const el of [document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on;
+  $("rank").hidden = !on;
+  $("v-kho").toggleAttribute("aria-current", !on); $("v-rank").toggleAttribute("aria-current", on);
+  if (on && !rank.asked) {
+    rank.asked = true;
+    Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
+  }
+  renderRank();
+}
+$("rank").addEventListener("click", e => {
+  const b = e.target.closest("[data-scope], [data-board]"); if (!b) return;
+  if (b.dataset.scope) rank.scope = b.dataset.scope; else rank.board = b.dataset.board;
+  renderRank();
+});
+window.addEventListener("hashchange", showView);
+showView();
+
 $("results").innerHTML = '<div class="empty"><p>Đang tải danh sách…</p></div>';
 // Bản kèm theo trang hiện trước, bản mới nhất trên GitHub thay vào nếu mới hơn.
-Promise.allSettled([load("data.json"), load(REMOTE)]).then(() => {
+Promise.allSettled([load("data.json", useData), load(REMOTE + "data.json", useData)]).then(() => {
   if (!APPS.length) $("results").innerHTML = '<div class="empty"><p>Không tải được danh sách. Kiểm tra mạng rồi tải lại trang.</p></div>';
 });
 </script>

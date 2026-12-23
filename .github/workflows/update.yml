@@ -4,7 +4,7 @@ on:
     - cron: "17 23 * * *"   # 6:17 sáng giờ Việt Nam
   workflow_dispatch:
   push:
-    paths: [apps.json, ignore.json]
+    paths: [apps.json, ignore.json, "scripts/**"]
 permissions:
   contents: write
 concurrency: update
@@ -20,5 +20,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data.json candidates.md
+          git add site/data.json site/ranking.json history.json candidates.md
           git diff --cached --quiet || { git commit -m "Cập nhật dữ liệu app" && git push; }

@@ -6,13 +6,13 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36693 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
-| [anthropics/rattle](https://github.com/anthropics/rattle) | 32199 |  |
-| [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24160 |  |
-| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6094 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
-| [sai2fast/zword](https://github.com/sai2fast/zword) | 5978 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5752 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
-| [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5207 | Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 36694 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
+| [anthropics/rattle](https://github.com/anthropics/rattle) | 32204 |  |
+| [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24161 |  |
+| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 6096 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
+| [sai2fast/zword](https://github.com/sai2fast/zword) | 5980 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5756 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5209 | Open-source, AI-native screen recorder. Record your screen and talk; AI agents like Claude Code, Codex and Cursor get the transcript, key moments and screenshot |
 
 ## Dự án mới trong 6 tháng, trên 1000 sao
 
@@ -23,8 +23,8 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | [oinkvm/oink](https://github.com/oinkvm/oink) | 4760 | Your computers, working as one. Share keyboard, mouse, trackpad, clipboard, drag and drop and audio across Macs and PCs. |
 | [yynxxxxx/Codex-X](https://github.com/yynxxxxx/Codex-X) | 4700 | OpenAI Codex 桌面端/CLI 的可视化管理工具，具有Provider/API 切换、会话同步、提示词注入、Skills/MCP 管理、TOML 配置可视化的跨平台工具。 |
 | [tobi/disktree](https://github.com/tobi/disktree) | 4603 | A treemap for finding and removing what fills your disk, for Omarchy. Rust + GPUI. |
-| [elliothux/open-compute](https://github.com/elliothux/open-compute) | 4585 | Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts、Static Assets、Servi |
-| [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | 4556 | Quiet — beautiful, lightweight, high-performance local notes, built in Rust. Made for people and agents to work together. Native Rust + GPUI for macOS, Windows  |
+| [elliothux/open-compute](https://github.com/elliothux/open-compute) | 4586 | Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts、Static Assets、Servi |
+| [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | 4557 | Quiet — beautiful, lightweight, high-performance local notes, built in Rust. Made for people and agents to work together. Native Rust + GPUI for macOS, Windows  |
 | [hardbeat920/monocode](https://github.com/hardbeat920/monocode) | 4537 | A GUI for your coding agents |
 | [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) | 4432 | Local-first search across your workspace, built for humans and AI agents. |
 | [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4344 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
@@ -59,5 +59,5 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5752 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
+| [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 5756 | Native Rust alternative to OpenAI Skydive (~14-17 MB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, DeepSeek/Ollama/any model + M |
 | [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) | 3693 | KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android) |
