@@ -37,9 +37,12 @@ export function buildBoards(top, fresh, base1, base7) {
 export function ranking({ rust, all, history, now = Date.now() }) {
   const sets = { rust, all };
   if (rust[0].length < 100 || all[0].length < 100) throw new Error('danh sách xếp hạng quá ngắn');
+  const stars = Object.fromEntries(Object.values(sets).flat(2).map(r => [r.id, r.stars]));
+  // Bỏ các lần lưu thiếu nhiều repo, nếu không bảng tăng sao sẽ sót.
+  const size = Object.keys(stars).length;
+  history = history.filter(h => Object.keys(h.stars).length > size / 2);
   const base1 = pickBase(history, now, 24, 5, 40), base7 = pickBase(history, now, 168, 42, 204);
   const boards = Object.fromEntries(Object.entries(sets).map(([k, [t, f]]) => [k, buildBoards(t, f, base1, base7)]));
-  const stars = Object.fromEntries(Object.values(sets).flat(2).map(r => [r.id, r.stars]));
   const t = new Date(now).toISOString();
   return { board: { generated: t, since: { day: base1?.t ?? null, week: base7?.t ?? null }, ...boards }, history: prune([{ t, stars }, ...history].sort((a, b) => b.t.localeCompare(a.t)), now) };
 }

@@ -65,8 +65,7 @@ const [everything, everyRust] = [(await search('is:public')).repositoryCount, (a
 
 await fs.mkdir(new URL('hist/', out), { recursive: true });
 const files = (await fs.readdir(new URL('hist/', out))).filter(f => f.endsWith('.json'));
-let history = await Promise.all(files.map(async f => JSON.parse(await fs.readFile(new URL('hist/' + f, out), 'utf8'))));
-if (!history.length) try { history = JSON.parse(await fs.readFile(new URL('history.json', root), 'utf8')); } catch { /* chưa có lịch sử cũ */ }
+const history = await Promise.all(files.map(async f => JSON.parse(await fs.readFile(new URL('hist/' + f, out), 'utf8'))));
 
 const r = ranking({ rust: [rust.repos, rust.repos.filter(x => x.created > month)], all: [all.repos, [...young.values()].map(slim)], history });
 const meta = { generated: r.board.generated, totals: { all: everything, rust: everyRust } };
