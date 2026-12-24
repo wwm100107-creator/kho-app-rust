@@ -75,14 +75,14 @@ const head = (title, desc, path) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${SITE}/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono&display=swap">
@@ -96,7 +96,7 @@ const icon = (a, cls = '') => ICONS.has(a.page) ? `<img class="ic ${cls}" src="/
 const badge = a => isNew(a) ? ' <span class="new">Mới ra</span>' : '';
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const menu = on => `<header class="site"><div class="wrap">
-  <a class="brand" href="/"><img src="/icon.svg" width="32" height="32" alt="">Kho App Rust</a>
+  <a class="brand" href="/"><img src="/icon.svg?v=2" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Menu chính">${[['/#kho', 'Kho app', 'kho'], ['/thay-the/', 'Thay thế phần mềm', 'thay-the'], ['/#xep-hang', 'Bảng xếp hạng', 'rank'], ['/#tat-ca', 'Tất cả repo', 'all']].map(([h, t, k]) => `<a href="${on === 'home' ? h.replace(/^\/#/, '#') : h}"${on === 'home' && k !== 'thay-the' ? ` id="v-${k}"` : ''}${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 </div></header>`;
 const foot = extra => `<footer><div class="wrap">${extra ? `<p>${extra}</p>` : ''}<p><a href="/">Trang chính</a> · <a href="/nhu-cau/">Chọn theo nhu cầu</a> · <a href="/thay-the/">Thay thế phần mềm</a> · <a href="/app/">Tất cả app</a></p></div></footer>`;
