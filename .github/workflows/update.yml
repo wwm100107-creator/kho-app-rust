@@ -10,6 +10,7 @@ on:
     paths: [apps.json, ignore.json, "scripts/**"]
 permissions:
   contents: write
+  actions: write   # để khởi động lại hen-gio.yml khi cần
 concurrency: update
 jobs:
   update:
@@ -28,7 +29,7 @@ jobs:
       - name: Xem số liệu nào đã cũ
         id: due
         env:
-          EVENT: ${{ github.event_name }}
+          EVENT: ${{ github.actor == 'github-actions[bot]' && 'schedule' || github.event_name }}   # hen-gio.yml gọi thì tính như lịch
           FULL: ${{ inputs.full }}
         shell: bash
         run: node scripts/due.mjs | tee -a "$GITHUB_OUTPUT"
@@ -58,3 +59,12 @@ jobs:
           git add .
           git commit -q -m "Danh sách tất cả repo"
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+      - name: Khởi động lại bộ hẹn giờ dự phòng nếu nó đã dừng
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list -w hen-gio.yml -L 10 --json status -q 'map(select(.status != "completed")) | length')
+          echo "Bộ hẹn giờ đang chờ: $n"
+          if [ "$n" = 0 ]; then gh workflow run hen-gio.yml; fi

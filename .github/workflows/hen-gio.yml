@@ -1,0 +1,23 @@
+name: Hẹn giờ dự phòng
+# Lịch cron của GitHub hay trễ hoặc bỏ lượt. Workflow này chờ 60 phút (đặt ở Settings > Environments > cho-mot-tieng,
+# thời gian chờ không tốn máy), gọi cập nhật rồi tự đặt lượt kế tiếp. Muốn dừng: tắt workflow này trong tab Actions.
+on: workflow_dispatch
+permissions:
+  actions: write
+concurrency: hen-gio
+jobs:
+  goi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: cho-mot-tieng
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Gọi cập nhật
+        run: for i in 1 2 3; do gh workflow run update.yml && exit 0; sleep 10; done; exit 1
+      - name: Đặt lượt kế tiếp
+        if: ${{ !cancelled() }}
+        run: for i in 1 2 3 4 5; do gh workflow run hen-gio.yml && exit 0; sleep 10; done; exit 1
