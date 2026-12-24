@@ -20,6 +20,7 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
+        with: { ref: main }   # lấy bản mới nhất lúc chạy, không phải bản lúc xếp hàng
       - name: Lấy kết quả quét lần trước
         shell: bash   # có pipefail: tải lỗi thì dừng, không để lượt quét ghi đè mất lịch sử số sao
         run: |
@@ -50,7 +51,12 @@ jobs:
           git add site/data.json site/ranking.json candidates.md
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật dữ liệu app"
-          git pull --rebase && git push
+          # Có người vừa lưu trước: giữ số liệu của lượt này vì nó mới hơn
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true; sleep 5
+          done
+          exit 1
       - name: Lưu danh sách tất cả repo (nhánh data, chỉ giữ bản mới nhất)
         if: ${{ !cancelled() && steps.crawl.outcome == 'success' }}
         run: |
