@@ -4,7 +4,10 @@
   const MINE = /Android|iPhone|iPad/.test(ua) ? "dl" : /Mac OS X/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : "dl";
   const NAME = { dl: "Windows", mac: "macOS", linux: "Linux" }, OK = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//;
   const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
-  const link = (el, url, text, size) => { el.href = url; el.textContent = text; if (size) { const s = document.createElement("small"); s.textContent = mb(size); el.append(s); } };
+  const link = (el, url, text, size) => {
+    el.href = url; (el.querySelector("span") ?? el).textContent = text;
+    const s = el.querySelector("small") ?? (el.nextElementSibling?.classList.contains("size") ? el.nextElementSibling : null); if (s && size) s.textContent = mb(size);
+  };
 
   function draw(list) {
     if (!$("get") || !list.length) return;

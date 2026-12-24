@@ -26,12 +26,15 @@
 
 <!--MENU--><header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/icon.svg?v=2" width="32" height="32" alt="">Kho App Rust</a>
-  <nav class="menu" aria-label="Menu chính"><a href="#kho" id="v-kho">Kho app</a><a href="/thay-the/">Thay thế phần mềm</a><a href="#xep-hang" id="v-rank">Bảng xếp hạng</a><a href="#tat-ca" id="v-all">Tất cả repo</a></nav>
+  <nav class="menu" aria-label="Menu chính"><a href="#kho" id="v-kho">Kho app</a><a href="/thay-the/"><span class="w">Thay thế phần mềm</span><span class="s">Thay thế</span></a><a href="#xep-hang" id="v-rank"><span class="w">Bảng xếp hạng</span><span class="s">Xếp hạng</span></a><a href="#tat-ca" id="v-all">Tất cả repo</a></nav>
 </div></header><!--/MENU-->
 
 <div class="wrap hero" id="hero">
-  <h1>App viết bằng Rust, có hướng dẫn tiếng Việt</h1>
-  <p class="lede">Chọn việc cần làm hoặc gõ tên app. Mỗi app có mô tả, cách cài và link tải.</p>
+  <div>
+    <h1>App viết bằng Rust, có hướng dẫn tiếng Việt</h1>
+    <p class="lede">Chọn việc cần làm hoặc gõ tên app. Mỗi app có mô tả, cách cài và link tải.</p>
+  </div>
+  <!--WALL--><div class="wall" aria-hidden="true"><div><a href="/app/craft-anything/" tabindex="-1" title="Craft Anything"><img src="/bieu-tuong/craft-anything.webp" width="60" height="60" alt=""></a><a href="/app/anki/" tabindex="-1" title="Anki"><img src="/bieu-tuong/anki.webp" width="60" height="60" alt=""></a><a href="/app/handy/" tabindex="-1" title="Handy"><img src="/bieu-tuong/handy.webp" width="60" height="60" alt=""></a><a href="/app/seelen-ui/" tabindex="-1" title="Seelen UI"><img src="/bieu-tuong/seelen-ui.webp" width="60" height="60" alt=""></a><a href="/app/rustdesk/" tabindex="-1" title="RustDesk"><img src="/bieu-tuong/rustdesk.webp" width="60" height="60" alt=""></a><a href="/app/uv/" tabindex="-1" title="uv"><img src="/bieu-tuong/uv.webp" width="60" height="60" alt=""></a><a href="/app/spacedrive/" tabindex="-1" title="Spacedrive"><img src="/bieu-tuong/spacedrive.webp" width="60" height="60" alt=""></a><a href="/app/kiri/" tabindex="-1" title="Kiri"><img src="/bieu-tuong/kiri.webp" width="60" height="60" alt=""></a></div><div><a href="/app/bun/" tabindex="-1" title="Bun"><img src="/bieu-tuong/bun.webp" width="60" height="60" alt=""></a><a href="/app/espanso/" tabindex="-1" title="Espanso"><img src="/bieu-tuong/espanso.webp" width="60" height="60" alt=""></a><a href="/app/zed/" tabindex="-1" title="Zed"><img src="/bieu-tuong/zed.webp" width="60" height="60" alt=""></a><a href="/app/appflowy/" tabindex="-1" title="AppFlowy"><img src="/bieu-tuong/appflowy.webp" width="60" height="60" alt=""></a><a href="/app/sniffnet/" tabindex="-1" title="Sniffnet"><img src="/bieu-tuong/sniffnet.webp" width="60" height="60" alt=""></a><a href="/app/vibe/" tabindex="-1" title="Vibe"><img src="/bieu-tuong/vibe.webp" width="60" height="60" alt=""></a><a href="/app/ruffle/" tabindex="-1" title="Ruffle"><img src="/bieu-tuong/ruffle.webp" width="60" height="60" alt=""></a><a href="/app/nekodrop/" tabindex="-1" title="NekoDrop"><img src="/bieu-tuong/nekodrop.webp" width="60" height="60" alt=""></a></div><div><a href="/app/pake/" tabindex="-1" title="Pake"><img src="/bieu-tuong/pake.webp" width="60" height="60" alt=""></a><a href="/app/flying-carpet/" tabindex="-1" title="Flying Carpet"><img src="/bieu-tuong/flying-carpet.webp" width="60" height="60" alt=""></a><a href="/app/gyroflow/" tabindex="-1" title="Gyroflow"><img src="/bieu-tuong/gyroflow.webp" width="60" height="60" alt=""></a><a href="/app/windhawk/" tabindex="-1" title="Windhawk"><img src="/bieu-tuong/windhawk.webp" width="60" height="60" alt=""></a><a href="/app/rapidraw/" tabindex="-1" title="RapidRAW"><img src="/bieu-tuong/rapidraw.webp" width="60" height="60" alt=""></a><a href="/app/jan/" tabindex="-1" title="Jan"><img src="/bieu-tuong/jan.webp" width="60" height="60" alt=""></a><a href="/app/biliup/" tabindex="-1" title="biliup"><img src="/bieu-tuong/biliup.webp" width="60" height="60" alt=""></a><a href="/app/eww/" tabindex="-1" title="eww"><img src="/bieu-tuong/eww.webp" width="60" height="60" alt=""></a></div></div><!--/WALL-->
 </div>
 <div class="wrap"><p class="stale" id="stale" role="status" hidden></p></div>
 
@@ -44,50 +47,18 @@
     </label>
     <div class="toggles">
       <button class="toggle" id="f-toggle" type="button" aria-expanded="false" aria-controls="f-rows">Bộ lọc</button>
-      <button class="toggle" id="t-win" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>Có bản Windows</button>
+      <button class="toggle" id="t-win" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span>Bản Windows</button>
       <button class="toggle" id="t-fav" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg></span><span id="fav-label">Đã lưu</span></button>
     </div>
   </div>
 </div>
 
-<section class="wrap home" id="home">
-  <div class="h-row"><h2>Bạn cần làm gì?</h2></div>
-  <div class="needs">
-    <a class="pill" href="/nhu-cau/don-may/">Dọn máy, giải phóng ổ cứng</a>
-    <a class="pill" href="/nhu-cau/chinh-anh/">Chỉnh sửa ảnh</a>
-    <a class="pill" href="/nhu-cau/lam-video/">Quay và dựng video</a>
-    <a class="pill" href="/nhu-cau/gui-file/">Gửi file giữa các máy</a>
-    <a class="pill" href="/nhu-cau/tai-file/">Tải file, tải video</a>
-    <a class="pill" href="/nhu-cau/hoc-tap/">Học tập</a>
-    <a class="pill" href="/nhu-cau/ghi-chu/">Ghi chú và quản lý việc</a>
-    <a class="pill" href="/nhu-cau/van-phong/">Làm việc văn phòng</a>
-    <a class="pill" href="/nhu-cau/giong-noi/">Gõ và chép lời bằng giọng nói</a>
-    <a class="pill extra" href="/nhu-cau/dieu-khien-tu-xa/">Điều khiển máy từ xa</a>
-    <a class="pill extra" href="/nhu-cau/tuy-bien-windows/">Tùy biến Windows</a>
-    <a class="pill extra" href="/nhu-cau/theo-doi-may/">Theo dõi máy và mạng</a>
-    <a class="pill extra" href="/nhu-cau/choi-game/">Chơi game và giả lập</a>
-    <a class="pill extra" href="/nhu-cau/nghe-nhac/">Nghe nhạc</a>
-    <a class="pill extra" href="/nhu-cau/chat-ai/">Dùng AI trên máy</a>
-    <a class="pill extra" href="/nhu-cau/code-voi-ai/">Lập trình cùng AI</a>
-    <a class="pill extra" href="/nhu-cau/moi-hoc-code/">Mới học lập trình</a>
-    <a class="pill extra" href="/nhu-cau/dep-terminal/">Terminal đẹp và nhanh</a>
-    <a class="pill extra" href="/nhu-cau/bao-mat/">Riêng tư và bảo mật</a>
-    <a class="pill extra" href="/nhu-cau/lam-web/">Làm website</a>
-    <a class="pill" href="/nhu-cau/">Xem cả 20 nhu cầu</a>
-  </div>
-  <div class="h-row"><h2>Nổi bật</h2><div class="arrows"><button type="button" id="f-prev" aria-label="Xem app trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="f-next" aria-label="Xem app tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
-  <div class="feat" id="feat">
-    <a href="/app/rapidraw/"><img src="/anh/rapidraw-nho.webp" width="480" height="300" alt=""><b>RapidRAW</b><span>Chỉnh ảnh RAW</span></a>
-    <a href="/app/sniffnet/"><img src="/anh/sniffnet-nho.webp" width="480" height="300" alt=""><b>Sniffnet</b><span>Xem máy kết nối tới đâu</span></a>
-    <a href="/app/rnote/"><img src="/anh/rnote-nho.webp" width="480" height="300" alt=""><b>Rnote</b><span>Ghi chú viết tay</span></a>
-    <a href="/app/pomotroid/"><img src="/anh/pomotroid-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Pomotroid</b><span>Hẹn giờ tập trung</span></a>
-    <a href="/app/gyroflow/"><img src="/anh/gyroflow-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Gyroflow</b><span>Chống rung video</span></a>
-    <a href="/app/windhawk/"><img src="/anh/windhawk-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Windhawk</b><span>Tùy biến Windows</span></a>
-    <a href="/app/vibe/"><img src="/anh/vibe-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Vibe</b><span>Chép lời ghi âm</span></a>
-    <a href="/app/arnis/"><img src="/anh/arnis-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Arnis</b><span>Thành phố thật trong Minecraft</span></a>
-    <a href="/app/zed/"><img src="/anh/zed-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Zed</b><span>Soạn code nhanh</span></a>
-  </div>
-</section>
+<!--HOME--><section class="wrap home" id="home">
+  <div class="group-head"><h2>Bạn cần làm gì?</h2><a class="linkbtn" href="/nhu-cau/" aria-label="Xem cả 20 nhu cầu">Xem cả 20</a></div>
+  <div class="needs"><a class="need" href="/nhu-cau/don-may/">Dọn máy, giải phóng ổ cứng<span class="icons"><img class="ic xs" src="/bieu-tuong/mangodisk.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/czkawka.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/lightc.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/windows-cleaner.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/chinh-anh/">Chỉnh sửa ảnh<span class="icons"><img class="ic xs" src="/bieu-tuong/rapidraw.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/photocraft.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/lightcraft.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/graphite.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/lam-video/">Quay và dựng video<span class="icons"><img class="ic xs" src="/bieu-tuong/cap.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/gyroflow.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/concat.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/filmcraft.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/gui-file/">Gửi file giữa các máy<span class="icons"><img class="ic xs" src="/bieu-tuong/flying-carpet.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/dashbeam.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/nekodrop.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/nectarlink.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/tai-file/">Tải file, tải video<span class="icons"><img class="ic xs" src="/bieu-tuong/prism-download-manager.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/fluxdown.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/misterdownloadmanager.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/open-video-downloader.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/hoc-tap/">Học tập<span class="icons"><img class="ic xs" src="/bieu-tuong/anki.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/rnote.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/pomotroid.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/typst.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/ghi-chu/">Ghi chú và quản lý việc<span class="icons"><img class="ic xs" src="/bieu-tuong/appflowy.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/lockbook.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/rnote.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/floral-notepaper.webp" width="48" height="48" loading="lazy" alt=""></span></a><a class="need" href="/nhu-cau/van-phong/">Làm việc văn phòng<span class="icons"><img class="ic xs" src="/bieu-tuong/wordcraft.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/gridcraft.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/deckcraft.webp" width="48" height="48" loading="lazy" alt=""><img class="ic xs" src="/bieu-tuong/pdfcraft.webp" width="48" height="48" loading="lazy" alt=""></span></a></div>
+  <div class="group-head"><h2>Nổi bật</h2></div>
+  <div class="feat"><a class="one" href="/app/rapidraw/"><img src="/anh/rapidraw.webp" width="1120" height="649" alt=""><b>RapidRAW</b><span>Chỉnh ảnh RAW như Lightroom</span></a><a href="/app/gyroflow/"><img src="/anh/gyroflow-nho.webp" width="480" height="300" alt=""><b>Gyroflow</b><span>Chống rung video</span></a><a href="/app/sniffnet/"><img src="/anh/sniffnet-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Sniffnet</b><span>Xem máy kết nối tới đâu</span></a><a href="/app/arnis/"><img src="/anh/arnis-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Arnis</b><span>Thành phố thật trong Minecraft</span></a><a href="/app/vibe/"><img src="/anh/vibe-nho.webp" width="480" height="300" alt="" loading="lazy"><b>Vibe</b><span>Chép lời ghi âm</span></a></div>
+</section><!--/HOME-->
 
 <section class="wrap filters" aria-label="Bộ lọc">
   <div class="f-rows" id="f-rows">
@@ -105,20 +76,17 @@
 <main class="wrap" id="results"></main>
 
 <section class="wrap rank" id="rank" aria-label="Bảng xếp hạng" hidden>
-  <div class="frow">
-    <span class="flabel">Phạm vi</span>
-    <div class="chips" id="r-scope" role="group" aria-label="Phạm vi xếp hạng"></div>
+  <div class="rank-head"><h1 id="r-title"></h1><p id="r-note"></p></div>
+  <div class="tools">
+    <div class="seg" id="r-scope" role="group" aria-label="Phạm vi xếp hạng"></div>
+    <div class="seg" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
   </div>
-  <div class="frow">
-    <span class="flabel">Xếp theo</span>
-    <div class="chips" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
-  </div>
-  <div class="rank-head"><h2 id="r-title"></h2><p id="r-note"></p></div>
   <div id="r-list"></div>
   <p class="warn">Bảng này lấy tự động từ GitHub, chưa có ai duyệt từng dự án. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài.</p>
 </section>
 
 <section class="wrap rank" id="all" aria-label="Tất cả repo" hidden>
+  <div class="rank-head"><h1 id="a-title"></h1><p id="a-note"></p></div>
   <form class="find" id="a-form">
     <label class="search" for="a-q">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -126,49 +94,30 @@
     </label>
     <button class="btn dark" type="submit">Tìm trực tiếp trên GitHub</button>
   </form>
-  <div class="frow">
-    <span class="flabel">Phạm vi</span>
-    <div class="chips" id="a-scope" role="group" aria-label="Phạm vi"></div>
-  </div>
-  <div class="frow">
-    <span class="flabel">Xếp theo</span>
-    <div class="chips" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
-  </div>
-  <div class="frow" id="a-langrow" hidden>
-    <label class="flabel" for="a-lang">Ngôn ngữ</label>
-    <select id="a-lang"><option value="">Tất cả ngôn ngữ</option></select>
+  <div class="tools">
+    <div class="seg" id="a-scope" role="group" aria-label="Phạm vi"></div>
+    <div class="seg" id="a-sort" role="group" aria-label="Cách sắp xếp"></div>
+    <select id="a-lang" aria-label="Ngôn ngữ" hidden><option value="">Tất cả ngôn ngữ</option></select>
   </div>
   <div id="a-live" aria-live="polite"></div>
-  <div class="rank-head"><h2 id="a-title"></h2><p id="a-note"></p></div>
   <div id="a-list"></div>
   <p class="warn">Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub.</p>
 </section>
 
-<footer>
-<div class="wrap">
-  <div class="fcols">
-    <div>
-      <h2>Về danh sách này</h2>
-      <p>Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub và bỏ bớt thư viện nhỏ, tài liệu học, dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. Nên xem trang GitHub của từng app trước khi cài.</p>
-      <p>Mục <b>Có bản Windows</b> gồm app có file Windows trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app.</p>
-      <p>Nút <b>Tải</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
+<!--FOOT--><footer><div class="wrap"><div class="fcols">
+  <div><h2>Về Kho App Rust</h2>
+    <p>Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub. Nên xem trang GitHub của từng app trước khi cài.</p>
+    <p id="meta"></p>
+    <details><summary>Cách chọn app và lấy số liệu</summary>
+      <p>Danh sách bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab.</p>
+      <p>Mục <b>Bản Windows</b> gồm app có file Windows trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app. App chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu.</p>
+      <p>Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
-      <p id="meta"></p>
-    </div>
-    <div>
-      <h2>Xem đầy đủ hơn</h2>
-      <ul>
-        <li><a href="/nhu-cau/">Chọn theo nhu cầu</a>: dọn máy, chỉnh ảnh, học tập và nhiều việc khác</li>
-        <li><a href="/app/">Danh sách tất cả app</a>: mỗi app có một trang riêng, kèm cách cài</li>
-        <li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a>: danh sách tổng hợp lớn nhất, hơn 700 ứng dụng</li>
-        <li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a>: duyệt thư viện và app Rust theo chủ đề</li>
-        <li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a>: kho gói chính thức của Rust</li>
-        <li><a href="https://github.com/search?q=language%3Arust&amp;type=repositories&amp;s=stars" target="_blank" rel="noopener">GitHub</a>: tìm <code>language:rust</code>, xếp theo số sao</li>
-      </ul>
-    </div>
+    </details>
   </div>
-</div>
-</footer>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/app/">Tất cả 528 app</a></li></ul></div>
+  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
+</div></div></footer><!--/FOOT-->
 
 <script>
 const CATS = [
@@ -195,11 +144,19 @@ const KINDS = [
   ["os", "Hệ điều hành"]
 ];
 const SORTS = [["pick", "Gợi ý"], ["stars", "Nhiều sao"], ["updated", "Mới cập nhật"]];
-/*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy ardia arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bevy binwalk biome boa bongocat bottlerocket browseros brush bun burn buzz cadcraft cap cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat cross cua cube daft dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel dioxus dora dotenvx dynamo easytier effectcraft encore espanso exact extism eza falkordb fallow farm fast-anything ferium figcraft filmcraft firecracker fish flectar-mail floral-notepaper fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitui gleam gluesql godot-rust goose gopher64 graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hydradb hyperspeedcube hyperswitch iced influxdb innernet iroh ironclaw jacobi jan jujutsu-jj kaku kanidm kata-containers kingfisher koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse liteparse lockbook loco lore loro lsd ludusavi macro magnitude mangodisk materialize maturin meetily meilisearch memvid microsandbox mirrord misterdownloadmanager moli monty mullvad-vpn nannou napi-rs nautilustrader nectarlink nemoclaw neon neovide niri nono nushell obliteration obscura op-studio open-video-downloader openbitfun opendisplay openhuman openidea openlogi openobserve openresearch openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog photocraft pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch rerun resvg reth revm rhai rig risingwave rivet rmk rocket rolldown rscode rspack rtic rtk ruffle rust rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustfs rustic rustls rustpython rustyfiles sandstorm scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin sqlx stalwart starship stoat sui surrealdb swc tabby tabularis tai tauri tealdeer tensorzero terminal-browser theseus tikv tock tokio touchhle trailbase tree-sitter turborepo turso typst uad-ng uutils-coreutils vector vectorcraft vibe viddy voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill winrust wordcraft xberg yaak yazi yew youki ytm-rs zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
-const HUE = { desktop: 250, file: 205, office: 155, term: 290, cli: 265, dev: 230, ai: 310, web: 190, db: 170, game: 340, media: 0, sec: 135, os: 100, chain: 85 };
-const icon = (a, cls = "") => a && ICONS.has(a.page) ? `<img class="ic ${cls}" src="/bieu-tuong/${a.page}.webp" width="48" height="48" loading="lazy" alt="">` : `<span class="ic l ${cls}" style="--h:${a ? HUE[a.cat] ?? 230 : 230}" aria-hidden="true">${esc((a?.name ?? a?.letter ?? "?")[0].toUpperCase())}</span>`;
+/*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy aptos ardia argus arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bandwhich bevy biliup binwalk biome boa bongocat boringtun bottlerocket bottom browseros brush bun burn buzz cadcraft cap cargo cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat coreutils-for-windows craft-anything craft-launcher cross cua cube czkawka daft dalfox dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel difftastic dioxus dora dotenvx doukutsu-rs dufs dynamo easytier edit effectcraft egui electrs encore espanso eww exact extism eza falkordb fallow farm fast-anything ferium feroxbuster fff fframes figcraft filmcraft firecracker fish flectar-mail floral-notepaper flow fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitql gitui glazewm gleam glicol gluesql godot-rust goose gopher64 gpui gpui-kit graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hurl hydradb hyperspeedcube hyperswitch iced impeccable influxdb innernet iroh ironclaw jacobi jan jless jujutsu-jj just kaku kanata kanidm kata-containers kingfisher kiri koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse lightning-css liteparse llmfit lockbook loco lore loro lsd ludusavi macro magika magisk magnitude makepad mangodisk materialize maturin mdbook meetily meilisearch memvid microsandbox miniserve mirrord mise misterdownloadmanager moli monolith monty mullvad-vpn nannou napi-rs native-shell nautilustrader navi ncspot nectarlink nekodrop nemoclaw neon neovide niri nono nushell obliteration obscura onefetch op-studio open-video-downloader openbitfun opencode opendisplay openhuman openidea openlogi openobserve openresearch opensc2k openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog pgrust photocraft piik pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat pyxel qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch redlib relay rerun resvg reth revm rhai rig rio ripasso risingwave rivet rmk rnote rocket rolldown rscode rspack rtic rtk ruff ruffle rune rust rust-analyzer rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustdesk-server rustfs rustic rustlings rustls rustnet rustowl rustpython rustscan rustyfiles ryot sandstorm sapling scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin spotifast sqlx sshx stalwart starship stoat sudo-for-windows sui surrealdb swc tabby tabularis tai tauri tealdeer television tensorzero terminal-browser termusic theseus tikv tock tokio touchhle trailbase tree-sitter trippy turborepo turso typst uad-ng uutils-coreutils uv vaultwarden vector vectorcraft vibe vibe-kanban viddy voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill windows-cleaner winrust wordcraft workmux worktrunk wstunnel xberg xerj xplr yaak yazi yew youki ytm-rs zapfast zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
+/*TILE*/
+const HUES = [25, 70, 150, 195, 250, 310], CMD = { ripgrep: "rg", "ripgrep-all": "rga" };
+const mark = n => { const w = n.split(/[\s_-]+/).filter(Boolean), caps = n.match(/[A-Z]/g) ?? []; return CMD[n] ?? (n.length <= 4 ? n : w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : caps.length > 1 ? caps[0] + caps[1] : n.slice(0, 2)); };
+const icon = (a, cls = "") => {
+  if (ICONS.has(a.page)) return `<img class="ic ${cls}" src="/bieu-tuong/${a.page}.webp" width="48" height="48"${cls === "big" ? "" : ' loading="lazy"'} alt="">`;
+  const t = mark(a.name), h = [...a.name].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 9973, 7);
+  return `<span class="ic l n${t.length} ${a.kind === "cli" ? "m " : ""}${cls}" style="--h:${HUES[h % 6]}" aria-hidden="true">${esc(t)}</span>`;
+};
+/*END-TILE*/
+const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>';
 const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
-const KIND_SHORT = { gui: "Có giao diện", cli: "Dòng lệnh", server: "Phần mềm máy chủ", lib: "Thư viện cho lập trình viên", os: "Hệ điều hành, firmware" };
+const KIND_SHORT = { gui: "", cli: "Dòng lệnh", server: "Phần mềm máy chủ", lib: "Thư viện cho lập trình viên", os: "Hệ điều hành, firmware" };
 
 const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/";
 let APPS = [];
@@ -218,7 +175,7 @@ let loadedAt = "";
 function useData(d) {
   if (!Array.isArray(d.apps) || !d.apps.length || !(d.generated > loadedAt)) return;
   loadedAt = d.generated;
-  APPS = d.apps.filter(a => /^https:\/\//.test(a.url) && KIND_SHORT[a.kind]).map(a => {
+  APPS = d.apps.filter(a => /^https:\/\//.test(a.url) && a.kind in KIND_SHORT).map(a => {
     const slug = a.url.replace("https://", "");
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
@@ -257,21 +214,23 @@ const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.rou
 const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
 const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
 const getHtml = a => {
-  const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return "<span>Xem cách cài</span>";
-  return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}">${k === MY_OS ? "Tải về" : "Bản " + OS_NAME[k]}<small>${mb(a[k].size)}</small></a>`;
+  const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return '<span class="how">Xem cách cài</span>';
+  return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}" aria-label="Tải ${esc(a.name)} cho ${OS_NAME[k]}, ${mb(a[k].size)}">${DOWN}<span>${k === MY_OS ? "Tải về" : "Bản " + OS_NAME[k]}</span></a><span class="size">${mb(a[k].size)}</span>`;
 };
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
 function card(a) {
-  return `<article class="card">
-    <div class="card-head">${icon(a)}
-      <div><h3><a ${pageOf(a)}>${esc(a.name)}</a></h3>
-      <span class="kind">${a.archived ? "Ngừng phát triển" : KIND_SHORT[a.kind]}</span>${isNew(a) ? ' <span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}</div>
-      <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg></button>
-    </div>
+  const kind = a.archived ? "Ngừng phát triển" : KIND_SHORT[a.kind];
+  return `<article class="card">${icon(a)}
+    <div class="nm"><h3${/\S{17}/.test(a.name) ? ' class="long"' : ""}><a ${pageOf(a)}>${esc(a.name)}</a></h3>${kind ? `<span class="kind">${kind}</span> ` : ""}${isNew(a) ? '<span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}</div>
+    <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></button>
     <p>${esc(a.desc)}</p>
     <div class="card-foot">${getHtml(a)}${a.stars == null ? "" : `<span class="stars" title="Số sao trên GitHub">★ ${num(a.stars)}</span>`}</div>
   </article>`;
 }
+const line = a => `<li class="line">${icon(a, "sm")}<div><a class="t" ${pageOf(a)}>${esc(a.name)}</a>${a.stars == null ? "" : ` <span class="size" title="Số sao trên GitHub">★ ${num(a.stars)}</span>`}<p>${esc(a.desc)}</p></div></li>`;
+const moreBtn = (k, label, n) => `<button class="linkbtn" type="button" data-more="${k}" aria-label="Xem cả ${n} app nhóm ${esc(label)}">Xem cả ${n}</button>`;
+// Trang chủ: nhóm ai cũng dùng được hiện thẻ, nhóm chuyên sâu hiện khung gọn.
+const LEAD = ["desktop", "file", "office", "media", "game"];
 
 function render() {
   const q = norm(state.q.trim());
@@ -292,19 +251,28 @@ function render() {
     $("results").innerHTML = `<div class="empty"><p>${state.fav && !APPS.some(a => favs.has(a.repo)) ? "Bạn chưa lưu app nào. Bấm biểu tượng dấu trang trên thẻ app để lưu." : "Không có app nào khớp với bộ lọc này."}</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
     return;
   }
-  const limit = active ? Infinity : 12;
-  $("results").innerHTML = CATS.map(([k, label, blurb]) => {
-    const items = list.filter(a => a.cat === k);
-    if (state.sort === "pick") items.sort((a, b) => b.pick - a.pick || (b.stars ?? 0) - (a.stars ?? 0));
-    if (state.sort === "stars") items.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
-    if (state.sort === "updated") items.sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
-    if (!items.length) return "";
-    return `<section aria-label="${esc(label)}">
-      <div class="group-head"><h2>${esc(label)}</h2><span>${items.length} app. ${esc(blurb)}.</span></div>
-      <div class="grid">${items.slice(0, limit).map(card).join("")}</div>
-      ${items.length > limit ? `<button class="btn more" type="button" data-more="${k}">Xem cả ${items.length} app nhóm ${esc(label)}</button>` : ""}
-    </section>`;
-  }).join("");
+  const byStars = (a, b) => (b.stars ?? 0) - (a.stars ?? 0);
+  const order = items => items.sort(state.sort === "stars" ? byStars : state.sort === "updated" ? (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") : (a, b) => b.pick - a.pick || byStars(a, b));
+  const groups = CATS.map(([k, label, blurb]) => ({ k, label, blurb, items: order(list.filter(a => a.cat === k)) })).filter(g => g.items.length);
+  if (!active) {
+    const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
+    $("results").innerHTML = lead.map(g => `<section aria-label="${esc(g.label)}">
+      <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
+      <div class="grid short">${g.items.slice(0, 6).map(card).join("")}</div>
+    </section>`).join("") + `<section class="zone" aria-label="Cho người rành máy"><h2>Cho người rành máy</h2><p>Công cụ dòng lệnh, lập trình, máy chủ và những thứ chuyên sâu hơn.</p>
+      <div class="panels">${rest.map(g => `<section class="panel" aria-label="${esc(g.label)}"><div class="group-head"><h3>${esc(g.label)}</h3>${moreBtn(g.k, g.label, g.items.length)}</div><ul class="plain">${g.items.slice(0, 5).map(line).join("")}</ul></section>`).join("")}</div></section>`;
+    return;
+  }
+  // Tìm theo tên hoặc xem app đã lưu: một lưới liền, app trùng tên đứng trước.
+  if (q || state.fav) {
+    const hit = a => q && a.nameKey.includes(q) ? (a.nameKey.startsWith(q) ? 2 : 1) : 0;
+    $("results").innerHTML = `<div class="grid">${order(list).sort((a, b) => hit(b) - hit(a)).map(card).join("")}</div>`;
+    return;
+  }
+  $("results").innerHTML = groups.map(g => `<section aria-label="${esc(g.label)}">
+      <div class="group-head"><h2>${esc(g.label)}</h2><p>${g.items.length} app. ${esc(g.blurb)}.</p></div>
+      <div class="grid">${g.items.map(card).join("")}</div>
+    </section>`).join("");
 }
 
 // Phần "Bạn cần làm gì?" chỉ hiện ở kho app khi chưa lọc hay tìm gì.
@@ -338,12 +306,6 @@ $("f-toggle").addEventListener("click", () => {
   $("f-toggle").setAttribute("aria-expanded", open);
   syncHome();
 });
-// Nút cuộn dải Nổi bật
-const feat = $("feat"), step = d => feat.scrollBy({ left: d * feat.clientWidth });
-$("f-prev").addEventListener("click", () => step(-1));
-$("f-next").addEventListener("click", () => step(1));
-const syncFeat = () => { $("f-prev").disabled = feat.scrollLeft < 4; $("f-next").disabled = feat.scrollLeft + feat.clientWidth > feat.scrollWidth - 4; };
-feat.addEventListener("scroll", syncFeat, { passive: true }); window.addEventListener("resize", syncFeat); syncFeat();
 $("t-fav").addEventListener("click", () => { state.fav = !state.fav; renderChips(); render(); });
 const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
@@ -384,13 +346,17 @@ function loadVi() {
 }
 
 // App có trong kho thì mở trang tiếng Việt, còn lại mở GitHub.
-const whoHtml = (r, app, tags) => `${icon(app ?? { letter: r.repo.split("/")[1] }, "sm")}
-    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a><span class="path">${esc(r.repo)}</span>` : `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(r.repo)} <span aria-label="mở GitHub">↗</span></a>`}
-      <p>${esc(say(app, r))}</p>${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>`;
+const whoHtml = (r, app, tags, cls = "sm") => {
+  const name = r.repo.split("/")[1];
+  return `${icon(app ?? { name, page: "" }, cls)}
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>`}<span class="path">${esc(r.repo)}</span>
+      <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
+};
+const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
 
 // ---- Bảng xếp hạng ----
 const SCOPES = [["rust", "Repo Rust"], ["all", "Toàn bộ GitHub"]];
-const BOARDS = [["stars", "Nhiều sao nhất"], ["day", "Tăng trong ngày"], ["week", "Tăng trong tuần"], ["fresh", "Mới nổi"]];
+const BOARDS = [["stars", "Nhiều sao"], ["day", "Hôm nay"], ["week", "Tuần này"], ["fresh", "Mới nổi"]];
 const rank = { scope: "rust", board: "stars", data: null, asked: false, failed: false };
 const full = n => n.toLocaleString("vi-VN");
 const two = n => String(n).padStart(2, "0");
@@ -399,7 +365,7 @@ const when = t => { const d = new Date(t); return `${two(d.getHours())}:${two(d.
 function renderRank() {
   if ($("rank").hidden) return;
   for (const [id, list, key] of [["r-scope", SCOPES, "scope"], ["r-board", BOARDS, "board"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => chip(k, label, null, false, key)).join("");
+    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, key)).join("");
     for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === rank[key]);
   }
   const where = rank.scope === "rust" ? "repo Rust" : "repo trên GitHub";
@@ -408,19 +374,21 @@ function renderRank() {
   const empty = t => { $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   if (!d) { note(""); return empty(rank.failed ? "Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang." : "Đang tải bảng xếp hạng…"); }
   const since = d.since[rank.board], upd = `Cập nhật lúc ${when(d.generated)}.`;
-  note({ stars: `${upd}${d.since.day ? ` Mũi tên và số tăng so với lúc ${when(d.since.day)}.` : ""}`, day: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, week: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, fresh: `${upd} Dự án tạo trong 30 ngày qua, xếp theo số sao.` }[rank.board]);
+  note({ stars: `${upd}${d.since.day ? ` Số tăng giảm so với lúc ${when(d.since.day)}.` : ""}`, day: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, week: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, fresh: `${upd} Dự án tạo trong 30 ngày qua, xếp theo số sao.` }[rank.board]);
   const rows = d[rank.scope][rank.board];
   if (!rows) return empty(rank.board === "day" ? "Chưa đủ số liệu để tính. Bảng này sẽ có sau lượt cập nhật kế tiếp." : "Chưa đủ số liệu để tính. Bảng này cần khoảng 2 ngày để bắt đầu có.");
   if (!rows.length) return empty("Không có repo nào tăng sao trong khoảng này.");
   const mine = new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
-  $("r-list").innerHTML = `<ol class="ranks">${rows.filter(r => /^[\w.-]+\/[\w.-]+$/.test(r.repo)).map((r, i) => {
+  const row = (r, i) => {
     const app = mine.get(r.repo.toLowerCase()), rising = rank.board === "day" || rank.board === "week";
     const move = r.move ? `<small class="${r.move > 0 ? "up" : "down"}" title="${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng">${r.move > 0 ? "▲" : "▼"} ${Math.abs(r.move)}</small>` : "";
-    const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "";
+    const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "", tone = r.gain > 0 ? "up" : "down";
     return `<li><span class="pos">${i + 1}${move}</span>
-      ${whoHtml(r, app, [rank.scope === "all" && r.lang, rank.board === "fresh" && `Tạo ngày ${day(r.created)}`].filter(Boolean))}
-      <span class="val">${rising ? `<span class="up">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small>${plus}</small>` : ""}`}</span></li>`;
-  }).join("")}</ol>`;
+      ${whoHtml(r, app, [rank.scope === "all" && r.lang, rank.board === "fresh" && `Tạo ngày ${day(r.created)}`].filter(Boolean), i ? "sm" : "big")}
+      <span class="val">${rising ? `<span class="${tone}">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small class="${tone}">${plus}</small>` : ""}`}</span></li>`;
+  };
+  const good = rows.filter(r => /^[\w.-]+\/[\w.-]+$/.test(r.repo)), top = good.length > 5 ? 3 : 0;
+  $("r-list").innerHTML = `${top ? `<ol class="podium">${good.slice(0, 3).map(row).join("")}</ol>` : ""}<ol class="ranks"${top ? ' start="4"' : ""}>${good.slice(top).map((r, i) => row(r, i + top)).join("")}</ol>`;
 }
 // ---- Tất cả repo ----
 const ALL = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/data/";
@@ -439,8 +407,8 @@ const toRow = ([repo, stars, desc, lang, pushed, created, dead], i) => ({ repo, 
 function rowHtml(r, mine, tag) {
   const app = mine.get(r.repo.toLowerCase());
   return `<li>${r.pos ? `<span class="pos">${full(r.pos)}</span>` : ""}
-    ${whoHtml(r, app, [every.scope === "all" && r.lang, `${tag === "created" ? "Tạo ngày" : "Cập nhật"} ${day(tag === "created" ? r.created : r.pushed)}`, r.dead && "Ngừng phát triển"].filter(Boolean))}
-    <span class="val">★ ${full(r.stars)}</span></li>`;
+    ${whoHtml(r, app, [every.scope === "all" && r.lang, r.dead && "Ngừng phát triển"].filter(Boolean))}
+    <span class="val">★ ${full(r.stars)}<small class="when${tag === "stars" ? " opt" : ""}"><span class="w">${tag === "created" ? "Tạo" : "Cập nhật"} </span>${day(tag === "created" ? r.created : r.pushed)}</small></span></li>`;
 }
 const myApps = () => new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
 const safeRepo = r => /^[\w.-]+\/[\w.-]+$/.test(r.repo);
@@ -464,11 +432,11 @@ let turn = 0;
 async function renderAll() {
   if ($("all").hidden) return;
   for (const [id, list, key] of [["a-scope", SCOPES, "scope"], ["a-sort", A_SORTS, "sort"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => chip(k, label, null, false, "a" + key)).join("");
+    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, "a" + key)).join("");
     for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset["a" + key] === every[key]);
   }
   const lang = every.scope === "all" ? every.lang : "";
-  $("a-langrow").hidden = every.scope !== "all";
+  $("a-lang").hidden = every.scope !== "all";
   const what = every.scope === "rust" ? "repo Rust" : lang ? `repo ${lang}` : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   const m = every.meta;
   if (!m) { $("a-title").textContent = `Tất cả ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được." : "Đang tải danh sách…"); }
