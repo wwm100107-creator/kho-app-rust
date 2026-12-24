@@ -89,9 +89,7 @@ const head = (title, desc, path) => `<!doctype html>
 <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="/app.css">`;
 
 const LIC = 'https://spdx.org/licenses/';
@@ -274,7 +272,7 @@ const WALL = ['craft-anything anki handy seelen-ui rustdesk uv spacedrive kiri',
 const byPage = new Map(apps.map(a => [a.page, a]));
 const home = `<section class="wrap home" id="home">
   <div class="group-head"><h2>Bạn cần làm gì?</h2><a class="linkbtn" href="/nhu-cau/" aria-label="Xem cả ${NEEDS.length} nhu cầu">Xem cả ${NEEDS.length}</a></div>
-  <div class="needs">${NEEDS.slice(0, 8).map(n => `<a class="need" href="/nhu-cau/${n.k}/">${esc(n.name)}<span class="icons">${n.list.filter(a => ICONS.has(a.page)).slice(0, 4).map(a => icon(a, 'xs')).join('')}</span></a>`).join('')}</div>
+  <div class="needs">${NEEDS.slice(0, 8).map(n => `<a class="need" href="/nhu-cau/${n.k}/">${esc(n.name)}<span class="icons">${n.list.filter(a => ICONS.has(a.page)).slice(0, 4).map(a => icon(a, 'xs').replace(' loading="lazy"', '')).join('')}</span></a>`).join('')}</div>
   <div class="group-head"><h2>Nổi bật</h2></div>
   <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></a>`).join('')}</div>
 </section>`;
