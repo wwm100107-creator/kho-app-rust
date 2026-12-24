@@ -12,4 +12,4 @@ Trang: https://kho-app-rust.netlify.app
 - `scripts/crawl.mjs`: quét mọi repo Rust từ 50 sao và mọi repo GitHub từ 3000 sao, ghi vào nhánh `data`. Nhánh này chỉ giữ một bản mới nhất, kèm số sao 9 ngày gần nhất trong `hist/`.
 - `scripts/ranking.mjs`: tính bảng xếp hạng từ kết quả quét, ghi ra `site/ranking.json`.
 - `candidates.md`: app mới chờ duyệt, script tự tạo. `ignore.json`: repo không muốn thấy nữa.
-- `.github/workflows/update.yml`: chạy script 6 tiếng một lần. Trang đọc `data.json` thẳng từ GitHub nên không cần đăng lại Netlify khi chỉ có dữ liệu đổi.
+- `.github/workflows/update.yml`: cập nhật kho app khoảng mỗi giờ, quét toàn bộ repo khoảng 6 tiếng một lần. `scripts/due.mjs` xem số liệu nào đã cũ để chạy đúng phần đó. Trang đọc `data.json` thẳng từ GitHub nên không cần đăng lại Netlify khi chỉ có dữ liệu đổi.

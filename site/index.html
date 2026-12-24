@@ -222,7 +222,7 @@ function useData(d) {
     const slug = a.url.replace("https://", "");
     return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
-  $("meta").textContent = `Hiện có ${APPS.length} app trong ${CATS.length} nhóm, ${APPS.filter(a => a.win).length} app có bản Windows. Số liệu ngày ${new Date(d.generated).toLocaleDateString("vi-VN")}.`;
+  $("meta").textContent = `Hiện có ${APPS.length} app trong ${CATS.length} nhóm, ${APPS.filter(a => a.win).length} app có bản Windows. Số liệu lúc ${when(d.generated)}, tự làm mới khoảng mỗi giờ.`;
   renderChips(); render(); renderRank(); renderAll(); checkStale();
 }
 const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
@@ -539,12 +539,12 @@ function useRank(d) {
   if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
   rank.data = d; renderRank(); checkStale();
 }
-const STALE_HOURS = 24;
 function checkStale() {
-  const t = !$("rank").hidden ? rank.data?.generated : !$("all").hidden ? every.meta?.generated : loadedAt;
+  // Kho app cập nhật khoảng mỗi giờ, hai mục còn lại khoảng 6 tiếng một lần.
+  const [t, limit, pace] = !$("rank").hidden ? [rank.data?.generated, 24, "6 tiếng một lần"] : !$("all").hidden ? [every.meta?.generated, 24, "6 tiếng một lần"] : [loadedAt, 8, "khoảng mỗi giờ"];
   const h = t ? (Date.now() - Date.parse(t)) / 36e5 : 0;
-  $("stale").hidden = !(h > STALE_HOURS);
-  if (h > STALE_HOURS) $("stale").textContent = `Số liệu trang này đang cũ: lần cập nhật gần nhất là ${when(t)}, cách đây ${h < 48 ? Math.floor(h) + " giờ" : Math.floor(h / 24) + " ngày"}. Bình thường trang cập nhật 6 tiếng một lần.`;
+  $("stale").hidden = !(h > limit);
+  if (h > limit) $("stale").textContent = `Số liệu trang này đang cũ: lần cập nhật gần nhất là ${when(t)}, cách đây ${h < 48 ? Math.floor(h) + " giờ" : Math.floor(h / 24) + " ngày"}. Bình thường trang cập nhật ${pace}.`;
 }
 setInterval(checkStale, 6e5);
 function showView() {

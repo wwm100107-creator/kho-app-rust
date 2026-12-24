@@ -1,8 +1,10 @@
 name: Cập nhật dữ liệu
 on:
   schedule:
-    - cron: "17 5,11,17,23 * * *"   # 0:17, 6:17, 12:17, 18:17 giờ Việt Nam
+    - cron: "12,42 * * * *"   # scripts/due.mjs bỏ qua lượt nào số liệu còn mới
   workflow_dispatch:
+    inputs:
+      full: { type: boolean, default: false, description: "Quét toàn bộ repo" }
   push:
     branches: [main]
     paths: [apps.json, ignore.json, "scripts/**"]
@@ -18,14 +20,26 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Lấy kết quả quét lần trước
+        shell: bash   # có pipefail: tải lỗi thì dừng, không để lượt quét ghi đè mất lịch sử số sao
         run: |
           mkdir -p all
-          if git fetch --depth 1 origin data; then git archive FETCH_HEAD | tar x -C all; fi
+          for i in 1 2 3; do git fetch --depth 1 origin +data:refs/remotes/origin/data && break; sleep 5; done
+          git archive origin/data | tar x -C all
+      - name: Xem số liệu nào đã cũ
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+          FULL: ${{ inputs.full }}
+        shell: bash
+        run: node scripts/due.mjs | tee -a "$GITHUB_OUTPUT"
       - name: Cập nhật kho app
+        if: ${{ steps.due.outputs.app == 'true' }}
+        env:
+          CANDIDATES: ${{ steps.due.outputs.crawl }}
         run: node scripts/update.mjs
       - name: Quét toàn bộ repo
         id: crawl
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.due.outputs.crawl == 'true' }}
         run: node scripts/crawl.mjs
       - name: Lưu kho app và bảng xếp hạng
         if: ${{ !cancelled() }}

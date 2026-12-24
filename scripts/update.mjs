@@ -91,6 +91,9 @@ await fs.writeFile(new URL('site/data.json', root),
   '{"generated":' + JSON.stringify(new Date().toISOString()) + ',"apps":[\n' + out.map(a => JSON.stringify(a)).join(',\n') + '\n]}\n');
 console.log(`Đã cập nhật ${out.length - missing.length}/${out.length} app`);
 
+// Lượt mỗi giờ chỉ cần số liệu, danh sách chờ duyệt đi cùng lượt quét lớn.
+if (process.env.CANDIDATES === 'false') process.exit(0);
+
 // ---- Tìm repo nhiều sao, để tìm ứng viên ----
 const find = (q, page = 1) => request(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&per_page=100&page=${page}`, { headers: auth });
 let popular;
