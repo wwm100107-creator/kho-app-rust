@@ -1,2 +1,5 @@
 _redirects
 .vercel
+.env*
+.gitignore
+.vercelignore
