@@ -214,7 +214,7 @@ async function telegram(req, body) {
 async function connect() {
   if (!BOT || !STORE) return no('Chưa đủ TELEGRAM_BOT_TOKEN và kho dữ liệu.');
   if (!await within('noi:' + Math.floor(Date.now() / 6e4), 3, 120)) return no('Thử lại sau một phút.', 429);
-  const r = await tele('setWebhook', { url: SITE + '/api/kho/?v=telegram', secret_token: teleSecret(), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
+  const r = await tele('setWebhook', { url: SITE + '/api/kho/?v=telegram', secret_token: teleSecret(), allowed_updates: ['message', 'callback_query'] });
   const [boss] = await redis(['GET', 'chu']);
   return json({ noi: !!r.ok, daCoNguoiDuyet: !!boss, tiep: r.ok ? (boss ? 'Xong, bot đã sẵn sàng.' : 'Mở bot trong Telegram và bấm Start ngay, người bấm đầu tiên sẽ là người duyệt.') : 'Telegram không nhận, kiểm tra lại mã bot.' });
 }
