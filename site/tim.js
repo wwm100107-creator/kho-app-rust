@@ -162,7 +162,7 @@ karaoke|karaoke|karaoke
   // "video editor" khớp cả "video-editing", "video editors".
   const stem = w => w.length > 5 ? w.replace(/(ing|ers|er|ors|or|s)$/, "") : w.length > 3 ? w.replace(/s$/, "") : w;
   const pattern = terms => terms.length ? new RegExp("[^a-z0-9](?:" + terms.map(t => { const w = strip(lower(t)).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); if (!w.length) return null; const last = w.pop(); return [...w.map(esc), esc(stem(last)) + (last.length > 3 ? "(?:s|es|ing|er|ers|or|ors)?" : "")].join(" ?"); }).filter(Boolean).join("|") + ")(?![a-z0-9])") : null;
-  const ready = i => { i.re ??= pattern(i.e); i.say ??= i.v.map(p => " " + lower(p) + " "); return i; };
+  const ready = i => { i.re ??= pattern(i.e); i.say ??= i.v.map(p => " " + lower(p) + " "); i.each ??= i.e.map(p => pattern([p])).filter(Boolean); return i; };
 
   // Tách câu thành các ý bằng bộ từ có sẵn.
   function understand(text) {
@@ -197,9 +197,36 @@ karaoke|karaoke|karaoke
       if (facts && i.side) { if (/Windows/.test(i.t)) s = facts.win ? 1 : 0; else if (/Mac/.test(i.t)) s = facts.mac ? 1 : 0; else if (/Linux/.test(i.t)) s = facts.linux ? 1 : 0; }
       if (!s && i.say.some(p => d.vi.includes(p))) s = 2;
       if (i.re) { if (i.re.test(d.top)) s = Math.max(s, 2) + .5; else if (!s && i.re.test(d.en)) s = 1.5; }
+      if (s && !i.side && i.each) s += Math.min(i.each.filter(r => r.test(d.top) || r.test(d.en)).length + i.say.filter(p => d.vi.includes(p)).length - 1, 4) * .15;
       hit.push(s > 0); if (s) { n++; if (!i.side && (!i.odd || onlyOdd)) main++; w += i.side ? s * .4 : i.odd ? s * .7 : s; }
     }
     return { n, main, w, hit };
   }
-  root.Tim = { understand, doc, score, IDEAS };
+  // Gộp ý của Gemini với bộ từ có sẵn: Gemini hiểu câu, bộ từ thì biết app trong kho hay được tả bằng chữ nào.
+  const norm = p => strip(lower(p)).replace(/[^a-z0-9]+/g, " ").trim().split(" ").map(stem).join(" ");
+  const join = (a, b) => [...new Map([...a, ...b].map(p => [lower(p), p])).values()];
+  // Chữ đứng một mình quá chung thì khớp bừa ("learning" dính vào "deep learning").
+  const VAGUE = new Set("learning study client server app tool manager viewer editor player reader desktop mobile online data file files text audio video image web search system control monitor storage cleaner recorder".split(" "));
+  function merge(gem, text) {
+    const own = understand(text).filter(i => !i.odd), used = new Set();
+    gem = gem.map(g => ({ ...g, e: g.e.filter(p => !VAGUE.has(p)) }));
+    const out = gem.map(g => {
+      const e = new Set(g.e.map(norm)), say = new Set([g.t, ...g.v].map(lower)), heard = [g.t, ...g.v].map(flat).join("");
+      let best = null, top = 0;
+      for (const i of IDEAS) {
+        const mine = own.some(o => o.t === i.t);
+        const same = i.e.filter(p => e.has(norm(p))).length + i.ask.filter(p => say.has(lower(p))).length + (say.has(lower(i.t)) ? 1 : 0) + (mine ? .5 : 0) + (mine && i.ask.some(p => heard.includes(" " + lower(p) + " ")) ? 1 : 0);
+        if (same > top) { top = same; best = i; }
+      }
+      const mine = best && own.some(o => o.t === best.t);
+      const sure = mine ? top >= 1.5 : say.has(lower(best?.t)) || top > Math.max(1, g.e.length / 2);
+      if (!best || used.has(best.t) || !sure) return { t: g.t, v: g.v, e: g.e, side: g.side, odd: false };
+      used.add(best.t);
+      return { t: g.t, v: join(best.v, g.v), e: join(best.e, g.e), side: g.side, odd: false, as: best.t };
+    });
+    // Tính chất phụ Gemini bỏ sót (không dây, trên điện thoại…) vẫn giúp xếp thứ tự.
+    for (const o of own) if (o.side && !used.has(o.t) && out.length < 6) out.push(o);
+    return out;
+  }
+  root.Tim = { understand, merge, doc, score, IDEAS };
 })(typeof window === "undefined" ? globalThis : window);

@@ -287,12 +287,14 @@ const mains = ideas => { const real = ideas.filter(i => !i.side && !i.odd).lengt
 const names = (ideas, hit, want) => ideas.filter((_, k) => hit[k] === want).map(i => i.t.toLowerCase()).join(", ");
 const fitText = (ideas, m) => `<b>Khớp ${m.n}/${ideas.length} ý</b>${m.n ? `: ${esc(names(ideas, m.hit, true))}` : ""}${m.n < ideas.length ? `. <span class="gap">Chưa thấy nhắc: ${esc(names(ideas, m.hit, false))}</span>` : ""}`;
 
+// Bộ từ có sẵn cũng nhận ra app này thì cộng thêm chút điểm, chỉ để xếp thứ tự.
+const agree = (d, f) => ask.own?.length && !ask.off.size ? Tim.score(ask.own, d, f).w * .5 : 0;
 function rankApps(ideas) {
   const need = mains(ideas);
   return APPS.filter(a => !a.archived && (!state.win || a.win) && (!state.pick || a.pick) && (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind))
     .map(a => ({ a, m: Tim.score(ideas, a.doc ??= Tim.doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts(a)) }))
     .filter(x => x.m.n && (!need || x.m.main))
-    .map(x => ({ ...x, s: x.m.w + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 }))
+    .map(x => ({ ...x, s: x.m.w + agree(x.a.doc, facts(x.a)) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 }))
     .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
 }
 const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
@@ -301,11 +303,11 @@ function rankRepos(ideas) {
   return every.rows.rust.filter(r => !r.dead && !mine.has(r.repo.toLowerCase()))
     .map(r => ({ r, m: Tim.score(ideas, r.doc ??= Tim.doc(r.repo + " " + r.topics, VI[r.repo.toLowerCase()], r.desc)) }))
     .filter(x => x.m.n && (!need || x.m.main >= Math.ceil(need / 2)))
-    .map(x => ({ ...x, s: x.m.w + Math.log10(x.r.stars + 1) * .3 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }))
+    .map(x => ({ ...x, s: x.m.w + agree(x.r.doc) + Math.log10(x.r.stars + 1) * .3 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }))
     .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
 }
 function renderNeed(text) {
-  if (ask.text !== text) Object.assign(ask, { text, ideas: Tim.understand(text), off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20 });
+  if (ask.text !== text) Object.assign(ask, { text, ideas: Tim.understand(text), own: null, off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20 });
   const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)), need = mains(ideas), top = ideas.length ? rankApps(ideas) : [], many = every.meta ? full(every.meta.rust.count) : "gần 26.000";
   const best = Math.max(top[0]?.m.main ?? 0, ask.rows?.[0]?.m.main ?? 0), lacking = ideas.length > 0 && need > 0 && best < need;
   $("count").textContent = top.length ? `${top.length} app trong kho có liên quan` : "Chưa thấy app trong kho";
@@ -338,7 +340,7 @@ async function goDeep() {
   const load = (async () => { every.meta ??= await grab("index.json"); await need("rust", every.meta.rust.files.length); })();
   if (server.ai) {
     const r = await Goi.send("hieu", { q: text }, false); if (ask.text !== text) return;
-    if (r.y?.length) { ask.ideas = r.y; ask.off = new Set(); ask.note = "Gemini đã đọc câu của bạn. Ý nào hiểu sai thì bấm vào để bỏ."; }
+    if (r.y?.length) { ask.own = Tim.understand(text); ask.ideas = Tim.merge(r.y, text); ask.off = new Set(); ask.note = "Gemini đã đọc câu của bạn. Ý nào hiểu sai thì bấm vào để bỏ."; }
     else ask.note = r.het ? "Hôm nay đã dùng hết lượt Gemini, đang dùng cách tìm có sẵn." : "";
   }
   try { await load; } catch { if (ask.text === text) { ask.busy = false; ask.note = "Mạng bị gián đoạn, chưa tìm được trong các repo khác. Bấm lại để thử."; render(); } return; }
