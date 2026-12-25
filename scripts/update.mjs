@@ -66,6 +66,12 @@ await Promise.all(long.map(async a => {
 const OS = [['Windows', isWin], ['macOS', n => /darwin|macos|osx|apple|\.dmg$/i.test(n)], ['Linux', n => /linux|\.(deb|rpm|appimage|flatpak)$/i.test(n)], ['Android', n => /android|\.apk$/i.test(n)]];
 const systems = rel => OS.filter(([, ok]) => rel?.releaseAssets.nodes.some(n => ok(n.name))).map(([k]) => k);
 
+// Cho trang "Có gì mới": ngày ra bản, bản trước đó, ngày app vào kho (app có từ đầu thì không ghi).
+const today = new Date().toISOString().slice(0, 10);
+const story = (a, version, at) => {
+  const o = old.get(a.repo), before = o?.version && version && o.version !== version ? o.version : o?.prev, added = o ? o.added : old.size ? today : null;
+  return { ...(at ? { released: at.slice(0, 16) + 'Z' } : {}), ...(before && before !== version ? { prev: before } : {}), ...(added ? { added } : {}) };
+};
 const missing = [];
 const out = apps.map(a => {
   const base = { ...a, page: slugOf(a.name), url: a.repo.startsWith('http') ? a.repo : `https://github.com/${a.repo}` };
@@ -74,12 +80,12 @@ const out = apps.map(a => {
     if (g.nameWithOwner.toLowerCase() !== a.repo.toLowerCase()) console.warn(`Đổi địa chỉ: ${a.repo} -> ${g.nameWithOwner}`);
     const rel = g.latestRelease;
     return { ...base, url: `https://github.com/${g.nameWithOwner}`, stars: g.stargazerCount, created: g.createdAt.slice(0, 10), updated: g.pushedAt.slice(0, 10), archived: g.isArchived,
-      version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)), dl: rel ? pickWindows(a, rel.releaseAssets.nodes) : null,
+      version: rel?.tagName ?? null, ...story(a, rel?.tagName, rel?.publishedAt), winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)), dl: rel ? pickWindows(a, rel.releaseAssets.nodes) : null,
       mac: rel ? pickOther(a, rel.releaseAssets.nodes, 'mac') : null, linux: rel ? pickOther(a, rel.releaseAssets.nodes, 'linux') : null,
       os: systems(rel), topics: g.repositoryTopics.nodes.map(t => t.topic.name).filter(t => t !== 'rust').join(' '), about: (g.description ?? '').replace(/\s+/g, ' ').slice(0, 300), home: /^https:\/\//.test(g.homepageUrl ?? '') ? g.homepageUrl : null,
       license: g.licenseInfo?.spdxId && g.licenseInfo.spdxId !== 'NOASSERTION' ? g.licenseInfo.spdxId : null };
   }
-  if (l) return { ...base, stars: l.star_count, created: l.created_at.slice(0, 10), updated: l.last_activity_at.slice(0, 10), archived: !!l.archived, version: null, winFile: false };
+  if (l) return { ...base, stars: l.star_count, created: l.created_at.slice(0, 10), updated: l.last_activity_at.slice(0, 10), archived: !!l.archived, version: null, ...story(a), winFile: false };
   missing.push(a.name);
   const o = old.get(a.repo);   // lỗi tạm thời: giữ số liệu lần trước
   return o ? { ...o, ...base, url: o.url } : base;
