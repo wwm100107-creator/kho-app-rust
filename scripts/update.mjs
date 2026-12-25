@@ -46,7 +46,7 @@ const old = new Map((await readJson('site/data.json', { apps: [] })).apps.map(a 
 const isWin = n => /windows|win(32|64)|\.msi$|\.exe$/i.test(n) && !/darwin/i.test(n);
 
 const gh = await github(apps.filter(a => !a.repo.startsWith('http')).map(a => a.repo),
-  'nameWithOwner description homepageUrl licenseInfo { spdxId } stargazerCount createdAt pushedAt isArchived latestRelease { tagName publishedAt releaseAssets(first: 100) { totalCount nodes { name downloadUrl size } } }');
+  'nameWithOwner description homepageUrl licenseInfo { spdxId } stargazerCount createdAt pushedAt isArchived repositoryTopics(first: 15) { nodes { topic { name } } } latestRelease { tagName publishedAt releaseAssets(first: 100) { totalCount nodes { name downloadUrl size } } }');
 const gl = new Map(await Promise.all(apps.filter(a => a.repo.startsWith('http')).map(async a => {
   const u = new URL(a.repo);
   try { return [a.repo, await request(`${u.origin}/api/v4/projects/${encodeURIComponent(u.pathname.slice(1))}`)]; }
@@ -76,7 +76,7 @@ const out = apps.map(a => {
     return { ...base, url: `https://github.com/${g.nameWithOwner}`, stars: g.stargazerCount, created: g.createdAt.slice(0, 10), updated: g.pushedAt.slice(0, 10), archived: g.isArchived,
       version: rel?.tagName ?? null, winFile: !!rel?.releaseAssets.nodes.some(n => isWin(n.name)), dl: rel ? pickWindows(a, rel.releaseAssets.nodes) : null,
       mac: rel ? pickOther(a, rel.releaseAssets.nodes, 'mac') : null, linux: rel ? pickOther(a, rel.releaseAssets.nodes, 'linux') : null,
-      os: systems(rel), about: (g.description ?? '').replace(/\s+/g, ' ').slice(0, 300), home: /^https:\/\//.test(g.homepageUrl ?? '') ? g.homepageUrl : null,
+      os: systems(rel), topics: g.repositoryTopics.nodes.map(t => t.topic.name).filter(t => t !== 'rust').join(' '), about: (g.description ?? '').replace(/\s+/g, ' ').slice(0, 300), home: /^https:\/\//.test(g.homepageUrl ?? '') ? g.homepageUrl : null,
       license: g.licenseInfo?.spdxId && g.licenseInfo.spdxId !== 'NOASSERTION' ? g.licenseInfo.spdxId : null };
   }
   if (l) return { ...base, stars: l.star_count, created: l.created_at.slice(0, 10), updated: l.last_activity_at.slice(0, 10), archived: !!l.archived, version: null, winFile: false };

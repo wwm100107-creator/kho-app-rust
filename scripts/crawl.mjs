@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let calls = 0, pauseUntil = 0;
 
 async function search(q, after) {
-  const query = 'query($q:String!,$after:String){search(type:REPOSITORY,query:$q,first:100,after:$after){repositoryCount pageInfo{hasNextPage endCursor} nodes{... on Repository{databaseId nameWithOwner stargazerCount description pushedAt createdAt isArchived forkCount primaryLanguage{name} owner{... on User{createdAt} ... on Organization{createdAt}}}}}}';
+  const query = 'query($q:String!,$after:String){search(type:REPOSITORY,query:$q,first:100,after:$after){repositoryCount pageInfo{hasNextPage endCursor} nodes{... on Repository{databaseId nameWithOwner stargazerCount description pushedAt createdAt isArchived forkCount repositoryTopics(first:12){nodes{topic{name}}} primaryLanguage{name} owner{... on User{createdAt} ... on Organization{createdAt}}}}}}';
   let err;
   for (let k = 0; k < 7; k++) {
     if (Date.now() < pauseUntil) await sleep(pauseUntil - Date.now());
@@ -62,7 +62,7 @@ function clean(into) {
   return { hidden: ids.size, repos: [...into.values()].filter(n => !ids.has(n.databaseId)).map(slim) };
 }
 const slim = n => ({ id: n.databaseId, repo: n.nameWithOwner, stars: n.stargazerCount, lang: n.primaryLanguage?.name ?? '', created: n.createdAt.slice(0, 10),
-  pushed: (n.pushedAt ?? n.createdAt).slice(0, 10), archived: n.isArchived, desc: [...(n.description ?? '').replace(/\s+/g, ' ')].slice(0, 140).join('') });
+  pushed: (n.pushedAt ?? n.createdAt).slice(0, 10), archived: n.isArchived, topics: (n.repositoryTopics?.nodes ?? []).map(t => t.topic.name).filter(t => t !== 'rust').join(' '), desc: [...(n.description ?? '').replace(/\s+/g, ' ')].slice(0, 140).join('') });
 
 const RUST_MIN = Number(process.env.RUST_MIN) || 50, ALL_MIN = Number(process.env.ALL_MIN) || 3000;
 const above = (min, cuts) => cuts.filter(c => c > min);
@@ -83,7 +83,7 @@ for (const [key, set] of [['rust', rust], ['all', all]]) {
   const langs = {}; for (const x of set.repos) if (x.lang) langs[x.lang] = (langs[x.lang] ?? 0) + 1;
   meta[key] = { min: set.min, count: set.repos.length, hidden: set.hidden, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 40), files: Array.from({ length: n }, (_, i) => `${key}-${i + 1}.json`) };
   for (let i = 0; i < n; i++) await fs.writeFile(new URL(meta[key].files[i], out),
-    '[\n' + set.repos.slice(i * CHUNK, (i + 1) * CHUNK).map(x => JSON.stringify([x.repo, x.stars, x.desc, x.lang, x.pushed, x.created, x.archived ? 1 : 0])).join(',\n') + '\n]\n');
+    '[\n' + set.repos.slice(i * CHUNK, (i + 1) * CHUNK).map(x => JSON.stringify([x.repo, x.stars, x.desc, x.lang, x.pushed, x.created, x.archived ? 1 : 0, x.topics])).join(',\n') + '\n]\n');
 }
 await fs.writeFile(new URL('index.json', out), JSON.stringify(meta) + '\n');
 await fs.writeFile(new URL('site/ranking.json', root), JSON.stringify(r.board) + '\n');
