@@ -39,6 +39,30 @@
     show();
   }
 
+  // Chia sẻ: điện thoại mở bảng chia sẻ của máy, máy tính thì chép link.
+  const share = $("chia-se");
+  if (share) share.addEventListener("click", async () => {
+    const url = document.querySelector('link[rel="canonical"]').href;
+    if (/Android|iPhone|iPad/.test(ua) && navigator.share) return navigator.share({ title: document.querySelector("h1").textContent.trim(), url }).catch(() => { /* người xem đóng bảng chia sẻ */ });
+    try { await navigator.clipboard.writeText(url); share.textContent = "Đã chép link"; } catch { share.textContent = "Chép ở thanh địa chỉ"; }
+    setTimeout(() => { share.textContent = "Chia sẻ"; }, 2500);
+  });
+
+  // Báo sai
+  const sai = $("sai");
+  if (sai) {
+    Goi.state().then(st => { sai.hidden = !st.kho; });
+    const form = sai.querySelector("form"), note = $("sai-bao"); let kind = "";
+    sai.addEventListener("click", e => { const b = e.target.closest("[data-loai]"); if (!b) return; kind = b.dataset.loai; note.textContent = ""; sai.querySelectorAll("[data-loai]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    form.addEventListener("submit", async e => {
+      e.preventDefault(); if (!kind) { note.textContent = "Chọn giúp mình sai ở chỗ nào."; return; }
+      const send = form.querySelector('[type="submit"]'); send.disabled = true; note.textContent = "Đang gửi…";
+      const r = await Goi.send("baosai", { trang: sai.dataset.trang, loai: kind, ghi: form.ghi.value, web: form.web.value }); send.disabled = false;
+      if (r.loi) { note.textContent = r.loi; return; }
+      form.hidden = true; note.textContent = "Đã nhận, cảm ơn bạn. Mình sẽ xem và sửa sớm.";
+    });
+  }
+
   // Đánh giá bằng nút chọn sẵn, chỉ hiện khi máy chủ đã bật.
   const box = $("dg");
   if (box) Goi.state().then(async st => {

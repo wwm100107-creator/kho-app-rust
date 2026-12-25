@@ -50,11 +50,12 @@ const gem = await listen((q, r, b) => {
 });
 // Số liệu trên GitHub, đổi được độ cũ để thử cảnh báo.
 export const data = { age: 1 };
-const raw = await listen((q, r) => { const at = new Date(Date.now() - data.age * 36e5).toISOString(); if (q.url.endsWith('.md')) { r.writeHead(200); return r.end('| Repo | Sao | Mô tả gốc |\n|---|---|---|\n| [ai-do/app-moi](https://github.com/ai-do/app-moi) | 9100 | thử |\n'); } send(r, { generated: at, apps: [1, 2, 3] }); });
+const raw = await listen((q, r) => { const at = new Date(Date.now() - data.age * 36e5).toISOString(); if (q.url.endsWith('.md')) { r.writeHead(200); return r.end('| Repo | Sao | Mô tả gốc |\n|---|---|---|\n| [ai-do/app-moi](https://github.com/ai-do/app-moi) | 9100 | thử |\n'); } const gh = f => ({ url: 'https://github.com/a/b/releases/download/v1/' + f }); send(r, { generated: at, apps: [{ page: 'zed', name: 'Zed', dl: gh('con.exe'), mac: gh('mat.dmg') }, 2, 3] }); });
+const github = await listen((q, r) => { r.writeHead(/mat/.test(q.url) ? 404 : 302); r.end(); });
 let pg; if (process.env.PGLITE) { const { PGlite } = await import(pathToFileURL(process.env.PGLITE).href); pg = new PGlite(); }
 const text = v => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
 const neon = pg && await listen(async (q, r, b) => { const results = []; for (const { query, params } of JSON.parse(b).queries) { const d = await pg.query(query, params); results.push({ rows: d.rows.map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, text(v)]))) }); } send(r, { results }); });
-Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url, TEST_RAW_HOST: raw.url });
+Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url, TEST_RAW_HOST: raw.url, TEST_GITHUB_HOST: github.url });
 
 const root = fileURLToPath(new URL('../site', import.meta.url));
 const { GET, POST } = await import('../site/api/kho.mjs');
@@ -132,6 +133,15 @@ if (process.argv[2]) console.log('Mở', url); else {
   await post('thieu', { y: ['Nhắc uống thuốc', 'Nhắc uống thuốc', 'cá cược bóng đá'] }); await post('thieu', { y: ['nhắc uống thuốc', 'http://abc.com'] }); await post('thieu', { y: ['nhắc uống thuốc'] }); await post('thieu', { y: ['xem lịch âm'] });
   const thang = 'can:' + new Date().toISOString().slice(0, 7), so = async f => { const v = await peek(thang, f); return Number(v?.s ?? v?.v ?? 0); };
   ok(await so('nhắc uống thuốc') === 2 && await so('xem lịch âm') === 1, 'đếm nhu cầu thiếu app, bỏ link và bỏ cả lượt nếu có từ cấm', [await so('nhắc uống thuốc')]);
+  // Báo sai
+  const bao = async (b, ip = '30.0.0.1') => post('baosai', { trang: 'zed', loai: 'link', ghi: '', ...(await work()), ...b }, { 'x-forwarded-for': ip });
+  x = await bao({ loai: 'bay-ba' }); ok(x.s === 400, 'báo sai: loại lạ bị từ chối', x); x = await bao({ trang: 'khong-co-app-nay' }); ok(x.s === 400, 'báo sai: app không có thật bị từ chối', x);
+  x = await bao({ loai: 'khac' }); ok(x.s === 400, 'báo lỗi khác thì phải ghi rõ', x); x = await bao({ loai: 'khac', ghi: 'xem tại http://abc.com' }); ok(x.s === 400 && /ở đây/.test(x.loi), 'báo sai: chặn đường link', x); x = await bao({ ve: 'gia.mao.1' }); ok(x.s === 409, 'báo sai: cần vé hợp lệ', x);
+  let m0 = sent.length; x = await bao({ ghi: 'Bấm tải thì báo lỗi' }); ok(x.xong && sent.length === m0 + 1 && /Zed\nLink tải hỏng/.test(last1().text) && /Windows vẫn tải được, macOS hỏng \(lỗi 404\)/.test(last1().text) && /Bấm tải thì/.test(last1().text) && last1().reply_markup.inline_keyboard[0][0].callback_data === 'sx:zed:link', 'báo link hỏng thì thử lại link và nhắn Telegram', last1());
+  m0 = sent.length; await bao({}); await bao({}, '30.0.0.2'); ok(sent.length === m0, 'cùng người báo lại, hoặc người thứ hai, thì không nhắn thêm'); await bao({ ghi: 'Mình cũng bị' }, '30.0.0.3'); ok(sent.length === m0 + 1 && /3 người báo/.test(last1().text) && /Mình cũng bị/.test(last1().text), 'đủ 3 người báo thì nhắc lại', last1());
+  await bao({ loai: 'mota', ghi: 'App này không có bản Mac' }, '30.0.0.4'); m0 = sent.length; await T({ message: { text: '/baosai', from: { id: 77 } } }); ok(sent.length === m0 + 2, 'xem các chỗ đang bị báo sai', sent.length - m0);
+  await T({ callback_query: { id: 'c', from: { id: 88 }, data: 'sx:zed:link' } }); ok(await peek('sai:cho', 'zed:link'), 'người lạ không đánh dấu xử lý được'); await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'sx:zed:link' } }); ok(!(await peek('sai:cho', 'zed:link')) && !(await peek('s:zed:link', 'loai')), 'đánh dấu đã xử lý thì hết trong danh sách');
+  for (let i = 0; i < 9; i++) x = await bao({ trang: ['uv', 'bun', 'bat', 'fd', 'anki', 'vibe', 'just', 'zola', 'helix'][i], loai: 'mota' }, '30.0.0.8'); ok(x.s === 429, 'một mạng báo quá 8 lần mỗi ngày thì dừng', x);
   // Đếm lượt xem
   const xem = (b, ip = '20.0.0.1', ua = 'Mozilla/5.0 Chrome/143') => post('xem', b, { 'x-forwarded-for': ip, 'user-agent': ua }), ngay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), dem = async (f, k = 'xem:') => { const v = await peek(k + ngay, f); return Number(v?.s ?? v?.v ?? 0); };
   await xem({ x: ['/', '/app/zed/', '/app/zed/'], moi: true, lai: false, tu: 'google' }); await xem({ x: ['/cai-nhieu/', '/app/khong-co-that/', '/../../etc'], moi: true, lai: true, tu: 'trang-la-hoac' }, '20.0.0.2'); await xem({ x: ['/app/rustdesk/'], moi: false });
@@ -146,6 +156,7 @@ if (process.argv[2]) console.log('Mở', url); else {
   const say = async t => { await T({ message: { text: t, from: { id: 77 } } }); return sent.at(-1); };
   x = await say('/baocao'); ok(/chạy bình thường/.test(x.text) && /xem lịch âm: 1 lần/.test(x.text) && /ai-do\/app-moi \(9\.100 sao\)/.test(x.text), 'báo cáo đủ phần', x.text);
   ok(/7 ngày qua: 79 khách/.test(x.text) && /Đến từ: /.test(x.text), 'báo cáo có lượt xem', x.text);
+  ok(/Báo sai: 9 chỗ đang chờ/.test(x.text), 'báo cáo có số chỗ báo sai', x.text);
   x = await say('/luotxem'); ok(/Từng ngày:/.test(x.text) && /1\. Trang chủ: 41/.test(x.text) && /Zalo 40/.test(x.text) && x.text.length < 3500, 'xem riêng lượt xem', x.text);
   data.age = 30; x = await say('/baocao'); ok(/đã 30 giờ chưa cập nhật/.test(x.text), 'số liệu cũ thì cảnh báo', x.text);
   ai.down = true; x = await say('/baocao'); ok(/Gemini không trả lời/.test(x.text), 'Gemini hỏng thì cảnh báo', x.text); ai.down = false;

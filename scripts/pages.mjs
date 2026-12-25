@@ -33,6 +33,7 @@ const SWAPS = []; for (const l of await text('thay-the.txt')) { if (l[0] === '@'
 const NEEDS = []; for (const l of await text('nhu-cau.txt')) { if (l[0] === '@') { const [k, name, intro] = l.slice(1).split('|').map(x => x.trim()); NEEDS.push({ k, name, intro, list: [] }); } else NEEDS.at(-1).list.push(...l.split(', ').map(app)); }
 // Cài nhiều app một lượt: mỗi app một mã winget, cask, brew. Mã lạ thì dừng, vì người xem sẽ dán nó vào terminal.
 const canCai = a => CAI[a.page] && !a.archived && a.kind !== 'lib' && a.kind !== 'os';
+const FRONT = ['rustdesk', 'zed', 'anki', 'handy', 'sniffnet'].map(k => apps.find(a => a.page === k)).filter(Boolean);
 const LENH = Object.fromEntries(apps.filter(canCai).map(a => { const c = CAI[a.page]; for (const v of [c.winget, c.cask, c.brew]) if (v && !/^[\w.+@-]+$/.test(v)) throw new Error('Mã cài lạ: ' + v); return [a.page, { r: a.repo, ...(c.winget ? { w: c.winget } : {}), ...(c.cask ? { c: c.cask } : {}), ...(c.brew ? { b: c.brew } : {}) }]; }));
 const BO = []; for (const l of await text('bo-cai.txt')) { if (l[0] === '@') { const [k, name] = l.slice(1).split('|').map(x => x.trim()); BO.push({ k, name, list: [] }); } else BO.at(-1).list.push(...l.split(',').map(app)); }
 for (const b of BO) for (const a of b.list) if (!LENH[a.page]?.w || REVIEW.get(a.page)?.warn) throw new Error(`Bộ "${b.name}": ${a.name} chưa có lệnh winget hoặc đang có cảnh báo`);
@@ -89,6 +90,10 @@ function manual(a) {
       <p>Cần bản khác? Xem ${rel}.${a.os?.length ? ` Bản mới nhất có file cho ${a.os.join(', ')}.` : ''}</p>`;
 }
 
+// Ảnh hiện ra khi chia sẻ link, do scripts/anh-chia-se.mjs vẽ. Trang chưa có ảnh riêng thì dùng ảnh chung.
+const cardKey = path => path.slice(1, -1).replace(/^app\/(?=.)/, '').replaceAll('/', '-'), CARDS = new Set((await fs.readdir(new URL('the/', root)).catch(() => [])).map(f => f.replace('.jpg', '')));
+const DRAWN = JSON.parse(await fs.readFile(new URL('../content/the-da-ve.json', import.meta.url), 'utf8').catch(() => '{}'));
+const og = path => { const k = cardKey(path); return CARDS.has(k) && DRAWN[k] ? `/the/${k}.jpg?v=${DRAWN[k].slice(0, 6)}` : '/og.png?v=4'; };
 const head = (title, desc, path) => `<!doctype html>
 <html lang="vi">
 <head>
@@ -102,7 +107,7 @@ const head = (title, desc, path) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png?v=4">
+<meta property="og:image" content="${SITE}${og(path)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -169,6 +174,14 @@ function review(a) {
       <h3>So với lựa chọn khác</h3><p>${esc(r.versus)}</p>
       <p class="note">Nhận xét tổng hợp từ tài liệu của dự án và thông tin công khai, có AI hỗ trợ, không phải kết quả dùng thử.</p>`;
 }
+// Người xem báo chỗ sai, tin về Telegram của chủ web. Chỉ hiện khi máy chủ đã bật.
+function wrongBox(a) {
+  const kinds = [(files(a).length || TAI[a.page]) && ['link', 'Link tải hỏng'], quick(a) && ['lenh', 'Lệnh cài không chạy'], ['mota', 'Mô tả sai'], ['ngung', 'App đã ngừng'], ['nghi', 'Nghi trang giả'], ['khac', 'Lỗi khác']].filter(Boolean);
+  return `<details class="sai" id="sai" data-trang="${a.page}" hidden><summary>Thấy chỗ nào sai? Báo giúp mình</summary><form>
+      <div class="chips" role="group" aria-label="Sai ở chỗ nào">${kinds.map(([k, t]) => `<button class="chip" type="button" data-loai="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
+      <label>Ghi thêm, không bắt buộc<input name="ghi" type="text" maxlength="200" autocomplete="off"></label><input class="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn dark" type="submit">Gửi</button></form><p class="note" id="sai-bao" role="status"></p></details>`;
+}
 function shot(a) {
   const p = SHOTS[a.page]; if (!p) return '';
   return `<figure style="max-width:${Math.min(p.w, Math.round(620 * p.w / p.h))}px"><img src="/anh/${a.page}.webp" width="${p.w}" height="${p.h}" alt="Giao diện của ${esc(a.name)}"><figcaption>Ảnh của dự án ${esc(a.name)}, <a href="${esc(p.src)}" rel="noopener">xem file gốc</a>, giấy phép <a href="${LIC}${esc(p.license)}.html" rel="noopener">${esc(p.license)}</a>. Đã thu nhỏ.</figcaption></figure>`;
@@ -203,6 +216,7 @@ ${menu('kho')}
       ${files(a).length ? `<a class="btn main" id="get" href="${esc(files(a)[0].d.url)}" rel="noopener">${DOWN}<span>Tải cho ${esc(files(a)[0].name)}</span><small>${mb(files(a)[0].d.size)}</small></a>` : TAI[a.page] ? `<a class="btn main" href="${esc(TAI[a.page][0])}" rel="noopener">${esc(TAI[a.page][1])}</a>` : ''}
       <a class="btn" href="${esc(a.url)}" rel="noopener">${a.url.includes('github.com') ? 'GitHub' : 'GitLab'}</a>
       <button class="btn" id="save" type="button" data-repo="${esc(a.repo)}" aria-pressed="false">Lưu app</button>
+      <button class="btn" id="chia-se" type="button">Chia sẻ</button>
     </div>
     ${files(a).length > 1 ? `<p class="also" id="also">Bản khác: ${files(a).slice(1).map(x => `<a href="${esc(x.d.url)}" rel="noopener">${esc(x.name)}</a>`).join(', ')}</p>` : ''}
   </div></div>
@@ -214,7 +228,7 @@ ${menu('kho')}
       ${install(a)}
       ${a.about ? `<h2>Giới thiệu gốc của dự án</h2>\n      <blockquote lang="en">${esc(a.about)}</blockquote>` : ''}
     </main>
-    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul></section>` : ''}</aside>
+    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${wrongBox(a)}</section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul></section>` : ''}</aside>
   </div>
   ${links(a)}
   ${side ? '' : `<section class="block"><h2>App tương tự</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
@@ -316,12 +330,22 @@ await put('/y-tuong/', simple('Ý tưởng app đang chờ người làm', 'Nh�
 await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những gì và gửi gì đi đâu.', '/rieng-tu/', 'Quyền riêng tư', 'Trang này không có tài khoản, không gắn quảng cáo hay công cụ theo dõi của bên khác.',
   `<div class="cols"><main>
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
-  <h2>Khi bạn gửi ý tưởng, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
+  <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
 const extra = ['/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), '/', '/app/', ...extra]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
+// ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
+const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
+const MARK = new Function(TILE + '; return { mark, hue: a => HUES[[...a.name].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 9973, 7) % 6] };')();
+const card = (path, title, text, list) => [cardKey(path), { title, text, icons: list.slice(0, 5).map(sign) }];
+await fs.writeFile(new URL('../content/the-chia-se.json', import.meta.url), JSON.stringify(Object.fromEntries([
+  ...apps.map(a => card(`/app/${a.page}/`, a.name, a.desc, [a])), ...NEEDS.map(n => card(`/nhu-cau/${n.k}/`, n.name, n.intro, n.list)),
+  ...SWAPS.map(x => card(`/thay-the/${x.k}/`, 'Thay thế ' + x.name, x.list.length > 1 ? `${x.list.length} app để ${x.what}: ${x.list.slice(0, 3).map(y => y.a.name).join(', ')}${x.list.length > 3 ? '…' : '.'}` : `Dùng ${x.list[0].a.name} để ${x.what}.`, x.list.map(y => y.a))),
+  card('/cai-nhieu/', 'Cài nhiều app một lượt', 'Tích app bạn muốn, chép một lệnh, máy tự tải và cài hết.', BO[0].list), card('/co-gi-moi/', 'Có gì mới', 'App vừa ra bản mới hôm nay, app mới vào kho.', FRONT),
+  card('/nhu-cau/', 'Bạn cần làm gì?', 'Chọn việc cần làm để xem app phù hợp.', FRONT), card('/thay-the/', 'Thay thế phần mềm quen thuộc', 'Tìm app thay cho phần mềm bạn đang dùng.', FRONT)
+]), null, 0).replace(/},"/g, '},\n"') + '\n');
 // ---- Trang không tìm thấy ----
 await fs.writeFile(new URL('404.html', root), `${head('Không tìm thấy trang', 'Trang này không có trong kho.', '/404.html').replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')}
 </head>

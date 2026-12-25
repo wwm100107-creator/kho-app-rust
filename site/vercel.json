@@ -12,7 +12,7 @@
       ]
     },
     {
-      "source": "/(bieu-tuong|anh)/(.*)",
+      "source": "/(bieu-tuong|anh|the)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

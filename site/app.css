@@ -367,6 +367,12 @@ button.need { width: 100%; font-family: inherit; color: inherit; text-align: lef
 .luc { display: grid; justify-items: end; gap: 2px; font-size: var(--t2); color: var(--muted); white-space: nowrap; } .luc a { position: relative; z-index: 1; padding-block: 4px; } .luc a:hover { color: var(--ink); }
 #ben .size { margin: 0; }
 
+/* Báo sai, nằm cuối khung Thông tin */
+.sai { border-top: 1px solid var(--line); font-size: var(--t2); } .sai summary { padding-block: 11px; color: var(--muted); cursor: pointer; } .sai summary:hover, .sai[open] summary { color: var(--ink); }
+.sai form { display: grid; gap: 12px; padding-bottom: 12px; } .sai .chip { min-height: 38px; } .sai .btn { justify-self: start; }
+.sai label { display: grid; gap: 6px; color: var(--muted); } .sai input { width: 100%; min-height: var(--tall); font: 400 var(--t3) var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--r); padding: 8px 12px; } .sai .web { position: absolute; left: -9999px; width: 1px; }
+.sai .note { margin: 0 0 12px; } .sai .note:empty { display: none; }
+
 /* Trang không tìm thấy */
 .lost { padding-block: 72px 40px; display: grid; justify-items: start; gap: 8px; }
 .lost svg { width: 132px; height: auto; margin-bottom: 14px; }
@@ -439,7 +445,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   #a-list .ranks li { grid-template-columns: 34px 40px minmax(0, 1fr) auto; } #a-list .pos { font-size: var(--t1); }
   .ranks .pos { padding-top: 9px; } .who .path, .val .w { display: none; }
   .app-head { gap: 14px 16px; flex-wrap: wrap; padding-bottom: 26px; } .app-head > div { flex: 1 1 100%; } .app-head .ic.big { width: 64px; height: 64px; } .app-head .ic.l.big { font-size: 28px; } .app-head h1 { margin-top: 0; }
-  .acts .btn.main { width: 100%; } .acts .btn:not(.main) { flex: 1; } .acts .size { display: none; } .btn.main .in { display: inline; }
+  .acts .btn.main { width: 100%; } .acts .btn:not(.main) { flex: 1; padding-inline: 8px; } .acts .size { display: none; } .btn.main .in { display: inline; }
   .tiles li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px 14px; padding: 16px; align-items: start; } .tiles .ic { width: 48px; height: 48px; } .tiles .ic.l { font-size: 20px; } .tiles .ic.l.n3 { font-size: 17px; } .tiles .ic.l.n4 { font-size: 14px; }
   .tiles .t, .tiles li:not(.has-pic) .t, .go { grid-column: 2; }
   .lost { padding-block: 40px 20px; }

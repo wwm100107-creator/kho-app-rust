@@ -231,7 +231,36 @@ async function wish(req, body) {
   return json({ xong: true });
 }
 
-const HELP = '/luotxem: bao nhiêu người vào web, họ xem gì\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
+// ---- Báo thông tin sai trên trang app ----
+const WRONG = { link: 'Link tải hỏng', lenh: 'Lệnh cài không chạy', mota: 'Mô tả sai', ngung: 'App đã ngừng', nghi: 'Nghi trang giả, file lạ', khac: 'Lỗi khác' };
+// Có người báo link hỏng thì thử lại ngay, để chủ web biết có hỏng thật không.
+async function tryLinks(a) {
+  const l = [['Windows', a?.dl], ['macOS', a?.mac], ['Linux', a?.linux]].filter(([, d]) => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d?.url ?? ''));
+  if (!l.length) return 'App này không có link tải trực tiếp trên web.';
+  const got = await Promise.all(l.map(([os, d]) => fetch(d.url.replace('https://github.com', E.TEST_GITHUB_HOST || 'https://github.com'), { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000) }).then(r => `${os} ${r.status < 400 ? 'vẫn tải được' : `hỏng (lỗi ${r.status})`}`, () => `${os} chưa kiểm tra được`)));
+  return 'Máy vừa thử lại: ' + got.join(', ') + '.';
+}
+const wrongKeys = id => ({ inline_keyboard: [[{ text: '✅ Đã xử lý', callback_data: 'sx:' + id }]] });
+const wrongText = (w, name, n) => `🛠 Báo sai: ${name}\n${WRONG[w.loai]}${n > 1 ? ` (${n} người báo)` : ''}${w.ghi ? '\n\n' + w.ghi.split('\n').map(x => `“${x}”`).join('\n') : ''}${w.thu ? '\n\n' + w.thu : ''}\n\n${SITE}/app/${w.trang}/`;
+async function wrong(req, body) {
+  if (body.web) return json({ xong: true });
+  const page = String(body.trang ?? ''), loai = String(body.loai ?? ''), ghi = clean(body.ghi, 200);
+  if (!Object.hasOwn(WRONG, loai) || !await known(page)) return no('Chọn giúp mình sai ở chỗ nào.');
+  if (loai === 'khac' && ghi.length < 5) return no('Ghi ngắn gọn giúp mình sai ở chỗ nào.');
+  const bad = ghi && rejectReason(ghi); if (bad) return no(bad.replace('trong ý tưởng', 'ở đây'));
+  if (!await checkTicket(body)) return no('Phiên gửi đã hết hạn, bấm gửi lại nhé.', 409);
+  const who = mark(ipOf(req)), id = page + ':' + loai;
+  if (!await within(`sai-ip:${today()}:${who}`, 8, 90000) || !await within('sai-tong:' + today(), 200, 90000)) return no('Hôm nay đã nhận đủ báo sai, mai bạn gửi lại giúp mình.', 429);
+  if (!await within(`sai-ai:${id}:${who}`, 1, 604800)) return json({ xong: true });   // một người báo lại cùng một lỗi thì không tính thêm
+  const [n, old, apps] = await Promise.all([redis(['INCR', 'sai-so:' + id]).then(r => r[0]), redis(['HGET', 's:' + id, 'ghi']).then(r => r[0]), raw('/main/site/data.json').catch(() => null)]), a = apps?.apps?.find(x => x.page === page);
+  const w = { trang: page, ten: a?.name ?? page, loai, ghi: [...(old ? old.split('\n') : []), ghi].filter(Boolean).slice(-3).join('\n'), luc: new Date().toISOString(), thu: loai === 'link' ? await tryLinks(a) : '' };
+  await redis(['HSET', 's:' + id, ...Object.entries(w).flat()], ['ZADD', 'sai:cho', Date.now(), id]);
+  // Báo lần đầu thì nhắn ngay. Sau đó chỉ nhắc khi có 3 rồi 10 người cùng báo, để khỏi làm phiền.
+  if (BOT && [1, 3, 10].includes(Number(n))) { const [boss] = await redis(['GET', 'chu']); if (boss) await tele('sendMessage', { chat_id: boss, text: wrongText(w, w.ten, n), reply_markup: wrongKeys(id), link_preview_options: { is_disabled: true } }); }
+  return json({ xong: true });
+}
+
+const HELP = '/luotxem: bao nhiêu người vào web, họ xem gì\n/baosai: những chỗ người xem báo sai\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
 async function telegram(req, body) {
   if (!BOT || !STORE || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
   const m = body.message, c = body.callback_query, from = String((m ?? c)?.from?.id ?? ''); if (!from) return json({});
@@ -248,6 +277,9 @@ async function telegram(req, body) {
   } else if (m?.text === '/daduyet') {
     const list = await approved(); if (!list.length) await say('Chưa có ý nào được duyệt.');
     for (const w of list.slice(0, 15)) await tele('sendMessage', { chat_id: from, text: `#${w.id} · ${w.phieu} người cần${w.cu ? ' · đang đề cử' : ''}\n${w.can}`, reply_markup: { inline_keyboard: [[{ text: w.cu ? 'Bỏ đề cử' : '📌 Đề cử', callback_data: (w.cu ? 'thoi:' : 'cu:') + w.id }, { text: 'Gỡ khỏi bảng', callback_data: 'go:' + w.id }]] } });
+  } else if (m?.text === '/baosai') {
+    const [ids] = await redis(['ZRANGE', 'sai:cho', 0, 9]); if (!ids.length) await say('Không có chỗ nào đang bị báo sai.');
+    for (const id of ids) { const [w, n] = await redis(['HGETALL', 's:' + id], ['GET', 'sai-so:' + id]), o = pairs(w); if (WRONG[o.loai]) await tele('sendMessage', { chat_id: from, text: wrongText(o, o.ten, Number(n)), reply_markup: wrongKeys(id), link_preview_options: { is_disabled: true } }); }
   } else if (m?.text === '/luotxem') await say(await visits(await raw('/main/site/data.json').catch(() => null), true));
   else if (m?.text === '/baocao') await say(await report());
   else if (m?.text === '/saoluu') { if (!await backup(from)) await say('Chưa sao lưu được, thử lại sau.'); }
@@ -255,6 +287,7 @@ async function telegram(req, body) {
   else if (m) await say(HELP);
   else if (c) {
     const [act, id, into] = String(c.data).split(':'); let done = 'Không rõ thao tác.';
+    if (act === 'sx' && /^[a-z0-9-]{1,60}$/.test(id ?? '') && Object.hasOwn(WRONG, into ?? '')) { const k = id + ':' + into; await redis(['ZREM', 'sai:cho', k], ['DEL', 's:' + k], ['DEL', 'sai-so:' + k]); done = '✅ Đã xử lý'; }
     if (/^\d+$/.test(id ?? '')) {
       const w = pairs((await redis(['HGETALL', 'y:' + id]))[0]);
       if (!w.can) done = 'Ý này không còn.';
@@ -291,11 +324,12 @@ async function health() {
 }
 async function report(h) {
   const { bad, apps } = h ?? await health(), M = month();
-  const [wait, ok, need, count] = await redis(['ZRANGE', 'y:cho', 0, -1], ['ZRANGE', 'y:duyet', 0, -1], ['ZREVRANGE', 'can:' + M, 0, 4], ['ZREVRANGE', 'dem:' + M, 0, 9]);
+  const [wrongs, wait, ok, need, count] = await redis(['ZRANGE', 'sai:cho', 0, -1], ['ZRANGE', 'y:cho', 0, -1], ['ZRANGE', 'y:duyet', 0, -1], ['ZREVRANGE', 'can:' + M, 0, 4], ['ZREVRANGE', 'dem:' + M, 0, 9]);
   const n = pairs(count), lack = Object.entries(pairs(need));
   const fresh = await raw('/main/candidates.md', 'text').then(t => [...t.matchAll(/^\| \[([\w.-]+\/[\w.-]+)\]\([^)]*\) \| (\d+) \|/gm)].slice(0, 5).map(x => `• github.com/${x[1]} (${Number(x[2]).toLocaleString('vi-VN')} sao)`)).catch(() => []);
   return [bad.length ? '⚠️ Cần xem:\n' + bad.map(x => '• ' + x).join('\n') : `✅ Web chạy bình thường. ${apps?.apps?.length ?? ''} app, số liệu cập nhật ${Math.max(0, hours(apps.generated))} giờ trước.`,
     await visits(apps),
+    wrongs.length ? `🛠 Báo sai: ${wrongs.length} chỗ đang chờ xử lý (gõ /baosai).` : '',
     `💡 Ý tưởng: ${wait.length} đang chờ duyệt${wait.length ? ' (gõ /cho)' : ''}, ${ok.length}/${OPEN_AT} đã duyệt.`,
     `🔎 Tháng này Gemini đọc ${Number(n.tim ?? 0)} câu tìm mới${n['tim-hong'] ? `, ${n['tim-hong']} câu không đọc được` : ''}.`,
     lack.length ? '🧩 Người ta tìm mà chưa có app:\n' + lack.map(([t, s]) => `• ${t}: ${s} lần`).join('\n') : '🧩 Chưa ghi nhận nhu cầu nào thiếu app trong tháng này.',
@@ -388,6 +422,7 @@ export async function POST(req) {
     if (v === 'phieu') return await vote(req, body);
     if (v === 'danhgia') return await rate(req, body);
     if (v === 'thieu') return await lacking(req, body);
+    if (v === 'baosai') return await wrong(req, body);
     if (v === 'xem') return await viewed(req, body);
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }
