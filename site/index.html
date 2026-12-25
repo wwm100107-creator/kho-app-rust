@@ -261,7 +261,7 @@ function render() {
     const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
     $("results").innerHTML = lead.map(g => `<section aria-label="${esc(g.label)}">
       <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
-      <div class="grid short">${g.items.slice(0, 6).map(card).join("")}</div>
+      <div class="grid short">${g.items.slice(0, 6).map(a => card(a)).join("")}</div>
     </section>`).join("") + `<section class="zone" aria-label="Cho người rành máy"><h2>Cho người rành máy</h2><p>Công cụ dòng lệnh, lập trình, máy chủ và những thứ chuyên sâu hơn.</p>
       <div class="panels">${rest.map(g => `<section class="panel" aria-label="${esc(g.label)}"><div class="group-head"><h3>${esc(g.label)}</h3>${moreBtn(g.k, g.label, g.items.length)}</div><ul class="plain">${g.items.slice(0, 5).map(line).join("")}</ul></section>`).join("")}</div></section>`;
     return;
@@ -269,12 +269,12 @@ function render() {
   // Tìm theo tên hoặc xem app đã lưu: một lưới liền, app trùng tên đứng trước.
   if (q || state.fav) {
     const hit = a => q && a.nameKey.includes(q) ? (a.nameKey.startsWith(q) ? 2 : 1) : 0;
-    $("results").innerHTML = `<div class="grid">${order(list).sort((a, b) => hit(b) - hit(a)).map(card).join("")}</div>`;
+    $("results").innerHTML = `<div class="grid">${order(list).sort((a, b) => hit(b) - hit(a)).map(a => card(a)).join("")}</div>`;
     return;
   }
   $("results").innerHTML = groups.map(g => `<section aria-label="${esc(g.label)}">
       <div class="group-head"><h2>${esc(g.label)}</h2><p>${g.items.length} app. ${esc(g.blurb)}.</p></div>
-      <div class="grid">${g.items.map(card).join("")}</div>
+      <div class="grid">${g.items.map(a => card(a)).join("")}</div>
     </section>`).join("");
 }
 
