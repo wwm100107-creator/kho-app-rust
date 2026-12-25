@@ -2011,3 +2011,898 @@ h: Nhà báo, nhà hoạt động, người quan tâm tới giám sát di độn
 + Do tổ chức EFF làm, chạy trên cục phát WiFi giá rẻ, cảnh báo khi có trạm phát đáng ngờ.
 - Phải có đúng loại thiết bị hỗ trợ. Có thể báo nhầm.
 s: App trên điện thoại khó phát hiện chính xác vì không đọc được đủ dữ liệu sóng.
+# Máy chủ, thư viện, hệ điều hành, đợt 4 (12/2026)
+@oxc
+h: Lập trình viên JavaScript, TypeScript muốn kiểm lỗi và biên dịch nhanh.
++ Oxlint chạy được ngay, không cần cấu hình, nhanh hơn ESLint nhiều lần.
++ Là nền của Rolldown và bộ công cụ quanh Vite.
+- Chưa có đủ mọi quy tắc và plugin của ESLint.
+s: Biome gộp cả định dạng lẫn kiểm lỗi. Oxc chia thành từng công cụ riêng.
+@swc
+h: Người làm công cụ build hoặc cần biên dịch TypeScript nhanh.
++ Đã được Next.js dùng cho hàng triệu trang, nhanh hơn Babel nhiều.
+- Không kiểm tra kiểu dữ liệu, vẫn cần chạy tsc riêng.
+s: Oxc nhanh hơn ở một số việc. Người dùng Next.js đã có sẵn SWC, không phải cài.
+@rolldown
+h: Người làm thư viện hoặc web dùng Vite và muốn build nhanh hơn.
++ Giao diện giống Rollup nên dùng lại được nhiều plugin.
+- Plugin Rollup phức tạp có thể cần chỉnh lại.
+s: esbuild nhanh nhưng ít tùy chỉnh cách chia file. Dùng Vite thì Rolldown đi kèm sẵn.
+@rspack
+h: Nhóm có dự án webpack lớn, build quá lâu.
++ Giữ gần như nguyên cấu hình và plugin webpack, nhanh hơn nhiều.
+- Vài plugin webpack cũ chưa chạy.
+s: Dự án mới nên chọn Vite. Rspack hợp nhất để nâng cấp dự án webpack cũ.
+@dioxus
+h: Người biết React muốn viết app bằng Rust cho web, máy tính, điện thoại.
++ Một bộ mã cho nhiều nền tảng, sửa code thấy ngay, có sẵn phần máy chủ.
+- Hệ sinh thái nhỏ hơn React nhiều. Phần điện thoại còn đang hoàn thiện.
+s: Leptos tập trung vào web. Tauri hợp nếu bạn muốn giữ giao diện viết bằng JavaScript.
+@slint
+h: Người làm giao diện cho thiết bị nhúng, màn hình nhỏ hoặc app máy tính.
++ Chạy được từ vi điều khiển tới desktop. Dùng với Rust, C++, JavaScript, Python.
+- Sản phẩm đóng mã nguồn cần đọc kỹ các lựa chọn giấy phép.
+s: egui dễ hơn cho công cụ nội bộ. Slint có ngôn ngữ thiết kế riêng và hợp thiết bị nhúng.
+@egui
+h: Lập trình viên cần làm nhanh công cụ nội bộ, bảng điều chỉnh trong game.
++ Dễ học nhất trong các thư viện giao diện Rust, chạy cả trên web.
+- Giao diện nhìn đơn giản, bố cục phức tạp khó làm đẹp.
+s: iced có cấu trúc rõ hơn cho app lớn. Slint hợp khi cần thiết kế kỹ.
+@polars
+h: Người phân tích dữ liệu bằng Python thấy pandas chậm hoặc hết RAM.
++ Dùng hết các nhân máy, xử lý được dữ liệu lớn hơn RAM, viết được bằng SQL.
+- Cách viết khác pandas nên phải học lại. Vài thư viện vẫn chỉ nhận pandas.
+s: DuckDB hợp nếu bạn thích SQL. Dữ liệu nhỏ thì pandas vẫn đủ.
+@wasmtime
+h: Lập trình viên cần chạy WebAssembly trên máy chủ hoặc nhúng vào app.
++ Theo sát chuẩn, chú trọng bảo mật, do nhiều công ty cùng phát triển.
+- Phải tự lo phần đóng gói và phân phối module.
+s: Wasmer có kho gói và cách dùng dễ hơn. Wasmtime được nhiều dự án hạ tầng chọn.
+@candle
+h: Lập trình viên Rust muốn chạy mô hình AI mà không kèm Python.
++ Gọn, hỗ trợ GPU, có nhiều mô hình mẫu, chạy được trên trình duyệt.
+- Ít tài liệu hơn PyTorch, không hợp để nghiên cứu mô hình mới.
+s: Burn mạnh hơn ở phần huấn luyện. Chỉ cần chat với AI thì dùng Jan.
+@burn
+h: Lập trình viên Rust muốn vừa huấn luyện vừa chạy mô hình bằng một bộ mã.
++ Chạy trên nhiều loại GPU, CPU và cả trình duyệt.
+- Cộng đồng và mô hình có sẵn ít hơn PyTorch.
+s: Candle nhẹ hơn nếu chỉ cần chạy mô hình có sẵn.
+@tokenizers
+h: Người làm việc với mô hình ngôn ngữ, cần tách chữ thành token.
++ Rất nhanh, dùng từ Python, Node hoặc Rust, là tiêu chuẩn trong giới AI.
+- Bản 1.0 chưa có đủ tính năng của bản 0.23, nên đọc phần thay đổi.
+s: tiktoken chỉ dành cho mô hình của OpenAI. Dùng thư viện transformers thì đã có sẵn.
+@mistral-rs
+h: Người rành kỹ thuật muốn tự chạy mô hình AI có hình, tiếng trên máy mình.
++ Hỗ trợ nhiều mô hình mới, có API kiểu OpenAI, nén mô hình khi tải.
+- Cấu hình nhiều, cần card đồ họa để chạy nhanh.
+s: Ollama và Jan dễ cài hơn cho người mới.
+@tabby
+h: Nhóm đang dùng sẵn Tabby cần xem lại thông tin.
++ Chạy trên máy chủ riêng nên code không gửi ra ngoài.
+- Kho mã đã ngừng phát triển, sẽ không có bản vá mới. Không nên cài mới.
+s: Có thể chuyển sang OpenCode hoặc Continue kèm mô hình chạy trên máy.
+@tensorzero
+h: Nhóm đang dùng sẵn TensorZero cần xem lại thông tin.
++ Gộp cổng gọi mô hình, theo dõi và đánh giá chất lượng.
+- Kho mã đã ngừng phát triển. Không nên bắt đầu dự án mới với nó.
+s: LiteLLM và Langfuse là hai lựa chọn còn được chăm sóc. agentgateway cũng làm phần cổng.
+@cocoindex
+h: Lập trình viên làm hệ thống hỏi đáp tài liệu, cần dữ liệu luôn mới.
++ Chỉ xử lý phần thay đổi nên đỡ tốn thời gian và tiền gọi AI.
+- Cần biết Python và khái niệm embedding.
+s: LlamaIndex rộng hơn. CocoIndex chuyên về cập nhật dữ liệu liên tục.
+@servo
+h: Người tìm engine web để nhúng vào app hoặc theo dõi trình duyệt mới.
++ Viết bằng Rust, dùng nhiều nhân máy, độc lập với Chrome.
+- Vẫn là bản thử, nhiều trang web hiện chưa đúng.
+s: Cần trình duyệt dùng hằng ngày thì chọn Firefox. Ladybird là dự án độc lập khác.
+@pingora
+h: Kỹ sư cần xây proxy hoặc cân bằng tải riêng cho hệ thống lớn.
++ Cloudflare dùng cho hơn 40 triệu yêu cầu mỗi giây.
+- Là thư viện để viết code, không phải phần mềm cài là chạy như Nginx.
+s: Chỉ cần proxy thông thường thì dùng Nginx, Caddy hoặc Traefik.
+@tokio
+h: Hầu hết lập trình viên Rust viết phần mềm mạng.
++ Ổn định, tài liệu tốt, gần như mọi thư viện mạng đều dựa vào nó.
+- Lập trình bất đồng bộ trong Rust khó lúc đầu.
+s: Chương trình nhỏ, chạy tuần tự thì không cần tới Tokio.
+@axum
+h: Lập trình viên Rust làm API web.
++ Do nhóm Tokio làm, viết gọn, dùng lại được nhiều phần của Tower.
+- Thông báo lỗi biên dịch đôi khi khó hiểu.
+s: Actix Web nhanh ngang ngửa. Loco có sẵn nhiều thứ hơn để làm cả trang web.
+@leptos
+h: Lập trình viên muốn làm web hoàn toàn bằng Rust, cả phía trình duyệt.
++ Chỉ cập nhật đúng chỗ thay đổi nên nhanh, có dựng trang từ máy chủ.
+- Ít thư viện giao diện có sẵn, biên dịch lâu.
+s: Yew lâu đời hơn. Dioxus làm được cả app máy tính và điện thoại.
+@vector
+h: Quản trị hệ thống cần gom log từ nhiều máy về một nơi.
++ Một file chạy, tốn ít máy, nối được với rất nhiều dịch vụ.
+- Cấu hình có ngôn ngữ xử lý riêng phải học.
+s: Fluent Bit nhẹ tương đương. Logstash nhiều plugin nhưng nặng.
+@quickwit
+h: Nhóm có lượng log lớn, muốn lưu trên kho đám mây cho rẻ.
++ Tìm nhanh trên S3, dùng được giao diện kiểu Elasticsearch, nối với Grafana, Jaeger.
+- Cập nhật chậm lại từ khi nhóm phát triển về Datadog.
+s: OpenObserve có sẵn giao diện và đang được phát triển đều hơn.
+@openobserve
+h: Nhóm muốn thay Datadog hoặc Elasticsearch để tiết kiệm.
++ Gộp log, số liệu, trace trong một chỗ, có giao diện, tự dựng dễ.
+- Một số tính năng chỉ có ở bản doanh nghiệp.
+s: Bộ Grafana, Loki linh hoạt hơn nhưng phải ghép nhiều phần.
+@hyperswitch
+h: Doanh nghiệp nhận thanh toán qua nhiều cổng ở nhiều nước.
++ Một API cho nhiều cổng, tự chuyển cổng khi lỗi.
+- Tự vận hành hệ thống thanh toán đòi hỏi tuân thủ bảo mật thẻ, cần đội kỹ thuật.
+s: Bán hàng nhỏ ở Việt Nam thì dùng thẳng cổng trong nước sẽ đơn giản hơn nhiều.
+@lemmy
+h: Cộng đồng muốn có diễn đàn riêng kiểu Reddit, không quảng cáo.
++ Các máy chủ nói chuyện được với nhau, có nhiều app điện thoại.
+- Tự dựng phải lo kiểm duyệt nội dung và sao lưu.
+s: Discourse hợp với diễn đàn truyền thống. Chỉ muốn tham gia thì đăng ký một máy chủ có sẵn.
+@firecracker
+h: Kỹ sư hạ tầng cần chạy code của nhiều khách trên cùng máy chủ.
++ Khởi động chỉ trong tích tắc, cách ly bằng máy ảo thật. AWS Lambda chạy trên nó.
+- Chỉ có cho Linux có KVM. Không có giao diện, phải tự viết phần điều khiển.
+s: microsandbox dễ dùng hơn cho lập trình viên. Kata Containers hợp với Kubernetes.
+@garage
+h: Người tự dựng lưu trữ kiểu S3 trên vài máy ở nhà hoặc văn phòng.
++ Nhẹ, chép dữ liệu qua nhiều địa điểm, vẫn chạy khi một máy hỏng.
+- Không có đủ mọi tính năng của S3, chủ yếu quản lý bằng dòng lệnh.
+s: RustFS nhắm tới tốc độ và dữ liệu lớn. Garage hợp với máy yếu.
+@rathole
+h: Người có máy chủ thuê và muốn mở dịch vụ ở nhà ra Internet.
++ Rất nhẹ, nhanh, mỗi dịch vụ một mã bí mật riêng.
+- Cần máy chủ có IP công khai và tự viết file cấu hình.
+s: frp nhiều tính năng hơn và có Frpc-Desktop làm giao diện. Cloudflare Tunnel không cần máy chủ.
+@surrealdb
+h: Lập trình viên muốn một database cho cả bảng, tài liệu, đồ thị và tìm kiếm.
++ Gộp nhiều kiểu dữ liệu, có sẵn đăng nhập và cập nhật trực tiếp.
+- Ngôn ngữ truy vấn riêng, ít người biết. Giấy phép giới hạn việc bán lại thành dịch vụ.
+s: Postgres vẫn là lựa chọn an toàn cho đa số dự án.
+@qdrant
+h: Lập trình viên làm tìm kiếm theo nghĩa, gợi ý, hỏi đáp tài liệu.
++ Nhanh, lọc kèm điều kiện tốt, có bản đám mây miễn phí để thử.
+- Chỉ lo phần vector, vẫn cần database chính.
+s: Đã dùng Postgres thì thử pgvector trước. Chroma dễ bắt đầu hơn, Qdrant hợp khi dữ liệu lớn.
+@meilisearch
+h: Người làm web bán hàng, blog cần ô tìm kiếm tốt.
++ Gõ sai vẫn ra, kết quả hiện ngay khi gõ, cài và dùng rất dễ.
+- Dữ liệu nên vừa bộ nhớ máy. Không hợp để lưu log.
+s: Algolia không phải tự dựng nhưng tính tiền. Website tĩnh nhỏ thì Pagefind là đủ.
+@lancedb
+h: Lập trình viên AI cần database vector chạy ngay trong ứng dụng.
++ Không cần máy chủ, lưu cả ảnh, video cạnh vector, có phiên bản dữ liệu.
+- Nhiều người ghi cùng lúc thì cần bản đám mây.
+s: Qdrant hợp khi cần máy chủ riêng. LanceDB giống SQLite của dữ liệu vector.
+@turso
+h: Lập trình viên dùng SQLite và muốn bản mới viết bằng Rust.
++ Đọc được file SQLite, thêm nhiều tính năng cho ứng dụng hiện đại.
+- Còn trẻ hơn SQLite rất nhiều. Dữ liệu quan trọng nên sao lưu kỹ.
+s: SQLite gốc vẫn ổn định nhất. Turso đáng thử khi cần ghi đồng thời.
+@neon
+h: Lập trình viên muốn Postgres trên đám mây, trả tiền theo mức dùng.
++ Tạo nhánh dữ liệu để thử như Git, tự ngủ khi không dùng, có gói miễn phí.
+- Lần gọi đầu sau khi ngủ sẽ chậm. Tự dựng rất phức tạp, đa số dùng dịch vụ có sẵn.
+s: Supabase kèm đăng nhập và lưu file. Tự dựng thì Postgres thường đơn giản hơn.
+@tikv
+h: Đội kỹ thuật cần lưu dữ liệu key-value rất lớn trên nhiều máy.
++ Có giao dịch đầy đủ, tự chép dữ liệu, đã chạy ở nhiều công ty lớn.
+- Vận hành phức tạp, cần nhiều máy chủ.
+s: Cần SQL thì xem TiDB chạy trên TiKV. Dự án nhỏ chỉ cần Redis hoặc Postgres.
+@risingwave
+h: Nhóm dữ liệu cần kết quả cập nhật theo giây từ nhiều nguồn.
++ Viết bằng SQL kiểu Postgres, thay được vài hệ thống ghép lại.
+- Cần hiểu xử lý luồng dữ liệu. Vận hành tốn tài nguyên.
+s: Materialize gần giống. Flink linh hoạt hơn nhưng khó hơn nhiều.
+@materialize
+h: Doanh nghiệp cần bảng tổng hợp luôn đúng với dữ liệu mới nhất.
++ Viết SQL một lần, kết quả tự cập nhật, chính xác.
+- Bản tự dựng miễn phí bị giới hạn bộ nhớ và ổ đĩa, giấy phép không phải mã nguồn mở hoàn toàn.
+s: RisingWave có giấy phép thoáng hơn.
+@databend
+h: Nhóm phân tích dữ liệu lớn lưu trên S3.
++ Tách lưu trữ và tính toán, chỉ tốn tiền khi chạy truy vấn.
+- Dành cho dữ liệu lớn, dùng cho vài triệu dòng là quá mức.
+s: ClickHouse phổ biến hơn. DuckDB chạy ngay trên máy và đủ cho đa số người.
+@greptimedb
+h: Nhóm vận hành muốn lưu số liệu, log, trace ở một nơi.
++ Truy vấn bằng SQL, lưu trên kho đám mây nên rẻ, nhận dữ liệu từ OpenTelemetry.
+- Phải ghép thêm Grafana để có biểu đồ đẹp.
+s: InfluxDB quen thuộc cho số liệu. OpenObserve có sẵn giao diện.
+@datafusion
+h: Lập trình viên muốn tự xây công cụ truy vấn dữ liệu.
++ Có sẵn bộ xử lý SQL nhanh, dễ mở rộng, nhiều database mới dùng nó làm nền.
+- Là thư viện để xây sản phẩm, không phải database dùng ngay.
+s: Chỉ cần truy vấn file thì DuckDB tiện hơn.
+@tantivy
+h: Lập trình viên Rust muốn thêm tìm kiếm vào ứng dụng của mình.
++ Nhanh, chạy ngay trong chương trình, có bản cho Python.
+- Phải tự làm phần máy chủ, đồng bộ, sao lưu.
+s: Meilisearch có sẵn máy chủ và API. Tantivy hợp khi muốn tự kiểm soát.
+@sled
+h: Lập trình viên Rust tìm hiểu cách làm database nhúng.
++ Giao diện đơn giản như một BTreeMap.
+- Đang viết lại lớn, tài liệu không khớp với mã mới. Không nên chọn cho dự án mới.
+s: redb ổn định định dạng file và đang được chăm sóc tốt hơn.
+@prql
+h: Người viết SQL dài và thấy khó đọc, khó sửa.
++ Viết từng bước từ trên xuống, có biến và hàm, dịch ra SQL thường.
+- Đồng nghiệp phải học thêm ngôn ngữ mới, công cụ hỗ trợ còn ít.
+s: SQL vẫn cần biết. PRQL hợp cho phân tích dữ liệu cá nhân.
+@bevy
+h: Lập trình viên thích viết game bằng code và học Rust.
++ Miễn phí, cấu trúc rõ, cộng đồng đông nhất trong các engine Rust.
+- Dự án tự nhận còn sớm, khoảng 3 tháng lại thay đổi lớn. Chưa có trình chỉnh sửa cảnh đầy đủ.
+s: Godot, Unity hợp hơn nếu bạn muốn kéo thả. Fyrox có sẵn trình chỉnh sửa.
+@fyrox
+h: Người muốn làm game bằng Rust mà vẫn có cửa sổ chỉnh cảnh.
++ Làm được 2D và 3D, có trình chỉnh sửa, sách hướng dẫn chi tiết.
+- Cộng đồng nhỏ, khó tìm tài nguyên có sẵn.
+s: Bevy đông người hơn nhưng chủ yếu viết code. Godot dễ hơn cho người mới.
+@resvg
+h: Người cần đổi SVG sang PNG chính xác, chạy hàng loạt.
++ Nhỏ gọn, kết quả giống nhau trên mọi máy, có cả bản dòng lệnh.
+- Chỉ ảnh SVG tĩnh, không hỗ trợ hoạt hình hay script.
+s: Inkscape làm được nhiều hơn nhưng nặng. resvg hợp để chạy tự động.
+@spotifyd
+h: Người có Spotify Premium muốn biến Raspberry Pi thành loa nghe nhạc.
++ Rất nhẹ, hiện trong app Spotify như một thiết bị để phát.
+- Cần Premium. Không có giao diện, không có bản Windows.
+s: ncspot, spotify-player có màn hình điều khiển.
+@polaris
+h: Người có kho nhạc riêng và muốn nghe từ mọi thiết bị.
++ Miễn phí hoàn toàn, chịu được trên 100.000 bài, cài dễ trên Windows.
+- Muốn nghe ngoài nhà phải tự mở mạng an toàn.
+s: Navidrome nhiều app điện thoại hỗ trợ hơn. Jellyfin có cả phim.
+@glicol
+h: Người thích tạo nhạc bằng code, dạy lập trình qua âm nhạc.
++ Thử ngay trên trình duyệt, cú pháp ngắn, nghe kết quả tức thì.
+- Cộng đồng nhỏ, ít bài hướng dẫn.
+s: Strudel và Sonic Pi có nhiều bài học hơn.
+@symphonia
+h: Lập trình viên Rust làm trình nghe nhạc hoặc xử lý âm thanh.
++ Đọc hầu hết định dạng phổ biến, không cần thư viện C.
+- Chỉ giải mã, không phát ra loa và không nén.
+s: FFmpeg hỗ trợ nhiều hơn nhưng khó đóng gói. Phát ra loa thì ghép với cpal hoặc rodio.
+@libafl
+h: Người nghiên cứu bảo mật muốn tự xây công cụ fuzzing.
++ Ghép từng phần theo ý, chạy nhanh trên nhiều nhân và nhiều máy.
+- Khó học, cần hiểu fuzzing từ trước.
+s: AFL++ dùng được ngay. cargo-fuzz dễ nhất cho dự án Rust.
+@boringtun
+h: Lập trình viên cần nhúng WireGuard vào app hoặc máy không có sẵn trong nhân.
++ Cloudflare đã dùng trên hàng triệu điện thoại.
+- Nhánh chính đang sắp xếp lại, dự án khuyên dùng bản trên crates.io.
+s: Người dùng thường nên cài app WireGuard chính thức. EasyTier dễ hơn để nối nhiều máy.
+@rustls
+h: Lập trình viên Rust cần kết nối HTTPS an toàn.
++ Không dính các lỗi bộ nhớ từng gặp ở OpenSSL, mặc định chọn cấu hình an toàn.
+- Không hỗ trợ các chuẩn cũ như TLS 1.0, thiết bị quá cũ sẽ không nối được.
+s: OpenSSL hỗ trợ rộng hơn. Nhiều thư viện Rust đã dùng rustls sẵn.
+@redox-os
+h: Người tò mò về hệ điều hành và muốn thử thứ khác Linux.
++ Có giao diện, trình quản lý file, chạy được trong máy ảo.
+- Chưa dùng thay hệ điều hành hằng ngày được, phần cứng hỗ trợ còn ít.
+s: Muốn dùng thật thì chọn Linux. Redox để học và khám phá.
+@asterinas
+h: Nhà nghiên cứu, kỹ sư quan tâm tới nhân hệ điều hành an toàn hơn Linux.
++ Chạy được chương trình Linux, đang nhắm tới máy ảo cho container bảo mật.
+- Chưa sẵn sàng để thay Linux trên máy chủ thật.
+s: Redox có thiết kế riêng, không tương thích Linux ở mức nhân.
+@theseus
+h: Sinh viên, nhà nghiên cứu hệ điều hành.
++ Ý tưởng mới: để trình biên dịch lo nhiều việc của nhân, có bài báo khoa học đi kèm.
+- Chỉ để nghiên cứu, không chạy app thông thường.
+s: Người mới nên bắt đầu bằng loạt bài Writing an OS in Rust.
+@tock
+h: Kỹ sư làm thiết bị nhúng cần chạy nhiều ứng dụng không tin nhau.
++ Cách ly từng ứng dụng ngay trên vi điều khiển nhỏ.
+- Chỉ chạy trên một số bo mạch được hỗ trợ.
+s: Embassy hợp khi thiết bị chỉ chạy một chương trình.
+@moros
+h: Người thích hệ điều hành tự làm kiểu DOS, chạy trong máy ảo.
++ Nhỏ gọn, có dòng lệnh, trình soạn thảo, mạng cơ bản.
+- Dự án làm vì sở thích, không dùng cho công việc.
+s: Redox đầy đủ hơn. MOROS dễ đọc mã hơn để học.
+@magisk
+! Theo dự án, GitHub là nơi duy nhất có Magisk chính thức. Các trang "Magisk" khác không phải của họ.
+h: Người rành Android muốn có quyền root để tùy biến sâu.
++ Không sửa thẳng phân vùng hệ thống, có nhiều module, hỗ trợ từ Android 7.
+- Mở khóa bootloader sẽ xóa sạch máy và có thể mất bảo hành.
+- App ngân hàng có thể không chạy. Làm sai có thể hỏng máy.
+s: Chỉ muốn gỡ app rác thì UAD-ng làm được mà không cần root.
+@embassy
+h: Người viết phần mềm cho vi điều khiển bằng Rust.
++ Làm nhiều việc cùng lúc mà không cần hệ điều hành, tiết kiệm pin, hỗ trợ nhiều chip.
+- Phải biết Rust và điện tử cơ bản.
+s: RTIC nhẹ hơn và dựa vào ngắt. Người mới học điện tử thì Arduino dễ hơn.
+@rtic
+h: Kỹ sư nhúng cần phản hồi đúng thời gian trên chip Cortex-M.
++ Tránh lỗi tranh chấp dữ liệu ngay lúc biên dịch, gần như không tốn thêm tài nguyên.
+- Tài liệu giả định bạn đã biết lập trình nhúng.
+s: Embassy có sẵn nhiều thư viện mạng, USB hơn.
+@rmk
+h: Người tự làm bàn phím cơ và muốn firmware mới.
++ Hỗ trợ không dây, đổi phím trực tiếp bằng Vial, nhiều loại chip.
+- Phải biết biên dịch và nạp firmware.
+s: QMK, ZMK nhiều bàn phím hỗ trợ sẵn hơn. Chỉ muốn đổi phím trên máy tính thì dùng Kanata.
+@reth
+h: Người vận hành node Ethereum hoặc phát triển blockchain.
++ Đồng bộ nhanh, chia phần rõ để tùy biến.
+- Cần ổ SSD vài TB, mạng ổn định và chạy kèm một client đồng thuận.
+s: Geth phổ biến nhất. Dùng client ít người chạy hơn giúp mạng bền hơn.
+@lighthouse
+h: Người tham gia xác thực (staking) trên Ethereum và tự chạy node.
++ Đã qua nhiều đợt kiểm tra bảo mật, tài liệu tốt.
+- Cấu hình sai có thể bị phạt tiền thật. Đọc kỹ hướng dẫn và thử trên mạng thử nghiệm trước.
+s: Prysm, Teku, Nimbus là các client khác. Lighthouse chạy kèm Reth hoặc Geth.
+@revm
+h: Lập trình viên làm công cụ quanh Ethereum.
++ Nhanh, ổn định, được Reth và Foundry dùng.
+- Là thư viện, không phải công cụ dùng ngay.
+s: Viết và thử smart contract thì dùng Foundry.
+@agave
+h: Người vận hành validator của Solana.
++ Bản chính được phần lớn mạng Solana sử dụng.
+- Cần máy chủ rất mạnh và chi phí hằng tháng cao.
+s: Firedancer là client khác đang phát triển. Viết ứng dụng thì chỉ cần Anchor.
+@anchor
+h: Lập trình viên viết chương trình trên Solana.
++ Lo giúp nhiều phần kiểm tra an toàn, tự sinh thư viện TypeScript.
+- Vẫn cần kiểm toán trước khi giữ tiền của người khác.
+s: Viết thuần Rust cho Solana kiểm soát được nhiều hơn nhưng dễ sai hơn.
+@sui
+h: Lập trình viên muốn làm ứng dụng trên blockchain Sui.
++ Ngôn ngữ Move giúp tránh một số lỗi về tài sản, giao dịch nhanh.
+- Hệ sinh thái nhỏ hơn Ethereum. Giá trị tiền số biến động mạnh.
+s: Aptos cũng dùng Move nhưng thiết kế dữ liệu khác.
+@polkadot-sdk
+h: Đội muốn tự làm một blockchain riêng nối vào Polkadot.
++ Có sẵn nhiều phần để ghép, nâng cấp mạng không cần chia tách.
+- Khó học, biên dịch lâu.
+s: Chỉ cần một ứng dụng thì viết smart contract trên mạng có sẵn rẻ hơn nhiều.
+@rust-bitcoin
+h: Lập trình viên Rust làm phần mềm liên quan tới Bitcoin.
++ Xử lý giao dịch, khối, địa chỉ, khóa đúng chuẩn.
+- Dự án nhắc không dùng để tự quyết định đồng thuận thay cho Bitcoin Core.
+s: BDK dễ hơn nếu bạn muốn làm ví.
+@ldk
+h: Đội làm ví muốn thêm thanh toán Lightning.
++ Theo đủ các chuẩn của Lightning, tự chọn cách lưu dữ liệu và kết nối.
+- Phải tự ghép nhiều phần, sai sót có thể mất tiền.
+s: LND, Core Lightning là phần mềm chạy sẵn, không phải thư viện.
+@electrs
+h: Người giữ Bitcoin muốn ví của mình không hỏi máy chủ người khác.
++ Nhẹ, dùng được với ví Electrum và nhiều ví khác, giữ riêng tư.
+- Phải chạy Bitcoin Core đầy đủ, tốn hàng trăm GB ổ cứng.
+s: Fulcrum nhanh hơn khi có nhiều người dùng nhưng nặng hơn.
+@rustdesk-server
+h: Người dùng RustDesk muốn kết nối nhanh, riêng tư qua máy chủ của mình.
++ Miễn phí, chạy nhẹ, có bản Docker.
+- Cần máy chủ có IP công khai và mở đúng cổng. Bản miễn phí không có trang quản lý.
+s: Dùng cho cá nhân thỉnh thoảng thì máy chủ công cộng của RustDesk là đủ.
+@piik
+h: Nhóm bạn muốn phòng riêng để nói chuyện, chia sẻ màn hình, chơi chung.
++ Bạn bè vào bằng link trên trình duyệt, không cần tài khoản.
+- Phải tự chạy app hoặc máy chủ. Người có link là vào được, nên gửi đúng người.
+s: Discord tiện hơn nhưng dữ liệu nằm ở công ty khác.
+@stoat
+h: Người muốn tự dựng nền tảng chat giống Discord.
++ Mã nguồn mở, giao diện quen với người dùng Discord. Tên cũ là Revolt.
+- Tự dựng khá nhiều bước. Trang này là phần máy chủ, không phải app.
+s: Matrix với Element có nhiều máy chủ hơn. Muốn dùng ngay thì đăng ký trên trang của Stoat.
+@ryot
+h: Người thích ghi lại phim đã xem, sách đã đọc, game đã chơi, buổi tập.
++ Gộp tất cả vào một chỗ, có thống kê, nhập dữ liệu từ nhiều dịch vụ.
+- Phải tự dựng bằng Docker. Vài tính năng thuộc bản trả phí.
+s: Trakt, Goodreads không phải tự dựng nhưng dữ liệu không nằm ở máy bạn.
+@xberg
+h: Lập trình viên cần lấy chữ từ rất nhiều loại file cho hệ thống AI.
++ Đọc 116 định dạng, có OCR cho ảnh quét, dùng được từ nhiều ngôn ngữ.
+- OCR tiếng Việt nên thử trước với tài liệu của bạn.
+s: AnyDoc gọn hơn nếu chỉ cần đổi file văn phòng sang Markdown.
+@lightning-css
+h: Người làm web muốn nén CSS và dùng cú pháp mới cho trình duyệt cũ.
++ Nén nhỏ và nhanh, thay được nhiều plugin PostCSS.
+- Không thay được Sass. Plugin PostCSS riêng của bạn phải viết lại.
+s: Vite và Parcel có sẵn tùy chọn dùng Lightning CSS.
+@boa
+h: Lập trình viên Rust muốn nhúng JavaScript vào chương trình.
++ Thuần Rust, dễ biên dịch, đạt hơn 90% chuẩn mới. Có trang thử.
+- Chậm hơn V8 nhiều, vẫn được ghi là thử nghiệm.
+s: Cần tốc độ thì dùng V8 qua deno_core. Rhai đơn giản hơn nếu không cần JavaScript.
+@relay
+h: Nhóm lớn dùng React và GraphQL.
++ Mỗi phần giao diện tự khai báo dữ liệu cần, tránh tải thừa.
+- Khó học và đòi máy chủ GraphQL theo quy ước riêng.
+s: Apollo Client, urql dễ bắt đầu hơn cho dự án vừa và nhỏ.
+@panda-css
+h: Người thích viết kiểu dáng trong JavaScript mà không muốn trang chậm đi.
++ Xuất CSS lúc build, có gợi ý kiểu, dùng với nhiều framework.
+- Thêm một bước build phải cấu hình.
+s: Tailwind CSS phổ biến hơn nhiều. Panda hợp với người không thích viết lớp dài.
+@gitoxide
+h: Lập trình viên Rust cần đọc, ghi kho Git trong chương trình.
++ Nhanh, an toàn, được Cargo và nhiều công cụ dùng.
+- Lệnh gix chủ yếu để thử thư viện, chưa thay được git hằng ngày.
+s: libgit2 đầy đủ hơn nhưng viết bằng C. Dùng Git hằng ngày thì xem GitUI hoặc GitButler.
+@aws-emulator
+h: Lập trình viên dùng AWS muốn thử trên máy mà không tốn tiền.
++ Không cần tài khoản AWS, dùng được trong CI, do chính AWS làm.
+- Không giống hệt AWS thật, vẫn nên thử lại trên môi trường thật trước khi phát hành.
+s: LocalStack có trước, hỗ trợ nhiều dịch vụ nhưng một phần thu phí.
+@tree-sitter
+h: Người làm trình soạn code hoặc công cụ phân tích code.
++ Hiểu cú pháp ngay khi gõ, vẫn chạy khi code đang lỗi, có sẵn cho rất nhiều ngôn ngữ.
+- Viết bộ cú pháp cho ngôn ngữ mới khá khó.
+s: Chỉ cần tìm theo cấu trúc code thì ast-grep đã dùng sẵn tree-sitter.
+@fff
+h: Người dùng Neovim hoặc làm AI agent cần tìm file thật nhanh.
++ Gõ sai vẫn ra, ưu tiên file hay mở, nhớ sẵn chỉ mục.
+- Lợi thế rõ khi tìm nhiều lần trong một phiên, tìm một lần thì không khác nhiều.
+s: Television, fzf hợp để dùng trực tiếp trong terminal.
+@iced
+h: Lập trình viên Rust muốn làm app máy tính có cấu trúc rõ ràng.
++ Dễ hiểu theo kiểu Elm, chạy trên Windows, macOS, Linux và web.
+- API còn thay đổi giữa các bản, tài liệu chưa đầy đủ.
+s: egui nhanh hơn để làm công cụ nhỏ. Slint có trình xem trước giao diện.
+@gpui
+h: Lập trình viên muốn app máy tính mượt như Zed.
++ Vẽ bằng GPU nên rất nhanh, chạy trên macOS, Windows, Linux.
+- Chưa tới 1.0, mỗi bản có thể phải sửa code. Ít thành phần dựng sẵn.
+s: Nên dùng kèm GPUI Kit để có sẵn nút, bảng, ô nhập.
+@gpui-kit
+h: Người chọn GPUI và không muốn tự vẽ từng cái nút.
++ Hơn 75 thành phần có tài liệu, bảng dữ liệu lớn, trình soạn thảo, chế độ tối.
+- Phụ thuộc vào GPUI nên cũng thay đổi theo.
+s: Thư viện egui, iced có sẵn thành phần cơ bản, không cần gói thêm.
+@native-shell
+h: Lập trình viên muốn một bộ mã mà vẫn dùng nút, menu gốc của từng hệ máy.
++ Hỗ trợ iOS, Android, macOS, Windows, Linux, web và cả terminal.
+- Dự án mới từ tháng 10/2026, chưa nên dùng cho sản phẩm thật.
+s: React Native, Flutter đã được dùng nhiều năm.
+@exact
+h: Người thích thử công nghệ mới từ nhóm Expo.
++ Nhắm tới web, điện thoại, máy tính, game từ một bộ mã, viết cho AI agent dễ dùng.
+- Mới ra tháng 11/2026, còn thay đổi nhiều.
+s: Làm app điện thoại thật thì Expo với React Native vẫn là lựa chọn chắc chắn.
+@rune
+h: Lập trình viên muốn thử thư viện giao diện Rust mới, vẽ bằng GPU.
++ Chạy được không cần màn hình nên dễ kiểm tra tự động.
+- Rất mới, ít người dùng, ít tài liệu.
+s: GPUI hoặc iced có cộng đồng lớn hơn để hỏi khi vướng.
+@makepad
+h: Người làm app có đồ họa đẹp, nhiều hiệu ứng bằng Rust.
++ Sửa thiết kế thấy ngay, chạy cả trên web và điện thoại.
+- Cách làm rất riêng, tài liệu còn ít.
+s: Slint, iced dễ học hơn. Makepad mạnh ở phần đồ họa.
+@ratatui
+h: Lập trình viên Rust muốn làm app đẹp trong terminal.
++ Nhiều thành phần, ví dụ phong phú, phần lớn app terminal viết bằng Rust dùng nó.
+- Phải tự lo việc nhận phím và cập nhật màn hình.
+s: Bubble Tea là lựa chọn tương tự cho ngôn ngữ Go.
+@wgpu
+h: Lập trình viên đồ họa cần chạy trên mọi hệ máy và web.
++ Một API cho Vulkan, Metal, DirectX, OpenGL và WebGPU.
+- Vẫn là lập trình đồ họa cấp thấp, cần hiểu về GPU.
+s: Làm game thì dùng Bevy cho nhanh, vì Bevy đã dựa trên wgpu.
+@rhai
+h: Người muốn cho người dùng viết script trong ứng dụng Rust.
++ Dễ nhúng, an toàn, giới hạn được tài nguyên script dùng.
+- Chậm hơn Lua, chỉ hợp cho đoạn ngắn.
+s: mlua nhanh hơn và nhiều người biết Lua hơn.
+@extism
+h: Người muốn ứng dụng có plugin viết bằng nhiều ngôn ngữ.
++ Plugin chạy cách ly, dùng được từ hơn chục ngôn ngữ.
+- Trao đổi dữ liệu phức tạp giữa hai bên khá mất công.
+s: Rhai, Lua đơn giản hơn nếu plugin chỉ là vài dòng script.
+@napi-rs
+h: Lập trình viên Node cần tăng tốc phần tính toán nặng.
++ Viết bằng Rust, dùng như gói npm bình thường, tự sinh kiểu TypeScript.
+- Phải build sẵn cho từng hệ máy.
+s: WebAssembly chạy ở mọi nơi nhưng chậm hơn một chút. neon-bindings là lựa chọn khác.
+@opendal
+h: Lập trình viên cần đọc ghi file trên nhiều dịch vụ lưu trữ.
++ Một cách viết cho S3, Google Cloud, Azure, ổ đĩa và nhiều nơi khác.
+- Tính năng riêng của từng dịch vụ không phải lúc nào cũng có.
+s: rclone là công cụ dùng ngay. OpenDAL là thư viện để viết phần mềm.
+@automerge
+h: Lập trình viên làm app nhiều người cùng sửa, dùng được khi mất mạng.
++ Tự gộp thay đổi, không mất dữ liệu, có phần đồng bộ sẵn.
+- Phải thiết kế dữ liệu theo cách của nó. Tài liệu lớn tốn bộ nhớ.
+s: Yjs phổ biến hơn cho trình soạn thảo web. Loro nhanh hơn ở vài việc.
+@loro
+h: Lập trình viên làm app cộng tác cần xem lại lịch sử thay đổi.
++ Hỗ trợ chữ, danh sách, cây, quay lại phiên bản cũ. Dùng từ Rust, JavaScript, Swift.
+- Mới hơn Yjs và Automerge nên ít ví dụ thực tế.
+s: Yjs an toàn hơn nếu bạn cần nhiều thư viện đi kèm.
+@memvid
+h: Người làm AI agent muốn bộ nhớ gọn trong một file.
++ Không cần dựng database, chép file là mang đi được.
+- Các con số so sánh do dự án tự công bố. Nhiều người ghi cùng lúc thì không hợp.
+s: Qdrant, LanceDB hợp với dữ liệu lớn.
+@magnitude
+h: Người muốn chạy mô hình AI lớn mà card đồ họa không đủ bộ nhớ.
++ Chia mô hình ra GPU, RAM và SSD, nối với agent bằng một cú bấm.
+- Phần nằm ở RAM, SSD chạy chậm hơn nhiều so với GPU.
+s: Ollama dễ dùng cho mô hình vừa máy. Dùng llmfit để biết máy mình hợp cỡ nào.
+@shimmy
+h: Người cần máy chủ AI nhỏ trên máy, dùng API kiểu OpenAI.
++ Gọn, đọc file GGUF, chạy trên nhiều loại GPU.
+- Dự án liệt kê rõ phần cứng và mô hình chưa được thử, nên xem trước.
+s: Ollama nhiều mô hình có sẵn và nhiều hướng dẫn hơn.
+@text-embeddings-inference
+h: Nhóm làm tìm kiếm theo nghĩa, cần tạo vector với số lượng lớn.
++ Nhanh, gom yêu cầu tự động, có bản Docker cho CPU và GPU.
+- Chỉ chạy mô hình embedding, xếp hạng lại và phân loại, không chat được.
+s: Dữ liệu ít thì thư viện sentence-transformers trong Python là đủ.
+@dynamo
+h: Công ty chạy mô hình AI trên nhiều máy chủ GPU.
++ Điều phối vLLM, SGLang, TensorRT-LLM để dùng GPU hiệu quả hơn.
+- Chỉ có ý nghĩa ở quy mô trung tâm dữ liệu.
+s: Một máy thì chạy thẳng vLLM. Dynamo là lớp bên trên, không thay chúng.
+@zluda
+h: Người có card AMD, Intel mà phần mềm lại đòi CUDA của NVIDIA.
++ Chạy một số phần mềm CUDA mà không cần sửa.
+- Không phải phần mềm nào cũng chạy. Xem danh sách đã thử trước.
+s: Phần mềm có bản ROCm hoặc Vulkan thì dùng bản đó ổn định hơn.
+@openshell
+h: Nhóm chạy nhiều AI agent tự động và cần kiểm soát quyền.
++ Giới hạn file, mạng, khóa mà agent được dùng. Đã vào quỹ CNCF.
+- Trên Windows phải qua WSL 2 và còn thử nghiệm. Kho mã vừa đổi địa chỉ nên tài liệu cũ có thể sai link.
+s: nono nhẹ hơn cho máy cá nhân. NemoClaw thêm phần cấu hình agent.
+@sandstorm
+h: Đội làm dịch vụ cần chạy hàng nghìn sandbox trên ít máy.
++ Cho sandbox ngủ và đánh thức nhanh, chọn được gVisor hoặc Firecracker.
+- Chỉ có cho Linux, dành cho người vận hành hệ thống.
+s: microsandbox hợp với máy cá nhân.
+@monty
+h: Lập trình viên làm app AI cần chạy code Python do AI viết.
++ Khởi động gần như tức thì, không cần Docker, mặc định không cho đụng vào máy.
+- Chỉ hỗ trợ một phần Python, không cài được thư viện như NumPy.
+s: Cần Python đầy đủ thì dùng microsandbox.
+@agentgateway
+h: Công ty có nhiều AI agent và công cụ MCP cần quản lý chung.
++ Đặt hạn mức chi tiêu, phân quyền, theo dõi ở một chỗ.
+- Cá nhân dùng một hai agent thì không cần.
+s: LiteLLM tập trung vào gọi mô hình. agentgateway lo cả MCP và agent.
+@plano
+h: Nhóm làm ứng dụng AI muốn tách phần chọn mô hình, theo dõi ra khỏi code.
++ Tự chọn mô hình theo loại câu hỏi, có bộ lọc an toàn và nhật ký.
+- Thêm một thành phần phải vận hành. Chưa có bản Windows.
+s: agentgateway gần giống, thiên về bảo mật và MCP.
+@rig
+h: Lập trình viên Rust làm ứng dụng dùng mô hình ngôn ngữ.
++ Một cách viết cho nhiều nhà cung cấp, có công cụ, bộ nhớ, tìm tài liệu.
+- API thay đổi khá nhanh giữa các bản.
+s: LangChain nhiều tính năng hơn nhưng dùng Python, JavaScript.
+@baml
+h: Lập trình viên cần AI trả về dữ liệu đúng khuôn.
++ Khai báo khuôn dữ liệu, tự sinh code cho Python, TypeScript và ngôn ngữ khác, thử ngay trong trình soạn code.
+- Phải học thêm ngôn ngữ riêng.
+s: Pydantic AI, Zod đơn giản hơn nếu bạn chỉ dùng một ngôn ngữ.
+@liteparse
+h: Người cần lấy chữ từ PDF nhanh để đưa vào AI.
++ Chạy trên máy, giữ được vị trí chữ trên trang, không cần đám mây.
+- PDF quét, bảng dày, chữ viết tay cho kết quả kém.
+s: AnyDoc đọc được cả Word, Excel. Xberg có OCR cho ảnh quét.
+@jacobi
+h: Người nghiên cứu học máy muốn viết bằng Rust thay vì Python.
++ Viết giống PyTorch, biên dịch cho CPU, GPU, TPU.
+- Vừa đổi hướng từ dự án cũ, cộng đồng còn nhỏ.
+s: Burn trong Rust và PyTorch trong Python có nhiều tài liệu hơn.
+@dora
+h: Người làm robot muốn thay ROS 2 bằng thứ nhẹ hơn.
++ Nối các phần bằng luồng dữ liệu, dùng được Python và Rust, trễ thấp.
+- Ít driver và tài liệu hơn ROS 2.
+s: ROS 2 là tiêu chuẩn trong ngành. dora hợp cho dự án robot dùng AI mới.
+@rustfs
+h: Người cần kho lưu trữ kiểu S3 trên máy chủ của mình.
++ Giấy phép thoáng, giao diện quản lý, nhanh, dùng được công cụ S3 có sẵn.
+- Còn trẻ. Dữ liệu quan trọng phải có bản sao ở nơi khác.
+s: MinIO phổ biến hơn nhưng giấy phép chặt hơn. Garage nhẹ hơn cho máy yếu.
+@stalwart
+h: Người muốn tự dựng máy chủ email cho công ty hoặc gia đình.
++ Gộp email, lịch, danh bạ, chống thư rác trong một phần mềm, có trang quản lý.
+- Tự dựng email khó ở chỗ thư dễ vào mục rác. Cần IP sạch và cấu hình DNS đúng.
+s: Mailcow ghép nhiều phần mềm quen thuộc. Không muốn vận hành thì thuê dịch vụ.
+@windmill
+h: Nhóm kỹ thuật muốn biến script thành công cụ cho cả công ty dùng.
++ Script tự có giao diện, lịch chạy, phân quyền. Hỗ trợ hơn 20 ngôn ngữ.
+- Vài tính năng nằm ở bản trả phí. Cần Postgres.
+s: n8n dễ hơn cho người không viết code. Windmill mạnh hơn khi bạn biết lập trình.
+@komodo
+h: Người quản lý Docker trên nhiều máy chủ.
++ Triển khai từ Git, xem trạng thái, không giới hạn số máy. Có trang dùng thử.
+- Có quyền rất lớn trên máy chủ, nên bảo vệ kỹ trang đăng nhập.
+s: Portainer dễ dùng hơn cho người mới. Coolify thiên về triển khai web.
+@trailbase
+h: Lập trình viên cần backend nhanh gọn cho app nhỏ và vừa.
++ Một file chạy: có API, đăng nhập, trang quản trị, cập nhật trực tiếp.
+- Dựa trên SQLite nên không hợp với hệ thống ghi rất nhiều. Còn trẻ.
+s: PocketBase tương tự và nhiều người dùng hơn. Supabase đầy đủ hơn nhưng nặng.
+@redlib
+h: Người muốn đọc Reddit mà không bị theo dõi, không quảng cáo.
++ Không cần JavaScript, nhẹ, ẩn bạn với Reddit.
+- Chỉ đọc, không bình luận. Reddit hay chặn nên trang công cộng thỉnh thoảng hỏng.
+s: Tự dựng cho riêng mình ổn định hơn dùng trang công cộng.
+@rivet
+h: Lập trình viên làm game, chat, AI agent cần giữ trạng thái lâu.
++ Mỗi phòng, mỗi người dùng một tiến trình riêng, có database nhỏ đi kèm.
+- Phải học cách nghĩ theo mô hình actor.
+s: Cloudflare Durable Objects tương tự nhưng gắn với Cloudflare.
+@kata-containers
+h: Người vận hành Kubernetes cần cách ly mạnh giữa các khách hàng.
++ Dùng như container nhưng mỗi cái nằm trong máy ảo nhẹ.
+- Tốn thêm bộ nhớ, cần máy chủ hỗ trợ ảo hóa.
+s: gVisor nhẹ hơn nhưng một số chương trình không chạy được.
+@cloud-hypervisor
+h: Kỹ sư xây dịch vụ máy ảo cho đám mây.
++ Nhỏ gọn, bỏ các thiết bị cũ, hỗ trợ Linux và Windows làm máy khách.
+- Không có giao diện, không dành cho người dùng phổ thông.
+s: Firecracker tối giản hơn nữa. Máy cá nhân thì dùng VirtualBox hoặc VMware.
+@hickory-dns
+h: Lập trình viên Rust cần tra DNS hoặc tự dựng máy chủ DNS.
++ Viết an toàn, hỗ trợ DNS mã hóa. Tên cũ là Trust-DNS.
+- Phần máy chủ ít tài liệu cho người mới.
+s: BIND, Unbound là lựa chọn quen thuộc. Chặn quảng cáo cả nhà thì xem AdGuard Home.
+@apache-iggy
+h: Lập trình viên cần truyền hàng triệu tin nhắn mỗi giây, thích thứ gọn.
++ Một file chạy, hỗ trợ QUIC, TCP, HTTP và WebSocket, trễ thấp.
+- Cổng nối cho ứng dụng Kafka đang làm, chưa có trong bản phát hành.
+s: Kafka có hệ sinh thái lớn nhất. NATS cũng nhẹ và lâu đời hơn.
+@fluvio
+h: Người cần xử lý dữ liệu cảm biến, sự kiện ngay khi tới.
++ Biến đổi dữ liệu bằng WebAssembly ngay trong luồng, chạy được trên thiết bị nhỏ.
+- Cộng đồng nhỏ, ít bộ nối có sẵn.
+s: Kafka kèm Flink mạnh hơn cho công ty lớn.
+@jocko
+h: Người muốn thử Kafka mà không phải cài Java.
++ Một file chạy, dùng được thư viện Kafka có sẵn.
+- Chưa được dùng rộng rãi, chưa nên giao dữ liệu quan trọng.
+s: Redpanda cũng là một file chạy và đã được dùng ở nhiều công ty.
+@actix-web
+h: Lập trình viên Rust làm API cần tốc độ và độ ổn định.
++ Luôn nằm trong nhóm nhanh nhất, đã dùng nhiều năm, tài liệu tốt.
+- Một số thư viện mới viết cho Axum trước.
+s: Axum đang phổ biến hơn. Hai bên chênh lệch tốc độ không đáng kể với đa số trang.
+@rocket
+h: Người mới làm web bằng Rust, thích code ngắn dễ đọc.
++ Viết gọn, tự kiểm tra dữ liệu gửi lên, hướng dẫn chi tiết.
+- Ra bản mới khá thưa.
+s: Axum được cập nhật đều hơn và nhiều thư viện đi kèm.
+@yew
+h: Người biết React muốn thử làm web bằng Rust.
++ Quen thuộc, tài liệu nhiều, có từ lâu.
+- File WebAssembly khá nặng, biên dịch chậm.
+s: Leptos, Dioxus mới hơn và cập nhật giao diện hiệu quả hơn.
+@loco
+h: Người quen Ruby on Rails muốn làm web bằng Rust.
++ Có sẵn database, đăng nhập, việc chạy nền, gửi mail, lệnh tạo code. Tài liệu có tiếng Việt.
+- Nhiều quy ước phải theo.
+s: Axum chỉ là phần khung, bạn tự ghép. Loco dựa trên Axum và ghép sẵn.
+@topcoat
+h: Người thích thử framework web mới từ nhóm làm Tokio.
++ Dựng trang ở máy chủ, thêm tương tác mà ít phải viết code.
+- Dự án ghi rõ là thử nghiệm và sẽ thay đổi lớn.
+s: Leptos hoặc Loco hợp hơn cho sản phẩm thật.
+@quiche
+h: Lập trình viên cần HTTP/3 ở mức thấp.
++ Cloudflare dùng thật, chạy được cả trên điện thoại.
+- Phải tự lo phần gửi nhận gói tin và vòng lặp sự kiện.
+s: quinn dễ dùng hơn trong Rust. Chỉ cần gọi web thì dùng reqwest.
+@iroh
+h: Lập trình viên làm app nối thẳng hai máy, không qua máy chủ.
++ Gọi theo khóa thay vì địa chỉ IP, tự vượt tường lửa, có trạm trung chuyển dự phòng.
+- Khi không nối thẳng được sẽ đi qua trạm, chậm hơn.
+s: libp2p nhiều tính năng nhưng phức tạp hơn. Người dùng thường xem EasyTier.
+@rust-libp2p
+h: Đội làm mạng ngang hàng hoặc blockchain.
++ Nhiều giao thức có sẵn, nói chuyện được với bản Go và JavaScript.
+- Khó học, nhiều khái niệm.
+s: iroh đơn giản hơn nếu chỉ cần nối hai máy.
+@influxdb
+h: Người lưu số liệu cảm biến, máy chủ theo thời gian.
++ Bản 3 viết lại bằng Rust, truy vấn bằng SQL, có sẵn nhiều công cụ nối vào.
+- Bản Core miễn phí ít tính năng hơn bản Enterprise. Khác nhiều so với bản 1 và 2.
+s: TimescaleDB hợp nếu đã dùng Postgres. GreptimeDB gộp thêm log.
+@spacetimedb
+h: Người làm game nhiều người chơi hoặc app cập nhật trực tiếp.
++ Viết logic chạy ngay trong database, khỏi dựng máy chủ riêng.
+- Gắn chặt với cách làm của nó, khó chuyển đi. Giấy phép có điều kiện, nên đọc kỹ.
+s: Colyseus, Nakama là lựa chọn khác cho game.
+@chroma
+h: Người mới làm ứng dụng hỏi đáp tài liệu bằng AI.
++ Chỉ vài hàm là chạy được, dùng từ Python, JavaScript.
+- Dữ liệu rất lớn cần bản đám mây hoặc giải pháp khác.
+s: Qdrant mạnh hơn khi lên sản phẩm lớn.
+@paradedb
+h: Nhóm dùng Postgres muốn tìm kiếm tốt mà không dựng thêm Elasticsearch.
++ Tìm toàn văn, vector, thống kê ngay trong Postgres.
+- Dịch vụ Postgres thuê sẵn có thể không cho cài phần mở rộng này.
+s: Tìm kiếm có sẵn của Postgres đủ cho trang nhỏ.
+@pgrust
+h: Người thích theo dõi việc viết lại Postgres bằng Rust.
++ Dùng được công cụ và thư viện Postgres sẵn có, nhắm tới phân tích nhanh.
+- Mới ở bản beta 0.4, dự án hẹn đầu năm 2027 mới sẵn sàng. Chưa dùng cho dữ liệu thật.
+s: Postgres chính thức vẫn là lựa chọn đúng cho sản phẩm.
+@falkordb
+h: Lập trình viên làm đồ thị quan hệ cho AI, chống gian lận.
++ Truy vấn đồ thị rất nhanh, dùng ngôn ngữ Cypher quen thuộc.
+- Dữ liệu nằm trong bộ nhớ nên đồ thị lớn cần máy nhiều RAM.
+s: Neo4j lâu đời và nhiều công cụ hơn.
+@helixdb
+h: Người làm bộ nhớ cho AI cần cả đồ thị lẫn vector.
++ Gộp đồ thị, vector, tìm chữ trong một hệ thống, lưu trên kho đám mây.
+- Còn trẻ, ít người dùng để hỏi khi vướng. Chạy thử trên máy cần Docker hoặc Podman.
+s: FalkorDB dùng Cypher phổ biến hơn.
+@hydradb
+h: Người muốn thử database đồ thị lưu trên kho đối tượng.
++ Có bản đám mây kèm tiền dùng thử và bản tự dựng.
+- Mới từ tháng 7/2026. Bản đám mây chỉ cho dùng thử có hạn.
+s: Neo4j, FalkorDB có nhiều tài liệu hơn.
+@xerj
+h: Người làm AI agent cần tìm trong code, tài liệu, log.
++ Một file chạy, có phần hỏi bằng câu thường.
+- Vẫn là bản thử trước 1.0, thay đổi liên tục.
+s: Meilisearch ổn định hơn cho website.
+@sonic
+h: Người có máy chủ yếu cần ô tìm kiếm đơn giản.
++ Chỉ tốn vài MB RAM, trả kết quả gợi ý nhanh.
+- Bản 1 chỉ còn sửa lỗi, nhóm đang dồn sức cho bản 2. Chỉ trả mã kết quả, không trả nội dung.
+s: Meilisearch dễ dùng và đầy đủ hơn nếu có thêm RAM.
+@redisearch
+h: Người dùng Redis muốn tìm kiếm trong dữ liệu.
++ Tìm chữ, lọc, tìm vector ngay trong Redis.
+- Từ Redis 8 tính năng này có sẵn, không cần cài riêng và không còn bản tách rời.
+s: Dùng Redis 8 trở lên là đủ.
+@pgdog
+h: Đội có Postgres quá tải kết nối hoặc cần chia dữ liệu ra nhiều máy.
++ Gom kết nối, chia tải đọc, chia bảng mà ít phải sửa ứng dụng.
+- Chia dữ liệu là việc khó hoàn tác, nên thử kỹ trước.
+s: PgBouncer chỉ gom kết nối nhưng rất ổn định.
+@readyset
+h: Trang web dùng MySQL, Postgres có vài truy vấn chậm lặp lại nhiều.
++ Nhớ kết quả và tự cập nhật khi dữ liệu đổi, không phải sửa code.
+- Tốn RAM, không nhớ được mọi loại truy vấn.
+s: Tự dùng Redis linh hoạt hơn nhưng phải tự lo xóa dữ liệu cũ.
+@arroyo
+h: Nhóm dữ liệu muốn xử lý luồng bằng SQL mà không dùng Flink.
++ Gọn, có giao diện web, xử lý hàng triệu sự kiện mỗi giây.
+- Ít bộ nối hơn Flink.
+s: RisingWave lưu luôn kết quả để truy vấn. Arroyo tập trung vào xử lý.
+@cube
+h: Công ty muốn mọi báo cáo và AI dùng chung một định nghĩa số liệu.
++ Khai báo chỉ số một lần, dùng qua SQL, REST, GraphQL, có bộ nhớ đệm.
+- Bản mở không có giao diện báo cáo, phải tự làm hoặc ghép công cụ khác.
+s: dbt cũng có lớp chỉ số. Nhóm nhỏ thì dùng thẳng Metabase.
+@daft
+h: Người xử lý lượng lớn ảnh, âm thanh, video cho AI bằng Python.
++ Viết giống bảng dữ liệu, chạy trên máy hoặc cụm máy.
+- Dữ liệu chỉ có bảng số thì lợi ích không nhiều.
+s: Polars nhanh và gọn hơn cho bảng thường. Spark hợp với công ty đã có cụm sẵn.
+@lance
+h: Đội AI lưu dữ liệu huấn luyện có ảnh, vector.
++ Lấy ngẫu nhiên từng dòng nhanh hơn Parquet nhiều, có phiên bản dữ liệu.
+- Ít công cụ đọc được hơn Parquet.
+s: Parquet là tiêu chuẩn chung. LanceDB là database dựng trên Lance.
+@turbovec
+h: Lập trình viên Python cần tìm vector mà máy ít RAM.
++ Nén 10 triệu vector từ 31 GB còn 4 GB theo số đo của dự án.
+- Chỉ là chỉ mục, không lưu trữ hay lọc như database.
+s: FAISS nhiều lựa chọn thuật toán hơn.
+@perspective
+h: Người làm trang báo cáo có dữ liệu lớn, cập nhật liên tục.
++ Người xem tự kéo thả để gộp, lọc, vẽ biểu đồ. Dùng được trong Jupyter.
+- Tùy biến giao diện sâu hơi khó.
+s: AG Grid mạnh ở bảng nhưng bản đầy đủ thu phí.
+@sqlx
+h: Lập trình viên Rust thích viết SQL thẳng.
++ Kiểm tra câu SQL với database ngay lúc biên dịch, hỗ trợ bất đồng bộ.
+- Muốn kiểm tra lúc biên dịch phải có database đang chạy hoặc file lưu sẵn.
+s: Diesel, SeaORM viết bằng Rust thay cho SQL.
+@diesel
+h: Lập trình viên Rust muốn truy vấn an toàn, bắt lỗi sớm.
++ Rất ổn định, hiệu năng cao, sai kiểu là không biên dịch được.
+- Báo lỗi dài và khó đọc. Bất đồng bộ cần gói thêm.
+s: SeaORM quen hơn với người dùng ORM ở ngôn ngữ khác.
+@seaorm
+h: Người làm web API bằng Rust, quen ORM kiểu Rails, Django.
++ Quan hệ giữa các bảng dễ khai báo, bất đồng bộ sẵn, có công cụ tạo bảng.
+- Kiểm tra lúc biên dịch ít chặt hơn Diesel.
+s: SQLx hợp nếu bạn muốn tự viết SQL.
+@redb
+h: Lập trình viên Rust cần lưu dữ liệu trong một file, không cần SQL.
++ An toàn khi mất điện, định dạng file ổn định, không phụ thuộc thư viện C.
+- Không có truy vấn SQL.
+s: SQLite hợp hơn khi dữ liệu có quan hệ. redb thay tốt cho sled.
+@gluesql
+h: Người muốn dùng SQL trên file JSON, CSV hoặc bộ nhớ trình duyệt.
++ Gắn được vào nhiều nơi lưu, chạy cả trong web.
+- Không nhanh bằng database chuyên dụng.
+s: SQLite, DuckDB mạnh hơn khi không cần tự làm nơi lưu.
+@pumpkin
+h: Người muốn mở máy chủ Minecraft nhẹ cho bạn bè.
++ Tốn ít RAM hơn máy chủ Java, chạy bằng một file.
+- Đang phát triển mạnh, chưa đủ tính năng của Minecraft gốc. Plugin làm riêng, không dùng thẳng được plugin Bukkit.
+s: Paper ổn định và nhiều plugin nhất.
+@pyxel
+h: Học sinh, người mới học Python muốn làm game kiểu máy cũ.
++ Có sẵn trình vẽ hình, làm nhạc, chạy trên web. Giới hạn 16 màu giúp dễ bắt đầu.
+- Không hợp cho game lớn hay đồ họa hiện đại.
+s: Pygame tự do hơn. PICO-8 tương tự nhưng thu phí.
+@godot-rust
+h: Người dùng Godot 4 cần phần xử lý nặng chạy nhanh.
++ Viết bằng Rust, vẫn dùng trình chỉnh sửa của Godot.
+- Phải biên dịch lại khi sửa, phức tạp hơn GDScript.
+s: GDScript đủ cho đa số game. C# là lựa chọn ở giữa.
+@rapier
+h: Người làm game, mô phỏng cần va chạm và chuyển động thật.
++ Nhanh, kết quả lặp lại được, dùng được từ JavaScript.
+- Phải tự nối với phần đồ họa.
+s: Dùng Bevy thì có gói nối sẵn. Box2D lâu đời hơn cho 2D.
+@fframes
+h: Lập trình viên muốn tạo video hàng loạt bằng code.
++ Dựng rất nhanh, xem trước ngay, có hướng dẫn cho AI agent.
+- Phải viết code, không kéo thả.
+s: Remotion phổ biến hơn và dùng React. Dựng video bằng tay thì xem Concat.
+@nannou
+h: Nghệ sĩ, sinh viên thích làm đồ họa, âm thanh tương tác.
++ Gộp hình, tiếng, laser trong một bộ công cụ.
+- Phải biết Rust, cập nhật không đều.
+s: Processing, p5.js dễ học hơn nhiều cho người mới.
+@scanopy
+h: Người quản lý mạng gia đình lớn hoặc văn phòng.
++ Tự quét và vẽ sơ đồ, cập nhật theo lịch.
+- Quét mạng cần được phép. Dùng cho công ty cần xem giấy phép thương mại.
+s: Vẽ tay bằng draw.io thì hay bị cũ.
+@warpgate
+h: Nhóm cần cho người khác vào máy chủ mà không đưa mật khẩu thật.
++ Ghi lại phiên làm việc, vào SSH, web, database, màn hình từ xa qua một cổng.
+- Là cửa vào hệ thống nên phải cập nhật và bật xác thực hai bước.
+s: Teleport nhiều tính năng hơn nhưng nặng hơn.
+@lldap
+! Dự án thông báo phát triển chậm lại, kể cả bản vá bảo mật không khẩn có thể mất nhiều tháng.
+h: Người tự dựng nhiều dịch vụ ở nhà muốn dùng chung tài khoản.
++ Rất nhẹ, có trang quản lý dễ hiểu.
+- Chỉ lưu tài khoản, muốn đăng nhập một lần phải ghép thêm Authelia.
+s: Kanidm đang được phát triển đều hơn và có sẵn đăng nhập một lần.
+@kanidm
+h: Quản trị viên cần hệ thống đăng nhập chung an toàn.
++ Có sẵn đăng nhập một lần, khóa bảo mật, quản lý máy Linux.
+- Nhiều quy định bảo mật bắt buộc, chủ yếu quản lý bằng dòng lệnh.
+s: Keycloak nhiều tính năng nhưng nặng. Authentik có giao diện dễ hơn.
+@openvas-scanner
+h: Quản trị viên cần tìm lỗ hổng trong mạng của mình.
++ Kho kiểm tra lớn, cập nhật thường xuyên, miễn phí.
+- Cài đặt nhiều phần, quét lâu. Chỉ quét hệ thống bạn được phép.
+s: Nessus dễ dùng hơn nhưng bản đầy đủ thu phí. Dễ cài nhất là qua Greenbone Community Edition.
+@libsignal
+h: Lập trình viên nghiên cứu mã hóa tin nhắn.
++ Mã hóa đầu cuối đã được giới bảo mật kiểm chứng nhiều năm.
+- Làm cho app Signal trước, dùng nơi khác không được hỗ trợ chính thức.
+s: Muốn nhắn tin an toàn thì cài app Signal.
+@bottlerocket
+h: Đội chạy container trên AWS muốn máy chủ gọn và an toàn.
++ Chỉ có những gì cần cho container, cập nhật nguyên khối, quay lại được.
+- Không cài phần mềm như Linux thường.
+s: Talos Linux tương tự và không gắn với AWS.
+@nvdriver
+h: Người dùng Linux rành kỹ thuật muốn theo dõi driver NVIDIA mã nguồn mở mới.
++ Viết lại bằng Rust, dùng được phần mềm NVIDIA có sẵn.
+- Mới từ tháng 11/2026. Driver lỗi có thể làm máy không lên màn hình, đừng cài trên máy chính.
+s: Driver chính thức của NVIDIA vẫn an toàn nhất.
+@nautilustrader
+h: Lập trình viên muốn thử và chạy chiến lược giao dịch tự động.
++ Thử lại trên dữ liệu cũ và chạy thật bằng cùng một mã, điều khiển bằng Python.
+- Giao dịch tự động có thể mất tiền rất nhanh. Kết quả thử lại không bảo đảm tương lai.
+s: Backtrader đơn giản hơn để học.
+@aptos
+h: Lập trình viên muốn làm ứng dụng trên blockchain Aptos.
++ Dùng ngôn ngữ Move, giao dịch nhanh, có công cụ dòng lệnh.
+- Hệ sinh thái nhỏ hơn Ethereum. Giá trị tiền số biến động mạnh.
+s: Sui cũng dùng Move nhưng tổ chức dữ liệu khác.
