@@ -1,10 +1,10 @@
-// Tạo trang riêng cho từng app vào site/app/, kèm sitemap.xml. Chạy trước khi đăng lên Netlify.
+// Tạo trang riêng cho từng app vào site/app/, kèm sitemap.xml. Chạy trước khi đăng web.
 import fs from 'node:fs/promises';
 const SITE = 'https://kho-app-rust.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
 const root = new URL('../site/', import.meta.url), dir = new URL('app/', root);
 const { generated, apps } = JSON.parse(await fs.readFile(new URL('data.json', root), 'utf8'));
-const html = await fs.readFile(new URL('index.html', root), 'utf8');
-const CATS = new Map([...html.match(/const CATS = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", "([^"]+)"/g)].map(m => [m[1], m[2]]));
+const html = await fs.readFile(new URL('index.html', root), 'utf8'), code = await fs.readFile(new URL('kho.js', root), 'utf8');
+const CATS = new Map([...code.match(/const CATS = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", "([^"]+)"/g)].map(m => [m[1], m[2]]));
 const KIND = { gui: 'App có giao diện', cli: 'Công cụ dòng lệnh', server: 'Phần mềm máy chủ', lib: 'Thư viện, framework', os: 'Hệ điều hành, firmware' };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = s => s ? s.split('-').reverse().join('/') : '';
@@ -19,7 +19,10 @@ const text = async f => (await fs.readFile(new URL('../content/' + f, import.met
 const byName = new Map(apps.map(a => [a.name.toLowerCase(), a]));
 const app = n => byName.get(n.trim().toLowerCase()) ?? (() => { throw new Error('Không có app tên ' + n); })();
 const SHOTS = JSON.parse(await fs.readFile(new URL('../content/anh.json', import.meta.url), 'utf8'));
-const REVIEW = new Map(); { let r; for (const l of await text('bai-viet.txt')) { if (l[0] === '@') REVIEW.set(l.slice(1), r = { good: [], note: [] }); else if (l[0] === '+') r.good.push(l.slice(2)); else if (l[0] === '-') r.note.push(l.slice(2)); else r[l[0] === 'h' ? 'who' : 'versus'] = l.slice(3); } }
+const REVIEW = new Map(); { let r; for (const l of await text('bai-viet.txt')) { if (l[0] === '@') { if (REVIEW.has(l.slice(1))) throw new Error('Hai bài cho ' + l); REVIEW.set(l.slice(1), r = { good: [], note: [] }); } else if (l[0] === '!') r.warn = l.slice(2); else if (l[0] === '+') r.good.push(l.slice(2)); else if (l[0] === '-') r.note.push(l.slice(2)); else r[l[0] === 'h' ? 'who' : 'versus'] = l.slice(3); } }
+const CAI = JSON.parse(await fs.readFile(new URL('../content/cai.json', import.meta.url), 'utf8'));      // lệnh cài, do scripts/cai.mjs tìm
+const TAI = JSON.parse(await fs.readFile(new URL('../content/tai-ve.json', import.meta.url), 'utf8'));   // trang tải chính thức, cho app không để file trên GitHub
+for (const k of [...REVIEW.keys(), ...Object.keys(CAI), ...Object.keys(TAI)]) if (!apps.some(a => a.page === k)) throw new Error('Không có trang app ' + k);
 const SWAP_GROUPS = [
   ['Máy tính hằng ngày', 'teamviewer ccleaner idm airdrop file-explorer task-manager logitech-options duet-display bitwarden discord-slack flash-player'],
   ['Văn phòng và học tập', 'notion word excel powerpoint acrobat latex chatgpt grammarly otter-ai quizlet textexpander'],
@@ -39,20 +42,33 @@ function similar(a) {
     .sort((x, y) => y.s - x.s).slice(0, 6).map(x => x.b);
 }
 
-function installOther(a) {
+function installOther(a, H) {
   const out = [];
   if (okFile(a.mac)) { const n = a.mac.name.toLowerCase();
-    out.push(`<h3>Trên macOS</h3><p>${/\.dmg$/.test(n) ? `Mở file <code>.dmg</code> rồi kéo ${esc(a.name)} vào thư mục Applications.` : /\.pkg$/.test(n) ? 'Mở file <code>.pkg</code> và làm theo các bước.' : a.kind === 'gui' ? 'Giải nén rồi mở app bên trong.' : 'Giải nén rồi chạy file bên trong bằng Terminal.'}${a.mac.chip === 'Apple Silicon' ? ' Bản này dành cho máy Mac chip Apple (M1 trở lên).' : a.mac.chip === 'Intel' ? ' Bản này dành cho máy Mac chip Intel.' : ''} Nếu macOS chặn app, vào System Settings, mục Privacy &amp; Security để cho phép, khi bạn tin nguồn tải.</p>`); }
+    out.push(`<${H}>Trên macOS</${H}><p>${/\.dmg$/.test(n) ? `Mở file <code>.dmg</code> rồi kéo ${esc(a.name)} vào thư mục Applications.` : /\.pkg$/.test(n) ? 'Mở file <code>.pkg</code> và làm theo các bước.' : a.kind === 'gui' ? 'Giải nén rồi mở app bên trong.' : 'Giải nén rồi chạy file bên trong bằng Terminal.'}${a.mac.chip === 'Apple Silicon' ? ' Bản này dành cho máy Mac chip Apple (M1 trở lên).' : a.mac.chip === 'Intel' ? ' Bản này dành cho máy Mac chip Intel.' : ''} Nếu macOS chặn app, vào System Settings, mục Privacy &amp; Security để cho phép, khi bạn tin nguồn tải.</p>`); }
   if (okFile(a.linux)) { const n = a.linux.name.toLowerCase();
-    out.push(`<h3>Trên Linux</h3><p>${/\.appimage$/.test(n) ? 'Cho phép file chạy bằng <code>chmod +x tên-file.AppImage</code> rồi mở nó.' : /\.deb$/.test(n) ? 'Trên Ubuntu, Debian: chạy <code>sudo apt install ./tên-file.deb</code> trong thư mục vừa tải.' : 'Giải nén rồi chạy file bên trong bằng terminal.'} File ở đây dành cho máy 64-bit (x86_64).</p>`); }
+    out.push(`<${H}>Trên Linux</${H}><p>${/\.appimage$/.test(n) ? 'Cho phép file chạy bằng <code>chmod +x tên-file.AppImage</code> rồi mở nó.' : /\.deb$/.test(n) ? 'Trên Ubuntu, Debian: chạy <code>sudo apt install ./tên-file.deb</code> trong thư mục vừa tải.' : 'Giải nén rồi chạy file bên trong bằng terminal.'} File ở đây dành cho máy 64-bit (x86_64).</p>`); }
   return out.join('\n      ');
 }
 
-function install(a) {
+// Lệnh cài một dòng: winget và Homebrew tự tải đúng bản, tự kiểm tra mã băm của file.
+function quick(a) {
+  const c = CAI[a.page]; if (!c || a.kind === 'lib' || a.kind === 'os') return '';
+  const rows = [c.winget && ['Windows', `winget install --id ${c.winget} -e`], c.cask && ['macOS', `brew install --cask ${c.cask}`], c.brew && ['macOS, Linux', `brew install ${c.brew}`]].filter(Boolean);
+  return `<h3>Cài bằng một lệnh</h3>
+      <ul class="cmds">${rows.map(([os, cmd]) => `<li><span>${os}</span><code>${esc(cmd)}</code><button class="btn" type="button" data-copy="${esc(cmd)}" aria-label="Chép lệnh cho ${os}">Chép</button></li>`).join('')}</ul>
+      <p class="note">${c.winget ? 'Trên Windows: bấm phím Windows, gõ <b>terminal</b>, mở lên, dán lệnh rồi bấm Enter. ' : ''}${c.brew || c.cask ? `Lệnh <code>brew</code> cần cài <a href="https://brew.sh" rel="noopener">Homebrew</a> trước. ` : ''}Cách này tự tải đúng bản và kiểm tra file có bị sửa hay không.</p>\n      `;
+}
+
+function install(a) { return quick(a) + (quick(a) && files(a).length ? '<h3>Hoặc tải file về cài</h3>\n      ' : '') + manual(a); }
+function manual(a) {
+  const H = quick(a) ? 'h4' : 'h3';   // giữ đúng bậc tiêu đề
   const rel = `<a href="${esc(a.url)}/releases" rel="noopener">trang phát hành trên GitHub</a>`, read = `<a href="${esc(a.url)}#readme" rel="noopener">hướng dẫn trên GitHub</a>`;
   if (a.kind === 'lib') return `<p>Đây là thư viện dành cho lập trình viên, không phải app để cài. Xem cách thêm vào dự án ở ${read}.</p>`;
   if (a.kind === 'os') return `<p>Phần này không cài như app thông thường. Xem yêu cầu phần cứng và cách cài ở ${read}.</p>`;
-  if (!okDl(a) && files(a).length) return `<p>Trang này chưa có link tải trực tiếp cho Windows, xem thêm ở ${read}.</p>\n      ${installOther(a)}`;
+  if (TAI[a.page] && !files(a).length) return `<p>Tải ở <a href="${esc(TAI[a.page][0])}" rel="noopener">trang chính thức của ${esc(a.name)}</a>. Dự án không để file cài trên GitHub.</p>`;
+  if (!okDl(a) && !files(a).length && CAI[a.page]) return `<p>Cách khác: xem ${read}.</p>`;
+  if (!okDl(a) && files(a).length) return `<p>Trang này chưa có link tải trực tiếp cho Windows, xem thêm ở ${read}.</p>\n      ${installOther(a, H)}`;
   if (!okDl(a)) return `<p>Trang này chưa có link tải trực tiếp. Xem cách cài ở ${read}${a.url.includes('github.com') ? ` hoặc tìm file ở ${rel}` : ''}.</p>`;
   const n = a.dl.name.toLowerCase(), steps = ['Bấm nút <b>Tải cho Windows</b> ở đầu trang.'];
   if (/\.(zip|tar\.gz)$/.test(n)) {
@@ -62,9 +78,9 @@ function install(a) {
     steps.push('Mở file vừa tải và làm theo các bước cài đặt.');
     steps.push(a.kind === 'gui' ? `Mở ${esc(a.name)} từ menu Start.` : 'Mở một cửa sổ terminal mới rồi gõ tên lệnh để dùng.');
   } else steps.push(a.kind === 'gui' ? 'Mở file vừa tải để cài hoặc chạy app.' : 'Đặt file vào một thư mục, mở terminal ở đó rồi chạy file kèm <code>--help</code> để xem cách dùng.');
-  return `<h3>Trên Windows</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+  return `<${H}>Trên Windows</${H}><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
       <p class="note">Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không quét virus các file.</p>
-      ${installOther(a)}
+      ${installOther(a, H)}
       <p>Cần bản khác? Xem ${rel}.${a.os?.length ? ` Bản mới nhất có file cho ${a.os.join(', ')}.` : ''}</p>`;
 }
 
@@ -89,7 +105,10 @@ const head = (title, desc, path) => `<!doctype html>
 <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/chu/br-800-la.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/chu/br-800-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">`;
 
 const LIC = 'https://spdx.org/licenses/';
@@ -104,7 +123,7 @@ const icon = (a, cls = "") => {
   return \`<span class="ic l n\${t.length} \${a.kind === "cli" ? "m " : ""}\${cls}" style="--h:\${HUES[h % 6]}" aria-hidden="true">\${esc(t)}</span>\`;
 };`;
 const icon = new Function('ICONS', 'esc', TILE + '; return icon;')(ICONS, esc);
-const DOWN = html.match(/const DOWN = '(.*?)';/)[1];
+const DOWN = code.match(/const DOWN = '(.*?)';/)[1];
 const badge = a => isNew(a) ? ' <span class="new">Mới ra</span>' : '';
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const menu = on => `<header class="site"><div class="wrap">
@@ -129,10 +148,11 @@ const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ')
 const tile = (a, why) => { const p = files(a)[0], pic = SHOTS[a.page];
   return `<li${pic ? ' class="has-pic"' : ''}>${icon(a, 'mid')}<div class="t"><h2><a href="/app/${a.page}/">${esc(a.name)}</a>${badge(a)}</h2><p>${esc(why ?? a.desc)}</p></div>${pic ? `<img class="pic" src="/anh/${a.page}-nho.webp" width="480" height="300" loading="lazy" alt="">` : ''}<div class="go">${p ? `<a class="get" data-get="${esc(a.repo)}" href="${esc(p.d.url)}" rel="noopener">${DOWN}<span>${p.k === 'dl' ? 'Tải về' : 'Bản ' + SYS.find(x => x[0] === p.k)[1]}</span></a><span class="size">${mb(p.d.size)}</span><span class="os">${SYS_NAMES(a)}</span>` : '<span class="os">Xem cách cài</span>'}</div></li>`; };
 const entry = b => `<li class="line">${icon(b, 'sm')}<div><a class="t" href="/app/${b.page}/">${esc(b.name)}</a>${badge(b)}<p>${esc(b.desc)}</p></div></li>`;
-const group = (h, name, list) => `<li class="swap"><h3><a href="${h}">${esc(name)}</a></h3><div class="with">${list.map(a => `<span>${icon(a, 'xs')}${esc(a.name)}</span>`).join('')}</div></li>`;
+const group = (h, name, list, H = 'h3') => `<li class="swap"><${H}><a href="${h}">${esc(name)}</a></${H}><div class="with">${list.map(a => `<span>${icon(a, 'xs')}${esc(a.name)}</span>`).join('')}</div></li>`;
 const pills = l => `<ul class="see">${l.map(([h, t]) => `<li><a class="pill" href="${h}">${esc(t)}</a></li>`).join('')}</ul>`;
 const RATED = new Set(['gui', 'cli', 'server']);
-const script = `<script src="/goi.js" defer></script>\n<script>window.RAW = ${JSON.stringify(RAW)};</script>\n<script src="/app.js" defer></script>`;
+// Dữ liệu cho app.js đặt trong thẻ JSON, không phải mã chạy, để trang cấm được mọi mã nội tuyến.
+const script = (app = null) => `<script type="application/json" id="cau-hinh">${JSON.stringify({ raw: RAW, app }).replace(/</g, '\\u003c')}</script>\n<script src="/goi.js" defer></script>\n<script src="/app.js" defer></script>`;
 
 const REASONS = [['kho', 'Khó cài'], ['loi', 'Hay lỗi'], ['nang', 'Nặng máy'], ['sai', 'Không như mô tả'], ['viet', 'Thiếu tiếng Việt']];
 function review(a) {
@@ -173,9 +193,9 @@ ${menu('kho')}
   <div class="app-head">${icon(a, 'big')}<div>
     <h1>${esc(a.name)}</h1>
     <p class="lede">${esc(a.desc)}${badge(a)}</p>
-    ${a.archived ? '<p class="alert">Dự án này đã ngừng phát triển. Nên chọn app khác ở phần tương tự bên dưới.</p>' : ''}
+    ${REVIEW.get(a.page)?.warn ? `<p class="alert risk"><b>Cảnh báo:</b> ${esc(REVIEW.get(a.page).warn)}</p>` : ''}${a.archived ? '<p class="alert">Dự án này đã ngừng phát triển. Nên chọn app khác ở phần tương tự bên dưới.</p>' : ''}
     <div class="acts">
-      ${files(a).length ? `<a class="btn main" id="get" href="${esc(files(a)[0].d.url)}" rel="noopener">${DOWN}<span>Tải cho ${esc(files(a)[0].name)}</span><small>${mb(files(a)[0].d.size)}</small></a>` : ''}
+      ${files(a).length ? `<a class="btn main" id="get" href="${esc(files(a)[0].d.url)}" rel="noopener">${DOWN}<span>Tải cho ${esc(files(a)[0].name)}</span><small>${mb(files(a)[0].d.size)}</small></a>` : TAI[a.page] ? `<a class="btn main" href="${esc(TAI[a.page][0])}" rel="noopener">${esc(TAI[a.page][1])}</a>` : ''}
       <a class="btn" href="${esc(a.url)}" rel="noopener">${a.url.includes('github.com') ? 'GitHub' : 'GitLab'}</a>
       <button class="btn" id="save" type="button" data-repo="${esc(a.repo)}" aria-pressed="false">Lưu app</button>
     </div>
@@ -195,8 +215,7 @@ ${menu('kho')}
   ${side ? '' : `<section class="block"><h2>App tương tự</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
 </div>
 ${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kho App Rust không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
-<script>window.APP = ${JSON.stringify({ repo: a.repo, generated, dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size })) }).replace(/</g, '\\u003c')};</script>
-${script}
+${script({ repo: a.repo, generated, dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size })) })}
 </body>
 </html>
 `;
@@ -231,19 +250,19 @@ ${menu(on)}
   ${body}
 </div>
 ${foot()}
-${script}${more}
+${script()}${more}
 </body>
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + path, root); await fs.mkdir(d, { recursive: true }); await fs.writeFile(new URL('index.html', d), html); };
 for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
-const needCard = n => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4)), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
+const needCard = (n, H) => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4), H), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, `${n.intro} Gồm ${n.list.slice(0, 4).map(a => a.name).join(', ')}.`, `/nhu-cau/${n.k}/`, n.name, n.intro,
   `<section><ul class="tiles">${n.list.map(a => tile(a)).join('')}</ul></section>
-  <section class="block"><h2>Nhu cầu khác</h2><ul class="swaps">${around(NEEDS, n, 6).map(needCard).join('')}</ul><p><a href="/nhu-cau/">Xem cả ${NEEDS.length} nhu cầu</a></p></section>`, '<a href="/nhu-cau/"><span aria-hidden="true">‹</span> Chọn theo nhu cầu</a>'));
+  <section class="block"><h2>Nhu cầu khác</h2><ul class="swaps">${around(NEEDS, n, 6).map(x => needCard(x)).join('')}</ul><p><a href="/nhu-cau/">Xem cả ${NEEDS.length} nhu cầu</a></p></section>`, '<a href="/nhu-cau/"><span aria-hidden="true">‹</span> Chọn theo nhu cầu</a>'));
 await put('/nhu-cau/', simple('Chọn app theo nhu cầu', 'Dọn máy, chỉnh ảnh, gửi file, học tập, ghi chú và nhiều việc khác: chọn việc cần làm để xem app phù hợp.', '/nhu-cau/', 'Bạn cần làm gì?', 'Chọn việc cần làm để xem các app phù hợp.',
-  `<section><ul class="swaps">${NEEDS.map(needCard).join('')}</ul></section>`));
+  `<section><ul class="swaps">${NEEDS.map(n => needCard(n, 'h2')).join('')}</ul></section>`));
 for (const x of SWAPS) { const names = x.list.map(y => y.a.name), more = around(SWAPS.filter(y => y.group === x.group), x, 6);
   await put(`/thay-the/${x.k}/`, simple(`App thay thế ${x.name}: ${names.slice(0, 2).join(', ')}`, `${names.length > 1 ? `${names.length} app` : names[0]} viết bằng Rust có thể thay ${x.name} để ${x.what}${names.length > 1 ? ': ' + names.join(', ') : ''}.`, `/thay-the/${x.k}/`, `Thay thế ${x.name}`,
     `${names.length > 1 ? 'Các app' : 'App'} viết bằng Rust bạn có thể thử khi cần ${x.what} mà không dùng ${x.name}.`,
@@ -260,7 +279,7 @@ await put('/y-tuong/', simple('Ý tưởng app đang chờ người làm', 'Nh�
   <p class="note block">Số người cần là số thật, mỗi trình duyệt tính một lượt. Ý có nhãn “Chủ web đề cử” do chủ web chọn đưa lên đầu, không phải vì nhiều người bấm.</p>`, '', '', '\n<script src="/y-tuong.js" defer></script>'));
 await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những gì và gửi gì đi đâu.', '/rieng-tu/', 'Quyền riêng tư', 'Trang này không có tài khoản và không gắn quảng cáo hay công cụ theo dõi.',
   `<div class="cols"><main>
-  <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
+  <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
@@ -292,9 +311,10 @@ const home = `<section class="wrap home" id="home">
   <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></a>`).join('')}</div>
 </section>`;
 // Menu và danh sách biểu tượng trong trang chính
-await fs.writeFile(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`).replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`)
+await fs.writeFile(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map(k => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
-  .replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`).replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
+  .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
+await fs.writeFile(new URL('kho.js', root), code.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`));
 const extra = ['/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 const today = generated.slice(0, 10);
 await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra, ...apps.map(a => `/app/${a.page}/`)].map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

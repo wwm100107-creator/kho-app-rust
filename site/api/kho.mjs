@@ -21,7 +21,7 @@ const REASONS = { kho: 'Khó cài', loi: 'Hay lỗi', nang: 'Nặng máy', sai: 
 const sha = s => createHash('sha256').update(s).digest('hex');
 const SALT = sha('kho-app-rust|' + (RTOKEN || PG || BOT || GEMINI || ''));
 const mark = s => sha(SALT + '|' + s).slice(0, 24);          // không lưu IP hay mã máy ở dạng đọc được
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toISOString().slice(0, 10), month = () => today().slice(0, 7);
 const json = (body, status = 200, cache = 'no-store') => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 const no = (msg, status = 400) => json({ loi: msg }, status);
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'khong-ro';
@@ -55,6 +55,8 @@ function asSql([c, k, ...a]) {
     case 'HGETALL': return [['select f, v from kho where k = $1', k], r => r.flatMap(x => [x.f, x.v])];
     case 'HVALS': return [['select v from kho where k = $1', k], col];
     case 'ZADD': return [['insert into kho (k, f, s) values ($1, $2, $3::float8) on conflict (k, f) do update set s = excluded.s', k, a[1], a[0]], () => 1];
+    case 'ZINCRBY': return [['insert into kho as t (k, f, s) values ($1, $3, $2::float8) on conflict (k, f) do update set s = t.s + excluded.s', k, a[0], a[1]], () => 1];
+    case 'ZREVRANGE': return [['select f, s::text as s from kho where k = $1 order by s desc, f offset $2::int limit $3::int', k, a[0], a[1] - a[0] + 1], r => r.flatMap(x => [x.f, x.s])];
     case 'ZSCORE': return [['select s::text as v from kho where k = $1 and f = $2', k, a[0]], one];
     case 'ZRANGE': return [['select f as v from kho where k = $1 order by s, f offset $2::int limit $3::int', k, a[0], a[1] < 0 ? 100000 : a[1] - a[0] + 1], col];
     case 'SADD': return [['insert into kho (k, f) values ($1, $2) on conflict do nothing', k, a[0]], () => 1];
@@ -124,9 +126,17 @@ async function understand(req, body) {
     if (!await within('ai-ip:' + mark(ipOf(req)), 30, 3600) || !await within('ai:' + today(), AI_PER_DAY, 172800)) return json({ y: null, het: true });
   }
   const y = tidy(await gemini(ASK, q, SHAPE));
+  if (STORE) await redis(['ZINCRBY', 'dem:' + month(), 1, y.length ? 'tim' : 'tim-hong'], ...(y.length ? [['SET', key, JSON.stringify(y), 'EX', 2592000]] : []));
   if (!y.length) return json({ y: null });
-  if (STORE) await redis(['SET', key, JSON.stringify(y), 'EX', 2592000]);
   return json({ y });
+}
+
+// Nhu cầu chưa app nào làm được: chỉ đếm tên ý, để chủ web biết nên thêm gì.
+async function lacking(req, body) {
+  const y = [...new Set((Array.isArray(body.y) ? body.y : []).map(t => clean(t, 32).toLowerCase()).filter(t => /^[\p{L}\p{N} ]{3,32}$/u.test(t)))].slice(0, 3);
+  if (!y.length || y.some(t => rejectReason(t))) return json({});
+  if (await within(`thieu:${today()}:${mark(ipOf(req))}`, 20, 90000) && await within('thieu-tong:' + today(), 1000, 90000)) await redis(...y.map(t => ['ZINCRBY', 'can:' + month(), 1, t]));
+  return json({});
 }
 
 // ---- Lọc nội dung ----
@@ -178,13 +188,14 @@ async function wish(req, body) {
   return json({ xong: true });
 }
 
+const HELP = '/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
 async function telegram(req, body) {
   if (!BOT || !STORE || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
   const m = body.message, c = body.callback_query, from = String((m ?? c)?.from?.id ?? ''); if (!from) return json({});
   const say = text => tele('sendMessage', { chat_id: from, text });
   if (m?.text?.startsWith('/start')) {
     await redis(['SET', 'chu', from, 'NX']); const [boss] = await redis(['GET', 'chu']);
-    await say(boss === from ? 'Xong! Bạn là người duyệt ý tưởng của Kho App Rust. Có ý mới mình sẽ báo ở đây.\n\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ' : 'Bot này đã có người duyệt.');
+    await say(boss === from ? 'Xong! Bạn là người duyệt ý tưởng của Kho App Rust. Có ý mới mình sẽ báo ở đây.\n\n' + HELP : 'Bot này đã có người duyệt.');
     return json({});
   }
   const [boss] = await redis(['GET', 'chu']); if (boss !== from) return json({});
@@ -194,7 +205,11 @@ async function telegram(req, body) {
   } else if (m?.text === '/daduyet') {
     const list = await approved(); if (!list.length) await say('Chưa có ý nào được duyệt.');
     for (const w of list.slice(0, 15)) await tele('sendMessage', { chat_id: from, text: `#${w.id} · ${w.phieu} người cần${w.cu ? ' · đang đề cử' : ''}\n${w.can}`, reply_markup: { inline_keyboard: [[{ text: w.cu ? 'Bỏ đề cử' : '📌 Đề cử', callback_data: (w.cu ? 'thoi:' : 'cu:') + w.id }, { text: 'Gỡ khỏi bảng', callback_data: 'go:' + w.id }]] } });
-  } else if (c) {
+  } else if (m?.text === '/baocao') await say(await report());
+  else if (m?.text === '/saoluu') { if (!await backup(from)) await say('Chưa sao lưu được, thử lại sau.'); }
+  else if (m?.text === '/tatbao' || m?.text === '/batbao') { await redis(m.text === '/tatbao' ? ['SET', 'tatbao', 1] : ['DEL', 'tatbao']); await say(m.text === '/tatbao' ? 'Đã tắt báo cáo thứ Hai. Khi web có sự cố mình vẫn báo.' : 'Đã bật lại báo cáo thứ Hai.'); }
+  else if (m) await say(HELP);
+  else if (c) {
     const [act, id, into] = String(c.data).split(':'); let done = 'Không rõ thao tác.';
     if (/^\d+$/.test(id ?? '')) {
       const w = pairs((await redis(['HGETALL', 'y:' + id]))[0]);
@@ -217,6 +232,49 @@ async function connect() {
   const r = await tele('setWebhook', { url: SITE + '/api/kho/?v=telegram', secret_token: teleSecret(), allowed_updates: ['message', 'callback_query'] });
   const [boss] = await redis(['GET', 'chu']);
   return json({ noi: !!r.ok, daCoNguoiDuyet: !!boss, tiep: r.ok ? (boss ? 'Xong, bot đã sẵn sàng.' : 'Mở bot trong Telegram và bấm Start ngay, người bấm đầu tiên sẽ là người duyệt.') : 'Telegram không nhận, kiểm tra lại mã bot.' });
+}
+
+// ---- Trông web mỗi ngày: Vercel gọi ?v=hangngay lúc 8 giờ sáng giờ Việt Nam ----
+const REPO = E.TEST_RAW_HOST || 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust';
+const raw = async (path, as = 'json') => { const r = await fetch(REPO + path, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status); return r[as](); };
+const hours = t => Math.round((Date.now() - Date.parse(t)) / 36e5);
+async function health() {
+  const bad = [], [apps, all] = await Promise.all([raw('/main/site/data.json').catch(() => null), raw('/data/index.json').catch(() => null)]);
+  if (!apps?.generated) bad.push('Không đọc được số liệu app trên GitHub.'); else if (hours(apps.generated) > 4) bad.push(`Số liệu app đã ${hours(apps.generated)} giờ chưa cập nhật (bình thường là 1 giờ).`);
+  const at = all?.generated ?? all?.rust?.generated; if (!all) bad.push('Không đọc được danh sách tất cả repo.'); else if (at && hours(at) > 16) bad.push(`Danh sách tất cả repo đã ${hours(at)} giờ chưa cập nhật (bình thường là 6 giờ).`);
+  if (GEMINI && !tidy(await gemini(ASK, 'app ghi chú', SHAPE)).length) bad.push('Gemini không trả lời. Ô tìm đang dùng bộ từ có sẵn.');
+  return { bad, apps };
+}
+async function report(h) {
+  const { bad, apps } = h ?? await health(), M = month();
+  const [wait, ok, need, count] = await redis(['ZRANGE', 'y:cho', 0, -1], ['ZRANGE', 'y:duyet', 0, -1], ['ZREVRANGE', 'can:' + M, 0, 4], ['ZREVRANGE', 'dem:' + M, 0, 9]);
+  const n = pairs(count), lack = Object.entries(pairs(need));
+  const fresh = await raw('/main/candidates.md', 'text').then(t => [...t.matchAll(/^\| \[([\w.-]+\/[\w.-]+)\]\([^)]*\) \| (\d+) \|/gm)].slice(0, 5).map(x => `• github.com/${x[1]} (${Number(x[2]).toLocaleString('vi-VN')} sao)`)).catch(() => []);
+  return [bad.length ? '⚠️ Cần xem:\n' + bad.map(x => '• ' + x).join('\n') : `✅ Web chạy bình thường. ${apps?.apps?.length ?? ''} app, số liệu cập nhật ${Math.max(0, hours(apps.generated))} giờ trước.`,
+    `💡 Ý tưởng: ${wait.length} đang chờ duyệt${wait.length ? ' (gõ /cho)' : ''}, ${ok.length}/${OPEN_AT} đã duyệt.`,
+    `🔎 Tháng này Gemini đọc ${Number(n.tim ?? 0)} câu tìm mới${n['tim-hong'] ? `, ${n['tim-hong']} câu không đọc được` : ''}.`,
+    lack.length ? '🧩 Người ta tìm mà chưa có app:\n' + lack.map(([t, s]) => `• ${t}: ${s} lần`).join('\n') : '🧩 Chưa ghi nhận nhu cầu nào thiếu app trong tháng này.',
+    fresh.length ? '🆕 Repo nhiều sao chưa có trong kho, xem kỹ trước khi thêm:\n' + fresh.join('\n') : ''].filter(Boolean).join('\n\n');
+}
+// Gửi ý tưởng, phiếu và đánh giá vào Telegram của người duyệt. Không kèm vé, bộ đếm hay câu tìm.
+async function backup(to) {
+  if (!PG || REDIS) return false;
+  await redis(['GET', 'chu']);   // chắc chắn bảng đã có
+  const [rows] = await neon([["select k, f, v, s from kho where k ~ '^(y:|phieu:[0-9]+$|dg:|can:|dem:)' order by k, f"]]);
+  const f = new FormData(); f.set('chat_id', to); f.set('caption', `Sao lưu Kho App Rust: ${rows.length} dòng. Giữ file này phòng khi kho dữ liệu hỏng.`);
+  f.set('document', new Blob([JSON.stringify({ luc: new Date().toISOString(), rows })], { type: 'application/json' }), `kho-app-rust-${today()}.json`);
+  const r = await fetch(`${TELE_HOST}/bot${BOT}/sendDocument`, { method: 'POST', body: f, signal: AbortSignal.timeout(20000) }).then(r => r.json()).catch(() => null);
+  return !!r?.ok;
+}
+async function daily() {
+  if (!BOT) return no('Chưa có bot.', 503);
+  // Ai gọi cũng được nhưng mỗi ngày chỉ chạy một lần, nên không thể dùng để làm phiền.
+  const [first, boss, quiet] = await redis(['SET', 'trong:' + today(), 1, 'NX', 'EX', 172800], ['GET', 'chu'], ['GET', 'tatbao']);
+  if (!first || !boss) return json({ xong: false });
+  const h = await health(), monday = new Date(Date.now() + 7 * 36e5).getUTCDay() === 1;
+  if (h.bad.length || (monday && !quiet)) await tele('sendMessage', { chat_id: boss, text: await report(h) });
+  if (monday && !quiet) await backup(boss);
+  return json({ xong: true });
 }
 
 // ---- Bảng ý tưởng ----
@@ -262,9 +320,10 @@ export async function GET(req) {
     if (v === 'trangthai') return json({ ai: !!GEMINI && !NO_FREE_AI.has(req.headers.get('x-vercel-ip-country')), kho: STORE });
     if (!STORE) return no('Phần này chưa bật.', 503);
     if (v === 've') return json(newTicket());
-    if (v === 'ytuong') { const list = await approved(), mo = list.length >= OPEN_AT; return json({ mo, co: list.length, can: OPEN_AT, y: mo ? list : [] }, 200, 'public, max-age=0, s-maxage=30, stale-while-revalidate=120'); }
-    if (v === 'danhgia') { const page = u.searchParams.get('trang') ?? ''; if (!/^[a-z0-9-]{1,60}$/.test(page)) return no('Thiếu tên app.'); return json(await ratings(page), 200, 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400'); }
+    if (v === 'ytuong') { const list = await approved(), mo = list.length >= OPEN_AT; return json({ mo, co: list.length, can: OPEN_AT, y: mo ? list : [] }, 200, 'public, max-age=0, s-maxage=60, stale-while-revalidate=600'); }
+    if (v === 'danhgia') { const page = u.searchParams.get('trang') ?? ''; if (!/^[a-z0-9-]{1,60}$/.test(page)) return no('Thiếu tên app.'); return json(await ratings(page), 200, 'public, max-age=0, s-maxage=3600, stale-while-revalidate=604800'); }
     if (v === 'noi') return await connect();
+    if (v === 'hangngay') return await daily();
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }
 }
@@ -281,6 +340,7 @@ export async function POST(req) {
     if (v === 'uoc') return await wish(req, body);
     if (v === 'phieu') return await vote(req, body);
     if (v === 'danhgia') return await rate(req, body);
+    if (v === 'thieu') return await lacking(req, body);
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }
 }

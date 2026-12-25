@@ -25,6 +25,8 @@ const run = ([c, k, ...a]) => {
     case 'HGETALL': return [...(db.get(k) ?? new Map())].flat();
     case 'HVALS': return [...(db.get(k)?.values() ?? [])];
     case 'ZADD': get(M).set(String(a[1]), a[0]); return 1;
+    case 'ZINCRBY': { const m = get(M); m.set(String(a[1]), (Number(m.get(String(a[1]))) || 0) + Number(a[0])); return 1; }
+    case 'ZREVRANGE': return [...(db.get(k) ?? [])].sort((x, y) => y[1] - x[1]).slice(a[0], a[1] + 1).flatMap(([f, s]) => [f, String(s)]);
     case 'ZREM': return db.get(k)?.delete(String(a[0])) ? 1 : 0;
     case 'ZSCORE': return db.get(k)?.get(String(a[0])) ?? null;
     case 'ZRANGE': { const v = [...(db.get(k) ?? [])].sort((x, y) => x[1] - y[1]).map(x => x[0]); return v.slice(a[0], a[1] < 0 ? undefined : a[1] + 1); }
@@ -36,7 +38,7 @@ const run = ([c, k, ...a]) => {
 };
 const redis = await listen((q, r, b) => send(r, JSON.parse(b).map(c => ({ result: run(c) }))));
 export const sent = [];
-const tele = await listen((q, r, b) => { sent.push({ m: q.url.split('/').pop(), ...JSON.parse(b) }); send(r, { ok: true, result: { message_id: sent.length } }); });
+const tele = await listen((q, r, b) => { sent.push({ m: q.url.split('/').pop(), ...(b[0] === '{' ? JSON.parse(b) : { file: b }) }); send(r, { ok: true, result: { message_id: sent.length } }); });
 export const ai = { calls: 0, down: false };
 const gem = await listen((q, r, b) => {
   ai.calls++; const d = JSON.parse(b), text = d.contents[0].parts[0].text;
@@ -46,14 +48,18 @@ const gem = await listen((q, r, b) => {
   const out = judge ? { xau: /bóng gió/.test(text), vi: 'nói bóng gió về cờ bạc' } : { y: [{ t: 'Quản lý chi tiêu', v: ['chi tiêu', 'tài chính <b>'], e: ['expense tracker', 'personal finance', 'DROP;TABLE'], side: false }, { t: 'không cần mạng', v: ['không cần mạng'], e: ['offline', 'local-first'], side: true }] };
   send(r, { candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] });
 });
+// Số liệu trên GitHub, đổi được độ cũ để thử cảnh báo.
+export const data = { age: 1 };
+const raw = await listen((q, r) => { const at = new Date(Date.now() - data.age * 36e5).toISOString(); if (q.url.endsWith('.md')) { r.writeHead(200); return r.end('| Repo | Sao | Mô tả gốc |\n|---|---|---|\n| [ai-do/app-moi](https://github.com/ai-do/app-moi) | 9100 | thử |\n'); } send(r, { generated: at, apps: [1, 2, 3] }); });
 let pg; if (process.env.PGLITE) { const { PGlite } = await import(pathToFileURL(process.env.PGLITE).href); pg = new PGlite(); }
 const text = v => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
 const neon = pg && await listen(async (q, r, b) => { const results = []; for (const { query, params } of JSON.parse(b).queries) { const d = await pg.query(query, params); results.push({ rows: d.rows.map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, text(v)]))) }); } send(r, { results }); });
-Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url });
+Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url, TEST_RAW_HOST: raw.url });
 
 const root = fileURLToPath(new URL('../site', import.meta.url));
 const { GET, POST } = await import('../site/api/kho.mjs');
-const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' };
+const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(root + '/vercel.json', 'utf8')).headers.find(h => h.source === '/(.*)').headers.map(h => [h.key, h.value]));   // thử đúng tiêu đề bảo mật như web thật
+const TYPE = { woff2: 'font/woff2', webmanifest: 'application/manifest+json', ico: 'image/x-icon', html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' };
 const site = await listen(async (q, r, b) => {
   const [path] = q.url.split('?');
   if (path.startsWith('/api/kho')) {
@@ -62,7 +68,7 @@ const site = await listen(async (q, r, b) => {
   }
   let p = decodeURIComponent(path); if (p.endsWith('/')) p += 'index.html';
   const file = root + p, there = fs.existsSync(file) && !p.includes('..');
-  r.writeHead(there ? 200 : 404, { 'content-type': TYPE[p.split('.').pop()] ?? 'application/octet-stream' }); r.end(fs.readFileSync(there ? file : root + '/404.html'));
+  r.writeHead(there ? 200 : 404, { ...HEADERS, 'content-type': TYPE[p.split('.').pop()] ?? 'application/octet-stream' }); r.end(fs.readFileSync(there ? file : root + '/404.html'));
 }, Number(process.argv[2]) || 0);
 export const url = site.url;
 
@@ -122,6 +128,20 @@ if (process.argv[2]) console.log('Mở', url); else {
   x = await D({ tot: false, vi: ['kho', 'loi', 'bay-ba'] }, 'may-danh-gia-00002'); ok(x.khong === 1 && x.vi.kho === 1 && !x.vi['bay-ba'], 'đánh giá không ổn kèm lý do', x);
   x = await D({ tot: false, vi: [] }); ok(x.tot === 0 && x.khong === 2, 'đổi ý thì thay phiếu cũ', x);
   x = await post('danhgia', { trang: '../../x', may: May, tot: true, ...(await work()) }); ok(x.s === 400, 'tên app lạ bị từ chối', x);
+  // Nhu cầu chưa có app
+  await post('thieu', { y: ['Nhắc uống thuốc', 'Nhắc uống thuốc', 'cá cược bóng đá'] }); await post('thieu', { y: ['nhắc uống thuốc', 'http://abc.com'] }); await post('thieu', { y: ['nhắc uống thuốc'] }); await post('thieu', { y: ['xem lịch âm'] });
+  const thang = 'can:' + new Date().toISOString().slice(0, 7), so = async f => { const v = await peek(thang, f); return Number(v?.s ?? v?.v ?? 0); };
+  ok(await so('nhắc uống thuốc') === 2 && await so('xem lịch âm') === 1, 'đếm nhu cầu thiếu app, bỏ link và bỏ cả lượt nếu có từ cấm', [await so('nhắc uống thuốc')]);
+  // Báo cáo, cảnh báo, sao lưu
+  const say = async t => { await T({ message: { text: t, from: { id: 77 } } }); return sent.at(-1); };
+  x = await say('/baocao'); ok(/chạy bình thường/.test(x.text) && /xem lịch âm: 1 lần/.test(x.text) && /ai-do\/app-moi \(9\.100 sao\)/.test(x.text), 'báo cáo đủ phần', x.text);
+  data.age = 30; x = await say('/baocao'); ok(/đã 30 giờ chưa cập nhật/.test(x.text), 'số liệu cũ thì cảnh báo', x.text);
+  ai.down = true; x = await say('/baocao'); ok(/Gemini không trả lời/.test(x.text), 'Gemini hỏng thì cảnh báo', x.text); ai.down = false;
+  const n2 = sent.length; x = await get('hangngay'); ok(x.xong && /Cần xem/.test(sent[n2]?.text), 'kiểm tra hằng ngày: có sự cố thì nhắn', sent[n2]);
+  const n3 = sent.length; x = await get('hangngay'); ok(!x.xong && sent.length === n3, 'gọi lại trong ngày thì không nhắn nữa', x); data.age = 1;
+  x = await say('/saoluu'); ok(pg ? /kho-app-rust-.*json/.test(x.file) && /xem lịch âm/.test(x.file) && !/"chu"|"ve:/.test(x.file) : /Chưa sao lưu/.test(x.text), 'sao lưu gửi vào Telegram, không kèm mã người duyệt', x);
+  x = await say('/tatbao'); ok(/Đã tắt/.test(x.text) && (await peek('tatbao')), 'tắt báo cáo'); x = await say('/batbao'); ok(/Đã bật/.test(x.text) && !(await peek('tatbao')), 'bật lại báo cáo');
+  const n4 = sent.length; await T({ message: { text: '/baocao', from: { id: 88 } } }); ok(sent.length === n4, 'người lạ không xem được báo cáo');
   x = await get('khong-co'); ok(x.s === 404, 'mục không có');
   console.log(bad ? `CÒN ${bad} LỖI` : 'TẤT CẢ ĐẠT'); process.exit(bad ? 1 : 0);
 }

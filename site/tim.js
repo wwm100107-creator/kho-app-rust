@@ -16,7 +16,8 @@ từ điển|từ điển,tra từ|dictionary
 dịch|dịch sang,dịch văn bản,dịch tiếng,phiên dịch,dịch thuật,dịch truyện,dịch phụ đề,dịch tự động|translate,translator,translation
 kiểm tra ngữ pháp|ngữ pháp,chính tả,sửa lỗi tiếng anh|grammar,spell checker,spellcheck,proofread
 đọc sách|đọc sách,ebook,epub,sách điện tử|ebook,epub,e reader,book reader
-truyện tranh|đọc truyện tranh,truyện tranh,manga,đọc truyện,comic|manga,comic,webtoon
+đọc truyện tranh|đọc truyện tranh,đọc truyện,đọc manga|comic reader,manga reader,comic viewer,cbz
+truyện tranh|truyện tranh,manga,comic|manga,comic,webtoon
 tin tức|đọc tin,tin tức,đọc báo,rss|rss,news reader,feed reader
 pdf|pdf|pdf
 chuyển định dạng|chuyển định dạng,đổi định dạng,chuyển đổi,đổi đuôi,chuyển file,đổi file,sang word,sang pdf,sang mp3,sang mp4,convert|convert,converter,conversion

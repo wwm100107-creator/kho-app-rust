@@ -1,0 +1,10 @@
+{
+  "veloren": ["https://veloren.net/download/", "Tới trang tải của Veloren"],
+  "cap": ["https://cap.so/download", "Tới trang tải của Cap"],
+  "graphite": ["https://editor.graphite.art/", "Mở Graphite trên trình duyệt"],
+  "mullvad-vpn": ["https://mullvad.net/en/download", "Tới trang tải của Mullvad"],
+  "warp": ["https://www.warp.dev/download", "Tới trang tải của Warp"],
+  "gitbutler": ["https://gitbutler.com/downloads", "Tới trang tải của GitButler"],
+  "screenpipe": ["https://screenpipe.com/", "Tới trang tải của screenpipe"],
+  "pake": ["https://pake.run/", "Tới trang của Pake"]
+}

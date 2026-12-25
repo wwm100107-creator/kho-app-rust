@@ -1,6 +1,6 @@
 // Chọn bản tải theo máy đang dùng, lấy số liệu mới và nút lưu.
 (async () => {
-  const $ = id => document.getElementById(id), ua = navigator.userAgent, page = window.APP;
+  const $ = id => document.getElementById(id), ua = navigator.userAgent, conf = JSON.parse($("cau-hinh")?.textContent ?? "{}"), page = conf.app;
   const MINE = /Android|iPhone|iPad/.test(ua) ? "dl" : /Mac OS X/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : "dl";
   const NAME = { dl: "Windows", mac: "macOS", linux: "Linux" }, OK = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//;
   const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
@@ -17,6 +17,14 @@
   }
   const now = document.querySelector(".menu [aria-current]"); if (now) now.parentNode.scrollLeft = now.offsetLeft - 60;
   if (page) draw(page.dl);
+
+  // Nút chép lệnh cài
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Đã chép"; }
+    catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Bấm Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Chép"; }, 2000);
+  });
 
   const KEY = "kho-fav", btn = $("save");
   if (btn) {
@@ -39,7 +47,8 @@
     const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
     const count = r => { const top = Object.entries(r.vi).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => LABEL[k]).filter(Boolean); $("dg-so").textContent = r.tot + r.khong ? `${r.tot} người thấy dùng tốt, ${r.khong} người thấy không ổn${top.length ? ` (hay gặp: ${top.join(", ")})` : ""}.` : "Chưa ai đánh giá. Bạn là người đầu tiên."; };
     const press = v => box.querySelectorAll("[data-tot]").forEach(b => b.setAttribute("aria-pressed", v != null && b.dataset.tot === String(v)));
-    const r = await Goi.get("danhgia&trang=" + name); if (!r) return; count(r); press(saved()[name]); box.hidden = false;
+    // Máy đã đánh giá thì lấy số mới, khỏi thấy số cũ trong bộ nhớ đệm.
+    const r = await Goi.get("danhgia&trang=" + name + (saved()[name] == null ? "" : "&moi=" + Math.floor(Date.now() / 6e4))); if (!r) return; count(r); press(saved()[name]); box.hidden = false;
     const go = async (tot, vi = []) => {
       box.querySelectorAll("button").forEach(b => b.disabled = true); say.textContent = "Đang gửi…";
       const d = await Goi.send("danhgia", { trang: name, tot, vi }); box.querySelectorAll("button").forEach(b => b.disabled = false);
@@ -58,7 +67,7 @@
   const gets = [...document.querySelectorAll("[data-get]")];
   if (!page && !gets.length) return;
   try {
-    const r = await fetch(window.RAW, { cache: "no-cache" }); if (!r.ok) return;
+    const r = await fetch(conf.raw, { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(), by = new Map(d.apps.map(a => [a.repo, a]));
     for (const el of gets) {
       const a = by.get(el.dataset.get), k = a && [MINE, "dl", "mac", "linux"].find(k => OK.test(a[k]?.url ?? ""));

@@ -1,0 +1,30 @@
+name: Kiểm tra
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "!site/data.json", "!site/ranking.json", "scripts/**", "content/**", ".github/workflows/kiem-tra.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: "kiem-tra-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Dựng trang
+        run: node scripts/pages.mjs
+      - name: Thử ô tìm theo nhu cầu
+        run: node scripts/thu-tim.mjs
+      - name: Cài công cụ thử (chỉ dùng ở đây, không vào trang)
+        run: npm i --no-save --no-audit --no-fund playwright@1.66.1 @electric-sql/pglite@0.6.4 && npx playwright install --with-deps --only-shell chromium
+      - name: Thử máy chủ với Redis giả
+        run: node scripts/thu.mjs
+      - name: Thử máy chủ với Postgres thật
+        run: PGLITE="$PWD/node_modules/@electric-sql/pglite/dist/index.js" node scripts/thu.mjs
+      - name: Thử giao diện bằng trình duyệt
+        run: node scripts/thu-web.mjs

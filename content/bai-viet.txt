@@ -1,4 +1,4 @@
-# Bài viết kỹ cho app nổi bật. @địa-chỉ-trang, h: hợp với ai, +: điểm tốt, -: cần lưu ý, s: so với lựa chọn khác
+# Bài viết cho từng app. @địa-chỉ-trang, h: hợp với ai, +: điểm tốt, -: cần lưu ý, s: so với lựa chọn khác, !: cảnh báo hiện ở đầu trang
 @rustdesk
 h: Người cần hỗ trợ máy cho người thân, sửa máy từ xa hoặc truy cập máy ở nhà khi đi làm.
 + Dùng được ngay, không bắt buộc tạo tài khoản: hai bên cài app rồi nhập mã.
@@ -307,3 +307,622 @@ h: Người hay phải gõ đường dẫn dài trong terminal.
 - Phải thêm một dòng vào file cấu hình shell mới dùng được.
 - Cần vào thư mục ít nhất một lần thì zoxide mới nhớ.
 s: Muốn duyệt cả cây thư mục bằng mắt thì dùng broot hoặc yazi.
+# App có giao diện, đợt 2 (12/2026). Dòng ! là cảnh báo hiện ở đầu trang
+@spacedrive
+h: Người có dữ liệu rải rác ở nhiều ổ cứng, nhiều máy và muốn xem chung một chỗ.
++ Gộp ổ đĩa, thiết bị và nơi lưu trữ khác vào một thư viện để duyệt.
++ Dữ liệu vẫn nằm trên máy của bạn, không bắt buộc đưa lên đám mây.
+- Dự án đang chuyển sang bản 2.0 và nói rõ bản thử nghiệm có thể lỗi, nên sao lưu trước khi dùng cho dữ liệu quan trọng.
+s: Chỉ cần duyệt file nhanh trên một máy Windows thì Arke hoặc rustyfiles gọn hơn.
+@wealthfolio
+h: Người muốn theo dõi cổ phiếu, quỹ, tài sản và chi tiêu mà không đưa dữ liệu lên mạng.
++ Xem danh mục đầu tư, tài sản ròng, chi tiêu và chạy mô phỏng.
++ Dữ liệu lưu trên máy, không cần tài khoản. Có cả app iOS và Android.
+- Tự đồng bộ với công ty chứng khoán là dịch vụ riêng tên Wealthfolio Connect, chủ yếu nối với các nơi ở nước ngoài.
+- Giao dịch ở Việt Nam thường phải tự nhập tay.
+s: Bảng tính cũng ghi được chi tiêu, nhưng Wealthfolio có sẵn biểu đồ và phần tính lãi lỗ.
+@lockbook
+h: Người muốn ghi chú và lưu file riêng tư, mở được trên cả máy tính và điện thoại.
++ Mã hóa đầu cuối: dự án nói chính họ cũng không đọc được nội dung của bạn.
++ Dùng được khi mất mạng, có mạng thì tự đồng bộ.
++ Có chỗ vẽ phác thảo ngoài ghi chú chữ.
+- Đang ở giai đoạn beta mở. Dung lượng miễn phí có giới hạn, ảnh và PDF tốn chỗ hơn chữ.
+- Phải giữ kỹ cụm 24 từ khôi phục, mất là không lấy lại được dữ liệu.
+s: AppFlowy có nhiều kiểu trang và bảng hơn. Lockbook hợp khi bạn đặt sự riêng tư lên đầu.
+@rio
+h: Người dùng terminal hằng ngày và muốn một cửa sổ nhanh, đẹp, chạy trên nhiều hệ điều hành.
++ Vẽ bằng card đồ họa, có chia khung và hiệu ứng như màn hình CRT.
++ Chạy trên Windows, macOS, Linux.
+- Chỉnh bằng file cấu hình, người mới sẽ cần đọc tài liệu.
+s: Alacritty tối giản hơn, WezTerm nhiều tính năng hơn, Rio nằm ở khoảng giữa.
+@lapce
+h: Lập trình viên muốn trình soạn code nhẹ, mở nhanh.
++ Có sẵn gợi ý code qua LSP, terminal và chế độ gõ kiểu Vim.
++ Sửa code trên máy từ xa được, giống Remote Development của VS Code.
+- Kho plugin nhỏ hơn VS Code nhiều, nên kiểm tra ngôn ngữ bạn dùng đã được hỗ trợ chưa.
+s: Zed có cộng đồng lớn hơn và nhiều tính năng làm việc nhóm. Lapce hợp nếu bạn thích giao diện gọn.
+@goose
+h: Người muốn một trợ lý AI tự chạy lệnh, sửa code và làm việc nhiều bước trên máy.
++ Có cả app desktop và dòng lệnh, chọn được nhà cung cấp mô hình.
++ Chạy được một số mô hình ngay trên máy.
+- Tiền gọi mô hình AI trên mạng do bạn tự trả cho nhà cung cấp.
+- Agent chạy lệnh thật trên máy, nên đọc kỹ trước khi bấm cho phép.
+s: Codex CLI và OpenCode thiên về terminal. goose dễ làm quen hơn nhờ có cửa sổ riêng.
+@veloren
+h: Người thích game nhập vai thế giới mở kiểu Minecraft hay Zelda, chơi cùng bạn bè.
++ Miễn phí, mã nguồn mở, chơi mạng nhiều người.
++ Có hang động, thành phố, chế đồ và nhiều lớp nhân vật.
+- Vẫn đang phát triển, bản mới có thể thay đổi nhiều thứ.
+- Tải từ trang chính thức veloren.net, không có file cài ở trang này.
+s: Muốn xây dựng tự do như Minecraft thì Veloren không giống hẳn, game này nghiêng về khám phá và chiến đấu.
+@hyperspeedcube
+h: Người mê Rubik muốn thử cả khối 4 chiều.
++ Có hàng nghìn khối 3D và 4D, chỉnh được phím và chuột.
++ Dự án cho biết đã được dùng để lập nhiều kỷ lục giải nhanh.
+- Bản 2.0 đang viết lại, nên dùng bản 1 ổn định.
+s: Chỉ cần xoay Rubik 3x3 thì trang web hoặc app điện thoại là đủ. App này dành cho khối lạ và khối 4D.
+@doukutsu-rs
+h: Người muốn chơi lại Cave Story trên máy đời mới, kể cả điện thoại Android.
++ Dùng được dữ liệu của bản miễn phí gốc, Cave Story+ và bản Nintendo Switch.
++ Thêm nhiều cải tiến để chơi mượt hơn trên máy hiện nay.
+- Không kèm dữ liệu game, bạn phải tự chuẩn bị file.
+s: Đây là engine viết lại, không phải giả lập, nên chạy nhẹ và ổn định hơn mở bản cũ.
+@gopher64
+h: Người muốn chơi lại game Nintendo 64 trên máy tính hoặc Android.
++ Chơi mạng cùng bạn, tăng độ nét, bộ lọc kiểu tivi cũ, lưu nhanh và mã gian lận.
++ Tạo file tên portable.txt cạnh app là mọi dữ liệu nằm gọn một thư mục.
+- Không kèm game. Chỉ nên dùng bản sao từ băng bạn sở hữu.
+s: Tập trung vào N64. Muốn một app cho nhiều hệ máy thì RetroArch hợp hơn, nhưng phức tạp hơn.
+@rustboyadvance-ng
+h: Người tò mò cách làm giả lập Game Boy Advance, hoặc muốn chơi thử ngay trên trình duyệt.
++ Có bản chạy thẳng trên web, không cần cài.
++ Mã nguồn gọn, chia phần rõ, tiện để học.
+- Bản phát hành chỉ có file Android. Muốn chạy trên máy tính phải tự biên dịch.
+s: Chỉ cần chơi game thì mGBA đầy đủ và dễ cài hơn.
+@touchhle
+h: Người muốn mở lại vài game iPhone thời đầu mà máy mới không chạy được nữa.
++ Chạy app của iPhone OS 2, 3 và iOS 4.0 trên Windows, macOS, Android.
++ Không cần file hệ điều hành của Apple vì tự làm lại các phần cần thiết.
+- Dự án nói thẳng là phần lớn app cũ vẫn chưa chạy được. Xem danh sách tương thích trước.
+- Không chạy app iOS 64-bit và không có kế hoạch làm.
+s: Gần như không có lựa chọn nào khác cho game iPhone đời đầu trên máy tính.
+@obliteration
+h: Lập trình viên muốn tìm hiểu hoặc góp sức vào dự án chạy phần mềm hệ thống PS4 trên máy tính.
++ Mã nguồn mở, có hướng đi riêng: viết lại phần nhân và chạy trong máy ảo.
+- Chưa phải thứ để chơi game. Đây là dự án thử nghiệm, chưa có bản dùng cho người thường.
+s: Muốn chơi game PS4 trên máy tính thì theo dõi shadPS4 sẽ thực tế hơn.
+@mullvad-vpn
+h: Người cần VPN chú trọng riêng tư, không muốn khai email khi đăng ký.
++ Tài khoản chỉ là một dãy số, có app cho Windows, macOS, Linux, Android và iOS.
++ Mã nguồn app công khai.
+- Đây là dịch vụ trả phí, tính theo tháng.
+- Bản cho máy tính tải ở trang mullvad.net.
+s: EasyTier hay WireGuard dùng để nối các máy của bạn với nhau. Mullvad dùng để che đường truyền khi ra Internet.
+@raspirus
+h: Người muốn quét thử USB hoặc thư mục lạ bằng công cụ mã nguồn mở.
++ Quét được file thường và file nén, xử lý trên máy.
+- Dự án đang viết lại lớn, bản hiện tại không còn được sửa lỗi nhiều.
+- Không thay được phần mềm diệt virus chạy thường trực như Microsoft Defender.
+s: Với đa số người dùng Windows, Defender có sẵn đã đủ. Raspirus chỉ nên dùng thêm để kiểm tra.
+@ripasso
+h: Người dùng Linux đã quen kho mật khẩu kiểu pass và muốn có giao diện.
++ Mật khẩu lưu bằng file mã hóa PGP, đồng bộ qua git được.
++ Bản dùng trong terminal là bản hoàn thiện nhất.
+- Bản cửa sổ GTK còn đang làm dở.
+- Cần biết dùng khóa PGP, không hợp với người mới.
+s: Người dùng phổ thông nên chọn Bitwarden, có thể tự dựng máy chủ bằng Vaultwarden.
+@hex
+h: Người gõ nhiều, đau tay hoặc muốn nói thay vì gõ.
++ Giữ một phím, nói, thả ra là chữ hiện ở chỗ con trỏ, trong app nào cũng được.
++ Nhận giọng ngay trên máy. Chỉ cần mạng lần đầu để tải mô hình.
++ Thêm được danh sách tên riêng để nhận đúng hơn.
+- Chất lượng tiếng Việt tùy mô hình bạn chọn, nên thử vài mô hình.
+s: Handy cũng làm việc này và đơn giản hơn. Hex có thêm lịch sử và các bước tự sửa chữ.
+@openlogi
+h: Người dùng chuột, phím Logitech mà thấy Logi Options+ nặng hoặc bắt đăng nhập.
++ Đổi nút, chỉnh DPI, xem pin, gán cử chỉ, chạy được cả trên Linux.
++ Cấu hình là một file chữ, chép sang máy khác được.
+- Dự án ghi rõ là chưa ổn định, tính năng và cấu hình còn thay đổi.
+s: Options+ hỗ trợ nhiều thiết bị hơn và là bản chính hãng. OpenLogi nhẹ hơn và không cần tài khoản.
+@argus
+h: Người dùng Windows muốn biết chính xác cái gì đang làm máy chậm.
++ Xem CPU, RAM, ổ đĩa, mạng, card đồ họa và xem lại lúc trước máy bận vì tiến trình nào.
++ Kéo file vào cửa sổ là biết chương trình nào đang giữ file đó.
++ Có quản lý app khởi động cùng Windows và nhiều ngôn ngữ giao diện.
+- Cần Windows 10 bản 22H2 trở lên.
+- Cẩn thận khi tắt dịch vụ hoặc tiến trình bạn không biết.
+s: Task Manager có sẵn đủ cho việc cơ bản. Argus hơn ở phần xem lại lịch sử và tìm file đang bị chiếm.
+@winrust
+! Theo dự án, winrust.com không phải trang của họ. Chỉ tải từ GitHub.
+h: Người rành Windows, thích vọc và có máy phụ hoặc máy ảo để thử.
++ Thay thanh taskbar, trình duyệt file, tìm kiếm và Task Manager bằng bản nhẹ hơn.
+- App tắt Windows Search, ẩn taskbar gốc và có thể thay luôn Explorer. Dự án khuyên thử trên máy phụ trước.
+- File chưa ký số nên Windows sẽ cảnh báo. Nên tạo điểm khôi phục trước khi cài.
+s: Chỉ muốn đổi giao diện cho đẹp thì Seelen UI ít can thiệp vào hệ thống hơn.
+@uad-ng
+h: Người có điện thoại Android đầy app cài sẵn không gỡ được.
++ Gỡ hoặc tắt app rác qua cáp USB, không cần root.
++ Có danh sách ghi rõ app nào nên gỡ, app nào nguy hiểm nếu gỡ.
+- Gỡ nhầm app hệ thống có thể làm điện thoại lỗi. Chỉ chọn mục được khuyên và sao lưu trước.
+- Phải bật chế độ gỡ lỗi USB, xong nên tắt đi.
+s: Tắt app trong phần Cài đặt an toàn hơn, nhưng nhiều app cài sẵn không cho tắt. Khi đó mới cần UAD-ng.
+@weylus
+h: Người có máy tính bảng cũ và muốn dùng nó làm bảng vẽ cho máy tính.
++ Máy tính bảng chỉ cần trình duyệt, không phải cài app.
++ Điều khiển chuột và xem màn hình máy tính trên máy tính bảng.
+- Nhận lực nhấn bút, cảm ứng nhiều ngón và màn hình phụ chỉ có trên Linux.
+- Trên Linux phải cấp quyền uinput theo hướng dẫn.
+s: Chỉ cần màn hình phụ thì OpenDisplay hợp hơn. Weylus mạnh ở việc vẽ.
+@opendisplay
+h: Người có iPhone, iPad, máy Android hoặc laptop cũ muốn làm màn hình thứ hai.
++ Mở rộng màn hình thật chứ không chỉ chiếu lại, qua WiFi hoặc cáp USB.
++ Miễn phí, không cần tài khoản, có cảm ứng và cuộn.
+- Dự án viết cho Mac trước. Bản phát từ Windows còn là beta và phải cài driver màn hình ảo.
+s: Duet Display thu phí theo tháng, Sidecar chỉ dùng trong hệ Apple. OpenDisplay là lựa chọn miễn phí cho máy khác hãng.
+@lan-mouse
+h: Người ngồi trước hai, ba máy tính và chán đổi chuột, bàn phím.
++ Đưa chuột ra mép màn hình là sang máy kia, gõ phím theo luôn.
++ Mã hóa dữ liệu gửi qua mạng.
+- Các máy phải chung mạng. Trên Linux cần môi trường desktop đời mới.
+s: Synergy và ShareMouse làm việc tương tự nhưng thu phí. Lan Mouse miễn phí, cài đặt thủ công hơn một chút.
+@tai
+h: Người muốn biết mỗi ngày mình dùng app nào, vào web nào bao lâu.
++ Thống kê theo giờ, ngày, tháng và theo nhóm việc.
++ Số liệu chỉ nằm trên máy. Bản 2 đọc được dữ liệu bản 1.
+- Chỉ có cho Windows.
+s: ActivityWatch có nhiều nền tảng hơn. Tai gọn và dễ xem hơn cho người chỉ dùng Windows.
+@windows-cleaner
+h: Người dùng Windows bị đầy ổ C và cần app dọn nhanh.
++ Gom các việc dọn ổ C vào một cửa sổ. File đã ký số.
+- Giao diện và tài liệu chủ yếu bằng tiếng Trung.
+- Giấy phép không cho dùng vào việc kinh doanh.
+s: MangoDisk nhiều ngôn ngữ và cho xem trước rõ hơn. Windows cũng có sẵn mục Storage Sense để dọn cơ bản.
+@lightc
+h: Người bị đầy ổ C vì cache của app chat, trình duyệt hay công cụ AI.
++ Dọn file tạm, tìm file lớn, xem cache của WeChat, QQ, Lark và các công cụ lập trình.
++ Ghi mức rủi ro trước khi xóa.
+- Phần gỡ thành phần Windows và driver cũ chỉ dành cho người hiểu rõ mình đang làm gì.
+- Phần cache app chat nhắm vào app phổ biến ở Trung Quốc.
+s: MangoDisk chạy được cả trên macOS và Linux. LightC chuyên cho Windows.
+@niri
+h: Người dùng Linux rành cấu hình, thích sắp cửa sổ bằng bàn phím.
++ Cửa sổ xếp thành dải cuộn ngang, mở thêm không làm co cửa sổ cũ.
++ Có sẵn chụp màn hình, xem tổng quan và chia sẻ màn hình.
+- Chỉ chạy trên Linux dùng Wayland. Không phải môi trường desktop đầy đủ, bạn tự ghép thanh trạng thái, trình mở app.
+s: Hyprland chia ô và nhiều hiệu ứng hơn. niri hợp nếu bạn hay mở rất nhiều cửa sổ.
+@eww
+h: Người dùng Linux thích tự làm thanh trạng thái và widget theo ý mình.
++ Tự viết widget chạy trên hầu hết trình quản lý cửa sổ.
++ Nhiều mẫu của cộng đồng để chép và sửa.
+- Phải học ngôn ngữ cấu hình riêng và tự biên dịch hoặc cài qua kho của bản Linux.
+s: Waybar dễ hơn nếu bạn chỉ cần một thanh trạng thái.
+@lact
+h: Người dùng Linux có card AMD, NVIDIA hoặc Intel muốn theo dõi và chỉnh card.
++ Xem nhiệt độ, xung nhịp, điện năng theo biểu đồ. Đặt tốc độ quạt và giới hạn điện.
++ Tự đổi cấu hình khi mở game.
+- Ép xung hoặc hạ điện áp sai có thể làm máy treo. Chỉnh từng chút một.
+s: Vai trò giống MSI Afterburner trên Windows, nhưng dành cho Linux.
+@craft-launcher
+h: Người dùng nhiều app trong bộ Craft như PhotoCraft, WordCraft, FilmCraft.
++ Cài, cập nhật và mở tất cả từ một chỗ, tự chọn đúng bản cho máy.
++ Kiểm tra file tải trước khi cài.
+- Bộ app này mới vài tháng tuổi, nhiều app còn ở bản alpha.
+s: Chỉ dùng một app thì tải thẳng app đó, không cần thêm trình cài này.
+@arke
+! Dự án cảnh báo có trang giả phát tán mã độc: arke-explorer.com và tài khoản GitHub arke-file-explorer. Chỉ tải từ GitHub của dự án.
+h: Người dùng Windows bực vì File Explorer chậm hoặc đơ với thư mục nhiều file.
++ Chép nhiều file nhỏ, xóa và tìm file nhanh hơn hẳn theo số đo của dự án.
++ Một file .exe nhỏ, không theo dõi, không quảng cáo, có nhiều ngôn ngữ.
+- Dự án mới ra vài tháng. Nên dùng song song với File Explorer trước khi tin hẳn.
+s: rustyfiles có thêm hai khung và mở file nén như thư mục. Arke tập trung vào tốc độ và tìm file.
+@rustyfiles
+! Theo dự án, rustyfiles.org không phải của họ. Trang đúng là rustyfiles.com và GitHub của dự án.
+h: Người hay chép, dọn, nén nhiều file trên Windows hoặc macOS.
++ Có tab, hai khung, mở file nén như thư mục, bấm phím cách để xem trước. Có tiếng Việt.
++ Mở thư mục 100.000 file gần như tức thì theo số đo của dự án.
+- Dự án cho biết Microsoft Defender có thể báo file tải là trojan và cho rằng đó là báo nhầm. File chưa ký số, nên bạn tự cân nhắc.
+s: Arke cũng nhanh và gọn hơn. rustyfiles nhiều tính năng hơn.
+@nectarlink
+h: Người dùng điện thoại Android cùng máy tính Windows hoặc Linux.
++ Xem thông báo, tin nhắn, cuộc gọi, chép dán chung, gửi file và chiếu màn hình điện thoại.
++ Mã hóa đầu cuối, không cần tài khoản, không qua đám mây.
+- Bản cho Mac còn là bản xem trước. Dự án mới vài tháng tuổi.
+- Phải cấp nhiều quyền trên điện thoại, nên đọc kỹ từng quyền.
+s: Chỉ gửi file thì LocalSend hoặc Flying Carpet đủ dùng. NectarLink thay cho Phone Link và KDE Connect.
+@nekodrop
+! Dự án cảnh báo neko-drop.com là trang giả chứa mã độc. Trang đúng là nekodrop.studiozhe.com và GitHub của dự án.
+h: Người dùng laptop Windows muốn nhận file AirDrop từ iPhone, iPad hay Mac.
++ Dùng card WiFi có sẵn, vẫn vào mạng được trong lúc gửi.
++ Hỗ trợ cả Quick Share và cách gửi file của Xiaomi, OPPO, Huawei.
+- Chỉ chạy với một số card WiFi. Xem bảng tương thích trước khi cài.
+- Có người giả danh để lại lệnh độc trong mục Issues, đừng chép lệnh lạ về chạy.
+s: Flying Carpet và LocalSend chạy trên hầu hết máy nhưng hai bên đều phải cài app.
+@misterdownloadmanager
+h: Người đang dùng IDM và muốn bản miễn phí có giao diện quen thuộc.
++ Tải nhiều luồng, hỗ trợ torrent, bắt link từ trình duyệt qua tiện ích.
++ Không quảng cáo, 87 ngôn ngữ, có bản Android.
+- Dự án mới, các con số so tốc độ là do dự án tự đo.
+s: Prism và FluxDown cũng thay IDM. Mister Download Manager giống IDM nhất về cách dùng.
+@prism-download-manager
+h: Người hay tải file lớn hoặc video và thích giao diện đẹp.
++ Chia mỗi file tới 32 luồng, mất mạng hay sập máy thì tải tiếp.
++ Bắt link trong trình duyệt, rê chuột vào video để lấy MP4 hoặc MP3.
++ Không quảng cáo, không tài khoản, không theo dõi.
+- Bộ cài chưa ký số nên Windows và macOS sẽ cảnh báo lần đầu.
+- Chỉ tải nội dung bạn có quyền tải.
+s: FluxDown hỗ trợ nhiều giao thức hơn. Prism dễ nhìn và dễ dùng hơn.
+@fluxdown
+h: Người tải từ nhiều nguồn: web, FTP, torrent, luồng video.
++ Hỗ trợ HTTP, FTP, BitTorrent, eD2K, HLS và DASH.
++ Có app máy tính, Android, iOS, giao diện web và tiện ích trình duyệt.
++ Đặt lịch tải và theo dõi RSS được.
+- Nhiều tính năng nên cần thời gian làm quen.
+s: Chỉ cần thay IDM thì Prism hoặc Mister Download Manager đơn giản hơn.
+@open-video-downloader
+h: Người muốn tải video hoặc lấy phần tiếng mà không đụng tới dòng lệnh.
++ Tải từ hàng trăm trang, chọn độ nét, định dạng, tải cả danh sách phát.
++ Lấy kèm phụ đề và tự cập nhật yt-dlp.
+- Trang nguồn đổi cách chạy thì có lúc tải lỗi, phải chờ bản mới.
+- Chỉ tải nội dung bạn có quyền. Nhiều trang cấm tải về trong điều khoản.
+s: Dùng yt-dlp trực tiếp thì linh hoạt hơn, nhưng phải gõ lệnh.
+@mangodisk
+h: Người sắp hết ổ đĩa và muốn biết cái gì chiếm chỗ trước khi xóa.
++ Dọn cache hệ thống, trình duyệt, công cụ lập trình, tìm file trùng và gỡ app.
++ Chạy trên Windows, macOS, Linux, nhiều ngôn ngữ.
+- Xem kỹ danh sách trước khi bấm xóa, nhất là phần dữ liệu lập trình.
+s: Czkawka mạnh hơn ở tìm ảnh, video trùng. dust và dua nhanh hơn nếu bạn quen dòng lệnh.
+@wordcraft
+h: Người cần soạn văn bản kiểu Word mà không mua Office.
++ Giao diện dạng ribbon quen thuộc, có kiểu chữ, bảng, theo dõi sửa đổi, trộn thư.
++ Đọc và ghi file .docx, có cả bản chạy trên web.
+- Dự án mới từ tháng 10/2026. File Word phức tạp có thể lệch, nên giữ bản gốc.
+s: LibreOffice đã có nhiều năm và tương thích file Office tốt hơn. WordCraft nhẹ và giao diện mới hơn.
+@gridcraft
+h: Người cần bảng tính kiểu Excel cho việc học, sổ sách cá nhân.
++ Hơn 500 hàm, bảng tổng hợp pivot, biểu đồ, định dạng có điều kiện.
++ Chạy trên máy và trên web, có chế độ tối.
+- Dự án rất mới. File Excel có macro hoặc công thức lạ có thể không chạy đúng.
+s: LibreOffice Calc chín chắn hơn. GridCraft hợp nếu bạn thích giao diện gọn và tốc độ.
+@deckcraft
+h: Người cần làm slide nhanh và mở được file PowerPoint.
++ Có mẫu bố cục, 150 hình vẽ sẵn, biểu đồ, hiệu ứng chuyển trang.
++ Mở và lưu .pptx, đọc được cả file .ppt đời cũ.
+- Đang ở bản alpha. Nên trình chiếu thử trên đúng máy sẽ dùng trước buổi thật.
+s: LibreOffice Impress ổn định hơn. DeckCraft hợp để làm slide mới từ đầu.
+@pdfcraft
+h: Người hay phải gộp, tách, ghi chú, đặt mật khẩu cho PDF.
++ Đọc, sắp xếp trang, gộp, tách, bảo vệ và điền biểu mẫu trong một app.
++ File xử lý trên máy, không phải tải lên trang web nào.
+- Dự án mới vài tháng. Với hợp đồng quan trọng nên mở lại bằng app khác để kiểm tra.
+s: An toàn hơn các trang ghép PDF trực tuyến vì file không rời máy. Adobe Acrobat đầy đủ hơn nhưng trả phí.
+@flectar-mail
+h: Người muốn app email mở nhanh, ít tốn RAM trên nhiều thiết bị.
++ Gộp email, lịch và danh bạ, có bản cho máy tính, iOS và Android.
++ Theo dự án, lúc rảnh chỉ tốn khoảng 20 MB bộ nhớ.
+- Còn là bản beta 0.1. Nên giữ app email cũ song song một thời gian.
+s: Thunderbird nhiều tính năng và lâu đời hơn. Flectar Mail nhẹ hơn nhiều.
+@anarlog
+h: Người họp trực tuyến nhiều và muốn có biên bản mà không mời bot vào phòng họp.
++ Nghe âm thanh trên máy, chép lời và ghi chú, lưu trong máy bạn.
++ Chép lời được ngay trên máy, không cần gửi đi.
+- Bản Windows và Linux còn là beta. Chép lời trực tiếp cần Mac chip Apple.
+- AI chạy trên mạng, đồng bộ và chia sẻ thuộc gói trả phí.
+- Nên xin phép mọi người trước khi ghi lại cuộc họp.
+s: Meetily làm việc tương tự và cũng chạy trên máy. Anarlog hợp nếu bạn dùng Mac.
+@floral-notepaper
+h: Người hay ghi vội vài dòng khi đang làm việc khác, xem video hay chơi game.
++ Bấm phím tắt là hiện giấy nhớ, ghim được lên màn hình.
++ Viết Markdown, nhập và xuất file .md.
+- Tài liệu chủ yếu bằng tiếng Trung.
+- Phím tắt mặc định Ctrl+Space có thể trùng với bộ gõ, nên đổi lại.
+s: Sticky Notes của Windows đơn giản hơn. Floral Notepaper hợp nếu bạn quen Markdown.
+@qingjian
+h: Người học hoặc làm việc với tiếng Trung, cần gõ pinyin.
++ Gõ cả câu, tự sửa lỗi, học thói quen của bạn. Xử lý trên máy, không cần tài khoản.
++ Hiện kèm nghĩa tiếng Việt bên cạnh từ gợi ý, tiện để học.
+- Không phải bộ gõ tiếng Việt.
+- Chỉ tải từ trang chính thức và GitHub của dự án.
+s: Bộ gõ tiếng Trung có sẵn của Windows đủ dùng cơ bản. Qingjian hơn ở gõ câu dài và phần nghĩa tiếng Việt.
+@macro
+h: Nhóm nhỏ muốn gom email, chat, tài liệu, việc cần làm và khách hàng vào một chỗ.
++ Mọi thứ liên kết và tìm được cùng nhau.
+- Là dịch vụ phải đăng ký tài khoản, dữ liệu của nhóm nằm trên đó.
+- Chuyển cả nhóm sang công cụ mới tốn công, nên thử với một việc nhỏ trước.
+s: AppFlowy hợp hơn nếu chỉ cần tài liệu và quản lý việc, lại lưu được trên máy.
+@buzz
+h: Nhóm làm phần mềm muốn người và AI agent làm việc chung một chỗ.
++ Tự dựng máy chủ được, lưu lại mọi tin nhắn và thao tác.
++ Agent mở được mã nguồn, gửi bản sửa và chạy quy trình ngay trong phòng chat.
+- Phải tự dựng máy chủ hoặc tìm nơi chạy sẵn, không hợp với người không rành kỹ thuật.
+s: Slack và Discord dễ dùng hơn nhiều. Buzz đáng xem nếu nhóm bạn dùng AI agent hằng ngày.
+@zapfast
+h: Người dùng WhatsApp nhiều trên máy tính và thấy bản chính thức nặng.
++ Theo dự án, tốn khoảng 200 MB RAM so với hơn 1 GB của WhatsApp Web.
++ Quét mã QR để liên kết với điện thoại như bình thường.
+- Là app không chính thức. WhatsApp có thể hạn chế tài khoản dùng app bên thứ ba.
+- Chưa có tiếng Việt.
+s: Lo cho tài khoản thì nên dùng WhatsApp bản chính thức.
+@warp
+h: Lập trình viên muốn terminal hiện đại có AI đi kèm.
++ Gõ lệnh như trong trình soạn thảo, có agent viết code và chạy lệnh giúp.
++ Dùng được với Claude Code, Codex, Gemini CLI.
+- Tải từ trang warp.dev, không có file ở trang này.
+- Phần AI có giới hạn lượt dùng, dùng nhiều phải trả tiền.
+s: WezTerm, Alacritty nhẹ và không có phần AI. Warp hợp nếu bạn muốn mọi thứ có sẵn.
+@kaku
+h: Người dùng Mac muốn terminal đẹp sẵn, khỏi mất công chỉnh.
++ Có sẵn phông chữ, giao diện sáng tối, chia khung và phím tắt quen thuộc của Mac.
++ Dựa trên WezTerm nên vẫn chỉnh sâu được bằng Lua.
+- Chỉ có cho macOS.
+s: WezTerm chạy trên nhiều hệ điều hành nhưng phải tự cấu hình. Kaku là bản đã chỉnh sẵn.
+@gitbutler
+h: Lập trình viên hay làm nhiều việc cùng lúc và sợ lệnh git rắc rối.
++ Làm nhiều nhánh song song, kéo thả để sửa, gộp, tách commit.
++ Có dòng thời gian để hoàn tác mọi thao tác.
+- Tải từ trang gitbutler.com, không có file ở trang này.
+- Cách làm việc khác Git thường, cần vài ngày để quen.
+s: GitHub Desktop đơn giản hơn cho người mới. gitui và lazygit hợp nếu bạn thích terminal.
+@neovide
+h: Người đã dùng Neovim và muốn cửa sổ riêng mượt hơn terminal.
++ Con trỏ và cuộn có hiệu ứng mượt, giữ nguyên cấu hình Neovim của bạn.
+- Phải cài sẵn Neovim bản 0.12 trở lên.
+s: Không dùng Neovim thì app này không có tác dụng. Khi đó nên xem Zed hoặc Lapce.
+@rscode
+h: Người dùng VS Code muốn thử bản viết lại nhẹ hơn mà vẫn giữ tiện ích.
++ Dùng lại cài đặt, phím tắt và tiện ích của VS Code.
+- Dự án mới từ tháng 11/2026. Nên giữ VS Code song song.
+s: Zed là trình soạn code riêng đã ổn định hơn. RSCode hợp nếu bạn phụ thuộc vào tiện ích của VS Code.
+@openidea
+h: Người quen IntelliJ IDEA muốn bản nhẹ, mở dự án nhanh.
++ Giữ phím tắt và cách bố trí của IntelliJ, có gỡ lỗi, Git, database.
++ Hỗ trợ hơn 60 ngôn ngữ lập trình.
+- Dự án nói rõ IDEA phân tích code sâu hơn. Đây là dự án mới.
+s: Bản miễn phí của IntelliJ IDEA vẫn mạnh hơn cho Java và Kotlin. OpenIDEA nhanh hơn trên máy yếu.
+@cc-switch
+! Theo dự án, trang chính thức duy nhất là ccswitch.io.
+h: Người dùng nhiều công cụ AI lập trình và hay đổi nhà cung cấp.
++ Đổi cấu hình Claude Code, Codex, Gemini CLI và nhiều công cụ khác bằng một cú bấm.
++ Quản lý MCP, skill và prompt ở một chỗ, khỏi sửa file tay.
+- App giữ khóa API của bạn, nên chỉ tải từ nguồn chính thức.
+- Trang dự án có nhiều quảng cáo bán lại API, bạn tự cân nhắc trước khi mua.
+s: Chỉ dùng một công cụ với một tài khoản thì không cần app này.
+@vibe-kanban
+! Dự án đã thông báo sẽ ngừng hoạt động. Không nên bắt đầu dùng mới.
+h: Người đang dùng sẵn và cần xem lại công việc cũ.
++ Giao việc cho nhiều agent bằng bảng Kanban, xem và góp ý bản sửa trong app.
+- Dự án sắp dừng nên đừng trông vào bản sửa lỗi mới.
+s: Codeg là lựa chọn đang phát triển cho việc điều khiển nhiều agent cùng lúc.
+@codeg
+h: Lập trình viên chạy nhiều AI agent và muốn xem tất cả trong một cửa sổ.
++ Hỗ trợ hơn 20 agent, tìm lại phiên cũ và chuyển việc từ agent này sang agent khác.
++ Có bản máy tính, máy chủ tự dựng, iPhone, iPad, Android.
+- Tiền mô hình AI vẫn trả riêng cho từng nhà cung cấp.
+s: CC Switch chỉ lo đổi cấu hình. Codeg là nơi làm việc với agent hằng ngày.
+@openbitfun
+h: Người muốn điều khiển AI agent từ cả máy tính, điện thoại và trình duyệt.
++ Cùng một giao diện trên mọi thiết bị, cập nhật theo thời gian thực.
++ Chuyển giữa máy nhà, máy cơ quan và máy chủ dễ dàng.
+- Điều khiển từ xa cần đăng nhập và bản 2.0 ở cả hai đầu.
+s: Codeg hỗ trợ nhiều agent hơn. OpenBitFun nổi bật ở phần đồng bộ nhiều thiết bị.
+@apache-maka
+h: Lập trình viên cần chạy AI agent lâu và muốn xem lại mọi việc nó đã làm.
++ Đóng cửa sổ thì việc vẫn chạy nền. Mọi lần chạy và lần duyệt đều được ghi lại.
++ Có app cho máy tính, terminal, iOS và web tự dựng.
+- Đang trong giai đoạn ươm của Apache, còn thay đổi nhiều.
+s: goose dễ bắt đầu hơn. Maka hợp khi bạn cần lịch sử đầy đủ và kiểm soát quyền.
+@skills-manager
+h: Người dùng nhiều công cụ AI lập trình và muốn dùng chung một bộ skill.
++ Cài skill từ Git, file nén hoặc chợ có sẵn rồi đưa sang từng công cụ.
++ Sao lưu và đồng bộ giữa nhiều máy.
+- Skill là chỉ dẫn cho AI làm theo, nên đọc nội dung trước khi cài từ nguồn lạ.
+s: Chỉ dùng một công cụ AI thì chép skill bằng tay cũng đủ.
+@openhuman
+h: Lập trình viên muốn chạy nhiều AI agent trên máy chủ rẻ tiền.
++ Có app desktop cho người dùng và thư viện Rust cho người viết phần mềm.
+- Dự án ghi rõ là beta sớm, còn nhiều chỗ chưa trơn tru.
+s: Người mới với AI agent nên bắt đầu bằng goose hoặc Jan.
+@screenpipe
+h: Người làm việc lặp lại nhiều trên máy tính và muốn tìm chỗ tự động hóa.
++ Ghi lại màn hình và âm thanh trên máy, tìm lại bằng câu hỏi thường.
++ Lịch sử mặc định chỉ nằm trên thiết bị của bạn.
+- App ghi gần như mọi thứ bạn làm, gồm cả nội dung nhạy cảm. Nên loại trừ app ngân hàng, mật khẩu.
+- Tải từ trang screenpipe.com. Giấy phép có giới hạn, không phải mã nguồn mở hoàn toàn.
+s: Chỉ cần thống kê thời gian dùng máy thì Tai gọn và ít nhạy cảm hơn.
+@rerun
+h: Kỹ sư robot, thị giác máy tính cần xem dữ liệu cảm biến theo thời gian.
++ Xem đồng bộ ảnh, đám mây điểm, biểu đồ và video. Có bản chạy trên trình duyệt.
++ Có thư viện cho Python, Rust và C++.
+- Không phải app cho người dùng phổ thông.
+s: So với RViz, Rerun không buộc bạn dùng ROS và dễ cài hơn.
+@ladybird
+h: Người muốn theo dõi một trình duyệt làm lại từ đầu, không dựa vào Chrome hay Firefox.
++ Engine riêng, mỗi trang chạy trong vùng cách ly.
+- Đang ở bản alpha: nhiều trang chưa chạy đúng và có lúc bị sập.
+- Chưa nên dùng để đăng nhập ngân hàng hay làm trình duyệt chính.
+s: Cần dùng hằng ngày thì chọn Firefox, hoặc Ardia nếu thích giao diện thanh bên.
+@browseros
+h: Người muốn giao việc trên web cho Claude Code, Codex hay Cursor.
++ Agent dùng đúng tài khoản bạn đã đăng nhập, mỗi agent có nhóm tab riêng.
++ Xem trực tiếp từng bước, lịch sử lưu trên máy.
+- Agent hành động bằng tài khoản thật của bạn. Đừng giao việc chuyển tiền hay mua hàng mà không theo dõi.
+- Trang web lạ có thể cài lời dụ AI làm bậy, nên chỉ cho vào trang tin cậy.
+s: Trình duyệt thường an toàn hơn cho việc cá nhân. Nên dùng BrowserOS với hồ sơ riêng cho công việc.
+@ardia
+h: Người thích kiểu thanh bên của Arc và muốn chặn quảng cáo sẵn.
++ Có uBlock Origin tích hợp, chia tới ba khung, tách hồ sơ công việc và cá nhân.
++ Cài được tiện ích từ cửa hàng Chrome.
+- Dự án nhỏ, bản vá bảo mật phụ thuộc vào tốc độ cập nhật theo Chromium.
+s: Vivaldi và Zen cũng có thanh bên. Ardia hợp với người chuyển từ Arc sang.
+@dbx
+h: Lập trình viên làm việc với nhiều loại database khác nhau.
++ Nối hơn 100 loại database trong app khoảng 25 MB, có trợ lý AI.
++ Có bản desktop, Docker và dòng lệnh.
+- Dùng phần AI thì cấu trúc bảng có thể được gửi tới nhà cung cấp mô hình.
+s: DBeaver lâu đời và đầy đủ hơn nhưng nặng. Tabularis gọn hơn nếu bạn chỉ dùng MySQL, PostgreSQL, SQLite.
+@tabularis
+h: Người viết SQL cho MySQL, PostgreSQL hoặc SQLite, thích app nhẹ.
++ Thêm hơn 30 loại database khác bằng plugin. Giao diện có tiếng Việt.
++ AI agent đọc được cấu trúc bảng, muốn ghi dữ liệu thì phải xin phép.
+- Dự án còn trẻ, nên thử trên database phụ trước.
+s: DBX hỗ trợ sẵn nhiều loại hơn. Tabularis dễ dùng hơn cho người Việt.
+@horizon
+! Theo dự án, chỉ tải từ playhorizon.dev hoặc GitHub của dự án. Nơi khác không phải Horizon.
+h: Người có Minecraft bản Java nhưng máy yếu hoặc muốn khung hình cao hơn.
++ Mở được thế giới cũ, chơi trên máy chủ sẵn có, chơi cùng bạn bằng mã mời.
+- Bạn vẫn phải mua Minecraft bản Java.
+- Bản làm lại không chính thức và rất mới. Nên sao lưu thế giới trước khi mở.
+- Dùng hệ thống mod riêng, mod Fabric hay Forge không chạy.
+s: Cài Sodium cho Minecraft gốc là cách tăng tốc an toàn hơn và giữ được mod.
+@opensc2k
+h: Người từng chơi SimCity 2000 và muốn chơi lại trên máy mới.
++ Chạy trên Windows, macOS, Linux đời mới, không cần cài thêm Godot.
+- Phải có sẵn bản SimCity 2000 của bạn để lấy hình ảnh và âm thanh.
+s: OpenTTD cũng là game cũ được làm lại bằng mã nguồn mở, nhưng nghiêng về vận tải hơn là xây thành phố.
+@alvr
+h: Người có kính VR độc lập như Quest và máy tính chơi game.
++ Chơi game SteamVR qua WiFi, không cần dây.
+- Cần WiFi 5 GHz tốt, máy tính nên cắm dây mạng.
+- Cần card đồ họa có bộ nén video và chỉnh nhiều thông số để mượt.
+s: Steam Link và Virtual Desktop dễ cài hơn. ALVR miễn phí và chỉnh được sâu hơn.
+@photocraft
+h: Người quen Photoshop nhưng không muốn trả tiền thuê bao.
++ Có lớp, mặt nạ, lớp hiệu chỉnh, chữ, cọ vẽ. Menu và phím tắt giống Photoshop.
++ Mở và lưu file PSD nhiều lớp, dùng được khi không có mạng.
+- Dự án mới từ tháng 9/2026. File PSD phức tạp có thể hiện khác, nên giữ bản gốc.
+s: GIMP và Krita có cộng đồng lâu năm hơn. PhotoCraft dễ quen hơn cho người từ Photoshop sang.
+@lightcraft
+h: Người chụp ảnh RAW muốn chỉnh màu và quản lý thư viện ảnh.
++ Chỉnh không đụng vào ảnh gốc, có mặt nạ, bộ màu sẵn và thư viện.
++ Chạy trên máy, có cả bản web.
+- Còn mới. Nên kiểm tra máy ảnh của bạn đã được hỗ trợ chưa.
+s: RapidRAW gọn và dễ bắt đầu hơn. darktable đầy đủ hơn nhưng khó học.
+@vectorcraft
+h: Người vẽ logo, biểu tượng, hình minh họa vector.
++ Có bút Bézier, gộp cắt hình, chuyển màu, lưới phối cảnh, xoay hình 3D.
++ Có bản desktop và bản web.
+- Dự án mới, file từ Illustrator có thể không mở đúng hoàn toàn.
+s: Inkscape nhiều tài liệu học hơn. Graphite hợp nếu muốn vẽ ngay trên trình duyệt.
+@filmcraft
+h: Người dựng video quen kiểu Premiere và muốn bản miễn phí.
++ Dựng nhiều lớp, chỉnh màu, tiếng, tiêu đề trong một app.
++ Chạy trên máy, không cần tài khoản.
+- Dự án mới. Nên lưu dự án thường xuyên và thử xuất video ngắn trước.
+s: Concat dễ hơn cho video ngắn. DaVinci Resolve mạnh và ổn định hơn nhưng đòi máy khỏe.
+@effectcraft
+h: Người làm tiêu đề động, kỹ xảo video kiểu After Effects.
++ Có lớp, điểm khóa, hơn 300 hiệu ứng, camera và đèn 3D.
++ Chạy trên desktop và trình duyệt.
+- Dự án ghi rõ là bản alpha, độ chính xác khi hiển thị còn đang hoàn thiện.
+s: Blender và Natron ổn định hơn. EffectCraft dễ quen hơn cho người từ After Effects sang.
+@designcraft
+h: Người dàn trang tạp chí, sách mỏng, tờ rơi.
++ Có trang mẫu, chữ chảy qua nhiều cột, chữ bao quanh hình, màu CMYK.
+- Dự án mới. Trước khi in nhiều, nên xuất PDF và nhờ nhà in kiểm tra.
+s: Scribus lâu đời và quen với nhà in hơn. DesignCraft giao diện hiện đại hơn.
+@figcraft
+h: Người thiết kế giao diện app, web muốn làm việc ngoại tuyến.
++ Có khung, tự căn, thành phần, biến màu và bản mẫu bấm thử.
++ File nằm trên máy, không cần tài khoản. Mở được file .fig ở mức cố gắng.
+- Dự án mới, chuyển từ Figma sang có thể lệch vài chỗ.
+s: Figma tiện hơn khi làm nhóm. Penpot là lựa chọn mã nguồn mở đã chín hơn.
+@cadcraft
+h: Người vẽ mặt bằng, bản vẽ kỹ thuật 2D và quen lệnh AutoCAD.
++ Dòng lệnh, bắt điểm, lớp, kích thước, mặt cắt, đọc và ghi DXF.
++ Có khổ giấy, khung nhìn và in ra PDF.
+- Dự án mới. Bản vẽ thi công thật nên kiểm tra lại bằng phần mềm chính.
+s: LibreCAD và QCAD lâu đời hơn cho 2D. Cần dựng khối 3D theo tham số thì xem SolidCraft.
+@artcraft
+h: Người làm ảnh, video bằng AI và muốn điều khiển bố cục thay vì chỉ gõ lệnh.
++ Dựng cảnh 2D, 3D trước rồi mới cho AI tạo ảnh, video.
++ Chọn được nhiều mô hình ảnh, video, âm thanh, 3D.
+- Phần lớn mô hình chạy trên mạng và tính tiền theo lượt.
+- Tôn trọng quyền tác giả và hình ảnh người khác khi tạo nội dung.
+s: ComfyUI miễn phí khi chạy trên máy nhưng khó học hơn nhiều.
+@solidcraft
+h: Người thiết kế chi tiết máy, đồ in 3D theo kích thước chính xác.
++ Vẽ phác có ràng buộc, đùn khối, bo góc, ren, tấm kim loại và lắp ráp.
++ Đổi một con số là cả mẫu cập nhật theo. Thử được ngay trên trình duyệt.
+- Dự án mới từ tháng 10/2026. Nên xuất thêm file STEP để dự phòng.
+s: FreeCAD lâu đời, nhiều tài liệu hơn. Muốn CAD 2D kiểu AutoCAD thì xem CADCraft.
+@op-studio
+h: Người muốn vẽ giao diện, bản mẫu bấm thử và khối 3D đơn giản trong một app.
++ Giao diện có tiếng Việt, chạy trên desktop và web.
++ Một file chứa cả bố cục, chuyển cảnh, slide và khối 3D.
+- App vừa đổi tên từ OpenPencil, file tải có thể vẫn mang tên cũ.
+s: FigCraft tập trung vào giao diện. OP Studio hợp khi bạn cần thêm 3D.
+@concat
+! Theo dự án, trang chính thức là concatapp.com. Bản thu tiền hoặc có quảng cáo là bản giả.
+h: Người làm video TikTok, Reels, YouTube muốn thay CapCut.
++ Có tự tạo phụ đề, tách giọng, xóa nền, hiệu ứng, xuất 4K. Có tiếng Việt.
++ Không đóng dấu, không tài khoản, video không rời khỏi máy.
+- Mô hình AI phải tải thêm lần đầu, máy yếu sẽ chạy chậm.
+s: CapCut nhiều mẫu và hiệu ứng theo trào lưu hơn. Concat riêng tư và không giới hạn tính năng.
+@spotifast
+h: Người có Spotify Premium muốn app nhẹ hơn bản chính thức.
++ Mở nhanh, có chỉnh âm, hiệu ứng theo nhạc và cửa sổ thu nhỏ.
+- Nghe nhạc bắt buộc có Spotify Premium. Tài khoản miễn phí chỉ xem và tìm.
+- App không chính thức, Spotify đổi hệ thống thì có thể trục trặc.
+s: Psst nhẹ hơn nhưng ít tính năng và phải tự đăng ký mã. ncspot hợp với người thích terminal.
+@psst
+h: Người có Spotify Premium, máy yếu và chịu khó cài đặt.
++ Rất nhẹ, không dùng trình duyệt nhúng.
+- Từ tháng 2/2026 bạn phải tự đăng ký mã Client ID ở trang lập trình viên của Spotify.
+- Dự án nói còn thiếu tính năng và chưa ổn định.
+s: Spotifast đầy đủ hơn và có hướng dẫn cài từng bước.
+@ytm-rs
+h: Người nghe YouTube Music cả ngày mà không muốn mở trình duyệt.
++ Có danh sách gợi ý, tìm kiếm, thư viện, dán link từ dịch vụ khác để mở bài.
++ Tốn khoảng 130 MB RAM khi đang phát theo dự án.
+- Dự án đã đổi tên thành Aeri, một số file vẫn mang tên ytm-rs.
+- App không chính thức, YouTube thay đổi có thể làm hỏng tạm thời.
+s: Dùng Spotify thì xem Spotifast. Nghe file có sẵn trên máy thì xem Sonora.
+@sonora
+h: Người vừa nghe nhạc trực tuyến vừa có sẵn thư viện nhạc trên máy.
++ Gộp dịch vụ nghe nhạc và file trên máy vào một app.
+- Dịch vụ nào cần gói trả phí thì Sonora vẫn cần gói đó. App không tải hay chép nhạc có bản quyền.
+- Còn mới, một số phần chưa làm xong.
+s: Chỉ dùng Spotify thì Spotifast chuyên hơn.
+@voice-changer
+h: Người chơi game, làm video hoặc phát trực tiếp muốn đổi giọng ngay khi nói.
++ Chạy chỉ với CPU, có card đồ họa thì trễ ít hơn. File tải nhỏ.
++ Đưa giọng đã đổi vào app gọi điện qua thiết bị âm thanh ảo.
+- Phải tự nạp mô hình giọng và cài thêm thiết bị âm thanh ảo.
+- Không dùng để giả giọng người khác khi chưa được phép, có thể phạm luật.
+s: Voicemod dễ dùng hơn nhưng trả phí. App này miễn phí và cho nạp giọng riêng.
+@koharu
+h: Nhóm dịch truyện tranh muốn máy làm sẵn phần xóa chữ và chèn chữ.
++ Tự tìm khung thoại, đọc chữ, dịch và chèn lại. Đọc được tiếng Nhật, Trung, Hàn, Anh.
++ Chạy được ngay trên máy nên ảnh không phải gửi đi.
+- Cần máy khỏe, tốt nhất có card đồ họa. Bản dịch máy vẫn phải sửa lại.
+- Truyện có bản quyền, xin phép trước khi đăng bản dịch.
+s: Đây là app dịch, không phải app đọc truyện. Chỉ muốn đọc thì xem manga-tui trong mục Tất cả repo.
+@brush
+h: Người muốn biến ảnh chụp nhiều góc thành cảnh 3D xoay được.
++ Chạy trên Windows, macOS, Linux, Android và cả trong Chrome, Edge.
++ Không cần card NVIDIA hay cài đặt phức tạp.
+- Phải chuẩn bị dữ liệu bằng COLMAP hoặc Nerfstudio trước, không chỉ kéo ảnh vào.
+s: Polycam và Luma dễ hơn trên điện thoại. Brush hợp với người muốn tự kiểm soát dữ liệu.
+@clash-verge-rev
+h: Người đã có sẵn cấu hình hoặc gói proxy và cần app quản lý.
++ Đổi máy chủ, đặt quy tắc, bật proxy cho cả máy trong giao diện.
+- App không kèm máy chủ, bạn phải tự có nguồn proxy.
+- Trang dự án có quảng cáo bán proxy. Người bán proxy nhìn thấy đường truyền của bạn, nên chọn kỹ.
+s: Clash Nyanpasu tùy biến nhiều hơn. Chỉ cần VPN đơn giản thì Mullvad dễ hơn.
+@clash-nyanpasu
+h: Người dùng proxy kiểu Clash muốn xem kỹ từng kết nối.
++ Chọn được nhiều lõi, xem lưu lượng theo app và điểm đến, giao diện đẹp.
+- Không kèm máy chủ proxy. Người mới sẽ thấy nhiều khái niệm lạ.
+s: Clash Verge Rev nhiều người dùng hơn, dễ tìm hướng dẫn hơn.
+@frpc-desktop
+h: Người cần mở máy ở nhà ra Internet qua máy chủ FRP có sẵn.
++ Thiết lập bằng giao diện thay vì sửa file, chạy nhiều đường hầm cùng lúc.
++ Quản lý thêm Cloudflare Tunnel.
+- Phải có máy chủ FRP hoặc tài khoản Cloudflare.
+- Mở cổng ra Internet có rủi ro. Chỉ mở đúng thứ cần và đặt mật khẩu mạnh.
+s: Chỉ muốn nối các máy của mình với nhau thì EasyTier an toàn và đơn giản hơn.
+@airgorah
+h: Người học an toàn mạng hoặc quản trị viên kiểm tra WiFi của chính mình.
++ Có giao diện, gom các bước kiểm tra WiFi vào một chỗ.
+- Chỉ dùng với mạng bạn sở hữu hoặc được phép. Thử trên mạng người khác là phạm pháp.
+- Chỉ chạy trên Linux và cần card WiFi có chế độ theo dõi.
+s: Muốn xem máy mình đang nối đi đâu thì dùng Sniffnet, hợp với người dùng phổ thông hơn.
