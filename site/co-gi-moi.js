@@ -13,9 +13,7 @@ const icon = (a, cls = "") => {
 /*END-TILE*/
   const $ = id => document.getElementById(id), { raw } = JSON.parse($("cau-hinh").textContent), DAY = 864e5;
   const read = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const d = await read(raw).catch(() => read("/data.json")).catch(() => null);
-  if (!d?.apps) { $("ban-moi").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>'; return; }
-  const apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived), now = Date.now();
+  const now = Date.now(); let apps = [], list = [], at = "", hot = new Set();
   const KIND = { gui: "", cli: "Dòng lệnh", server: "Máy chủ", lib: "Thư viện", os: "Hệ điều hành" };
   const midnight = t => new Date(t).setHours(0, 0, 0, 0), ago = t => Math.round((midnight(now) - midnight(t)) / DAY);
   const dm = t => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
@@ -26,12 +24,14 @@ const icon = (a, cls = "") => {
   const row = (a, when, hot) => `<li class="line ra">${icon(a, "sm")}<div><a class="t" href="/app/${a.page}/">${esc(a.name)}</a>${ver(a)}${hot ? '<span class="new hot">Chưa xem</span>' : ""}<p>${esc(a.desc)}</p></div><div class="luc"><span>${when}</span>${a.url.includes("//github.com/") ? `<a href="${esc(tag(a))}" target="_blank" rel="noopener" aria-label="Xem thay đổi của ${esc(a.name)} trên GitHub">Thay đổi gì?</a>` : ""}</div></li>`;
 
   // App đã lưu
-  const favs = Goi.favs(), hot = new Set(Goi.fresh(d, true).map(a => a.repo)), mine = apps.filter(a => favs.has(a.repo) && a.version).sort((x, y) => hot.has(y.repo) - hot.has(x.repo) || (y.released ?? "").localeCompare(x.released ?? ""));
+  function drawMine() {
+  const favs = Goi.favs(), mine = apps.filter(a => favs.has(a.repo) && a.version).sort((x, y) => hot.has(y.repo) - hot.has(x.repo) || (y.released ?? "").localeCompare(x.released ?? ""));
   $("cua-toi").innerHTML = mine.length ? `<h2>App bạn đã lưu${hot.size ? `: ${hot.size} app có bản mới` : ""}</h2><ul class="ranks ds">${mine.slice(0, 12).map(a => row(a, a.released ? (ago(Date.parse(a.released)) < 2 ? dayName(Date.parse(a.released)) : new Date(a.released).toLocaleDateString("vi-VN")) : "", hot.has(a.repo))).join("")}</ul>`
     : `<p class="tip">Lưu app bằng biểu tượng dấu trang trên thẻ app. Lần sau app đó ra bản mới, bạn sẽ thấy ngay ở đây và ở nút “Đã lưu” ngoài trang chủ.</p>`;
+  }
 
   // Bản mới, xếp theo ngày
-  const list = apps.filter(a => a.released && a.version && now - Date.parse(a.released) < 30 * DAY).sort((x, y) => y.released.localeCompare(x.released));
+  const newest = () => apps.filter(a => a.released && a.version && now - Date.parse(a.released) < 30 * DAY).sort((x, y) => y.released.localeCompare(x.released));
   let kind = "all", show = 40;
   const KINDS = { all: () => true, gui: a => a.kind === "gui", cli: a => a.kind === "cli" };
   function draw() {
@@ -43,12 +43,24 @@ const icon = (a, cls = "") => {
   }
   $("loc").addEventListener("click", e => { const b = e.target.closest("[data-loc]"); if (b) { kind = b.dataset.loc; show = 40; draw(); } });
   $("ban-moi").addEventListener("click", e => { if (e.target.id !== "them") return; const n = show; show += 40; draw(); $("ban-moi").querySelectorAll("a.t")[n]?.focus({ preventScroll: true }); });
-  draw();
 
   // Cột phải: app mới vào kho, dự án vừa ra đời
   const small = (a, t) => `<li class="line">${icon(a, "sm")}<div><a class="t" href="/app/${a.page}/">${esc(a.name)}</a><p>${esc(a.desc)}</p><span class="size">${t}</span></div></li>`, vn = s => s.split("-").reverse().join("/");
+  function drawSide() {
   const come = apps.filter(a => a.added && now - Date.parse(a.added) < 60 * DAY).sort((x, y) => y.added.localeCompare(x.added)), born = apps.filter(a => a.created && now - Date.parse(a.created) < 180 * DAY).sort((x, y) => y.created.localeCompare(x.created));
   $("ben").innerHTML = (come.length ? `<section class="side"><h2>Mới vào kho</h2><ul class="plain">${come.slice(0, 8).map(a => small(a, "Thêm ngày " + vn(a.added))).join("")}</ul></section>` : "")
     + (born.length ? `<section class="side"><h2>Dự án vừa ra đời</h2><p class="note">Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọng.</p><ul class="plain">${born.slice(0, 7).map(a => small(a, "Bắt đầu từ " + vn(a.created))).join("")}</ul></section>` : "");
-  $("luc").textContent = `Số liệu lúc ${new Date(d.generated).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}, tự làm mới khoảng mỗi giờ.`;
+  }
+
+  // Hiện ngay bằng số liệu đi kèm web, rồi thay bằng bản mới hơn trên GitHub khi tải xong.
+  // Chỉ bản GitHub mới dùng để biết app đã lưu có gì chưa xem, vì bản đi kèm có thể cũ vài ngày.
+  function use(d, live) {
+    if (!Array.isArray(d.apps)) return;
+    if (live) hot = new Set(Goi.fresh(d, true).map(a => a.repo));
+    if (!(d.generated > at)) { if (hot.size) drawMine(); return; }
+    at = d.generated; apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived); list = newest(); drawMine(); draw(); drawSide();
+    $("luc").textContent = `Số liệu lúc ${new Date(d.generated).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}, tự làm mới khoảng mỗi giờ.`;
+  }
+  await Promise.allSettled([read("/data.json").then(d => use(d)), read(raw).then(d => use(d, true))]);
+  if (!at) $("ban-moi").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>';
 })();
