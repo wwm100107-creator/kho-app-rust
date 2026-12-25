@@ -107,8 +107,6 @@ const head = (title, desc, path) => `<!doctype html>
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/chu/br-la.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/chu/br-vi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">`;
 
 const LIC = 'https://spdx.org/licenses/';
