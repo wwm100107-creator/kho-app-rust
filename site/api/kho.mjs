@@ -94,11 +94,15 @@ async function gemini(system, text, schema) {
         method: 'POST', signal: AbortSignal.timeout(9000), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: { temperature: 0, maxOutputTokens: 900, responseMimeType: 'application/json', responseSchema: schema } })
       });
-      if (r.status === 404 || r.status === 400) continue;      // tên mô hình không còn thì thử cái kế tiếp
-      if (!r.ok) return null;
+      if (!r.ok) {
+        const e = (await r.json().catch(() => ({}))).error ?? {};
+        console.error('gemini', model, r.status, e.status, String(e.message ?? '').replace(/AIza[\w-]+|AQ\.[\w-]+/g, '…').slice(0, 260));
+        if (r.status === 404 || r.status === 400 || r.status === 503) continue;      // mô hình không còn hoặc đang bận thì thử cái kế tiếp
+        return null;
+      }
       const d = await r.json();
       return JSON.parse(d.candidates[0].content.parts.map(p => p.text ?? '').join(''));
-    } catch { return null; }
+    } catch (e) { console.error('gemini', model, e.name, String(e.message).slice(0, 160)); return null; }
   }
   return null;
 }
