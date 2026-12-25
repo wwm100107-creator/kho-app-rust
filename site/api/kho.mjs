@@ -1,12 +1,14 @@
 // Máy chủ nhỏ của Kho App Rust, chạy trên Vercel. Mọi việc đi qua /api/kho/?v=...
 // Cần 3 thứ đặt trong Vercel (Settings > Environment Variables), thiếu cái nào thì phần đó tự tắt:
 //   GEMINI_API_KEY                         hiểu câu mô tả (thiếu: trang dùng bộ từ có sẵn trong tim.js)
-//   KV_REST_API_URL, KV_REST_API_TOKEN     kho dữ liệu Upstash Redis (thiếu: tắt wishlist, phiếu, đánh giá)
+//   DATABASE_URL                           kho dữ liệu Neon Postgres (thiếu: tắt wishlist, phiếu, đánh giá)
+//                                          hoặc KV_REST_API_URL + KV_REST_API_TOKEN nếu dùng Upstash Redis
 //   TELEGRAM_BOT_TOKEN                     bot báo và duyệt ý tưởng (thiếu: ý gửi về nằm chờ)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const E = process.env;
 const REDIS = E.KV_REST_API_URL || E.UPSTASH_REDIS_REST_URL, RTOKEN = E.KV_REST_API_TOKEN || E.UPSTASH_REDIS_REST_TOKEN;
+const PG = E.DATABASE_URL || E.POSTGRES_URL, STORE = !!((REDIS && RTOKEN) || PG);
 const GEMINI = E.GEMINI_API_KEY, BOT = E.TELEGRAM_BOT_TOKEN;
 const GEMINI_HOST = E.TEST_GEMINI_HOST || 'https://generativelanguage.googleapis.com', TELE_HOST = E.TEST_TELEGRAM_HOST || 'https://api.telegram.org';
 const MODELS = [E.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].filter(Boolean);
@@ -17,7 +19,7 @@ const NO_FREE_AI = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT L
 const REASONS = { kho: 'Khó cài', loi: 'Hay lỗi', nang: 'Nặng máy', sai: 'Không như mô tả', viet: 'Thiếu tiếng Việt' };
 
 const sha = s => createHash('sha256').update(s).digest('hex');
-const SALT = sha('kho-app-rust|' + (RTOKEN || BOT || GEMINI || ''));
+const SALT = sha('kho-app-rust|' + (RTOKEN || PG || BOT || GEMINI || ''));
 const mark = s => sha(SALT + '|' + s).slice(0, 24);          // không lưu IP hay mã máy ở dạng đọc được
 const today = () => new Date().toISOString().slice(0, 10);
 const json = (body, status = 200, cache = 'no-store') => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
@@ -26,9 +28,46 @@ const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() 
 const clean = (s, max) => String(s ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060\ufeff<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 async function redis(...cmds) {
+  if (!REDIS) return postgres(cmds);
   const r = await fetch(REDIS + '/pipeline', { method: 'POST', headers: { authorization: 'Bearer ' + RTOKEN, 'content-type': 'application/json' }, body: JSON.stringify(cmds), signal: AbortSignal.timeout(6000) });
   if (!r.ok) throw new Error('kho dữ liệu ' + r.status);
   return (await r.json()).map(x => { if (x.error) throw new Error(x.error); return x.result; });
+}
+// Không có Redis thì làm đúng những lệnh trên bằng một bảng Postgres, gọi qua HTTP của Neon.
+let table;
+async function neon(queries) {
+  const host = E.TEST_PG_HOST || 'https://' + new URL(PG).hostname.replace(/^[^.]+\./, 'api.');
+  const r = await fetch(host + '/sql', { method: 'POST', headers: { 'content-type': 'application/json', 'neon-connection-string': PG, 'neon-raw-text-output': 'true', 'neon-array-mode': 'false' }, body: JSON.stringify({ queries: queries.map(([query, ...params]) => ({ query, params: params.map(p => (p == null ? null : String(p))) })) }), signal: AbortSignal.timeout(9000) });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error('kho dữ liệu ' + r.status + ' ' + String(d.message ?? '').slice(0, 120));
+  return d.results.map(x => x.rows);
+}
+const LIVE = '(het is null or het > now())', UNTIL = n => `case when $${n}::int > 0 then now() + make_interval(secs => $${n}::int) end`;
+const one = rows => rows[0]?.v ?? null, col = rows => rows.map(r => r.v);
+function asSql([c, k, ...a]) {
+  switch (c) {
+    case 'INCR': return [["insert into kho as t (k, f, v) values ($1, '', '1') on conflict (k, f) do update set v = case when t.het < now() then '1' else (t.v::bigint + 1)::text end, het = case when t.het < now() then null else t.het end returning v", k], r => Number(one(r))];
+    case 'EXPIRE': return [["update kho set het = now() + make_interval(secs => $2::int) where k = $1 and f = '' and het is null", k, a[0]], () => 1];
+    case 'GET': return [[`select v from kho where k = $1 and f = '' and ${LIVE}`, k], one];
+    case 'SET': { const nx = a.includes('NX'), ex = a.includes('EX') ? a[a.indexOf('EX') + 1] : 0; return [[`insert into kho as t (k, f, v, het) values ($1, '', $2, ${UNTIL(3)}) on conflict (k, f) do update set v = excluded.v, het = excluded.het ${nx ? 'where t.het < now()' : ''} returning v`, k, a[0], ex], r => (r.length ? 'OK' : null)]; }
+    case 'DEL': return [['delete from kho where k = $1', k], () => 1];
+    case 'HSET': { const o = {}; for (let i = 0; i < a.length; i += 2) o[a[i]] = String(a[i + 1]); return [['insert into kho (k, f, v) select $1, key, value from json_each_text($2::json) on conflict (k, f) do update set v = excluded.v', k, JSON.stringify(o)], () => 1]; }
+    case 'HGET': return [['select v from kho where k = $1 and f = $2', k, a[0]], one];
+    case 'HGETALL': return [['select f, v from kho where k = $1', k], r => r.flatMap(x => [x.f, x.v])];
+    case 'HVALS': return [['select v from kho where k = $1', k], col];
+    case 'ZADD': return [['insert into kho (k, f, s) values ($1, $2, $3::float8) on conflict (k, f) do update set s = excluded.s', k, a[1], a[0]], () => 1];
+    case 'ZSCORE': return [['select s::text as v from kho where k = $1 and f = $2', k, a[0]], one];
+    case 'ZRANGE': return [['select f as v from kho where k = $1 order by s, f offset $2::int limit $3::int', k, a[0], a[1] < 0 ? 100000 : a[1] - a[0] + 1], col];
+    case 'SADD': return [['insert into kho (k, f) values ($1, $2) on conflict do nothing', k, a[0]], () => 1];
+    case 'ZREM': case 'SREM': return [['delete from kho where k = $1 and f = $2', k, a[0]], () => 1];
+    case 'SCARD': return [['select count(*)::text as v from kho where k = $1', k], r => Number(one(r))];
+  }
+  throw new Error('lệnh lạ ' + c);
+}
+async function postgres(cmds) {
+  if (!cmds.length) return [];
+  table ??= neon([["create table if not exists kho (k text not null, f text not null default '', v text, s float8, het timestamptz, primary key (k, f))"], ['delete from kho where het < now()']]).catch(e => { table = undefined; throw e; });
+  await table;
+  const todo = cmds.map(asSql); return (await neon(todo.map(t => t[0]))).map((rows, i) => todo[i][1](rows));
 }
 // Đếm số lần theo ngày hoặc giờ. Trả về true nếu còn trong hạn.
 async function within(key, max, seconds) { const [n] = await redis(['INCR', key], ['EXPIRE', key, seconds, 'NX']); return n <= max; }
@@ -76,13 +115,13 @@ async function understand(req, body) {
   const q = clean(body.q, 300); if (q.length < 3) return no('Câu mô tả ngắn quá.');
   if (!GEMINI || NO_FREE_AI.has(req.headers.get('x-vercel-ip-country'))) return json({ y: null });
   const key = 'hieu:' + mark(q.toLowerCase());
-  if (REDIS) {
+  if (STORE) {
     const [old] = await redis(['GET', key]); if (old) return json({ y: JSON.parse(old) });
     if (!await within('ai-ip:' + mark(ipOf(req)), 30, 3600) || !await within('ai:' + today(), AI_PER_DAY, 172800)) return json({ y: null, het: true });
   }
   const y = tidy(await gemini(ASK, q, SHAPE));
   if (!y.length) return json({ y: null });
-  if (REDIS) await redis(['SET', key, JSON.stringify(y), 'EX', 2592000]);
+  if (STORE) await redis(['SET', key, JSON.stringify(y), 'EX', 2592000]);
   return json({ y });
 }
 
@@ -136,7 +175,7 @@ async function wish(req, body) {
 }
 
 async function telegram(req, body) {
-  if (!BOT || !REDIS || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
+  if (!BOT || !STORE || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
   const m = body.message, c = body.callback_query, from = String((m ?? c)?.from?.id ?? ''); if (!from) return json({});
   const say = text => tele('sendMessage', { chat_id: from, text });
   if (m?.text?.startsWith('/start')) {
@@ -169,7 +208,7 @@ async function telegram(req, body) {
 }
 // Nối bot với trang này. Gọi lại nhiều lần cũng chỉ đặt cùng một địa chỉ.
 async function connect() {
-  if (!BOT || !REDIS) return no('Chưa đủ TELEGRAM_BOT_TOKEN và kho dữ liệu.');
+  if (!BOT || !STORE) return no('Chưa đủ TELEGRAM_BOT_TOKEN và kho dữ liệu.');
   if (!await within('noi:' + Math.floor(Date.now() / 6e4), 3, 120)) return no('Thử lại sau một phút.', 429);
   const r = await tele('setWebhook', { url: SITE + '/api/kho/?v=telegram', secret_token: teleSecret(), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true });
   const [boss] = await redis(['GET', 'chu']);
@@ -216,11 +255,11 @@ async function rate(req, body) {
 export async function GET(req) {
   const u = new URL(req.url, SITE), v = u.searchParams.get('v');
   try {
-    if (v === 'trangthai') return json({ ai: !!GEMINI && !NO_FREE_AI.has(req.headers.get('x-vercel-ip-country')), kho: !!(REDIS && RTOKEN) });
-    if (!REDIS || !RTOKEN) return no('Phần này chưa bật.', 503);
+    if (v === 'trangthai') return json({ ai: !!GEMINI && !NO_FREE_AI.has(req.headers.get('x-vercel-ip-country')), kho: STORE });
+    if (!STORE) return no('Phần này chưa bật.', 503);
     if (v === 've') return json(newTicket());
     if (v === 'ytuong') { const list = await approved(), mo = list.length >= OPEN_AT; return json({ mo, co: list.length, can: OPEN_AT, y: mo ? list : [] }, 200, 'public, max-age=0, s-maxage=30, stale-while-revalidate=120'); }
-    if (v === 'danhgia') { const page = u.searchParams.get('trang') ?? ''; if (!/^[a-z0-9-]{1,60}$/.test(page)) return no('Thiếu tên app.'); return json(await ratings(page), 200, 'public, max-age=0, s-maxage=30, stale-while-revalidate=120'); }
+    if (v === 'danhgia') { const page = u.searchParams.get('trang') ?? ''; if (!/^[a-z0-9-]{1,60}$/.test(page)) return no('Thiếu tên app.'); return json(await ratings(page), 200, 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400'); }
     if (v === 'noi') return await connect();
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }
@@ -234,7 +273,7 @@ export async function POST(req) {
     const from = req.headers.get('origin'), host = req.headers.get('host');
     if (!from || new URL(from).host !== host) return no('Chỉ nhận từ trang Kho App Rust.', 403);
     if (v === 'hieu') return await understand(req, body);
-    if (!REDIS || !RTOKEN) return no('Phần này chưa bật.', 503);
+    if (!STORE) return no('Phần này chưa bật.', 503);
     if (v === 'uoc') return await wish(req, body);
     if (v === 'phieu') return await vote(req, body);
     if (v === 'danhgia') return await rate(req, body);

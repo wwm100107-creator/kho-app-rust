@@ -1,10 +1,11 @@
 // Chạy thử máy chủ api/kho.mjs trên máy, với kho dữ liệu, Gemini và Telegram giả lập.
 //   node scripts/thu.mjs          chạy các bài kiểm tra
 //   node scripts/thu.mjs 4180     mở trang kèm máy chủ giả lập để xem thử
+//   PGLITE=<đường dẫn gói @electric-sql/pglite> node scripts/thu.mjs   thử với Postgres thật chạy trong bộ nhớ
 import http from 'node:http';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const listen = (fn, port = 0) => new Promise(ok => { const s = http.createServer(async (q, r) => { let b = ''; for await (const c of q) b += c; try { await fn(q, r, b); } catch (e) { r.writeHead(500); r.end(String(e)); } }).listen(port, '127.0.0.1', () => ok({ s, url: `http://127.0.0.1:${s.address().port}` })); });
 const send = (r, x, code = 200) => { r.writeHead(code, { 'content-type': 'application/json' }); r.end(JSON.stringify(x)); };
@@ -45,7 +46,10 @@ const gem = await listen((q, r, b) => {
   const out = judge ? { xau: /bóng gió/.test(text), vi: 'nói bóng gió về cờ bạc' } : { y: [{ t: 'Quản lý chi tiêu', v: ['chi tiêu', 'tài chính <b>'], e: ['expense tracker', 'personal finance', 'DROP;TABLE'], side: false }, { t: 'không cần mạng', v: ['không cần mạng'], e: ['offline', 'local-first'], side: true }] };
   send(r, { candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] });
 });
-Object.assign(process.env, { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu', GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url });
+let pg; if (process.env.PGLITE) { const { PGlite } = await import(pathToFileURL(process.env.PGLITE).href); pg = new PGlite(); }
+const text = v => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
+const neon = pg && await listen(async (q, r, b) => { const results = []; for (const { query, params } of JSON.parse(b).queries) { const d = await pg.query(query, params); results.push({ rows: d.rows.map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, text(v)]))) }); } send(r, { results }); });
+Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url });
 
 const root = fileURLToPath(new URL('../site', import.meta.url));
 const { GET, POST } = await import('../site/api/kho.mjs');
@@ -62,6 +66,9 @@ const site = await listen(async (q, r, b) => {
 }, Number(process.argv[2]) || 0);
 export const url = site.url;
 
+// Nhìn thẳng vào kho để kiểm tra, dù là Redis giả hay Postgres.
+const peek = async (k, f = '') => pg ? (await pg.query('select v, s from kho where k = $1 and f = $2', [k, f])).rows[0] : db.get(k) instanceof Map ? (db.get(k).has(f) ? { v: db.get(k).get(f) } : undefined) : db.has(k) ? { v: String(db.get(k)) } : undefined;
+const dump = async () => JSON.stringify(pg ? (await pg.query('select * from kho')).rows : [...db].map(([k, v]) => [k, v instanceof Map ? [...v] : v instanceof Set ? [...v] : v]));
 const post = async (v, body, h = {}) => { const r = await fetch(`${url}/api/kho/?v=${v}`, { method: 'POST', headers: { origin: url, 'content-type': 'application/json', 'x-forwarded-for': '1.2.3.4', ...h }, body: JSON.stringify(body) }); return { s: r.status, ...(await r.json()) }; };
 const get = async (v, h = {}) => { const r = await fetch(`${url}/api/kho/?v=${v}`, { headers: h }); return { s: r.status, ...(await r.json()) }; };
 const work = async () => { const { ve, bit } = await get('ve'); for (let so = 0; ; so++) if (parseInt(createHash('sha256').update(ve + ':' + so).digest('hex').slice(0, 8), 16) >>> (32 - bit) === 0) return { ve, so }; };
@@ -82,9 +89,9 @@ if (process.argv[2]) console.log('Mở', url); else {
   x = await post('uoc', { can: 'App nhắc uống nước theo thời tiết', thieu: 'Chưa có', may: May, ve: 'gia.mao.123', so: 1 }); ok(x.s === 409, 'vé giả bị từ chối', x);
   x = await wish({}); ok(x.xong, 'gửi ý hợp lệ', x);
   const t1 = await work(); await post('uoc', { can: 'App xem lịch âm trên máy tính', thieu: 'xấu', may: May, ...t1 }); x = await post('uoc', { can: 'App xem lịch âm trên máy tính', thieu: 'xấu', may: May, ...t1 }); ok(x.s === 409, 'một vé chỉ dùng một lần', x);
-  x = await wish({ can: 'Game bắn súng chạy trong terminal' }); ok(x.xong && db.get('y:3')?.get('nghi').includes('sung'), 'game bắn súng: nhận nhưng gắn cờ', x);
+  x = await wish({ can: 'Game bắn súng chạy trong terminal' }); ok(x.xong && (await peek('y:3', 'nghi'))?.v.includes('sung'), 'game bắn súng: nhận nhưng gắn cờ', x);
   x = await wish({ can: 'Ý thứ tư trong ngày của cùng một người' }); ok(x.s === 429, 'quá 3 ý mỗi ngày thì dừng', x);
-  x = await wish({ can: 'App nói bóng gió chuyện đỏ đen' }, '5.5.5.5'); ok(db.get('y:4')?.get('nghi').includes('cờ bạc'), 'Gemini gắn cờ câu nói bóng gió', x);
+  x = await wish({ can: 'App nói bóng gió chuyện đỏ đen' }, '5.5.5.5'); ok((await peek('y:4', 'nghi'))?.v.includes('cờ bạc'), 'Gemini gắn cờ câu nói bóng gió', x);
   x = await get('ytuong'); ok(!x.mo && x.co === 0 && !x.y.length, 'chưa duyệt thì chưa hiện', x);
   // Telegram
   x = await post('telegram', { message: { text: '/start', from: { id: 77 } } }); ok(x.s === 403, 'Telegram giả không vào được', x);
@@ -93,13 +100,13 @@ if (process.argv[2]) console.log('Mở', url); else {
   await T({ message: { text: '/start', from: { id: 77 } } }); ok(/người duyệt/.test(last1().text), 'người bấm Start đầu tiên là người duyệt');
   await T({ message: { text: '/start', from: { id: 88 } } }); ok(/đã có/.test(last1().text), 'người thứ hai bị từ chối');
   await T({ message: { text: '/cho', from: { id: 77 } } }); ok(last1().reply_markup?.inline_keyboard[0].length === 2, 'xem ý đang chờ kèm nút');
-  const n0 = sent.length; await T({ callback_query: { id: 'c', from: { id: 88 }, data: 'ok:1' } }); ok(sent.length === n0 && !db.get('y:duyet')?.has('1'), 'người lạ bấm duyệt không có tác dụng');
-  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'ok:1', message: { message_id: 5, text: 'x' } } }); ok(db.get('y:duyet').has('1'), 'duyệt được');
-  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'no:4' } }); ok(!db.has('y:4'), 'bỏ được');
+  const n0 = sent.length; await T({ callback_query: { id: 'c', from: { id: 88 }, data: 'ok:1' } }); ok(sent.length === n0 && !(await peek('y:duyet', '1')), 'người lạ bấm duyệt không có tác dụng');
+  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'ok:1', message: { message_id: 5, text: 'x' } } }); ok(await peek('y:duyet', '1'), 'duyệt được');
+  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'no:4' } }); ok(!(await peek('y:4', 'can')), 'bỏ được');
   x = await get('ytuong'); ok(!x.mo && x.co === 1 && !x.y.length, 'chưa đủ 10 ý thì bảng chưa mở, chỉ báo số', x);
   x = await wish({ can: 'App nhắc uống nước theo thời tiết nắng nóng' }, '6.6.6.6'); ok(last1().reply_markup?.inline_keyboard[1]?.[0].callback_data === 'gop:5:1', 'ý trùng thì gợi ý gộp', last1());
-  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'gop:5:1' } }); ok(!db.has('y:5'), 'gộp được');
-  for (let i = 0; i < 10; i++) { await wish({ can: `Ý tưởng số ${'abcdefghij'[i].repeat(5)} hoàn toàn khác nhau`, may: 'may-khac-so-000' + i }, '7.7.7.' + i); await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'ok:' + db.get('y:so') } }); }
+  await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'gop:5:1' } }); ok(!(await peek('y:5', 'can')), 'gộp được');
+  for (let i = 0; i < 10; i++) { await wish({ can: `Ý tưởng số ${'abcdefghij'[i].repeat(5)} hoàn toàn khác nhau`, may: 'may-khac-so-000' + i }, '7.7.7.' + i); await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'ok:' + (await peek('y:so')).v } }); }
   x = await get('ytuong'); ok(x.mo && x.co === 11 && x.y.length === 11, 'đủ 10 ý thì mở bảng', x);
   const n1 = x.y.find(w => w.id === 1).phieu;
   const V = async (may, ip, more = {}) => post('phieu', { id: 1, may, ...(await work()), ...more }, { 'x-forwarded-for': ip });
@@ -108,7 +115,7 @@ if (process.argv[2]) console.log('Mở', url); else {
   x = await V('mot-may-khac-00001', '8.8.8.1', { bo: true }); ok(x.phieu === n1, 'rút phiếu', x);
   let r9; for (let i = 0; i < 10; i++) r9 = await V('may-gian-lan-000' + i, '8.8.8.9'); ok(r9.s === 429, 'một mạng dồn phiếu cho một ý thì bị chặn', r9);
   await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'cu:2' } }); await T({ callback_query: { id: 'c', from: { id: 77 }, data: 'ok:2' } }); x = await get('ytuong'); ok(x.y[0].id === 2 && x.y[0].cu, 'đề cử công khai thì đứng đầu và có nhãn', x.y?.[0]);
-  ok(!JSON.stringify([...db].map(([k, v]) => [k, v instanceof Map ? [...v] : v instanceof Set ? [...v] : v])).match(/1\.2\.3\.4|8\.8\.8\.|mot-may-khac/), 'không lưu IP hay mã máy ở dạng đọc được');
+  ok(!(await dump()).match(/1\.2\.3\.4|8\.8\.8\.|mot-may-khac/), 'không lưu IP hay mã máy ở dạng đọc được');
   // Đánh giá
   const D = async (b, may = May) => post('danhgia', { trang: 'rustdesk', may, ...(await work()), ...b });
   x = await D({ tot: true }); ok(x.tot === 1 && x.khong === 0, 'đánh giá tốt', x);
