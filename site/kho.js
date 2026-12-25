@@ -47,6 +47,8 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 const FAV = "kho-fav";
 const readFavs = () => { try { const v = JSON.parse(localStorage.getItem(FAV)); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); } };
 let favs = readFavs();
+// App đã lưu vừa ra bản mới. Mở mục "Đã lưu" hoặc trang "Có gì mới" thì coi như đã xem.
+const hot = new Set(); let latest, looked = false;
 const state = { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
 const $ = id => document.getElementById(id);
 
@@ -84,6 +86,8 @@ function renderChips() {
   $("f-toggle").textContent = used ? `Bộ lọc (${used})` : "Bộ lọc";
   const saved = APPS.filter(a => favs.has(a.repo)).length;
   $("fav-label").textContent = saved ? `Đã lưu (${saved})` : "Đã lưu";
+  const n = looked ? 0 : APPS.filter(a => hot.has(a.repo) && favs.has(a.repo)).length;
+  $("fav-moi").hidden = !n; $("fav-moi").textContent = n; $("fav-moi").title = `${n} app đã lưu có bản mới`;
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
 
@@ -100,7 +104,7 @@ const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5
 function card(a, fit) {
   const kind = a.archived ? "Ngừng phát triển" : KIND_SHORT[a.kind];
   return `<article class="card">${icon(a)}
-    <div class="nm"><h3${/\S{17}/.test(a.name) ? ' class="long"' : ""}><a ${pageOf(a)}>${esc(a.name)}</a></h3>${kind ? `<span class="kind">${kind}</span> ` : ""}${isNew(a) ? '<span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}</div>
+    <div class="nm"><h3${/\S{17}/.test(a.name) ? ' class="long"' : ""}><a ${pageOf(a)}>${esc(a.name)}</a></h3>${kind ? `<span class="kind">${kind}</span> ` : ""}${isNew(a) ? '<span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}${hot.has(a.repo) && favs.has(a.repo) ? ' <span class="new hot">Có bản mới</span>' : ""}</div>
     <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></button>
     <p>${esc(a.desc)}</p>${fit ? `<p class="fit">${fit}</p>` : ""}
     <div class="card-foot">${getHtml(a)}${a.stars == null ? "" : `<span class="stars" title="Số sao trên GitHub">★ ${num(a.stars)}</span>`}</div>
@@ -262,7 +266,7 @@ $("f-toggle").addEventListener("click", () => {
   $("f-toggle").setAttribute("aria-expanded", open);
   syncHome();
 });
-$("t-fav").addEventListener("click", () => { state.fav = !state.fav; renderChips(); render(); });
+$("t-fav").addEventListener("click", () => { state.fav = !state.fav; if (state.fav && latest) { Goi.fresh(latest, true); looked = true; } renderChips(); render(); });
 const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
 window.addEventListener("pageshow", e => { if (e.persisted) syncFavs(); });
@@ -511,6 +515,10 @@ showView();
 
 $("results").innerHTML = '<div class="empty"><p>Đang tải danh sách…</p></div>';
 // Bản kèm theo trang hiện trước, bản mới nhất trên GitHub thay vào nếu mới hơn.
-Promise.allSettled([load("data.json", useData), load(REMOTE + "data.json", useData)]).then(() => {
+Promise.allSettled([load("data.json", useData), load(REMOTE + "data.json", d => {
+  // Chỉ so bản mới bằng số liệu lấy từ GitHub: bản kèm theo web có thể cũ vài ngày, so với nó sẽ báo nhầm.
+  for (const a of Goi.fresh(latest = d)) hot.add(a.repo);
+  useData(d); if (hot.size) { renderChips(); render(); }
+})]).then(() => {
   if (!APPS.length) $("results").innerHTML = '<div class="empty"><p>Không tải được danh sách. Kiểm tra mạng rồi tải lại trang.</p></div>';
 });

@@ -1,0 +1,18 @@
+# Bộ app chọn sẵn ở trang /cai-nhieu/. Dòng @: mã | tên. Dòng dưới: tên app, cách nhau bằng dấu phẩy.
+# Chỉ dùng app có lệnh winget trong cai.json, tránh dự án chưa tới 6 tháng.
+@may-moi | Máy mới mua
+Flying Carpet, Czkawka, AppFlowy, Handy
+@van-phong | Dân văn phòng
+espanso, Handy, Vibe, AppFlowy, Jan
+@hoc-tap | Học sinh, sinh viên
+Anki, Rnote, Pomotroid, Vibe
+@anh-video | Làm ảnh và video
+RapidRAW, Gyroflow, Vibe, Czkawka
+@lap-trinh | Người viết code
+Zed, Yaak, GitButler, uv, Bun
+@go-lenh | Thích gõ lệnh
+Nushell, starship, ripgrep, fd, bat, zoxide, yazi
+@lam-dep | Làm đẹp Windows
+Windhawk, Seelen UI, GlazeWM, BongoCat
+@choi-game | Chơi game
+Ludusavi, Ruffle, BongoCat

@@ -70,7 +70,7 @@ const site = await listen(async (q, r, b) => {
   const file = root + p, there = fs.existsSync(file) && !p.includes('..');
   r.writeHead(there ? 200 : 404, { ...HEADERS, 'content-type': TYPE[p.split('.').pop()] ?? 'application/octet-stream' }); r.end(fs.readFileSync(there ? file : root + '/404.html'));
 }, Number(process.argv[2]) || 0);
-export const url = site.url;
+export const url = site.url; process.env.TEST_SITE = url;
 
 // Nhìn thẳng vào kho để kiểm tra, dù là Redis giả hay Postgres.
 const peek = async (k, f = '') => pg ? (await pg.query('select v, s from kho where k = $1 and f = $2', [k, f])).rows[0] : db.get(k) instanceof Map ? (db.get(k).has(f) ? { v: db.get(k).get(f) } : undefined) : db.has(k) ? { v: String(db.get(k)) } : undefined;
@@ -132,9 +132,21 @@ if (process.argv[2]) console.log('Mở', url); else {
   await post('thieu', { y: ['Nhắc uống thuốc', 'Nhắc uống thuốc', 'cá cược bóng đá'] }); await post('thieu', { y: ['nhắc uống thuốc', 'http://abc.com'] }); await post('thieu', { y: ['nhắc uống thuốc'] }); await post('thieu', { y: ['xem lịch âm'] });
   const thang = 'can:' + new Date().toISOString().slice(0, 7), so = async f => { const v = await peek(thang, f); return Number(v?.s ?? v?.v ?? 0); };
   ok(await so('nhắc uống thuốc') === 2 && await so('xem lịch âm') === 1, 'đếm nhu cầu thiếu app, bỏ link và bỏ cả lượt nếu có từ cấm', [await so('nhắc uống thuốc')]);
+  // Đếm lượt xem
+  const xem = (b, ip = '20.0.0.1', ua = 'Mozilla/5.0 Chrome/143') => post('xem', b, { 'x-forwarded-for': ip, 'user-agent': ua }), ngay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), dem = async (f, k = 'xem:') => { const v = await peek(k + ngay, f); return Number(v?.s ?? v?.v ?? 0); };
+  await xem({ x: ['/', '/app/zed/', '/app/zed/'], moi: true, lai: false, tu: 'google' }); await xem({ x: ['/cai-nhieu/', '/app/khong-co-that/', '/../../etc'], moi: true, lai: true, tu: 'trang-la-hoac' }, '20.0.0.2'); await xem({ x: ['/app/rustdesk/'], moi: false });
+  ok(await dem('nguoi') === 2 && await dem('xem') === 5 && await dem('lai') === 1 && await dem('tu:google') === 1 && await dem('tu:khac') === 1, 'đếm khách, lượt xem, khách quay lại, nguồn', [await dem('nguoi'), await dem('xem')]);
+  ok(await dem('zed', 'xemt:') === 2 && await dem('/cai-nhieu/', 'xemt:') === 1 && !(await dump()).includes('khong-co-that'), 'đếm từng trang, bỏ trang không có thật');
+  await xem({ x: ['/'], moi: true, tu: 'google' }, '20.0.0.3', 'Googlebot/2.1'); await xem({ x: 'hỏng', moi: true }, '20.0.0.4'); ok(await dem('nguoi') === 2, 'bot và dữ liệu hỏng không được tính');
+  x = await post('xem', { x: ['/'], moi: true }, { origin: 'https://trang-khac.com' }); ok(x.s === 403 && await dem('nguoi') === 2, 'trang khác không bơm số được', x);
+  for (let i = 0; i < 60; i++) await xem({ x: ['/'], moi: true, tu: 'zalo' }, '20.0.0.9'); ok(await dem('nguoi') === 42, 'một mạng gửi dồn dập thì chỉ tính 40 lần trong 10 phút', await dem('nguoi'));
+  for (let i = 0; i < 60; i++) await xem({ x: ['/app/zed/'], moi: true, tu: 'thang' }, '21.0.0.' + i); const giu = await dem('nguoi'); ok(giu === 79, 'đông khách thì gom lại, không ghi kho dữ liệu từng lượt', giu);
+  ok(!(await dump()).match(/20\.0\.0\.|21\.0\.0\./), 'đếm lượt xem không lưu địa chỉ mạng');
   // Báo cáo, cảnh báo, sao lưu
   const say = async t => { await T({ message: { text: t, from: { id: 77 } } }); return sent.at(-1); };
   x = await say('/baocao'); ok(/chạy bình thường/.test(x.text) && /xem lịch âm: 1 lần/.test(x.text) && /ai-do\/app-moi \(9\.100 sao\)/.test(x.text), 'báo cáo đủ phần', x.text);
+  ok(/7 ngày qua: 79 khách/.test(x.text) && /Đến từ: /.test(x.text), 'báo cáo có lượt xem', x.text);
+  x = await say('/luotxem'); ok(/Từng ngày:/.test(x.text) && /1\. Trang chủ: 41/.test(x.text) && /Zalo 40/.test(x.text) && x.text.length < 3500, 'xem riêng lượt xem', x.text);
   data.age = 30; x = await say('/baocao'); ok(/đã 30 giờ chưa cập nhật/.test(x.text), 'số liệu cũ thì cảnh báo', x.text);
   ai.down = true; x = await say('/baocao'); ok(/Gemini không trả lời/.test(x.text), 'Gemini hỏng thì cảnh báo', x.text); ai.down = false;
   const n2 = sent.length; x = await get('hangngay'); ok(x.xong && /Cần xem/.test(sent[n2]?.text), 'kiểm tra hằng ngày: có sự cố thì nhắn', sent[n2]);

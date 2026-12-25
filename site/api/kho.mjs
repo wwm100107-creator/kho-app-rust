@@ -139,6 +139,49 @@ async function lacking(req, body) {
   return json({});
 }
 
+// ---- Đếm lượt xem ----
+// Chỉ cộng vào các con số chung: không mã máy, không địa chỉ mạng, nên không biết ai đã xem gì.
+// Kho dữ liệu miễn phí có 100 giờ công mỗi tháng và mỗi lần ghi nó thức ít nhất 5 phút. Vì vậy sau 80 lần ghi trong ngày thì gom lại, 15 phút mới ghi một lần.
+const vnDay = (back = 0) => new Date(Date.now() + 7 * 36e5 - back * 864e5).toISOString().slice(0, 10);
+const FROM = { google: 'Google', bing: 'Bing', coccoc: 'Cốc Cốc', facebook: 'Facebook', zalo: 'Zalo', tiktok: 'TikTok', youtube: 'YouTube', github: 'GitHub', ai: 'Chat AI', thang: 'vào thẳng', khac: 'trang khác' };
+const heap = new Map(), knocks = new Map(); let wrote = { day: '', n: 0, at: 0 };
+const count = (key, field, n = 1) => { const m = heap.get(key) ?? heap.set(key, new Map()).get(key); m.set(field, (m.get(field) ?? 0) + n); };
+async function pour() {
+  if (wrote.day !== vnDay()) wrote = { day: vnDay(), n: 0, at: 0 };
+  if (!heap.size || (wrote.n >= 80 && Date.now() - wrote.at < 9e5)) return;
+  // Xếp theo thứ tự cố định để hai lượt ghi cùng lúc không khóa nhau.
+  const todo = [...heap].flatMap(([k, m]) => [...m].map(([f, n]) => ['ZINCRBY', k, n, f])).sort((a, b) => (a[1] + a[3] < b[1] + b[3] ? -1 : 1));
+  heap.clear(); wrote.n++; wrote.at = Date.now(); await redis(...todo);
+}
+async function viewed(req, body) {
+  if (/bot|crawl|spider|slurp|headless|lighthouse/i.test(req.headers.get('user-agent') ?? '')) return json({});
+  // Chặn một mạng gửi dồn dập. Chỉ nhớ tạm trong bộ nhớ, không ghi lại.
+  const who = mark(ipOf(req)), k = knocks.get(who); if (knocks.size > 5000) knocks.clear();
+  if (k && Date.now() - k.at < 6e5) { if (++k.n > 40) return json({}); } else knocks.set(who, { at: Date.now(), n: 1 });
+  const all = await listed(), day = vnDay(), x = (Array.isArray(body.x) ? body.x : []).slice(0, 30).map(String);
+  const names = x.map(p => (p.match(/^\/app\/([a-z0-9-]+)\/$/)?.[1] ?? p)).filter(p => all?.has(p)); if (!x.length || (all && !names.length)) return json({});
+  count('xem:' + day, 'xem', all ? names.length : x.length); for (const p of names) count('xemt:' + day, p);
+  if (body.moi === true) { count('xem:' + day, 'nguoi'); if (body.lai === true) count('xem:' + day, 'lai'); count('xem:' + day, 'tu:' + (Object.hasOwn(FROM, body.tu) ? body.tu : 'khac')); }
+  await pour(); return json({});
+}
+// Cộng số liệu của nhiều ngày, bỏ qua `skip` ngày gần nhất.
+async function traffic(kind, days, skip = 0) {
+  const got = await redis(...Array.from({ length: days }, (_, i) => ['ZREVRANGE', kind + vnDay(i + skip), 0, 999])), sum = {};
+  for (const g of got) for (const [f, n] of Object.entries(pairs(g))) sum[f] = (sum[f] ?? 0) + Number(n);
+  return { sum, by: got.map((g, i) => [vnDay(i + skip), pairs(g)]) };
+}
+const vnNum = n => Number(n ?? 0).toLocaleString('vi-VN'), top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
+const AREA = { '/': 'Trang chủ', '/app/': 'Danh sách tất cả app', '/cai-nhieu/': 'Cài nhiều app', '/co-gi-moi/': 'Có gì mới', '/thay-the/': 'Thay thế phần mềm', '/nhu-cau/': 'Chọn theo nhu cầu', '/y-tuong/': 'Ý tưởng', '/rieng-tu/': 'Quyền riêng tư' };
+const sources = sum => top(Object.fromEntries(Object.entries(sum).filter(([k]) => k.startsWith('tu:')).map(([k, n]) => [FROM[k.slice(3)] ?? k, n])), 5).map(([k, n]) => `${k} ${vnNum(n)}`).join(', ');
+async function visits(apps, long) {
+  await pour(); const [now, before, seen] = await Promise.all([traffic('xem:', 7), traffic('xem:', 7, 7), traffic('xemt:', 7)]), s = now.sum;
+  if (!s.xem) return '👀 Chưa ghi nhận lượt xem nào trong 7 ngày qua.';
+  const title = p => apps?.apps?.find(a => a.page === p)?.name ?? AREA[p] ?? p, best = top(seen.sum, long ? 15 : 5);
+  const head = `👀 7 ngày qua: ${vnNum(s.nguoi)} khách, ${vnNum(s.xem)} lượt xem${before.sum.nguoi ? ` (7 ngày trước đó: ${vnNum(before.sum.nguoi)} khách)` : ''}.${s.lai ? ` ${vnNum(s.lai)} lượt là khách quay lại.` : ''}`;
+  if (!long) return `${head}\nXem nhiều: ${best.map(([p, n]) => `${title(p)} ${vnNum(n)}`).join(', ')}.\nĐến từ: ${sources(s) || 'chưa rõ'}.`;
+  return [head, 'Từng ngày:\n' + now.by.map(([d, o]) => `• ${d.slice(8)}/${d.slice(5, 7)}: ${vnNum(o.nguoi)} khách, ${vnNum(o.xem)} lượt xem`).join('\n'), 'Xem nhiều nhất:\n' + best.map(([p, n], i) => `${i + 1}. ${title(p)}: ${vnNum(n)}`).join('\n'), 'Đến từ: ' + (sources(s) || 'chưa rõ') + '.', 'Một khách vào nhiều lần trong ngày chỉ tính một lần. Số liệu gần đúng, vì có trình duyệt chặn đếm.'].join('\n\n');
+}
+
 // ---- Lọc nội dung ----
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[0@]/g, m => (m === '0' ? 'o' : 'a')).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/\$/g, 's');
 // Chặn thẳng những cụm rõ ràng; cụm có thể vô hại (game bắn súng, game đánh bài) thì chỉ gắn cờ cho người duyệt.
@@ -188,7 +231,7 @@ async function wish(req, body) {
   return json({ xong: true });
 }
 
-const HELP = '/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
+const HELP = '/luotxem: bao nhiêu người vào web, họ xem gì\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
 async function telegram(req, body) {
   if (!BOT || !STORE || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
   const m = body.message, c = body.callback_query, from = String((m ?? c)?.from?.id ?? ''); if (!from) return json({});
@@ -205,7 +248,8 @@ async function telegram(req, body) {
   } else if (m?.text === '/daduyet') {
     const list = await approved(); if (!list.length) await say('Chưa có ý nào được duyệt.');
     for (const w of list.slice(0, 15)) await tele('sendMessage', { chat_id: from, text: `#${w.id} · ${w.phieu} người cần${w.cu ? ' · đang đề cử' : ''}\n${w.can}`, reply_markup: { inline_keyboard: [[{ text: w.cu ? 'Bỏ đề cử' : '📌 Đề cử', callback_data: (w.cu ? 'thoi:' : 'cu:') + w.id }, { text: 'Gỡ khỏi bảng', callback_data: 'go:' + w.id }]] } });
-  } else if (m?.text === '/baocao') await say(await report());
+  } else if (m?.text === '/luotxem') await say(await visits(await raw('/main/site/data.json').catch(() => null), true));
+  else if (m?.text === '/baocao') await say(await report());
   else if (m?.text === '/saoluu') { if (!await backup(from)) await say('Chưa sao lưu được, thử lại sau.'); }
   else if (m?.text === '/tatbao' || m?.text === '/batbao') { await redis(m.text === '/tatbao' ? ['SET', 'tatbao', 1] : ['DEL', 'tatbao']); await say(m.text === '/tatbao' ? 'Đã tắt báo cáo thứ Hai. Khi web có sự cố mình vẫn báo.' : 'Đã bật lại báo cáo thứ Hai.'); }
   else if (m) await say(HELP);
@@ -251,6 +295,7 @@ async function report(h) {
   const n = pairs(count), lack = Object.entries(pairs(need));
   const fresh = await raw('/main/candidates.md', 'text').then(t => [...t.matchAll(/^\| \[([\w.-]+\/[\w.-]+)\]\([^)]*\) \| (\d+) \|/gm)].slice(0, 5).map(x => `• github.com/${x[1]} (${Number(x[2]).toLocaleString('vi-VN')} sao)`)).catch(() => []);
   return [bad.length ? '⚠️ Cần xem:\n' + bad.map(x => '• ' + x).join('\n') : `✅ Web chạy bình thường. ${apps?.apps?.length ?? ''} app, số liệu cập nhật ${Math.max(0, hours(apps.generated))} giờ trước.`,
+    await visits(apps),
     `💡 Ý tưởng: ${wait.length} đang chờ duyệt${wait.length ? ' (gõ /cho)' : ''}, ${ok.length}/${OPEN_AT} đã duyệt.`,
     `🔎 Tháng này Gemini đọc ${Number(n.tim ?? 0)} câu tìm mới${n['tim-hong'] ? `, ${n['tim-hong']} câu không đọc được` : ''}.`,
     lack.length ? '🧩 Người ta tìm mà chưa có app:\n' + lack.map(([t, s]) => `• ${t}: ${s} lần`).join('\n') : '🧩 Chưa ghi nhận nhu cầu nào thiếu app trong tháng này.',
@@ -260,7 +305,7 @@ async function report(h) {
 async function backup(to) {
   if (!PG || REDIS) return false;
   await redis(['GET', 'chu']);   // chắc chắn bảng đã có
-  const [rows] = await neon([["select k, f, v, s from kho where k ~ '^(y:|phieu:[0-9]+$|dg:|can:|dem:)' order by k, f"]]);
+  const [rows] = await neon([["select k, f, v, s from kho where k ~ '^(y:|phieu:[0-9]+$|dg:|can:|dem:|xem:)' order by k, f"]]);
   const f = new FormData(); f.set('chat_id', to); f.set('caption', `Sao lưu Kho App Rust: ${rows.length} dòng. Giữ file này phòng khi kho dữ liệu hỏng.`);
   f.set('document', new Blob([JSON.stringify({ luc: new Date().toISOString(), rows })], { type: 'application/json' }), `kho-app-rust-${today()}.json`);
   const r = await fetch(`${TELE_HOST}/bot${BOT}/sendDocument`, { method: 'POST', body: f, signal: AbortSignal.timeout(20000) }).then(r => r.json()).catch(() => null);
@@ -271,6 +316,7 @@ async function daily() {
   // Ai gọi cũng được nhưng mỗi ngày chỉ chạy một lần, nên không thể dùng để làm phiền.
   const [first, boss, quiet] = await redis(['SET', 'trong:' + today(), 1, 'NX', 'EX', 172800], ['GET', 'chu'], ['GET', 'tatbao']);
   if (!first || !boss) return json({ xong: false });
+  await redis(...[40, 41, 42, 43, 44].map(n => ['DEL', 'xemt:' + vnDay(n)]));   // số lượt của từng trang chỉ giữ 40 ngày, tổng mỗi ngày thì giữ lại
   const h = await health(), monday = new Date(Date.now() + 7 * 36e5).getUTCDay() === 1;
   if (h.bad.length || (monday && !quiet)) await tele('sendMessage', { chat_id: boss, text: await report(h) });
   if (monday && !quiet) await backup(boss);
@@ -299,7 +345,8 @@ async function vote(req, body) {
 
 // ---- Đánh giá bằng nút chọn sẵn ----
 let pages;
-const known = async page => { pages ??= fetch(SITE + '/trang.json').then(r => r.json()).then(a => new Set(a)).catch(() => { pages = undefined; return null; }); const s = await pages; return s ? s.has(page) : /^[a-z0-9-]{1,60}$/.test(page); };
+const listed = () => (pages ??= fetch((E.TEST_SITE || SITE) + '/trang.json', { signal: AbortSignal.timeout(6000) }).then(r => r.json()).then(a => new Set(a)).catch(() => { pages = undefined; return null; }));
+const known = async page => { const s = await listed(); return /^[a-z0-9-]{1,60}$/.test(page) && (!s || s.has(page)); };
 async function ratings(page) {
   const [vals] = await redis(['HVALS', 'dg:' + page]); const out = { tot: 0, khong: 0, vi: {} };
   for (const v of vals) { if (v[0] === '1') out.tot++; else { out.khong++; for (const k of v.slice(2).split(',')) if (REASONS[k]) out.vi[k] = (out.vi[k] ?? 0) + 1; } }
@@ -341,6 +388,7 @@ export async function POST(req) {
     if (v === 'phieu') return await vote(req, body);
     if (v === 'danhgia') return await rate(req, body);
     if (v === 'thieu') return await lacking(req, body);
+    if (v === 'xem') return await viewed(req, body);
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }
 }
