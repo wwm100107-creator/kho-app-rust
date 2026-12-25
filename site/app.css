@@ -33,8 +33,15 @@
   --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   color-scheme: light;
 }
+/* Bảng màu ban đêm viết hai lần, phải giống nhau: một cho trang có mau.js, một cho máy tắt JavaScript. */
+:root[data-mau="dem"] {
+    --bg: #111417; --surface: #191E22; --raise: #262E34; --ink: #E6EAED; --muted: #9BA6AF; --line: #2B3339; --line-2: #55616A;
+    --accent: #F0814F; --accent-ink: #1A0E08; --up: #5CC48D; --down: #E58B84;
+    --tile-l: .33; --tile-c: .05; --tile-tl: .88;
+    color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mau]) {
     --bg: #111417; --surface: #191E22; --raise: #262E34; --ink: #E6EAED; --muted: #9BA6AF; --line: #2B3339; --line-2: #55616A;
     --accent: #F0814F; --accent-ink: #1A0E08; --up: #5CC48D; --down: #E58B84;
     --tile-l: .33; --tile-c: .05; --tile-tl: .88;
@@ -72,6 +79,14 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .menu a:hover { color: var(--ink); }
 .menu a[aria-current] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
 .menu .s { display: none; }
+/* Nút ngày đêm: mặt trời và mặt trăng cùng quay quanh một trục nằm dưới nút, bên này lặn thì bên kia mọc. Máy tắt JavaScript thì không hiện. */
+.mau { display: none; position: relative; flex: none; align-self: center; width: var(--tall); height: var(--tall); margin-left: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; view-transition-name: nut-mau; }
+[data-mau] .mau { display: block; }
+.mau:hover { border-color: var(--line-2); }
+.mau svg { position: absolute; left: 11px; top: 11px; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transform-origin: 50% 40px; }
+.mau .trang { fill: currentColor; transform: rotate(-95deg); }
+[data-mau="dem"] .mau .troi { transform: rotate(95deg); }
+[data-mau="dem"] .mau .trang { transform: none; }
 
 /* Nút, ô chọn */
 .btn, .get, .toggle, .chip, .pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: var(--t2); line-height: 1.3; text-decoration: none; white-space: nowrap; }
@@ -333,6 +348,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .needs .need:nth-child(n+7) { display: none; }
 }
 @media (max-width: 860px) {
+  .site .wrap { column-gap: 16px; } .brand { flex: none; } .menu .w { display: none; } .menu .s { display: inline; }
   .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   footer .fcols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } footer .fcols > :first-child { grid-column: 1 / -1; }
 }
@@ -341,6 +357,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .lede { font-size: var(--t3); }
   .site .wrap { flex-direction: column; padding-top: 8px; min-height: 0; }
   .brand { font-size: var(--t4); min-height: var(--mid); } .brand img { width: 28px; height: 28px; }
+  .site .wrap { position: relative; } .mau { position: absolute; right: 16px; top: 4px; }
   .menu { justify-content: space-between; gap: 0; }
   .menu a { padding-inline: 0; } .menu .w { display: none; } .menu .s { display: inline; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 10px; } .hero .lede { display: none; }
@@ -387,6 +404,15 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   footer { margin-top: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) { .card, .btn, .get, .pill, .chip, .toggle, .need, .swap, .feat img, .seg button { transition: border-color .15s, background-color .15s, color .15s, transform .1s; } }
+/* Chuyển ngày đêm. mau.js vẽ vòng sáng, ở đây chỉ xếp lớp: bên có ánh sáng luôn nằm trên.
+   data-doi: ngay, dem (có vòng sáng), diu (máy đặt giảm chuyển động, chỉ mờ dần), mo (trình duyệt cũ). */
+@media (prefers-reduced-motion: no-preference) { .mau svg { transition: transform .7s cubic-bezier(.5, 0, .2, 1.22); } }
+:root[data-doi] body *:not(.mau svg) { transition: none !important; }
+:root[data-doi="mo"] body, :root[data-doi="mo"] body *:not(.mau svg) { transition: background-color .35s, border-color .35s !important; }
+::view-transition { pointer-events: none; }
+:root[data-doi="ngay"]::view-transition-old(root), :root[data-doi="ngay"]::view-transition-new(root), :root[data-doi="dem"]::view-transition-old(root), :root[data-doi="dem"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-doi="dem"]::view-transition-old(root) { z-index: 1; }
+:root[data-doi]::view-transition-old(nut-mau) { display: none; } :root[data-doi]::view-transition-new(nut-mau) { animation: none; }
 /* Lệnh cài một dòng */
 .cmds { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; max-width: 70ch; }
 .cmds li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 8px 8px 14px; }

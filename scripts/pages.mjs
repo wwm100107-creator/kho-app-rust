@@ -107,6 +107,7 @@ const head = (title, desc, path) => `<!doctype html>
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/mau.js"></script>
 <link rel="stylesheet" href="/app.css">`;
 
 const LIC = 'https://spdx.org/licenses/';
@@ -127,6 +128,7 @@ const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.rou
 const menu = on => `<header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Menu chính">${[['/#kho', 'Kho app', 'kho'], ['/thay-the/', '<span class="w">Thay thế phần mềm</span><span class="s">Thay thế</span>', 'thay-the'], ['/#xep-hang', '<span class="w">Bảng xếp hạng</span><span class="s">Xếp hạng</span>', 'rank'], ['/#tat-ca', 'Tất cả repo', 'all']].map(([h, t, k]) => `<a href="${on === 'home' ? h.replace(/^\/#/, '#') : h}"${on === 'home' && k !== 'thay-the' ? ` id="v-${k}"` : ''}${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <button class="mau" type="button" aria-label="Đổi ngày đêm"><svg class="troi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="trang" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
 </div></header>`;
 const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
   <div><h2>Về Kho App Rust</h2>
@@ -279,7 +281,7 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
   `<div class="cols"><main>
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
-  <h2>Trên máy bạn</h2><p>Danh sách app đã lưu, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
+  <h2>Trên máy bạn</h2><p>Danh sách app đã lưu, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
 await fs.writeFile(new URL('trang.json', root), JSON.stringify(apps.map(a => a.page)));
 // ---- Trang không tìm thấy ----
