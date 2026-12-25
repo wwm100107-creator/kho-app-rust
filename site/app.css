@@ -405,8 +405,10 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
 }
 @media (prefers-reduced-motion: no-preference) { .card, .btn, .get, .pill, .chip, .toggle, .need, .swap, .feat img, .seg button { transition: border-color .15s, background-color .15s, color .15s, transform .1s; } }
 /* Chuyển ngày đêm. mau.js vẽ vòng sáng, ở đây chỉ xếp lớp: bên có ánh sáng luôn nằm trên.
-   data-doi: ngay, dem (có vòng sáng), diu (máy đặt giảm chuyển động, chỉ mờ dần), mo (trình duyệt cũ). */
-@media (prefers-reduced-motion: no-preference) { .mau svg { transition: transform .7s cubic-bezier(.5, 0, .2, 1.22); } }
+   data-doi: ngay, dem (có vòng sáng), diu (máy đặt giảm chuyển động: cả trang chỉ mờ dần), mo (trình duyệt cũ). */
+.mau svg { transition: transform .7s ease; } /* chuyển động nhỏ trong nút, máy giảm chuyển động vẫn thấy */
+@media (prefers-reduced-motion: no-preference) { .mau svg { transition-timing-function: cubic-bezier(.5, 0, .2, 1.22); } }
+:root[data-doi="diu"]::view-transition-old(root), :root[data-doi="diu"]::view-transition-new(root) { animation-duration: .6s; }
 :root[data-doi] body *:not(.mau svg) { transition: none !important; }
 :root[data-doi="mo"] body, :root[data-doi="mo"] body *:not(.mau svg) { transition: background-color .35s, border-color .35s !important; }
 ::view-transition { pointer-events: none; }
