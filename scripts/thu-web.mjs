@@ -41,7 +41,8 @@ const TESTS = [
     await p.fill('#q', 'xyzzy'); await p.waitForTimeout(200); ok(await p.locator('.empty').isVisible(), 'không có kết quả thì báo');
     await p.click('#reset'); await p.click('#t-win'); ok(await cards() > 300, 'lọc bản Windows', await cards()); await p.click('#t-win');
     await p.locator('[data-save]').first().click(); await p.click('#t-fav'); ok(await cards() === 1, 'lưu app rồi xem đã lưu', await cards());
-    ok(!p.errs.length, 'trang chủ không lỗi mã', p.errs.join(' | ')); },
+    ok(!p.errs.length, 'trang chủ không lỗi mã', p.errs.join(' | '));
+    const fonts = await p.evaluate(() => performance.getEntriesByType('resource').map(r => r.name).filter(n => n.endsWith('.woff2')).map(n => n.split('/').pop())); ok(fonts.length <= 11 && !fonts.some(n => /br-ext|be-\d+-ext/.test(n)), 'không tải thừa phông chữ', fonts); },
   async () => { const p = await open('/'), first = () => p.locator('.card h3').first().innerText();
     await p.fill('#q', 'điều khiển máy tính của mẹ ở quê từ xa'); await p.waitForTimeout(250); ok(await first() === 'RustDesk' && /Khớp 1\/1 ý/.test(await p.locator('.fit').first().innerText()), 'câu dài ra đúng app, ghi khớp mấy ý');
     await p.fill('#q', 'quản lý chi tiêu gia đình'); await p.press('#q', 'Enter'); await enough(p, () => document.querySelector('.near li')); ok(/Gemini đã đọc/.test(await p.innerText('.ask')) && await first() === 'Wealthfolio', 'bấm Enter thì nhờ Gemini, vẫn giữ app đúng đứng đầu', await first());
