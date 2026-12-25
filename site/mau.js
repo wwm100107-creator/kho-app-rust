@@ -16,16 +16,16 @@
   // Như bật tắt đèn trong kho: sang ngày thì ánh sáng tỏa ra từ nút, sang đêm thì ánh sáng rút về nút.
   let now, light;
   const flip = b => {
-    const next = root.dataset.mau === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); } };
+    const next = root.dataset.mau === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); b.style.removeProperty("--tre"); } };
     save(next); light?.cancel(); // vòng sáng lần trước còn giữ hình cuối, để lại là che sai lần này
     if (!document.startViewTransition) { const t = now = {}; root.dataset.doi = "mo"; paint(next); setTimeout(done, 400, t); return; }
     const k = b.getBoundingClientRect(), x = k.left + k.width / 2, y = k.top + k.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    root.dataset.doi = calm.matches ? "diu" : next;
+    const time = Math.min(760, 420 + far * .22); root.dataset.doi = calm.matches ? "diu" : next; b.style.setProperty("--tre", (calm.matches ? 220 : next === "dem" ? time * .8 : 30) + "ms");
     const t = now = document.startViewTransition(() => paint(next));
     t.ready.then(() => {
       if (root.dataset.doi === "diu") return;
       const ring = [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`], day = next === "ngay";
-      light = root.animate({ clipPath: day ? ring : ring.reverse() }, { duration: Math.min(760, 420 + far * .22), easing: "cubic-bezier(.6, 0, .25, 1)", fill: "both", pseudoElement: `::view-transition-${day ? "new" : "old"}(root)` });
+      light = root.animate({ clipPath: day ? ring : ring.reverse() }, { duration: time, easing: "cubic-bezier(.6, 0, .25, 1)", fill: "both", pseudoElement: `::view-transition-${day ? "new" : "old"}(root)` });
     }).catch(() => { /* trình duyệt bỏ qua chuyển động thì màu vẫn đổi */ });
     t.finished.finally(() => done(t));
   };
