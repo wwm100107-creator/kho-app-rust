@@ -1,6 +1,6 @@
 // Tạo trang riêng cho từng app vào site/app/, kèm sitemap.xml. Chạy trước khi đăng lên Netlify.
 import fs from 'node:fs/promises';
-const SITE = 'https://kho-app-rust.netlify.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
+const SITE = 'https://kho-app-rust.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
 const root = new URL('../site/', import.meta.url), dir = new URL('app/', root);
 const { generated, apps } = JSON.parse(await fs.readFile(new URL('data.json', root), 'utf8'));
 const html = await fs.readFile(new URL('index.html', root), 'utf8');
@@ -81,7 +81,7 @@ const head = (title, desc, path) => `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/og.png?v=3">
+<meta property="og:image" content="${SITE}/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

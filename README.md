@@ -1,6 +1,6 @@
 # Kho App Rust
 
-Trang: https://kho-app-rust.netlify.app
+Trang: https://kho-app-rust.vercel.app
 
 - `apps.json`: danh sách app do người chọn (`win`: có bản Windows, `pick`: nên thử; `asset`: mẫu tên file tải nếu script chọn sai, hoặc `false` để ẩn nút tải).
 - `scripts/update.mjs`: lấy số sao, ngày cập nhật, phiên bản, ghi ra `site/data.json`.
@@ -16,4 +16,5 @@ Trang: https://kho-app-rust.netlify.app
 - `candidates.md`: app mới chờ duyệt, script tự tạo. `ignore.json`: repo không muốn thấy nữa.
 - `.github/workflows/update.yml`: cập nhật kho app khoảng mỗi giờ, quét toàn bộ repo khoảng 6 tiếng một lần. `scripts/due.mjs` xem số liệu nào đã cũ để chạy đúng phần đó.
 - `.github/workflows/hen-gio.yml`: hẹn giờ dự phòng vì lịch của GitHub hay bỏ lượt. Chờ 60 phút, gọi `update.yml`, rồi tự đặt lượt kế tiếp.
-- Trang đọc `data.json` thẳng từ GitHub nên không cần đăng lại Netlify khi chỉ có dữ liệu đổi.
+- Trang đọc `data.json` thẳng từ GitHub nên không cần đăng lại khi chỉ có dữ liệu đổi.
+- Đăng web: `node scripts/pages.mjs` rồi `npx vercel deploy --prod` trong thư mục `site/`. Gom các sửa đổi lại, thử trên máy rồi mới đăng.
