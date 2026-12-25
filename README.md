@@ -12,6 +12,8 @@ Trang: https://kho-app-rust.vercel.app
 - `site/vi.json`: mô tả tiếng Việt cho repo top không nằm trong kho app.
 - `scripts/crawl.mjs`: quét mọi repo Rust từ 50 sao và mọi repo GitHub từ 3000 sao, ghi vào nhánh `data`. Nhánh này chỉ giữ một bản mới nhất, kèm số sao 9 ngày gần nhất trong `hist/`.
 - `scripts/fake.mjs`: nhận ra repo có dấu hiệu bơm sao (tài khoản mới lập, nhiều sao mà không ai fork) để ẩn khỏi danh sách và bảng xếp hạng.
+- `site/tim.js`: tìm theo nhu cầu, tách câu thành từng ý rồi đếm app nào khớp nhiều ý. Sửa bộ từ ở đầu file khi có câu tìm sai.
+- `site/api/kho.mjs`: máy chủ nhỏ trên Vercel (Gemini, wishlist, phiếu, đánh giá, bot Telegram). Khóa đặt trong Vercel, không ghi vào mã. Thử bằng `node scripts/thu.mjs`.
 - `scripts/ranking.mjs`: tính bảng xếp hạng từ kết quả quét, ghi ra `site/ranking.json`.
 - `candidates.md`: app mới chờ duyệt, script tự tạo. `ignore.json`: repo không muốn thấy nữa.
 - `.github/workflows/update.yml`: cập nhật kho app khoảng mỗi giờ, quét toàn bộ repo khoảng 6 tiếng một lần. `scripts/due.mjs` xem số liệu nào đã cũ để chạy đúng phần đó.

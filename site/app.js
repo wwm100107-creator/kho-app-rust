@@ -31,6 +31,30 @@
     show();
   }
 
+  // Đánh giá bằng nút chọn sẵn, chỉ hiện khi máy chủ đã bật.
+  const box = $("dg");
+  if (box) Goi.state().then(async st => {
+    if (!st.kho) return;
+    const name = box.dataset.trang, KEY = "kho-dg", why = $("dg-vi"), say = $("dg-bao"), LABEL = Object.fromEntries([...why.querySelectorAll("[data-vi]")].map(b => [b.dataset.vi, b.textContent.toLowerCase()]));
+    const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
+    const count = r => { const top = Object.entries(r.vi).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => LABEL[k]).filter(Boolean); $("dg-so").textContent = r.tot + r.khong ? `${r.tot} người thấy dùng tốt, ${r.khong} người thấy không ổn${top.length ? ` (hay gặp: ${top.join(", ")})` : ""}.` : "Chưa ai đánh giá. Bạn là người đầu tiên."; };
+    const press = v => box.querySelectorAll("[data-tot]").forEach(b => b.setAttribute("aria-pressed", v != null && b.dataset.tot === String(v)));
+    const r = await Goi.get("danhgia&trang=" + name); if (!r) return; count(r); press(saved()[name]); box.hidden = false;
+    const go = async (tot, vi = []) => {
+      box.querySelectorAll("button").forEach(b => b.disabled = true); say.textContent = "Đang gửi…";
+      const d = await Goi.send("danhgia", { trang: name, tot, vi }); box.querySelectorAll("button").forEach(b => b.disabled = false);
+      if (d.loi) { say.textContent = d.loi; return; }
+      const all = saved(); all[name] = tot ? 1 : 0; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* chỉ giữ trong lần mở này */ }
+      count(d); press(tot ? 1 : 0); why.hidden = true; say.textContent = "Đã ghi nhận, cảm ơn bạn.";
+    };
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.tot === "1") go(true); else if (b.dataset.tot === "0") { why.hidden = false; press(0); say.textContent = ""; }
+      else if (b.dataset.vi) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+      else if ("gui" in b.dataset) go(false, [...why.querySelectorAll('[aria-pressed="true"]')].map(x => x.dataset.vi));
+    });
+  });
+
   const gets = [...document.querySelectorAll("[data-get]")];
   if (!page && !gets.length) return;
   try {

@@ -122,8 +122,8 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>` : ''}
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
-  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/y-tuong/">Ý tưởng app</a></li><li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
+  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul></div>
 </div></div></footer>`;
 const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ');
 const tile = (a, why) => { const p = files(a)[0], pic = SHOTS[a.page];
@@ -131,8 +131,10 @@ const tile = (a, why) => { const p = files(a)[0], pic = SHOTS[a.page];
 const entry = b => `<li class="line">${icon(b, 'sm')}<div><a class="t" href="/app/${b.page}/">${esc(b.name)}</a>${badge(b)}<p>${esc(b.desc)}</p></div></li>`;
 const group = (h, name, list) => `<li class="swap"><h3><a href="${h}">${esc(name)}</a></h3><div class="with">${list.map(a => `<span>${icon(a, 'xs')}${esc(a.name)}</span>`).join('')}</div></li>`;
 const pills = l => `<ul class="see">${l.map(([h, t]) => `<li><a class="pill" href="${h}">${esc(t)}</a></li>`).join('')}</ul>`;
-const script = `<script>window.RAW = ${JSON.stringify(RAW)};</script>\n<script src="/app.js" defer></script>`;
+const RATED = new Set(['gui', 'cli', 'server']);
+const script = `<script src="/goi.js" defer></script>\n<script>window.RAW = ${JSON.stringify(RAW)};</script>\n<script src="/app.js" defer></script>`;
 
+const REASONS = [['kho', 'Khó cài'], ['loi', 'Hay lỗi'], ['nang', 'Nặng máy'], ['sai', 'Không như mô tả'], ['viet', 'Thiếu tiếng Việt']];
 function review(a) {
   const r = REVIEW.get(a.page); if (!r) return '';
   return `<h2>Có nên dùng ${esc(a.name)}?</h2>
@@ -187,7 +189,7 @@ ${menu('kho')}
       ${install(a)}
       ${a.about ? `<h2>Giới thiệu gốc của dự án</h2>\n      <blockquote lang="en">${esc(a.about)}</blockquote>` : ''}
     </main>
-    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul></section>` : ''}</aside>
+    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul></section>` : ''}</aside>
   </div>
   ${links(a)}
   ${side ? '' : `<section class="block"><h2>App tương tự</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
@@ -219,7 +221,7 @@ ${foot()}
 </html>
 `);
 // ---- Trang theo nhu cầu và trang thay thế ----
-const simple = (title, desc, path, h1, lede, body, crumb, on = 'kho') => `${head(title, desc, path)}
+const simple = (title, desc, path, h1, lede, body, crumb, on = 'kho', more = '') => `${head(title, desc, path)}
 </head>
 <body>
 ${menu(on)}
@@ -229,12 +231,12 @@ ${menu(on)}
   ${body}
 </div>
 ${foot()}
-${script}
+${script}${more}
 </body>
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + path, root); await fs.mkdir(d, { recursive: true }); await fs.writeFile(new URL('index.html', d), html); };
-for (const d of ['nhu-cau/', 'thay-the/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
+for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
 const needCard = n => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4)), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, `${n.intro} Gồm ${n.list.slice(0, 4).map(a => a.name).join(', ')}.`, `/nhu-cau/${n.k}/`, n.name, n.intro,
@@ -250,6 +252,19 @@ for (const x of SWAPS) { const names = x.list.map(y => y.a.name), more = around(
   <p class="note block">Tên các phần mềm thuộc về chủ sở hữu của chúng. Kho App Rust không liên kết với các công ty này.</p>`, '<a href="/thay-the/"><span aria-hidden="true">‹</span> Thay thế phần mềm</a>', 'thay-the')); }
 await put('/thay-the/', simple('Thay thế phần mềm quen thuộc bằng app Rust', `Tìm app thay cho ${SWAPS.slice(0, 5).map(x => x.name).join(', ')} và ${SWAPS.length - 5} phần mềm khác.`, '/thay-the/', 'Thay thế phần mềm quen thuộc', 'Chọn phần mềm bạn đang dùng để xem app Rust có thể thay thế.',
   SWAP_GROUPS.map(([g], i) => `<section${i ? ' class="block"' : ''}><h2>${g}</h2><ul class="swaps">${SWAPS.filter(x => x.group === g).map(swapCard).join('')}</ul></section>`).join('\n  '), '', 'thay-the'));
+// ---- Bảng ý tưởng, quyền riêng tư, danh sách tên trang cho máy chủ ----
+const START = ['rustlings', 'tauri', 'egui'].map(k => apps.find(a => a.page === k)).filter(Boolean);
+await put('/y-tuong/', simple('Ý tưởng app đang chờ người làm', 'Những app người dùng cần mà chưa có, kèm số người cũng cần. Dành cho ai đang tìm ý tưởng để làm sản phẩm.', '/y-tuong/', 'Ý tưởng app đang chờ người làm', 'Những thứ người dùng tìm mà chưa có app nào làm được. Bạn cũng cần thì bấm vào, càng nhiều người cần càng đáng làm.',
+  `<section id="bang" aria-live="polite"><div class="empty"><p>Đang tải bảng ý tưởng…</p></div></section>
+  <section class="block"><h2>Muốn làm mà chưa biết bắt đầu từ đâu?</h2><p>Chọn một ý, đọc kỹ phần “còn thiếu”, rồi làm bản nhỏ nhất giải quyết đúng chỗ đó. Ba thứ dưới đây đủ để bắt đầu với Rust.</p><ul class="like">${START.map(entry).join('')}</ul></section>
+  <p class="note block">Số người cần là số thật, mỗi trình duyệt tính một lượt. Ý có nhãn “Chủ web đề cử” do chủ web chọn đưa lên đầu, không phải vì nhiều người bấm.</p>`, '', '', '\n<script src="/y-tuong.js" defer></script>'));
+await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những gì và gửi gì đi đâu.', '/rieng-tu/', 'Quyền riêng tư', 'Trang này không có tài khoản và không gắn quảng cáo hay công cụ theo dõi.',
+  `<div class="cols"><main>
+  <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
+  <h2>Khi bạn gửi ý tưởng, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
+  <h2>Trên máy bạn</h2><p>Danh sách app đã lưu, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
+  </main></div>`, '', ''));
+await fs.writeFile(new URL('trang.json', root), JSON.stringify(apps.map(a => a.page)));
 // ---- Trang không tìm thấy ----
 await fs.writeFile(new URL('404.html', root), `${head('Không tìm thấy trang', 'Trang này không có trong kho.', '/404.html').replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')}
 </head>
@@ -280,7 +295,7 @@ const home = `<section class="wrap home" id="home">
 await fs.writeFile(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`).replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`)
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map(k => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
   .replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`).replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
-const extra = ['/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
+const extra = ['/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 const today = generated.slice(0, 10);
 await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra, ...apps.map(a => `/app/${a.page}/`)].map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Đã tạo ${apps.length} trang app, ${NEEDS.length} trang nhu cầu, ${SWAPS.length} trang thay thế, ${REVIEW.size} bài viết kỹ, ${Object.keys(SHOTS).length} ảnh`);

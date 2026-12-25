@@ -6,3 +6,6 @@ site/sitemap.xml
 site/404.html
 site/.vercel
 site/.env*
+site/y-tuong/
+site/rieng-tu/
+site/trang.json

@@ -40,7 +40,7 @@
   <div class="wrap">
     <label class="search" for="q">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm app, ví dụ: ghi chú" autocomplete="off" aria-label="Tìm ứng dụng">
+      <input id="q" type="search" placeholder="Tên app, hoặc điều bạn cần" autocomplete="off" enterkeyhint="search" aria-label="Tìm app theo tên hoặc mô tả điều bạn cần">
       <span class="kbd" aria-hidden="true">/</span>
     </label>
     <div class="toggles">
@@ -113,10 +113,12 @@
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/app/">Tất cả 528 app</a></li></ul></div>
-  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/y-tuong/">Ý tưởng app</a></li><li><a href="/app/">Tất cả 528 app</a></li></ul></div>
+  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul></div>
 </div></div></footer><!--/FOOT-->
 
+<script src="/tim.js"></script>
+<script src="/goi.js"></script>
 <script>
 const CATS = [
   ["desktop", "Ứng dụng hằng ngày", "Tiện ích cho máy tính, phần lớn có giao diện"],
@@ -216,12 +218,12 @@ const getHtml = a => {
   return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}" aria-label="Tải ${esc(a.name)} cho ${OS_NAME[k]}, ${mb(a[k].size)}">${DOWN}<span>${k === MY_OS ? "Tải về" : "Bản " + OS_NAME[k]}</span></a><span class="size">${mb(a[k].size)}</span>`;
 };
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
-function card(a) {
+function card(a, fit) {
   const kind = a.archived ? "Ngừng phát triển" : KIND_SHORT[a.kind];
   return `<article class="card">${icon(a)}
     <div class="nm"><h3${/\S{17}/.test(a.name) ? ' class="long"' : ""}><a ${pageOf(a)}>${esc(a.name)}</a></h3>${kind ? `<span class="kind">${kind}</span> ` : ""}${isNew(a) ? '<span class="new" title="Dự án tạo chưa tới 6 tháng">Mới ra</span>' : ""}</div>
     <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Lưu ${esc(a.name)}" title="Lưu app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></button>
-    <p>${esc(a.desc)}</p>
+    <p>${esc(a.desc)}</p>${fit ? `<p class="fit">${fit}</p>` : ""}
     <div class="card-foot">${getHtml(a)}${a.stars == null ? "" : `<span class="stars" title="Số sao trên GitHub">★ ${num(a.stars)}</span>`}</div>
   </article>`;
 }
@@ -244,6 +246,9 @@ function render() {
   $("reset").hidden = !active; $("status").hidden = !active;
   syncHome();
   $("count").textContent = active ? `Đang hiện ${list.length} / ${APPS.length} app` : "";
+  // Gõ cả câu, hoặc gõ mà không app nào trùng tên: chuyển sang tìm theo nhu cầu.
+  if (q && !state.fav && (q.split(/\s+/).length >= 4 || (!list.length && q.length > 2))) return renderNeed(state.q.trim());
+  ask.text = "";
 
   if (!list.length) {
     $("results").innerHTML = `<div class="empty"><p>${state.fav && !APPS.some(a => favs.has(a.repo)) ? "Bạn chưa lưu app nào. Bấm biểu tượng dấu trang trên thẻ app để lưu." : "Không có app nào khớp với bộ lọc này."}</p><button class="linkbtn" type="button" data-reset>Bỏ hết bộ lọc</button></div>`;
@@ -272,6 +277,75 @@ function render() {
       <div class="grid">${g.items.map(card).join("")}</div>
     </section>`).join("");
 }
+
+// ---- Tìm theo nhu cầu ----
+const ask = { text: "", ideas: [], off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20, sent: "" };
+let server = { ai: false, kho: false };
+Goi.state().then(s => { server = s; if (ask.text) render(); });
+const facts = a => ({ win: a.win, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux") });
+const mains = ideas => { const real = ideas.filter(i => !i.side && !i.odd).length; return real || ideas.filter(i => !i.side).length; };
+const names = (ideas, hit, want) => ideas.filter((_, k) => hit[k] === want).map(i => i.t.toLowerCase()).join(", ");
+const fitText = (ideas, m) => `<b>Khớp ${m.n}/${ideas.length} ý</b>${m.n ? `: ${esc(names(ideas, m.hit, true))}` : ""}${m.n < ideas.length ? `. <span class="gap">Chưa thấy nhắc: ${esc(names(ideas, m.hit, false))}</span>` : ""}`;
+
+function rankApps(ideas) {
+  const need = mains(ideas);
+  return APPS.filter(a => !a.archived && (!state.win || a.win) && (!state.pick || a.pick) && (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind))
+    .map(a => ({ a, m: Tim.score(ideas, a.doc ??= Tim.doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts(a)) }))
+    .filter(x => x.m.n && (!need || x.m.main))
+    .map(x => ({ ...x, s: x.m.w + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 }))
+    .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
+}
+const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
+function rankRepos(ideas) {
+  const need = mains(ideas), mine = myApps(), old = Date.now() - 730 * 864e5;
+  return every.rows.rust.filter(r => !r.dead && !mine.has(r.repo.toLowerCase()))
+    .map(r => ({ r, m: Tim.score(ideas, r.doc ??= Tim.doc(r.repo + " " + r.topics, VI[r.repo.toLowerCase()], r.desc)) }))
+    .filter(x => x.m.n && (!need || x.m.main >= Math.ceil(need / 2)))
+    .map(x => ({ ...x, s: x.m.w + Math.log10(x.r.stars + 1) * .3 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }))
+    .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
+}
+function renderNeed(text) {
+  if (ask.text !== text) Object.assign(ask, { text, ideas: Tim.understand(text), off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20 });
+  const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)), need = mains(ideas), top = ideas.length ? rankApps(ideas) : [], many = every.meta ? full(every.meta.rust.count) : "gần 26.000";
+  const best = Math.max(top[0]?.m.main ?? 0, ask.rows?.[0]?.m.main ?? 0), lacking = ideas.length > 0 && need > 0 && best < need;
+  $("count").textContent = top.length ? `${top.length} app trong kho có liên quan` : "Chưa thấy app trong kho";
+  let out = `<section class="ask" aria-label="Điều bạn đang cần"><p>${ask.ideas.length ? "Bạn đang cần:" : "Chưa rõ bạn cần gì. Thử ghi việc muốn làm, ví dụ: cắt video, ghi chú, dọn ổ cứng."}</p>
+    ${ask.ideas.length ? `<div class="chips">${ask.ideas.map((i, k) => `<button class="chip" type="button" data-idea="${k}" aria-pressed="${!ask.off.has(k)}" title="Bấm để bỏ hoặc thêm lại ý này">${esc(i.t)}</button>`).join("")}</div>` : ""}
+    ${ask.busy ? '<p class="note" role="status">Đang tìm kỹ hơn…</p>' : ask.deep ? "" : `<div class="acts"><button class="btn dark" type="button" data-deep>Tìm kỹ hơn</button><span class="note">${server.ai ? `Gemini đọc lại câu của bạn, rồi tìm trong ${many} repo Rust. Câu này được gửi tới Google nên đừng ghi chuyện riêng tư.` : `Tìm thêm trong ${many} repo Rust trên GitHub.`}</span></div>`}
+    ${ask.note ? `<p class="note">${esc(ask.note)}</p>` : ""}</section>`;
+  if (top.length) out += `<section aria-label="App trong kho"><div class="group-head"><h2>Trong kho, đã duyệt</h2></div><div class="grid">${top.slice(0, 12).map(x => card(x.a, fitText(ideas, x.m))).join("")}</div></section>`;
+  if (ask.rows?.length) out += `<section aria-label="Repo khác trên GitHub"><div class="group-head"><h2>Repo khác trên GitHub</h2><p>Chưa ai duyệt, xem kỹ trước khi cài.</p></div>
+    <ul class="ranks near">${ask.rows.slice(0, ask.show).map(x => `<li>${whoHtml(x.r, null, []).replace("</p></div>", `</p><p class="fit">${fitText(ideas, x.m)}</p></div>`)}<span class="val">★ ${full(x.r.stars)}</span></li>`).join("")}</ul>
+    ${ask.rows.length > ask.show ? '<button class="btn more" type="button" data-nearer>Xem thêm 20 repo</button>' : ""}</section>`;
+  if (ask.deep && lacking) out += wishHtml(best > 0);
+  else if (!ask.deep && lacking && !top.length) out += '<div class="empty"><p>Kho chưa có app nào khớp. Bấm “Tìm kỹ hơn” để tìm trong các repo khác.</p></div>';
+  $("results").innerHTML = out;
+}
+const wishHtml = some => !server.kho ? `<div class="empty"><p>${some ? "Chưa app nào làm được hết những việc này." : "Chưa có app nào khớp với điều bạn cần."}</p></div>`
+  : ask.sent === ask.text ? '<div class="empty"><p>Đã nhận ý của bạn. Được duyệt thì ý này sẽ lên <a href="/y-tuong/">bảng ý tưởng</a>.</p></div>'
+  : `<form class="wish" id="wish"><h2>${some ? "Chưa app nào làm được hết những việc này" : "Chưa có app nào làm việc này"}</h2><p class="note">Gửi vào wishlist. Ý được duyệt sẽ lên bảng ý tưởng, để người đang tìm thứ để làm biết là có người cần.</p>
+    <label>Bạn cần gì?<textarea name="can" rows="2" maxlength="200" required>${esc(ask.text.slice(0, 200))}</textarea></label>
+    <label>App hiện có còn thiếu gì?<textarea name="thieu" rows="2" maxlength="200" required placeholder="Ví dụ: có nhưng bắt trả tiền, hoặc chưa dùng app nào"></textarea></label>
+    <label>Có app nào gần giống không? (không bắt buộc)<input name="gan" maxlength="120" autocomplete="off"></label>
+    <input name="web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="acts"><button class="btn dark" type="submit">Gửi vào wishlist</button><span class="note" id="wish-say" role="status">Đừng ghi tên, số điện thoại hay thông tin riêng.</span></div></form>`;
+
+// Bấm "Tìm kỹ hơn" hoặc Enter: nhờ Gemini tách ý (nếu có), rồi tìm trong mọi repo Rust.
+async function goDeep() {
+  if (!ask.text || ask.busy || ask.deep) return;
+  const text = ask.text; ask.busy = true; render();
+  loadVi();
+  const load = (async () => { every.meta ??= await grab("index.json"); await need("rust", every.meta.rust.files.length); })();
+  if (server.ai) {
+    const r = await Goi.send("hieu", { q: text }, false); if (ask.text !== text) return;
+    if (r.y?.length) { ask.ideas = r.y; ask.off = new Set(); ask.note = "Gemini đã đọc câu của bạn. Ý nào hiểu sai thì bấm vào để bỏ."; }
+    else ask.note = r.het ? "Hôm nay đã dùng hết lượt Gemini, đang dùng cách tìm có sẵn." : "";
+  }
+  try { await load; } catch { if (ask.text === text) { ask.busy = false; ask.note = "Mạng bị gián đoạn, chưa tìm được trong các repo khác. Bấm lại để thử."; render(); } return; }
+  if (ask.text !== text) return;
+  ask.busy = false; ask.deep = true; again(); render();
+}
+const again = () => { const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)); ask.show = 20; ask.rows = ask.deep && ideas.length ? rankRepos(ideas) : null; };
 
 // Phần "Bạn cần làm gì?" chỉ hiện ở kho app khi chưa lọc hay tìm gì.
 function syncHome() {
@@ -309,9 +383,14 @@ const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
 window.addEventListener("pageshow", e => { if (e.persisted) syncFavs(); });
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && ask.text) { e.preventDefault(); goDeep(); } });
 $("reset").addEventListener("click", resetAll);
 $("results").addEventListener("click", e => {
   if (e.target.closest("[data-reset]")) return resetAll();
+  if (e.target.closest("[data-deep]")) return goDeep();
+  if (e.target.closest("[data-nearer]")) { ask.show += 20; return render(); }
+  const idea = e.target.closest("[data-idea]");
+  if (idea) { const k = Number(idea.dataset.idea); ask.off.has(k) ? ask.off.delete(k) : ask.off.add(k); again(); render(); return $("results").querySelector(`[data-idea="${k}"]`)?.focus({ preventScroll: true }); }
   const save = e.target.closest("[data-save]");
   if (save) {
     const id = save.dataset.save;
@@ -325,6 +404,13 @@ $("results").addEventListener("click", e => {
   state.cat = more.dataset.more; renderChips(); render();
   window.scrollTo(0, document.querySelector(".bar").offsetTop);
   $("results").querySelector("h3 a")?.focus({ preventScroll: true });
+});
+$("results").addEventListener("submit", async e => {
+  if (e.target.id !== "wish") return; e.preventDefault();
+  const f = e.target, btn = f.querySelector("button"), say = $("wish-say"), text = ask.text; btn.disabled = true; say.textContent = "Đang gửi…";
+  const r = await Goi.send("uoc", Object.fromEntries(new FormData(f)));
+  if (r.loi) { btn.disabled = false; say.textContent = r.loi; return; }
+  ask.sent = text; if (ask.text === text) render();
 });
 document.addEventListener("keydown", e => {
   const box = !$("all").hidden ? $("a-q") : $("rank").hidden ? $("q") : null;
@@ -400,7 +486,7 @@ function grab(file) {
 }
 const A_SORTS = [["stars", "Nhiều sao"], ["pushed", "Mới cập nhật"], ["created", "Mới tạo"]];
 const every = { lang: "", scope: "rust", sort: "stars", q: "", show: 50, meta: null, asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
-const toRow = ([repo, stars, desc, lang, pushed, created, dead], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, pos: i + 1 });
+const toRow = ([repo, stars, desc, lang, pushed, created, dead, topics = ""], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, topics, pos: i + 1 });
 
 function rowHtml(r, mine, tag) {
   const app = mine.get(r.repo.toLowerCase());
