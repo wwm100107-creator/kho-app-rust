@@ -28,9 +28,10 @@ nén ảnh|nén ảnh,giảm dung lượng ảnh,tối ưu ảnh|image compressi
 xem ảnh|xem ảnh,quản lý ảnh,thư viện ảnh,album ảnh|image viewer,photo viewer,photo gallery,photo management
 vẽ|vẽ tranh,vẽ minh họa,bảng vẽ,vẽ|drawing,painting,paint,sketch,whiteboard
 thiết kế|thiết kế,logo,banner,tờ rơi,đồ họa,đồ hoạ,vector|graphic design,vector graphics,vector editor,design tool,desktop publishing,ui design
+dựng 3D từ ảnh|*ảnh chụp thành mô hình 3d,*ảnh thành 3d,*ảnh thành mô hình 3d,dựng cảnh 3d,từ ảnh chụp|gaussian splatting,photogrammetry,3d reconstruction
 cad, 3d|cad,bản vẽ kỹ thuật,vẽ kỹ thuật,mô hình 3d,dựng 3d,3d|cad,3d modeling,3d modelling,3d model
 chụp màn hình|chụp màn hình,screenshot|screenshot,screen capture
-vẽ lên ảnh chụp|vẽ mũi tên,mũi tên,chú thích ảnh,đánh dấu lên ảnh,khoanh vùng|annotation,annotate,markup
+vẽ lên ảnh chụp|vẽ mũi tên,mũi tên,chú thích ảnh,đánh dấu lên ảnh,khoanh vùng|screenshot annotation,image annotation,annotate screenshot,screen annotation,annotation tool
 quay màn hình|quay màn hình,ghi màn hình,quay lại màn hình|screen recorder,screen recording,record screen,screencast
 dựng video|cắt video,ghép video,dựng video,dựng phim,sửa video,chỉnh sửa video,chỉnh video,edit video,làm video,capcut,premiere|video editor,video editing,trim video,cut video,nle
 chống rung|chống rung|video stabilization,stabilization,gyroscope
@@ -141,6 +142,7 @@ karaoke|karaoke|karaoke
 ~chạy trên Windows|windows,win 10,win 11,win10,win11|windows
 ~chạy trên Mac|macos,macbook,máy mac|macos,mac os
 ~chạy trên Linux|linux,ubuntu|linux
+~không dây|không dây,không cần dây,qua wifi,qua mạng nội bộ|wireless,over wifi,wifi direct,lan
 ~nhẹ, nhanh|nhẹ,máy yếu,không nặng,nhanh|lightweight,minimal,minimalist,blazing fast,fast,tiny
 ~dễ dùng|đơn giản,dễ dùng,dễ xài,dễ sử dụng,người già,người lớn tuổi,người mới|simple,easy to use,easy,intuitive,user friendly,beginner friendly
 ~riêng tư|riêng tư,bảo mật,không thu thập,an toàn|privacy,private,end to end encrypted,end to end
@@ -153,7 +155,7 @@ karaoke|karaoke|karaoke
   const IDEAS = TEXT.trim().split("\n").map(l => { const side = l[0] === "~", [t, v, e] = l.slice(side ? 1 : 0).split("|"); const all = v.split(","); return { t, ask: [...all.map(p => p.replace("*", "")), ...e.split(",")], v: all.filter(p => p[0] !== "*"), e: e.split(","), side }; });
   // Cụm dài xét trước để "đặt mật khẩu cho file" không bị hiểu thành "mật khẩu".
   const PHRASES = IDEAS.flatMap(i => i.ask.map(p => ({ i, p, bare: strip(p) }))).sort((a, b) => b.p.length - a.p.length);
-  const STOP = new Set(("tôi mình em anh chị bạn muốn cần tìm kiếm có một cái những các app ứng dụng phần mềm công cụ chương trình để cho và với thì là mà không được bị của khi rồi hay hoặc nào gì đó này ấy như kiểu loại trên trong ngoài vào ra lên xuống từ tới đến giúp dùng sử dụng làm việc xong lúc đang đã sẽ thể nên vẫn cũng nữa thôi nhất rất quá hơn lại mỗi ngày hàng nhiều ít tất cả mọi máy tính laptop pc file thư mục miễn phí free mã nguồn mở open source quảng cáo tiếng việt nhà người ta ai biết xem lấy bằng qua về theo tự động nhanh chóng tốt đẹp hay hữu ích thứ đồ mới cũ luôn liền ngay chỉ còn nếu vì do tại sao bao giờ ở đâu lần thật sự đi được cùng nhau mà thích thay thế thay kiếm viết đọc mở chạy bật tắt hai ba bốn 2 3 lúc lên màn hình text chữ vô ghim nhỏ to lớn quản lý editor manager gửi nói nghe nhìn bộ con chiếc bản kia vậy nhé ạ với giá rẻ chuyên dạng sẵn khỏi phải luôn thường xuyên bằng tay riêng gia đình cá nhân mẹ bố má ông bà cha vợ chồng con cháu anh em bạn bè quê thành phố trường công ty hôm nay tối sáng chiều trưa đêm tuần tháng năm giờ phút khách hàng khách sếp đồng nghiệp trẻ học sinh sinh viên văn phòng công thức " +
+  const STOP = new Set(("tôi mình em anh chị bạn muốn cần tìm kiếm có một cái những các app ứng dụng phần mềm công cụ chương trình để cho và với thì là mà không được bị của khi rồi hay hoặc nào gì đó này ấy như kiểu loại trên trong ngoài vào ra lên xuống từ tới đến giúp dùng sử dụng làm việc xong lúc đang đã sẽ thể nên vẫn cũng nữa thôi nhất rất quá hơn lại mỗi ngày hàng nhiều ít tất cả mọi máy tính laptop pc file thư mục miễn phí free mã nguồn mở open source quảng cáo tiếng việt nhà người ta ai biết xem lấy bằng qua về theo tự động nhanh chóng tốt đẹp hay hữu ích thứ đồ mới cũ luôn liền ngay chỉ còn nếu vì do tại sao bao giờ ở đâu lần thật sự đi được cùng nhau mà thích thay thế thay kiếm viết đọc mở chạy bật tắt hai ba bốn 2 3 lúc lên màn hình text chữ vô ghim nhỏ to lớn quản lý editor manager gửi nói nghe nhìn bộ con chiếc bản kia vậy nhé ạ với giá rẻ chuyên dạng sẵn khỏi phải luôn thường xuyên bằng tay riêng gia đình cá nhân sang giống dây mẹ bố má ông bà cha vợ chồng con cháu anh em bạn bè quê thành phố trường công ty hôm nay tối sáng chiều trưa đêm tuần tháng năm giờ phút khách hàng khách sếp đồng nghiệp trẻ học sinh sinh viên văn phòng công thức " +
     "i a an the to for of in on my me need want app application program software tool that can with and or is it which some any find looking free open source rust please help like").split(" "));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -178,7 +180,9 @@ karaoke|karaoke|karaoke
     const close = end => { const w = run.filter(x => !STOP.has(x)); if (w.length && w.join("").length > 2) more.push({ t: run.join(" "), v: [run.join(" ")], e: /^[a-z0-9 ]+$/.test(run.join(" ")) ? w : [], side: false, odd: true, at: end }); run = []; };
     for (const w of rest.trim().split(" ")) { pos += w.length + 1; if (!w || w[0] === "¤" || STOP.has(w)) close(pos); else run.push(w); }
     close(pos);
-    const all = [...found.map(i => ({ ...i, at: at.get(i) })), ...more].sort((a, b) => a.at - b.at);
+    // Một chữ lẻ tiếng Việt ("sang", "dây") thường chỉ là chữ nối, có việc chính rồi thì bỏ.
+    const real = found.some(i => !i.side), keep = more.filter(m => !real || m.t.includes(" ") || (marked && /^[a-z0-9]{4,}$/.test(m.t)));
+    const all = [...found.map(i => ({ ...i, at: at.get(i) })), ...keep].sort((a, b) => a.at - b.at);
     // Đã có việc chính thì chỉ giữ tối đa 2 cụm lạ; câu quá dài thì lấy 6 ý đầu.
     let odd = 0; return all.filter(i => !i.odd || odd++ < 2).slice(0, 6).map(({ t, v, e, side, odd }) => ({ t, v, e, side, odd: !!odd }));
   }
