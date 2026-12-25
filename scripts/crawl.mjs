@@ -2,6 +2,7 @@
 // nên chia theo khoảng sao rồi đi dần từ cao xuống thấp.
 import fs from 'node:fs/promises';
 import { ranking } from './ranking.mjs';
+import { findFake } from './fake.mjs';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) { console.error('Thiếu GITHUB_TOKEN'); process.exit(1); }
@@ -11,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 let calls = 0, pauseUntil = 0;
 
 async function search(q, after) {
-  const query = 'query($q:String!,$after:String){search(type:REPOSITORY,query:$q,first:100,after:$after){repositoryCount pageInfo{hasNextPage endCursor} nodes{... on Repository{databaseId nameWithOwner stargazerCount description pushedAt createdAt isArchived primaryLanguage{name}}}}}';
+  const query = 'query($q:String!,$after:String){search(type:REPOSITORY,query:$q,first:100,after:$after){repositoryCount pageInfo{hasNextPage endCursor} nodes{... on Repository{databaseId nameWithOwner stargazerCount description pushedAt createdAt isArchived forkCount primaryLanguage{name} owner{... on User{createdAt} ... on Organization{createdAt}}}}}}';
   let err;
   for (let k = 0; k < 7; k++) {
     if (Date.now() < pauseUntil) await sleep(pauseUntil - Date.now());
@@ -50,7 +51,15 @@ async function crawl(base, min, cuts) {
   const cover = into.size / total;
   console.log(`${base || 'GitHub'} từ ${min} sao: ${into.size}/${total} (${(cover * 100).toFixed(1)}%), ${calls} lượt gọi, ${Math.round((Date.now() - started) / 1000)} giây`);
   if (cover < 0.95) throw new Error('quét thiếu quá nhiều, giữ dữ liệu cũ');
-  return { min, total, repos: [...into.values()].map(slim).sort((a, b) => b.stars - a.stars) };
+  const { repos, hidden } = clean(into);
+  console.log(`  ẩn ${hidden} repo có dấu hiệu bơm sao`);
+  return { min, total, hidden, repos: repos.sort((a, b) => b.stars - a.stars) };
+}
+// Bỏ repo có dấu hiệu bơm sao trước khi xếp hạng và ghi file.
+function clean(into) {
+  const bad = findFake([...into.values()].map(n => ({ id: n.databaseId, repo: n.nameWithOwner, created: n.createdAt, ownerCreated: n.owner?.createdAt, stars: n.stargazerCount, forks: n.forkCount })));
+  const ids = new Set([...bad].map(r => r.id));
+  return { hidden: ids.size, repos: [...into.values()].filter(n => !ids.has(n.databaseId)).map(slim) };
 }
 const slim = n => ({ id: n.databaseId, repo: n.nameWithOwner, stars: n.stargazerCount, lang: n.primaryLanguage?.name ?? '', created: n.createdAt.slice(0, 10),
   pushed: (n.pushedAt ?? n.createdAt).slice(0, 10), archived: n.isArchived, desc: [...(n.description ?? '').replace(/\s+/g, ' ')].slice(0, 140).join('') });
@@ -67,12 +76,12 @@ await fs.mkdir(new URL('hist/', out), { recursive: true });
 const files = (await fs.readdir(new URL('hist/', out))).filter(f => f.endsWith('.json'));
 const history = await Promise.all(files.map(async f => JSON.parse(await fs.readFile(new URL('hist/' + f, out), 'utf8'))));
 
-const r = ranking({ rust: [rust.repos, rust.repos.filter(x => x.created > month)], all: [all.repos, [...young.values()].map(slim)], history });
+const r = ranking({ rust: [rust.repos, rust.repos.filter(x => x.created > month)], all: [all.repos, clean(young).repos], history });
 const meta = { generated: r.board.generated, totals: { all: everything, rust: everyRust } };
 for (const [key, set] of [['rust', rust], ['all', all]]) {
   const n = Math.ceil(set.repos.length / CHUNK);
   const langs = {}; for (const x of set.repos) if (x.lang) langs[x.lang] = (langs[x.lang] ?? 0) + 1;
-  meta[key] = { min: set.min, count: set.repos.length, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 40), files: Array.from({ length: n }, (_, i) => `${key}-${i + 1}.json`) };
+  meta[key] = { min: set.min, count: set.repos.length, hidden: set.hidden, langs: Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 40), files: Array.from({ length: n }, (_, i) => `${key}-${i + 1}.json`) };
   for (let i = 0; i < n; i++) await fs.writeFile(new URL(meta[key].files[i], out),
     '[\n' + set.repos.slice(i * CHUNK, (i + 1) * CHUNK).map(x => JSON.stringify([x.repo, x.stars, x.desc, x.lang, x.pushed, x.created, x.archived ? 1 : 0])).join(',\n') + '\n]\n');
 }

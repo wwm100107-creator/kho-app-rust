@@ -80,7 +80,7 @@
     <div class="seg" id="r-board" role="group" aria-label="Loại bảng xếp hạng"></div>
   </div>
   <div id="r-list"></div>
-  <p class="warn">Bảng này lấy tự động từ GitHub, chưa có ai duyệt từng dự án. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài.</p>
+  <p class="warn">Bảng này lấy tự động từ GitHub, chưa có ai duyệt từng dự án. Repo có dấu hiệu bơm sao được ẩn tự động nhưng vẫn có thể còn sót, nên kiểm tra kỹ trước khi cài.</p>
 </section>
 
 <section class="wrap rank" id="all" aria-label="Tất cả repo" hidden>
@@ -99,7 +99,7 @@
   </div>
   <div id="a-live" aria-live="polite"></div>
   <div id="a-list"></div>
-  <p class="warn">Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Số sao có thể tăng ảo và không nói lên độ an toàn, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub.</p>
+  <p class="warn">Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Repo có dấu hiệu bơm sao được ẩn tự động nhưng vẫn có thể còn sót, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub.</p>
 </section>
 
 <!--FOOT--><footer><div class="wrap"><div class="fcols">
@@ -442,7 +442,7 @@ async function renderAll() {
   if (every.scope === "all") fillLangs();
   const parts = q || lang || (every.scope === "all" && !set.langs) || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
   $("a-title").textContent = `${full(set.count)} ${what} từ ${full(set.min)} sao`;
-  $("a-note").textContent = `Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp.`;
+  $("a-note").textContent = `Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp.${set.hidden ? ` Đã ẩn ${full(set.hidden)} repo có dấu hiệu bơm sao.` : ""}`;
   if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Đang tải danh sách…");
   try { await need(every.scope, parts); } catch { if (my === turn) box("Mạng bị gián đoạn, chưa tải đủ danh sách. Bấm lại bộ lọc để thử lại."); return; }
   if (my !== turn) return;
@@ -479,9 +479,12 @@ async function liveSearch(page) {
     const d = await r.json();
     if (live !== every.live) return;
     live.total = d.total_count; live.page = page;
-    live.rows.push(...d.items.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
-    const mine = myApps(), canMore = live.rows.length < Math.min(live.total, 1000) && d.items.length;
-    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : live.lang ? `mọi repo ${esc(live.lang)}` : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}</p></div>` +
+    // Repo mới, nhiều sao mà không ai fork: dấu hiệu bơm sao, thường là hàng mạo danh.
+    const real = d.items.filter(x => !(x.stargazers_count >= 150 && x.forks_count <= 1 && Date.now() - Date.parse(x.created_at) < 90 * 864e5));
+    live.hidden = (live.hidden ?? 0) + d.items.length - real.length;
+    live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
+    const mine = myApps(), canMore = page * 50 < Math.min(live.total, 1000) && d.items.length;
+    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : live.lang ? `mọi repo ${esc(live.lang)}` : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}${live.hidden ? ` Đã ẩn ${live.hidden} repo có dấu hiệu bơm sao.` : ""}</p></div>` +
       (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="btn more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
   } catch (e) {
     const msg = e instanceof TypeError ? "Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại." : e.message;
