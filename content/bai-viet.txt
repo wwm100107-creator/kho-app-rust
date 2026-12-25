@@ -926,3 +926,1088 @@ h: Người học an toàn mạng hoặc quản trị viên kiểm tra WiFi củ
 - Chỉ dùng với mạng bạn sở hữu hoặc được phép. Thử trên mạng người khác là phạm pháp.
 - Chỉ chạy trên Linux và cần card WiFi có chế độ theo dõi.
 s: Muốn xem máy mình đang nối đi đâu thì dùng Sniffnet, hợp với người dùng phổ thông hơn.
+# Công cụ dòng lệnh, đợt 3 (12/2026)
+@kanata
+h: Người gõ nhiều, muốn đổi chức năng phím mà không mua bàn phím cơ đắt tiền.
++ Tạo nhiều lớp phím, giữ và nhấn cho hai chức năng khác nhau, gán chuỗi phím.
++ Có trang mô phỏng trên web để thử cấu hình trước.
+- Cấu hình bằng file văn bản, cần đọc hướng dẫn. Cấu hình sai có thể làm khó gõ, nên biết cách tắt nhanh.
+s: PowerToys trên Windows đổi phím đơn giản dễ hơn. Kanata dành cho người muốn tùy biến sâu.
+@zellij
+h: Người mở nhiều cửa sổ terminal và muốn gom lại, giữ phiên làm việc khi đóng máy.
++ Phím tắt hiện sẵn ở cuối màn hình nên dễ học.
++ Có khung nổi, bố cục lưu sẵn và plugin.
+- Vài phím tắt mặc định trùng với app khác trong terminal, cần đổi lại.
+s: tmux có mặt ở mọi máy chủ và nhẹ hơn. Zellij dễ dùng hơn cho người mới.
+@fish
+h: Người dùng macOS, Linux muốn shell tiện sẵn mà không phải cấu hình.
++ Tự gợi ý lệnh theo lịch sử, tô màu lệnh sai, bổ sung bằng Tab rất tốt.
+- Cú pháp khác bash, nên script chép trên mạng có thể không chạy thẳng.
+- Trên Windows phải dùng qua WSL.
+s: zsh gần với bash hơn nhưng phải cài thêm plugin mới tiện như fish.
+@atuin
+h: Người hay phải tìm lại lệnh cũ, nhất là khi dùng nhiều máy.
++ Lọc theo thư mục, máy, lệnh chạy được hay lỗi, thời gian chạy.
++ Lưu trên máy, dùng không cần tài khoản. Đồng bộ là tùy chọn và mã hóa đầu cuối.
+- Nếu hay gõ mật khẩu vào lệnh, nhớ đặt bộ lọc để không lưu lại.
+s: McFly cũng tìm lịch sử thông minh nhưng không đồng bộ và ít được chăm sóc hơn.
+@edit
+h: Người cần sửa nhanh một file trong terminal mà không muốn học Vim.
++ Phím quen thuộc như Ctrl+S, Ctrl+C, có menu và dùng được chuột.
++ Nhẹ, do Microsoft làm, có cho Windows, macOS, Linux.
+- Cố tình đơn giản: không có gợi ý code hay plugin.
+s: nano có sẵn trên hầu hết Linux. Edit dễ quen hơn với người dùng Windows.
+@fd
+h: Bất kỳ ai hay tìm file theo tên trong terminal.
++ Chỉ cần gõ fd kèm tên, nhanh và có màu.
++ Tự bỏ qua file ẩn và file trong .gitignore.
+- Vì bỏ qua sẵn nên đôi khi không thấy file cần tìm, khi đó thêm -H -I.
+s: find có sẵn và nhiều tùy chọn hơn, nhưng cú pháp khó nhớ. Tìm theo nội dung thì dùng ripgrep.
+@eza
+h: Người thấy lệnh ls khó đọc.
++ Có màu, biểu tượng, trạng thái git và chế độ xem dạng cây.
+- Muốn hiện biểu tượng phải cài phông Nerd Font cho terminal.
+s: lsd tương tự và cũng đẹp. eza hiện nhiều thông tin Git hơn.
+@broot
+h: Người hay lạc trong thư mục nhiều tầng.
++ Xem cả cây thư mục vừa một màn hình, gõ để lọc rồi nhảy tới.
++ Có chế độ xem dung lượng và xem trước file.
+- Cần chạy bước cài thêm lệnh br để nhảy thư mục được.
+s: yazi giống trình quản lý file hơn. broot mạnh ở việc tìm và nhảy nhanh.
+@dust
+h: Người muốn biết ngay thư mục nào ăn hết ổ đĩa.
++ Gõ một lệnh là thấy thanh tỉ lệ, thư mục nặng nhất nằm nổi bật.
+- Chỉ xem, không xóa giúp bạn.
+s: dua có chế độ tương tác để xóa luôn. Muốn giao diện cửa sổ thì dùng MangoDisk.
+@bottom
+h: Người muốn xem CPU, RAM, mạng, tiến trình trong một màn hình terminal.
++ Có biểu đồ theo thời gian, phóng to từng phần, tìm và tắt tiến trình.
++ Chạy giống nhau trên Windows, macOS, Linux.
+- Lệnh để mở là btm, không phải bottom.
+s: htop quen thuộc hơn trên Linux. Trên Windows muốn có cửa sổ thì xem Argus.
+@delta
+h: Lập trình viên xem git diff mỗi ngày.
++ Tô màu theo ngôn ngữ, đánh dấu đúng chữ thay đổi trong dòng, xem hai cột.
+- Phải thêm vài dòng vào cấu hình Git. Gói cài thường tên là git-delta.
+s: difftastic so theo cú pháp nên chính xác hơn khi code bị xuống dòng, nhưng chậm hơn với file lớn.
+@gitui
+h: Người dùng Git trong terminal và ngại nhớ lệnh.
++ Chọn từng dòng để commit, xem lịch sử, nhánh, stash bằng bàn phím.
++ Phím tắt hiện theo ngữ cảnh. Chạy nhanh với kho lớn.
+- Không dùng chuột nhiều, phải quen phím.
+s: lazygit nhiều tính năng và nhiều hướng dẫn hơn. gitui nhẹ và nhanh hơn.
+@hyperfine
+h: Người muốn biết lệnh nào nhanh hơn một cách đáng tin.
++ Chạy nhiều lần, tính trung bình và độ lệch, cảnh báo khi kết quả nhiễu.
++ So nhiều lệnh cùng lúc và xuất ra bảng.
+- Không hợp để đo từng hàm bên trong chương trình.
+s: Lệnh time có sẵn chỉ đo một lần. Tìm chỗ chậm trong code thì dùng flamegraph.
+@tokei
+h: Người muốn biết dự án có bao nhiêu dòng code, bằng ngôn ngữ gì.
++ Tách riêng code, chú thích và dòng trống, hỗ trợ hơn 150 ngôn ngữ.
++ Đếm hàng triệu dòng trong vài giây.
+- Số dòng code không nói lên chất lượng hay công sức.
+s: cloc cũ hơn và chậm hơn. scc có thêm ước lượng độ phức tạp.
+@sd
+h: Người cần thay chữ trong nhiều file mà không nhớ nổi cú pháp sed.
++ Viết chữ cần tìm và chữ thay riêng ra, dùng regex giống JavaScript.
+- Mặc định sửa thẳng vào file. Nên xem trước hoặc dùng Git để quay lại được.
+s: sed có sẵn khắp nơi và làm được nhiều hơn. sd dễ đọc hơn hẳn cho việc thay chữ.
+@tealdeer
+h: Người mới dùng terminal, hay quên cách gõ lệnh.
++ Gõ tldr kèm tên lệnh là có vài ví dụ dùng ngay. Dùng được khi mất mạng.
+- Lần đầu phải chạy tldr --update để tải dữ liệu. Phần lớn ví dụ bằng tiếng Anh.
+s: man đầy đủ nhưng dài. navi cho điền tham số rồi chạy luôn.
+@procs
+h: Người thấy lệnh ps khó đọc.
++ Có màu, tìm theo nhiều cột, xem cổng mạng và container Docker.
+- Hỗ trợ macOS còn ở mức thử nghiệm.
+s: bottom cho xem trực tiếp có biểu đồ. procs hợp khi cần in nhanh một danh sách.
+@ouch
+h: Người mỗi lần gặp file nén lại phải tra lệnh.
++ Một lệnh cho zip, tar, gz, 7z, zst và nhiều loại khác, tự nhận theo đuôi file.
+- Vài định dạng như rar chỉ giải nén, không nén được.
+s: Trên Windows, 7-Zip có giao diện dễ hơn. ouch tiện khi làm việc trong terminal.
+@topgrade
+h: Người cài phần mềm từ nhiều nguồn và lười cập nhật từng cái.
++ Tự nhận ra winget, brew, apt, npm, cargo… rồi cập nhật hết bằng một lệnh.
+- Cập nhật hàng loạt có thể làm hỏng dự án cần đúng phiên bản. Có thể tắt từng phần trong cấu hình.
+s: Chỉ dùng một nguồn thì lệnh như winget upgrade --all là đủ.
+@uutils-coreutils
+h: Người muốn các lệnh ls, cp, mv kiểu Linux trên máy khác, hoặc tò mò về Rust.
++ Mục tiêu là thay thẳng cho bộ GNU, chạy được cả trên Windows.
+- Vài tùy chọn hiếm còn thiếu hoặc chạy hơi khác.
+s: Trên Windows, bản do Microsoft đóng gói (Coreutils for Windows) cài dễ hơn.
+@rustlings
+h: Người mới học Rust, muốn học bằng cách sửa code thay vì chỉ đọc.
++ Bài nhỏ, có gợi ý, tự chấm ngay khi lưu file.
+- Nên đọc kèm sách The Rust Book. Nội dung bằng tiếng Anh.
+s: Exercism có người góp ý bài làm. rustlings gọn và học được khi không có mạng.
+@rust
+h: Người muốn học hoặc dùng ngôn ngữ Rust.
++ Nhanh như C, bắt nhiều lỗi bộ nhớ ngay lúc biên dịch, thông báo lỗi dễ hiểu.
+- Khó lúc đầu, nhất là phần ownership. Nên cài qua rustup, không tải từ kho mã này.
+s: Go dễ học hơn. Rust hợp khi cần tốc độ và độ chắc chắn cao.
+@ruff
+h: Mọi người viết Python, từ cá nhân tới nhóm lớn.
++ Kiểm lỗi và định dạng nhanh hơn Flake8, Black nhiều lần, tự sửa được nhiều lỗi.
++ Hơn 900 quy tắc, một file cấu hình.
+- Không kiểm tra kiểu dữ liệu. Việc đó cần Pyrefly hoặc mypy.
+s: Thay được Flake8, isort và Black cùng lúc.
+@mdbook
+h: Người viết sách, giáo trình hoặc tài liệu bằng Markdown.
++ Ra trang web có mục lục, ô tìm, chế độ tối. Sách chính thức của Rust dùng nó.
+- Ít giao diện mẫu hơn các công cụ tài liệu khác.
+s: Zensical và Docusaurus nhiều tính năng hơn. mdBook đơn giản nhất để bắt đầu.
+@biome
+h: Lập trình viên web muốn một công cụ thay cho Prettier và ESLint.
++ Định dạng và kiểm lỗi JavaScript, TypeScript, JSON, CSS rất nhanh.
++ Ít cấu hình, một file là đủ.
+- Chưa có đủ mọi plugin của ESLint, nên kiểm tra quy tắc nhóm bạn cần.
+s: Oxlint cũng nhanh nhưng tập trung vào kiểm lỗi. ESLint vẫn linh hoạt nhất.
+@turborepo
+h: Nhóm có nhiều gói JavaScript trong một kho mã và build ngày càng lâu.
++ Nhớ kết quả cũ, chỉ build lại phần thay đổi, chia sẻ kết quả giữa các máy.
+- Dự án nhỏ chỉ có một gói thì không thấy khác biệt nhiều.
+s: Nx nhiều tính năng hơn và phức tạp hơn. Turborepo dễ thêm vào dự án có sẵn.
+@ast-grep
+h: Lập trình viên cần sửa cùng một kiểu code ở nhiều chỗ.
++ Tìm theo cấu trúc code, không nhầm với chữ trong chú thích hay chuỗi.
++ Viết mẫu giống code thường, có trang web để thử.
+- Phải học cách viết mẫu với ký hiệu $.
+s: ripgrep đủ khi chỉ tìm chữ. ast-grep dành cho đổi tên hàm, đổi cách gọi hàng loạt.
+@mise
+h: Lập trình viên làm nhiều dự án, mỗi dự án cần phiên bản Node, Python khác nhau.
++ Một file mise.toml giữ cả công cụ, biến môi trường và lệnh hay dùng.
++ Cài được hơn 1.000 công cụ, tự đổi phiên bản khi vào thư mục.
+- Trên Windows ít tiện hơn Linux và macOS.
+s: fnm chỉ lo Node nên gọn hơn. asdf là tiền thân, chậm hơn.
+@just
+h: Người có những lệnh dài hay phải gõ lại trong dự án.
++ Lưu lệnh vào một file justfile rồi gõ just tên-lệnh.
++ Dễ đọc, báo lỗi rõ, chạy trên mọi hệ điều hành.
+- Không phải công cụ build: không biết file nào đã đổi để bỏ qua.
+s: make có sẵn nhưng nhiều quy tắc khó chịu. just làm đúng một việc và dễ hơn.
+@wasmer
+h: Lập trình viên muốn chạy WebAssembly hoặc chạy code lạ trong hộp cách ly.
++ Bạn quyết định code được đụng vào file, mạng nào.
++ Chạy sẵn Python, JavaScript từ kho gói riêng.
+- Không phải chương trình nào cũng biên dịch được sang WebAssembly.
+s: Wasmtime theo sát chuẩn hơn. Wasmer có kho gói và cách dùng dễ hơn.
+@codex-cli
+h: Lập trình viên có tài khoản ChatGPT hoặc khóa API của OpenAI.
++ Đọc, sửa code, chạy lệnh ngay trong thư mục dự án.
++ Có chế độ hỏi trước khi chạy lệnh và hộp cách ly.
+- Tốn lượt hoặc tiền theo gói của OpenAI. Nên dùng Git để quay lại khi AI sửa sai.
+s: OpenCode dùng được nhiều hãng mô hình hơn. Codex hợp nếu bạn đã trả tiền cho OpenAI.
+@rtk
+h: Người dùng AI agent lập trình và thấy tốn token.
++ Rút gọn kết quả lệnh trước khi gửi cho AI, cài xong là chạy, không đổi cách làm.
++ Có lệnh xem đã tiết kiệm bao nhiêu.
+- Rút gọn có thể làm mất chi tiết AI cần. Khi AI hiểu sai thì thử tắt đi.
+s: ccusage chỉ đo lượng dùng, rtk giúp giảm lượng dùng.
+@worktrunk
+h: Người cho nhiều AI agent làm việc cùng lúc trên một dự án Git.
++ Tạo, chuyển và dọn worktree dễ như nhánh, có hook chạy tự động.
+- Phải hiểu cơ bản về Git worktree.
+s: workmux gắn thêm với tmux. Worktrunk chỉ lo phần worktree nên dùng được với mọi terminal.
+@zola
+h: Người làm blog hoặc trang tài liệu, thích một công cụ gọn trong một file.
++ Không cần cài thêm gì, có sẵn Sass, tô màu code, ô tìm kiếm, mục lục.
+- Ít giao diện mẫu hơn Hugo.
+s: Hugo nhiều mẫu và tài liệu hơn. Zola có cú pháp mẫu dễ chịu hơn.
+@pagefind
+h: Người có website tĩnh cần ô tìm kiếm mà không thuê dịch vụ.
++ Tạo chỉ mục lúc build, trình duyệt chỉ tải phần cần nên nhẹ.
++ Không cần máy chủ, không tốn tiền hằng tháng.
+- Trang đổi nội dung thì phải build lại chỉ mục.
+s: Algolia mạnh hơn nhưng phụ thuộc dịch vụ ngoài. Meilisearch cần máy chủ riêng.
+@ferium
+h: Người chơi Minecraft có nhiều mod và ngại cập nhật từng cái.
++ Tải và cập nhật mod từ Modrinth, CurseForge, GitHub bằng một lệnh.
+- Dùng trong terminal. Luôn sao lưu thế giới trước khi cập nhật mod.
+s: Prism Launcher có giao diện, dễ hơn cho đa số người chơi.
+@chess-tui
+h: Người thích cờ vua và ngồi terminal cả ngày.
++ Chơi hai người trên một máy, đấu với Stockfish hoặc chơi mạng qua Lichess.
+- Đấu với máy phải cài engine riêng.
+s: Trang Lichess đầy đủ hơn. Đây là lựa chọn vui và gọn.
+@oxipng
+h: Người làm web hoặc game cần ảnh PNG nhẹ mà không giảm chất lượng.
++ Nén không mất chi tiết, chạy nhiều luồng, xử lý cả thư mục.
+- Ảnh chụp lưu dạng PNG vẫn nặng, nên đổi sang WebP hoặc JPEG.
+s: pngquant làm file nhỏ hơn nữa nhưng giảm số màu. Oxipng giữ nguyên ảnh.
+@vtracer
+h: Người cần biến logo, hình vẽ thành file vector SVG.
++ Xử lý được ảnh màu, file ra gọn. Có trang web để thử.
+- Ảnh chụp thật cho kết quả kiểu tranh vẽ, không giữ được chi tiết.
+s: Potrace chỉ mạnh với ảnh trắng đen. Sửa tiếp file SVG thì mở bằng Inkscape hoặc VectorCraft.
+@rav1e
+h: Người làm video muốn nén sang AV1 để file nhỏ hơn.
++ Viết bằng Rust, 11 mức tốc độ, hỗ trợ màu 10 và 12 bit.
+- Nén AV1 bằng CPU vẫn chậm. Thường dùng qua ffmpeg sẽ tiện hơn.
+s: SVT-AV1 hiện nhanh hơn trên máy nhiều nhân.
+@ncspot
+h: Người có Spotify Premium, thích terminal và máy yếu.
++ Rất nhẹ, có phím kiểu Vim, tìm và quản lý danh sách phát.
+- Bắt buộc có Spotify Premium. App không chính thức.
+s: spotify-player nhiều tính năng hơn. Muốn có cửa sổ thì xem Spotifast.
+@termusic
+h: Người có nhiều file nhạc trên máy và thích nghe trong terminal.
++ Nghe nhạc và podcast, sửa thông tin bài hát.
+- Chỉ tải nhạc bạn có quyền. Hiện ảnh bìa cần terminal hỗ trợ.
+s: rmpc đẹp hơn nhưng cần cài MPD. Termusic chạy độc lập.
+@rmpc
+h: Người đã dùng MPD để nghe nhạc và muốn giao diện terminal đẹp.
++ Hiện ảnh bìa, lời bài hát chạy theo nhạc, hình sóng âm.
+- Phải cài và cấu hình MPD trước. Không có bản Windows.
+s: ncmpcpp lâu đời hơn. Chưa biết MPD là gì thì termusic dễ bắt đầu hơn.
+@rage
+h: Người cần mã hóa vài file để gửi hoặc cất đi.
++ Ít tùy chọn nên khó dùng sai, khóa ngắn gọn, dùng được cả mật khẩu.
++ Đọc ghi chung định dạng với công cụ age.
+- Mất khóa hoặc quên mật khẩu là mất file.
+s: GPG làm được nhiều hơn nhưng rất rối. Cần mã hóa cả thư mục đám mây thì xem Cryptomator.
+@rustscan
+h: Quản trị viên, người học bảo mật cần xem máy mở cổng nào.
++ Quét hết cổng rất nhanh rồi chuyển kết quả sang nmap để phân tích.
+- Quét quá nhanh có thể làm máy đích quá tải. Chỉ quét máy bạn sở hữu hoặc được phép.
+s: nmap chậm hơn nhưng phân tích sâu. RustScan nên dùng kèm nmap.
+@feroxbuster
+! Theo dự án, feroxbuster.com không phải của họ. Chỉ tải từ GitHub hoặc kho gói.
+h: Người kiểm thử bảo mật website được chủ trang cho phép.
++ Dò thư mục và file bị quên, tự đi sâu vào các tầng, chạy nhanh.
+- Gửi rất nhiều yêu cầu tới máy chủ. Dùng với trang không được phép là phạm pháp.
+s: gobuster, ffuf làm việc tương tự. feroxbuster mạnh ở phần tự đi sâu.
+@kingfisher
+h: Nhóm lập trình muốn chắc không lỡ đưa mật khẩu, khóa API lên Git.
++ Quét code, lịch sử Git, kho đám mây, rồi kiểm tra khóa còn dùng được không.
++ Thu hồi được một số loại khóa ngay.
+- Bước kiểm tra sẽ gọi tới dịch vụ thật, nên hiểu rõ trước khi bật cho hệ thống của công ty.
+s: gitleaks đơn giản hơn. Kingfisher hơn ở phần xác minh khóa còn sống.
+@sniffglue
+h: Người học mạng muốn xem gói tin mà không cần cài Wireshark.
++ Hiện gọn DNS, TLS, HTTP, được thiết kế để an toàn trên mạng lạ.
+- Cần quyền quản trị. Chỉ nghe trên mạng bạn được phép.
+s: Wireshark phân tích sâu hơn nhiều. Người dùng thường nên dùng Sniffnet.
+@foundry
+h: Lập trình viên viết smart contract bằng Solidity.
++ Kiểm thử rất nhanh, có mạng Ethereum giả trên máy, viết test bằng chính Solidity.
+- Dành cho người đã biết blockchain. Triển khai thật tốn tiền và không sửa lại được.
+s: Hardhat dùng JavaScript, nhiều plugin. Foundry nhanh hơn và đang phổ biến hơn.
+@dua
+h: Người muốn tìm và xóa thư mục nặng ngay trong terminal.
++ Lệnh dua i cho duyệt, đánh dấu rồi xóa. Quét rất nhanh trên SSD.
+- Xóa là mất hẳn nếu không chọn chuyển vào thùng rác, nên xem kỹ.
+s: dust chỉ để xem. MangoDisk có cửa sổ và gợi ý phần nào xóa được.
+@dufs
+h: Người cần chia sẻ file trong mạng nhà hoặc văn phòng nhỏ.
++ Biến thư mục thành trang web: tải lên, tải xuống, tìm, nén cả thư mục.
++ Có mật khẩu, phân quyền và WebDAV.
+- Mở quyền tải lên mà không đặt mật khẩu là ai trong mạng cũng ghi được.
+s: miniserve đơn giản hơn nếu chỉ cần cho tải xuống. LocalSend tiện hơn để gửi qua điện thoại.
+@miniserve
+h: Người cần đưa nhanh vài file sang máy khác bằng trình duyệt.
++ Một lệnh là xong, có mã QR để mở bằng điện thoại.
++ Hỗ trợ mật khẩu và HTTPS.
+- Đóng terminal là ngừng chia sẻ.
+s: dufs có thêm tải lên, sửa file, WebDAV.
+@simple-http-server
+h: Lập trình viên cần xem thử trang web tĩnh trên máy.
++ Có danh sách thư mục, tải lên, nén, hỗ trợ trang một trang (SPA).
+- HTTPS phải bật riêng và cần chứng chỉ dạng PKCS#12.
+s: miniserve dễ dùng và đẹp hơn cho việc chia sẻ hằng ngày.
+@monolith
+h: Người muốn cất trang web để đọc sau, kể cả khi trang gốc bị xóa.
++ Gom hình, kiểu chữ, mã vào một file HTML mở được khi mất mạng.
+- Trang tải nội dung bằng JavaScript có thể lưu thiếu.
+s: Tiện ích SingleFile trên trình duyệt dễ hơn và lưu đúng trang bạn đang thấy.
+@magika
+h: Người xử lý nhiều file lạ, cần biết chắc nó là loại gì.
++ Nhận hơn 200 loại file, chính xác khoảng 99% theo Google, chạy ngay trên máy.
+- Không phải phần mềm diệt virus, chỉ cho biết loại file.
+s: Lệnh file có sẵn trên Linux đủ cho việc đơn giản. Magika tốt hơn với file văn bản và code.
+@rustic
+h: Người muốn sao lưu có mã hóa lên ổ ngoài hoặc đám mây.
++ Chỉ lưu phần thay đổi, bỏ phần trùng nên tốn ít chỗ.
++ Đọc được kho sao lưu của restic.
+- Còn trẻ hơn restic. Nên thử khôi phục vài file trước khi tin hẳn.
+s: restic chín chắn hơn. rustic nhanh hơn ở vài việc và có file cấu hình.
+@mountpoint-s3
+h: Lập trình viên cần chương trình đọc file lớn thẳng từ Amazon S3.
++ Đọc dữ liệu lớn rất nhanh, dùng như thư mục bình thường.
+- Chỉ chạy trên Linux, không sửa được giữa file. Truy cập S3 tính tiền theo lượt.
+s: rclone hỗ trợ nhiều dịch vụ lưu trữ và chạy trên Windows.
+@imessage-exporter
+h: Người dùng iPhone, Mac muốn giữ lại tin nhắn lâu dài.
++ Xuất ra file chữ hoặc HTML kèm ảnh, video. Chỉ đọc, không sửa dữ liệu gốc.
+- Cần máy Mac hoặc bản sao lưu iPhone trên máy tính.
+- File xuất ra không mã hóa, nhớ cất kỹ.
+s: Chụp màn hình thì dễ nhưng không tìm lại được chữ.
+@harper
+h: Người viết tiếng Anh cho công việc, học tập và muốn giữ riêng tư.
++ Bắt lỗi ngữ pháp ngay trên máy, rất nhanh, miễn phí.
++ Có phần mở rộng cho trình duyệt, VS Code, Obsidian.
+- Chỉ có tiếng Anh, gợi ý về văn phong ít hơn Grammarly.
+s: Grammarly gửi văn bản lên máy chủ và thu phí. LanguageTool hỗ trợ nhiều ngôn ngữ hơn.
+@babeldoc
+h: Sinh viên, nhà nghiên cứu cần đọc bài báo PDF bằng tiếng Việt.
++ Giữ công thức, bảng, hình đúng chỗ. Cho bản song ngữ để đối chiếu.
+- Phải có khóa API của dịch vụ AI. Bản dịch máy vẫn cần xem lại.
+- Tài liệu được gửi tới dịch vụ dịch bạn chọn.
+s: Google Dịch dịch được PDF nhưng hay vỡ bố cục.
+@anydoc
+h: Người cần đưa Word, Excel, PDF vào AI hoặc ghi chú dạng Markdown.
++ Đổi rất nhanh, một kiểu kết quả cho mọi loại file, có trang thử trên web.
+- PDF dạng ảnh quét không đọc được chữ, phải dùng công cụ OCR.
+s: Pandoc đổi được nhiều chiều hơn nhưng không đọc PDF. MarkItDown của Microsoft là lựa chọn tương tự.
+@presenterm
+h: Lập trình viên muốn làm slide bằng Markdown và trình chiếu trong terminal.
++ Tô màu code, chèn ảnh, chạy code ngay trên slide, xuất PDF.
+- Hiện ảnh cần terminal hỗ trợ. Khán giả không quen có thể thấy lạ.
+s: DeckCraft hoặc PowerPoint hợp hơn cho buổi thuyết trình thông thường.
+@himalaya
+h: Người thích quản lý email bằng lệnh hoặc viết script tự động.
++ Dùng được với Gmail, Outlook và mọi hộp thư IMAP, xuất kết quả dạng JSON.
+- Cấu hình ban đầu khá nhiều bước.
+s: aerc và mutt có giao diện đọc thư đầy đủ hơn. Himalaya mạnh ở phần tự động hóa.
+@google-workspace-cli
+! Đây là dự án cộng đồng. Google đã có công cụ chính thức tên gwscli, dự án này khuyên có thể chuyển sang.
+h: Người đang dùng sẵn lệnh gws để tự động hóa Gmail, Drive, Lịch.
++ Một lệnh cho mọi dịch vụ Google Workspace, kết quả dạng JSON.
+- Phải tạo quyền truy cập trong Google Cloud. Cấp quyền rộng cho AI có thể gây xóa nhầm.
+s: Bắt đầu mới thì nên xem gwscli của Google.
+@asciinema
+h: Người viết hướng dẫn, muốn quay lại thao tác trong terminal.
++ File rất nhẹ, người xem chép được chữ trong video, nhúng được vào web.
+- Không có bản Windows, phải dùng qua WSL. Đăng lên asciinema.org là công khai nếu không chỉnh.
+s: Quay màn hình bằng Cap hợp hơn khi cần cả hình và tiếng.
+@navi
+! Dự án chỉ còn sửa lỗi, không thêm tính năng. Tác giả gợi ý xem ezlo.
+h: Người hay quên lệnh và muốn có sổ tay chọn rồi chạy.
++ Chọn lệnh, điền tham số từ danh sách gợi ý, tải thêm sổ tay của người khác.
+- Đọc kỹ lệnh trước khi chạy, nhất là sổ tay tải về.
+s: tealdeer chỉ cho xem ví dụ nhưng đơn giản hơn.
+@mcfly
+h: Người muốn Ctrl+R hiểu mình đang làm gì để gợi ý lệnh phù hợp.
++ Xếp gợi ý theo thư mục và các lệnh vừa chạy, xử lý trên máy.
+- Tác giả đang tìm người chăm sóc cùng, nên cập nhật chậm.
+s: Atuin đang phát triển mạnh hơn và đồng bộ được giữa các máy.
+@pueue
+h: Người chạy nhiều việc lâu như nén video, tải dữ liệu, huấn luyện mô hình.
++ Xếp hàng lệnh, đóng terminal vẫn chạy, xem lại kết quả sau.
++ Đã đủ tính năng nên rất ổn định.
+- Phải bật chương trình nền pueued trước.
+s: tmux chỉ giữ cửa sổ, không xếp hàng. Pueue hợp khi có nhiều việc nối nhau.
+@television
+h: Người muốn tìm nhanh file, chữ, nhánh Git, container… bằng cách gõ vài chữ.
++ Có sẵn nhiều kênh tìm và xem trước, tự thêm kênh dễ dàng.
+- Ít bài hướng dẫn hơn fzf.
+s: fzf phổ biến nhất và có mặt khắp nơi. Television tiện sẵn hơn, ít phải tự ghép lệnh.
+@skim
+h: Người quen fzf muốn bản viết bằng Rust hoặc nhúng vào chương trình Rust.
++ Lọc nhanh danh sách bất kỳ, có chế độ tìm chữ trực tiếp.
+- Bản Windows còn ít được thử.
+s: fzf nhanh và nhiều tích hợp hơn cho đa số người dùng.
+@sshx
+h: Người cần chỉ bài hoặc sửa lỗi cùng nhau trong terminal từ xa.
++ Chạy một lệnh, gửi link là người kia vào xem và gõ cùng. Mã hóa đầu cuối.
+- Ai có link là gõ được lệnh trên máy bạn. Chỉ gửi cho người tin cậy và tắt ngay khi xong.
+s: tmate tương tự nhưng dùng SSH. Muốn điều khiển cả màn hình thì dùng RustDesk.
+@sudo-for-windows
+h: Người dùng Windows 11 hay chạy lệnh cần quyền quản trị.
++ Gõ sudo trước lệnh thay vì mở cửa sổ quản trị riêng.
+- Có sẵn trong Windows 11 bản 24H2 trở lên, bật ở Cài đặt, mục dành cho nhà phát triển. Không cần tải thêm.
+s: gsudo có nhiều tùy chọn hơn và chạy trên Windows cũ.
+@genact
+h: Người muốn trêu bạn bè hoặc cần hình nền "hacker" cho video.
++ Giả vờ biên dịch, tải, đào coin… mà không làm gì thật. Có bản web.
+- Không có tác dụng gì ngoài giải trí.
+s: Không cần cài thì mở bản web là được.
+@weathr
+h: Người muốn xem thời tiết đẹp mắt ngay trong terminal.
++ Hoạt hình mưa, tuyết, ngày đêm theo dữ liệu thật, tự đoán vị trí.
+- Tự đoán vị trí dựa vào địa chỉ mạng. Có thể tự đặt tọa độ.
+s: Gõ curl wttr.in cũng xem được thời tiết mà không cần cài gì.
+@terminal-browser
+h: Người dùng AI agent trong terminal và cần xem trang web ngay cạnh đó.
++ Là trình duyệt thật, agent cùng thao tác được trên trang.
+- Cần terminal hỗ trợ hiện ảnh. Trên Windows phải dùng WSL.
+s: Đọc web kiểu chữ thuần thì w3m hoặc lynx nhẹ hơn nhiều.
+@coreutils-for-windows
+h: Người quen lệnh Linux và muốn gõ y như vậy trên Windows.
++ Có ls, cp, cat, grep, find chạy trực tiếp, không cần WSL. Do Microsoft bảo trì.
+- Đang ở bản xem trước. Vài lệnh trùng tên với lệnh có sẵn của PowerShell.
+s: WSL cho cả môi trường Linux đầy đủ nhưng nặng hơn.
+@lsd
+h: Người muốn lệnh ls có màu và biểu tượng.
++ Xem dạng cây, chỉnh màu, dễ đặt thay cho ls.
+- Cần phông Nerd Font để hiện biểu tượng.
+s: eza gần giống và hiện thêm trạng thái Git. Chọn cái nào bạn thấy đẹp hơn.
+@ripgrep-all
+h: Người có nhiều PDF, Word, sách điện tử và cần tìm một câu trong đó.
++ Tìm cả trong file nén, phụ đề video, cơ sở dữ liệu SQLite.
+- Phải cài thêm công cụ như poppler, pandoc thì mới đọc đủ loại file.
+s: ripgrep chỉ tìm trong file chữ nhưng nhanh hơn. Trên Windows, Arke có tìm theo tên file rất nhanh.
+@hexyl
+h: Lập trình viên, người tò mò muốn xem nội dung thật của file nhị phân.
++ Tô màu theo loại byte nên dễ nhận ra chữ, số không và phần khác.
+- Chỉ xem, không sửa được.
+s: xxd có sẵn trên nhiều máy nhưng không có màu.
+@pastel
+h: Nhà thiết kế web, lập trình viên hay phải đổi mã màu.
++ Đổi giữa HEX, RGB, HSL, trộn màu, tạo dãy màu, xem thử ngay.
+- Terminal phải hỗ trợ màu 24 bit để hiện đúng.
+s: Trang chọn màu trên web trực quan hơn. pastel tiện khi viết script.
+@tailspin
+h: Quản trị viên, lập trình viên đọc file log mỗi ngày.
++ Tự tô màu ngày giờ, số, địa chỉ IP, mức lỗi mà không cần cấu hình.
+- Lệnh để chạy là tspin. File log rất lớn nên lọc trước.
+s: lnav có thêm lọc và truy vấn. tailspin đơn giản, cài là dùng.
+@grex
+h: Người cần viết regex mà không nhớ cú pháp.
++ Đưa vài ví dụ, nhận lại regex khớp đúng các ví dụ đó.
+- Regex sinh ra chỉ chắc chắn đúng với ví dụ bạn đưa, phải tự mở rộng và kiểm tra.
+s: regex101 giúp hiểu và thử regex. grex giúp có bản nháp đầu tiên.
+@htmlq
+h: Người muốn lấy vài mẩu dữ liệu từ trang web bằng dòng lệnh.
++ Dùng CSS selector quen thuộc, ghép tốt với curl.
+- Không chạy JavaScript, nên trang dựng bằng JavaScript sẽ trống.
+s: Cần trang động thì xem Obscura hoặc Moli.
+@jnv
+h: Người dùng jq và hay phải thử đi thử lại câu lọc.
++ Gõ câu lọc là thấy kết quả ngay, có gợi ý tên trường. Không cần cài jq.
+- Tác giả đã có công cụ mới tên vy với nhiều tính năng xem hơn.
+s: jless hợp để đọc file JSON. jnv hợp để viết câu lọc.
+@jless
+h: Lập trình viên hay phải đọc file JSON dài.
++ Mở, gập từng phần, tìm bằng regex, phím kiểu Vim.
+- Chưa có bản Windows, phải dùng qua WSL.
+s: jnv tốt hơn khi cần lọc dữ liệu. Trình duyệt Firefox cũng xem JSON khá đẹp.
+@viddy
+h: Người theo dõi một lệnh chạy lặp lại, như xem trạng thái máy chủ.
++ Tua lại kết quả trước đó, tô đậm chỗ thay đổi, tìm trong kết quả.
+- Lịch sử chỉ giữ trong lúc chạy trừ khi bạn lưu lại.
+s: watch có sẵn nhưng không xem lại được.
+@joshuto
+h: Người dùng Linux, macOS quen ranger và muốn bản nhanh hơn.
++ Duyệt ba cột, phím giống Vim, xem trước file.
+- Xem trước ảnh phải tự cấu hình thêm. Phát triển khá chậm.
+s: yazi hiện nhanh hơn, xem ảnh sẵn và nhiều người dùng hơn.
+@xplr
+h: Người thích tự ghép công cụ duyệt file theo ý mình.
++ Chỉnh sâu bằng Lua, dễ gắn với lệnh khác.
+- Cần thời gian cấu hình mới tiện. Không có bản Windows.
+s: yazi dùng được ngay sau khi cài. xplr dành cho người thích vọc.
+@paru
+h: Người dùng Arch Linux cài phần mềm từ kho AUR.
++ Dùng như pacman, nhắc bạn xem file cài đặt trước khi chạy.
+- Gói AUR do cộng đồng đưa lên, ai cũng có thể đăng. Đọc PKGBUILD trước khi cài.
+s: yay gần như tương đương, chọn cái nào cũng được.
+@pnpm
+h: Lập trình viên JavaScript có nhiều dự án trên một máy.
++ Các dự án dùng chung file nên tiết kiệm ổ đĩa, cài nhanh.
++ Hợp với kho nhiều gói, chặn việc dùng gói chưa khai báo.
+- Vài gói cũ giả định cấu trúc node_modules phẳng và có thể lỗi.
+s: Bun nhanh hơn nữa. npm có sẵn cùng Node nên không phải cài thêm.
+@parcel
+h: Người làm web muốn đóng gói mà không viết file cấu hình.
++ Chỉ cần trỏ vào file HTML là chạy, có sẵn máy chủ thử và tải lại tức thì.
+- Bản 3 viết bằng Rust còn là alpha, nên dùng bản 2 cho dự án thật.
+s: Vite phổ biến hơn và nhiều plugin hơn hẳn.
+@farm
+h: Lập trình viên dùng Vite, muốn thử công cụ build nhanh hơn.
++ Phần biên dịch viết bằng Rust, dùng được nhiều plugin của Vite.
+- Cộng đồng nhỏ, tài liệu ít hơn Vite.
+s: Vite bản mới đã dùng Rolldown viết bằng Rust, nên lợi thế tốc độ của Farm không còn lớn.
+@fnm
+h: Người làm web cần đổi qua lại giữa các phiên bản Node.
++ Rất nhanh, tự đổi theo file .nvmrc khi vào thư mục. Chạy trên Windows.
+- Phải thêm một dòng vào cấu hình shell.
+s: nvm chậm hơn và bản Windows là dự án khác. mise quản lý được cả ngôn ngữ khác.
+@llrt
+h: Lập trình viên dùng AWS Lambda với các hàm JavaScript nhỏ.
++ Khởi động nhanh hơn nhiều lần so với Node theo số đo của AWS.
+- AWS ghi rõ là thử nghiệm. Không hỗ trợ hết thư viện Node.
+s: Hàm phức tạp hoặc chạy lâu thì Node vẫn tốt hơn.
+@perry
+h: Lập trình viên TypeScript muốn xuất ra app chạy thẳng, không kèm Node.
++ Ra file chạy cho máy tính và cả điện thoại từ cùng một mã.
+- Dự án từ 2026, chưa chắc chạy được mọi thư viện npm.
+s: Bun và Deno cũng đóng gói ra file chạy, ổn định hơn nhưng file lớn hơn.
+@flow
+h: Nhóm đang duy trì dự án JavaScript đã dùng Flow từ trước.
++ Bắt lỗi kiểu dữ liệu mà không đổi cách chạy code.
+- Cộng đồng ngoài Meta đã thu nhỏ nhiều.
+s: Dự án mới nên chọn TypeScript vì nhiều thư viện và tài liệu hơn.
+@fallow
+h: Nhóm JavaScript, TypeScript muốn dọn code không ai dùng.
++ Tìm code thừa, code trùng, vòng lặp import. Có thể chặn lỗi mới trong pull request.
+- Kiểm tra lại trước khi xóa, vì code gọi gián tiếp có thể bị báo nhầm.
+s: Knip làm phần code thừa. Fallow gộp thêm nhiều loại kiểm tra.
+@jscpd
+h: Nhóm muốn biết chỗ nào bị chép đi chép lại trong dự án.
++ Hỗ trợ hơn 220 định dạng, có báo cáo và dùng được trong CI.
+- Code trùng không phải lúc nào cũng xấu, đừng gộp máy móc.
+s: Dự án chỉ có JavaScript thì Fallow kiểm tra được nhiều thứ hơn.
+@jujutsu-jj
+h: Người dùng Git thấy rối với stash, rebase và sửa commit cũ.
++ Sửa commit cũ dễ, hoàn tác mọi thao tác, làm việc được với kho Git sẵn có.
+- Cách nghĩ khác Git nên phải học lại. Một số công cụ chưa hiểu jj.
+s: GitButler có giao diện kéo thả. jj hợp với người thích dòng lệnh.
+@sapling
+h: Nhóm có kho mã rất lớn hoặc làm việc theo chồng thay đổi nhỏ.
++ Có giao diện web xem và kéo thả commit, dùng được với GitHub.
+- Ít người dùng ngoài Meta nên khó tìm trợ giúp.
+s: Jujutsu cũng dễ sửa commit và cộng đồng đang lớn nhanh hơn.
+@lore
+h: Nhóm làm game có nhiều file ảnh, mô hình 3D nặng.
++ Thiết kế cho dữ liệu lớn và cho cả họa sĩ lẫn lập trình viên.
+- Chưa tới bản 1.0, định dạng lưu trữ có thể thay đổi. Chưa nên giao dự án quan trọng.
+s: Perforce là tiêu chuẩn hiện nay nhưng tính phí. Git LFS dùng được cho nhóm nhỏ.
+@difftastic
+h: Lập trình viên mệt vì diff báo đỏ chỉ do xuống dòng.
++ So theo cú pháp nên chỉ ra đúng chỗ đổi, hỗ trợ hơn 30 ngôn ngữ.
+- Chậm với file rất lớn. Kết quả để đọc, không dùng để vá code.
+s: delta nhanh và đẹp cho việc xem hằng ngày.
+@git-cliff
+h: Người phát hành phần mềm và ngại viết danh sách thay đổi.
++ Tự tạo changelog từ commit, chỉnh được mẫu.
+- Kết quả hay hay dở tùy vào cách bạn viết commit.
+s: release-please còn tự tạo bản phát hành. git-cliff chỉ lo phần changelog và rất linh hoạt.
+@onefetch
+h: Người muốn giới thiệu dự án Git bằng một ảnh gọn đẹp.
++ Hiện logo ngôn ngữ, số dòng, người đóng góp, giấy phép. Không cần mạng.
+- Chủ yếu để xem cho vui.
+s: tokei cho số liệu chi tiết hơn.
+@git-absorb
+h: Người hay phải sửa lại vài dòng trong các commit vừa làm.
++ Tự tìm đúng commit để gộp phần sửa vào, đỡ phải rebase bằng tay.
+- Chỉ nên dùng với commit chưa đẩy lên cho người khác.
+s: Jujutsu có sẵn lệnh tương tự trong bộ công cụ của nó.
+@gitlogue
+h: Người làm video, bài giảng về lập trình.
++ Biến commit thành hoạt hình gõ code, dùng làm nền hoặc màn hình chờ.
+- Không giúp gì cho việc xem lại code hằng ngày.
+s: Gource vẽ lịch sử cả dự án dạng cây. gitlogue tập trung vào từng commit.
+@gitql
+h: Người quen SQL muốn thống kê lịch sử Git.
++ Hỏi bằng câu lệnh giống SQL, ví dụ ai commit nhiều nhất.
+- Chỉ đọc, không sửa được kho.
+s: git log kèm vài tùy chọn đủ cho câu hỏi đơn giản.
+@sem
+h: Người review code dài, muốn biết hàm nào thật sự thay đổi.
++ Tóm tắt thay đổi theo hàm, lớp thay vì theo dòng. Hợp để đưa cho AI đọc.
+- Chỉ hiểu các ngôn ngữ được hỗ trợ.
+s: difftastic cho thấy chi tiết từng chỗ. sem cho cái nhìn tổng quát.
+@prek
+h: Nhóm đang dùng pre-commit và thấy chậm.
++ Dùng lại y nguyên cấu hình cũ, một file chạy, không cần Python.
+- Vài hook ít gặp có thể chạy hơi khác, nên thử trước.
+s: Lefthook dùng cấu hình riêng. prek là cách đổi ít tốn công nhất từ pre-commit.
+@hurl
+h: Người kiểm thử API và muốn lưu bài thử thành file chữ.
++ Viết yêu cầu và điều kiện đúng sai trong file dễ đọc, chạy được trong CI.
+- Không có giao diện, phải học cú pháp riêng.
+s: Yaak hoặc Postman dễ hơn khi thử bằng tay.
+@xh
+h: Lập trình viên hay gọi thử API từ terminal.
++ Cú pháp ngắn, kết quả có màu, khởi động nhanh.
+- Vài tùy chọn hiếm của HTTPie chưa có.
+s: curl có sẵn ở mọi nơi. xh dễ gõ và dễ đọc hơn.
+@websocat
+h: Lập trình viên cần thử kết nối WebSocket.
++ Gõ tin nhắn qua lại như chat, nối được với lệnh khác.
+- Nhiều tùy chọn, tài liệu khá khô.
+s: Yaak có giao diện cho WebSocket. websocat hợp để viết script.
+@oha
+h: Người muốn biết trang web của mình chịu được bao nhiêu lượt truy cập.
++ Biểu đồ trực tiếp, chỉ cần một lệnh. Hỗ trợ HTTP/2.
+- Chỉ thử với trang của bạn. Bắn tải vào trang người khác là tấn công.
+s: k6 viết được kịch bản phức tạp. oha hợp để đo nhanh.
+@fresh
+h: Người quen VS Code nhưng phải sửa file trên máy chủ.
++ Phím tắt quen, dùng chuột, có menu, mở được file nhiều GB.
+- Còn trẻ, ít plugin hơn Neovim hay Helix.
+s: Edit của Microsoft đơn giản hơn. Fresh có thêm tính năng cho lập trình.
+@amp
+h: Người thích Vim nhưng muốn bản gọn và cài là dùng.
++ Có sẵn tìm file, tô màu code, thao tác kiểu Vim đơn giản hóa.
+- Phát triển chậm. Trùng tên với một AI agent, tìm hướng dẫn dễ nhầm.
+s: Helix đang được phát triển tích cực hơn nhiều.
+@ox
+h: Người mới muốn trình soạn thảo nhẹ trong terminal, có thể nâng cấp dần.
++ Nhẹ, có plugin, chỉnh được bằng Lua.
+- Chạy tốt nhất trên Linux.
+s: Edit và Fresh dễ hơn cho người dùng Windows.
+@rustpython
+h: Người muốn nhúng Python vào chương trình Rust hoặc chạy trên web.
++ Có bản thử ngay trên trình duyệt.
+- Chưa thay được Python thường: thư viện viết bằng C như NumPy không chạy.
+s: Cần dùng Python hằng ngày thì cài Python chính thức qua uv.
+@pixi
+h: Người làm khoa học dữ liệu cần Python kèm thư viện C, C++, R.
++ Mỗi dự án một môi trường riêng, có file khóa để máy khác cài y hệt.
+- Dùng kho gói Conda, tải lần đầu khá nặng.
+s: uv nhanh hơn nếu chỉ cần gói Python. Pixi hợp khi cần cả thư viện ngoài Python.
+@pyrefly
+h: Lập trình viên Python muốn bắt lỗi kiểu dữ liệu nhanh.
++ Rất nhanh trên dự án lớn, có gợi ý và nhảy tới định nghĩa trong trình soạn code.
+- Dự án cũ chưa ghi kiểu sẽ báo nhiều lỗi lúc đầu.
+s: mypy lâu đời hơn. ty của Astral là đối thủ gần nhất.
+@py-spy
+h: Người có chương trình Python chạy chậm mà không biết vì sao.
++ Xem trực tiếp chương trình đang chạy, không phải sửa code hay khởi động lại.
+- Trên macOS và một số máy Linux cần quyền quản trị.
+s: cProfile có sẵn nhưng làm chương trình chậm đi. Scalene đo thêm bộ nhớ.
+@maturin
+h: Người viết thư viện Python bằng Rust.
++ Tạo dự án, build và đăng lên PyPI bằng vài lệnh.
+- Cần biết cả Rust lẫn cách đóng gói Python.
+s: setuptools-rust hợp với dự án Python có sẵn. maturin gọn hơn cho dự án mới.
+@gleam
+h: Người muốn học ngôn ngữ lập trình hàm dễ chịu, báo lỗi rõ.
++ Nhỏ gọn, bắt lỗi kiểu tốt, chạy trên nền Erlang hoặc JavaScript.
+- Ít thư viện và ít việc làm.
+s: Elixir cùng nền tảng và có hệ sinh thái lớn hơn nhiều.
+@amber
+h: Người phải viết script Bash nhưng ghét cú pháp Bash.
++ Viết bằng ngôn ngữ dễ đọc, có kiểm tra lỗi, rồi dịch ra Bash.
+- Dự án ghi rõ là chưa sẵn sàng để dùng lâu dài.
+s: Script dài thì viết bằng Python thường dễ hơn.
+@cargo
+h: Mọi người viết Rust.
++ Tải thư viện, build, chạy thử, tạo tài liệu bằng một công cụ.
+- Đi kèm khi cài Rust qua rustup, không cần cài riêng.
+s: Không có lựa chọn thay thế phổ biến nào, và cũng không cần.
+@rustup
+h: Người muốn cài Rust trên máy.
++ Cách cài chính thức, đổi được giữa bản ổn định và bản thử, cập nhật bằng một lệnh.
+- Trên Windows cần thêm bộ công cụ C++ của Microsoft, trình cài sẽ nhắc.
+s: Gói Rust trong kho Linux thường cũ hơn.
+@rust-analyzer
+h: Người viết Rust trong VS Code, Neovim, Zed hoặc trình soạn code khác.
++ Gợi ý code, nhảy tới định nghĩa, báo lỗi ngay khi gõ.
+- Dự án lớn tốn khá nhiều RAM.
+s: RustRover là IDE riêng của JetBrains. Trong VS Code chỉ cần cài tiện ích cùng tên.
+@clippy
+h: Người viết Rust ở mọi trình độ, nhất là người mới.
++ Hơn 800 gợi ý, giải thích vì sao nên sửa, tự sửa được nhiều chỗ.
+- Có gợi ý chỉ là sở thích, không phải cái nào cũng phải theo.
+s: Đi kèm rustup, chạy bằng cargo clippy. rustfmt lo phần trình bày, clippy lo phần chất lượng.
+@rustfmt
+h: Người viết Rust muốn code thẳng hàng theo chuẩn chung.
++ Chạy cargo fmt là xong, cả nhóm khỏi cãi nhau về cách trình bày.
+- Vài tùy chọn chỉ có ở bản Rust thử nghiệm.
+s: Đi kèm rustup, không cần cài riêng.
+@evcxr
+h: Người học Rust muốn gõ thử từng dòng như Python.
++ Dùng được trong Jupyter, hiện biểu đồ và hình.
+- Mỗi lần chạy phải biên dịch nên chậm hơn Python.
+s: Trang Rust Playground không cần cài gì, hợp để thử đoạn ngắn.
+@rustowl
+h: Người học Rust đang vướng phần ownership và lifetime.
++ Rê chuột vào biến là thấy vòng đời bằng gạch chân màu. Có trang thử trên web.
+- Chỉ phân tích khi lưu file, dự án lớn sẽ phải chờ.
+s: rust-analyzer lo việc gợi ý code. RustOwl bổ sung phần nhìn cho dễ hiểu.
+@cross
+h: Lập trình viên Rust cần build cho Raspberry Pi hoặc máy khác kiến trúc.
++ Không phải tự cài bộ công cụ, chạy được cả bài thử.
+- Cần Docker hoặc Podman.
+s: cargo-zigbuild không cần Docker và thường nhanh hơn cho Linux.
+@sccache
+h: Nhóm có dự án Rust, C++ build lâu và nhiều máy.
++ Lưu kết quả biên dịch trên máy hoặc đám mây để dùng lại.
+- Lần build đầu không nhanh hơn. Một số dự án Rust ít hưởng lợi.
+s: ccache chỉ cho C, C++. sccache hỗ trợ cả Rust và kho chung.
+@mold
+h: Lập trình viên C++, Rust chờ bước liên kết quá lâu.
++ Nhanh hơn lld vài lần theo số đo của dự án, chỉ cần đổi một dòng cấu hình.
+- Lợi ích rõ nhất với chương trình lớn trên Linux.
+s: lld có sẵn trong LLVM và đủ nhanh cho dự án nhỏ.
+@bear
+h: Người viết C, C++ dùng Makefile và muốn trình soạn code hiểu dự án.
++ Thêm bear -- trước lệnh build là có file compile_commands.json.
+- Phải build lại từ đầu để ghi đủ file.
+s: Dùng CMake thì có sẵn tùy chọn tạo file này, không cần Bear.
+@flamegraph
+h: Người muốn thấy chương trình tốn thời gian ở đâu.
++ Một lệnh ra biểu đồ lửa, dùng cho mọi chương trình chứ không riêng Rust.
+- Cần quyền đo hiệu năng của hệ điều hành.
+s: Chính dự án gợi ý thử samply, có giao diện tương tác và hỗ trợ macOS tốt hơn.
+@watchexec
+h: Người muốn lưu file là tự chạy lại lệnh, ví dụ chạy test.
++ Dùng với mọi ngôn ngữ, bỏ qua file trong .gitignore, gom nhiều thay đổi thành một.
+- Không biết phần nào của dự án cần chạy lại, luôn chạy cả lệnh.
+s: Dự án Rust thì bacon hiện lỗi gọn hơn.
+@pkgx
+h: Người cần chạy thử một công cụ mà không muốn cài vào máy.
++ Gõ pkgx kèm tên là tải và chạy đúng phiên bản.
+- Trên Windows chưa đầy đủ như macOS, Linux.
+s: mise hợp hơn khi cần cố định công cụ cho dự án.
+@devenv
+h: Nhóm muốn ai vào dự án cũng có môi trường giống hệt nhau.
++ Khai báo ngôn ngữ, database, dịch vụ trong một file.
+- Dựa trên Nix nên lần đầu tải nặng và khó hiểu khi có lỗi. Windows phải dùng WSL.
+s: mise dễ học hơn nhiều. Docker Compose quen thuộc hơn cho phần dịch vụ.
+@zerobrew
+h: Người dùng macOS thấy Homebrew cài gói chậm.
++ Dùng gói của Homebrew nhưng tải và cài nhanh hơn.
+- Dự án mới từ 2026. Nên giữ Homebrew gốc để phòng khi trục trặc.
+s: Homebrew chính thức vẫn là lựa chọn an toàn nhất.
+@dotenvx
+h: Nhóm chia sẻ file .env qua tin nhắn và muốn cách an toàn hơn.
++ Mã hóa giá trị trong .env để đưa lên Git được, dùng với mọi ngôn ngữ.
+- Khóa riêng phải cất ngoài Git. Lộ khóa là lộ hết.
+s: Dịch vụ như Doppler, Infisical có phân quyền theo người. dotenvx không cần máy chủ.
+@mirrord
+h: Lập trình viên có hệ thống chạy trên Kubernetes.
++ Chạy code trên máy mà dùng đúng dữ liệu và kết nối của cụm, khỏi phải đẩy lên để thử.
+- Cẩn thận khi nối vào môi trường thật vì code có thể ghi dữ liệu thật.
+s: Telepresence làm việc tương tự nhưng thay đổi mạng của cả máy.
+@reacher
+h: Người có danh sách email cũ cần lọc địa chỉ hỏng trước khi gửi.
++ Kiểm tra mà không gửi thư, tự dựng máy chủ được.
+- Cần mở cổng 25, nhiều nhà mạng chặn. Kết quả với Gmail, Outlook không phải lúc nào cũng chắc.
+- Chỉ gửi thư cho người đã đồng ý nhận.
+s: Dịch vụ trả phí dễ dùng hơn, nhưng phải đưa danh sách cho bên khác.
+@opencode
+h: Lập trình viên muốn AI agent trong terminal mà không bị buộc vào một hãng.
++ Chọn được nhiều nhà cung cấp mô hình, có chế độ chỉ lên kế hoạch và chế độ sửa code.
++ Có cả app desktop.
+- Phải tự trả tiền mô hình. Kết quả tùy vào mô hình bạn chọn.
+s: Claude Code, Codex mượt hơn với mô hình của chính hãng. OpenCode linh hoạt nhất.
+@cc-switch-cli
+h: Người làm việc trên máy chủ, cần đổi cấu hình nhiều AI agent.
++ Có màn hình tương tác và lệnh để viết script, đồng bộ chung với bản có cửa sổ.
+- Là bản tách ra từ CC Switch, tính năng có thể chậm hơn bản gốc.
+s: Máy có màn hình thì dùng CC Switch dễ hơn.
+@open-interpreter
+h: Người muốn agent lập trình dùng mô hình giá rẻ.
++ Dựa trên Codex, chỉnh riêng cho các mô hình mở nên đỡ tốn tiền.
+- Agent chạy lệnh thật trên máy, đọc kỹ trước khi cho phép.
+s: OpenCode nhiều người dùng hơn. Open Interpreter tập trung vào mô hình chi phí thấp.
+@grok-build
+h: Người đã dùng Grok của xAI và muốn agent trong terminal.
++ Hiểu dự án, sửa file, chạy lệnh, tìm trên mạng, dùng được trong script.
+- Gắn với tài khoản của xAI. Mã nguồn được đẩy lên theo đợt, không phát triển mở hẳn.
+s: OpenCode dùng được nhiều hãng mô hình.
+@forgecode
+h: Lập trình viên dùng ZSH muốn gọi AI ngay trong dòng lệnh đang gõ.
++ Gõ dấu hai chấm là hỏi AI, hỗ trợ hơn 300 mô hình.
+- Nhiều chế độ nên cần đọc hướng dẫn.
+s: aichat nhẹ hơn nếu chỉ cần hỏi đáp.
+@codewhale
+h: Người muốn agent mã nguồn mở, dùng mô hình nào cũng được.
++ Có app desktop và terminal, chia việc cho nhiều agent. Có tài liệu tiếng Việt.
+- App desktop chưa có cho Windows, trên Windows dùng bản terminal.
+s: OpenCode cộng đồng lớn hơn. Codewhale hợp nếu bạn cần tài liệu tiếng Việt.
+@jcode
+h: Người chạy nhiều phiên agent cùng lúc và để ý tới tốc độ.
++ Các phiên dùng chung một tiến trình nền nên nhẹ máy.
+- Cập nhật nhanh, đôi khi thay đổi cách dùng.
+s: Herdr quản lý agent của nhiều hãng. jcode là một agent riêng.
+@prime-agent
+h: Nhà nghiên cứu, lập trình viên có việc dài cần AI làm nhiều giờ.
++ Tự ghi nhớ kinh nghiệm giữa các phiên, chia việc cho agent con.
+- Việc dài tốn nhiều token, nên đặt giới hạn chi phí.
+s: Việc ngắn hằng ngày thì OpenCode hoặc Codex gọn hơn.
+@herdr
+h: Người chạy nhiều AI agent trên máy mình và máy chủ.
++ Đóng cửa sổ hay rớt mạng thì agent vẫn chạy, thấy ngay agent nào đang chờ bạn.
+- Khởi động lại máy thì chỉ khôi phục được phiên của agent có hỗ trợ. Bản Windows còn là beta.
+s: tmux giữ phiên nhưng không biết agent đang làm gì.
+@agent-of-empires
+h: Người muốn điều phối nhiều agent trên máy của mình.
++ Mỗi agent một phiên, một nhánh riêng, điều khiển từ terminal hoặc trình duyệt.
+- Cần tmux, chỉ có cho Linux và macOS.
+s: Herdr chạy cả trên Windows. aoe có thêm quy trình tự động.
+@workmux
+h: Người đã dùng tmux và muốn mỗi việc một nhánh, một cửa sổ.
++ Một lệnh tạo nhánh, thư mục và cửa sổ, làm xong thì gộp và dọn.
+- Không hợp nếu bạn không quen tmux hay zellij.
+s: Worktrunk không bắt buộc dùng tmux.
+@impeccable
+h: Người nhờ AI làm giao diện web và thấy trang nào cũng giống nhau.
++ Thêm hướng dẫn thiết kế cho AI, có lệnh chấm và sửa giao diện. Không cần tài khoản.
+- Chỉ là chỉ dẫn cho AI, bạn vẫn phải tự nhìn và quyết định.
+s: Không thay được người thiết kế, nhưng giúp bản đầu tiên đỡ xấu hơn.
+@rust-anything
+h: Nhóm muốn chuyển chương trình sang Rust mà sợ chạy sai.
++ Ghi lại kết quả bản cũ rồi so với bản Rust, chỉ ra chỗ khác nhau.
++ Có phần ước lượng xem chuyển có đáng không.
+- Chỉ kiểm tra được tình huống bạn đã ghi lại.
+s: Viết lại không phải lúc nào cũng nhanh hơn. Nên xem phần ước lượng trước.
+@craft-anything
+h: Người muốn tìm hiểu cách một trang web hay app hoạt động để làm bản riêng.
++ Phân tích, nhờ AI dựng lại, rồi so với bản gốc.
+- Tôn trọng bản quyền và điều khoản. Không chép thương hiệu, hình ảnh, nội dung của người khác.
+s: Học bằng cách tự làm từ đầu chậm hơn nhưng hiểu sâu hơn.
+@fast-anything
+h: Lập trình viên có lệnh hoặc chương trình chạy chậm.
++ Tự đo, thử sửa trong bản sao, cho xem phần sửa và thời gian tiết kiệm.
+- Cần Node.js bản mới. Phải tự kiểm tra bản sửa có đúng không.
+s: hyperfine chỉ đo. Fast Anything thử tìm cách sửa giúp bạn.
+@openresearch
+h: Người làm nghiên cứu muốn AI hỗ trợ đọc tài liệu, chạy thí nghiệm.
++ Chạy trên máy bạn, có app desktop, tài liệu có tiếng Việt.
+- Bản Windows còn beta. Luôn kiểm tra lại trích dẫn và số liệu AI đưa ra.
+s: Hỏi đáp tài liệu đơn giản thì NotebookLM dễ hơn.
+@ccusage
+h: Người dùng Claude Code muốn biết mình tốn bao nhiêu.
++ Đọc nhật ký có sẵn trên máy, thống kê theo ngày, tháng, phiên.
+- Số tiền là ước tính theo giá API, không phải hóa đơn thật của gói thuê bao.
+s: tokscale gộp nhiều công cụ AI hơn.
+@tokscale
+h: Người dùng nhiều công cụ AI lập trình cùng lúc.
++ Gộp lượng token, chi phí vào một bảng, có biểu đồ.
+- Lệnh submit sẽ đưa số liệu của bạn lên bảng xếp hạng công khai, không muốn thì đừng chạy.
+s: ccusage gọn hơn nếu chỉ dùng Claude Code.
+@abtop
+h: Người chạy từ ba agent trở lên và hay bị hết lượt.
++ Xem token, mức đầy ngữ cảnh, giới hạn lượt, cổng mạng bị quên của từng phiên.
+- Đọc dữ liệu từ file trên máy, công cụ AI đổi định dạng thì phải chờ cập nhật.
+s: ccusage xem lại theo ngày. abtop xem trực tiếp.
+@ai-memory
+h: Người đổi qua lại giữa nhiều AI agent và chán phải giải thích lại.
++ Agent này làm dở, agent kia làm tiếp được. Dùng chung cho cả nhóm.
+- Đừng để agent ghi mật khẩu, khóa vào bộ nhớ.
+s: Một file ghi chú trong dự án cũng giúp được phần lớn nếu bạn chỉ dùng một công cụ.
+@code2prompt
+h: Người muốn đưa cả dự án cho ChatGPT hay Gemini đọc một lần.
++ Gộp code thành một đoạn, lọc file, đếm token.
+- Kiểm tra trước để không gửi mật khẩu hay code nội bộ của công ty.
+s: Agent như Codex, OpenCode tự đọc dự án nên không cần bước này.
+@aichat
+h: Người muốn hỏi AI ngay trong terminal.
++ Hơn 20 nhà cung cấp, nhờ viết lệnh, hỏi trên tài liệu của bạn.
+- Cần khóa API hoặc mô hình chạy trên máy.
+s: Jan có cửa sổ dễ dùng hơn. aichat hợp để ghép với lệnh khác.
+@llmfit
+h: Người muốn chạy AI trên máy mà không biết máy mình chạy nổi mô hình nào.
++ Đọc cấu hình máy rồi gợi ý mô hình và mức nén phù hợp.
+- Là ước tính, tốc độ thật còn tùy phần mềm chạy.
+s: Chọn được mô hình rồi thì dùng Jan hoặc Ollama để chạy.
+@zeroclaw
+h: Người rành kỹ thuật muốn trợ lý AI riêng, nhắn qua Telegram, Discord.
++ Một file chạy, nối hơn 30 kênh, khoảng 20 nhà cung cấp AI.
+- Trợ lý chạy được lệnh và trình duyệt trên máy bạn. Nên giới hạn quyền và để trên máy riêng.
+s: IronClaw chú trọng bảo mật hơn và có bước cài hướng dẫn sẵn.
+@ironclaw
+h: Người muốn trợ lý AI cá nhân nhưng lo về an toàn.
++ Mã hóa nơi giữ khóa, có giao diện web và bước cài đặt hướng dẫn.
+- Vẫn gửi câu hỏi tới nhà cung cấp mô hình bạn chọn.
+s: ZeroClaw nhiều kênh nhắn tin hơn. Chỉ cần chat thì Jan đơn giản và an toàn hơn.
+@cua
+h: Lập trình viên cần AI bấm chuột, gõ phím trong app máy tính.
++ Điều khiển app và trình duyệt qua lệnh hoặc MCP, có máy ảo để cách ly.
+- Để AI điều khiển máy thật rất rủi ro. Nên chạy trong môi trường cách ly.
+s: agent-desktop gọn hơn. Cua có thêm máy ảo macOS và dịch vụ đám mây trả phí.
+@agent-browser
+h: Người muốn AI agent tự mở trang web, đọc và bấm.
++ Trả trang về dạng chữ gọn nên tốn ít token, trình duyệt giữ mở giữa các bước.
+- Trang lạ có thể cài lời dụ AI làm bậy. Đừng cho agent dùng tài khoản ngân hàng.
+s: Playwright hợp khi viết kịch bản cố định. agent-browser hợp để AI tự xoay xở.
+@agent-desktop
+h: Người muốn AI agent điều khiển app trên máy mà không cần chụp màn hình.
++ Đọc cấu trúc cửa sổ của hệ điều hành nên chính xác và rẻ hơn dùng ảnh.
+- Dữ liệu đọc được có thể chứa nội dung riêng tư. App vẽ giao diện riêng thì đọc thiếu.
+s: Cua có máy ảo để cách ly. agent-desktop chạy thẳng trên máy thật.
+@obscura
+h: Lập trình viên lấy dữ liệu web hoặc cho agent duyệt web, cần nhẹ hơn Chrome.
++ Chạy JavaScript, chụp ảnh, xuất PDF, dùng được với Puppeteer và Playwright.
+- Không giống Chrome hoàn toàn, vài trang sẽ hiện sai.
+- Tôn trọng điều khoản và robots.txt của trang bạn lấy dữ liệu.
+s: Chrome không giao diện đúng chuẩn nhất nhưng nặng.
+@moli
+h: Người cần trình duyệt nhẹ cho AI agent đọc và tìm trên web.
++ Đổi trang thành Markdown, xem lại được bằng Chrome DevTools.
+- Dự án từ tháng 8/2026, trang phức tạp có thể chưa chạy đúng.
+s: Obscura có trước và nhiều người dùng hơn. Nên thử cả hai với trang bạn cần.
+@nemoclaw
+h: Kỹ sư cần triển khai AI agent có giới hạn quyền cho công việc.
++ Khai báo agent, mô hình, quyền mạng trong một file rồi xem trước khi chạy.
+- Còn ở bản 0.1, cách cấu hình đang thay đổi.
+s: Chỉ cần giới hạn agent trên máy cá nhân thì nono đơn giản hơn.
+@microsandbox
+h: Người cần chạy code lạ hoặc code do AI viết mà không sợ hỏng máy.
++ Máy ảo thật, khởi động nhanh, dùng được image của Docker, lưu và quay lại trạng thái.
+- Cần máy hỗ trợ ảo hóa.
+s: Docker quen thuộc hơn nhưng cách ly yếu hơn máy ảo.
+@smolvm
+h: Lập trình viên muốn nhúng máy ảo nhỏ vào sản phẩm hoặc cho agent dùng.
++ Mỗi máy có nhân riêng, tạo nhánh từ một trạng thái sẵn có.
+- Trên Windows phải bật Windows Hypervisor Platform.
+s: microsandbox gần giống và quen hơn với người dùng Docker.
+@nono
+h: Người dùng Claude Code, Codex và lo agent đọc nhầm khóa hay xóa nhầm file.
++ Hệ điều hành chặn thật, không chỉ dặn AI. Có nhật ký và khôi phục.
+- Trên Windows phải chạy qua WSL2. Đang chuẩn bị bản 1.0 nên còn thay đổi.
+s: destructive-command-guard chỉ chặn lệnh nguy hiểm, nhưng chạy thẳng trên Windows.
+@destructive-command-guard
+h: Người để AI agent tự chạy lệnh và sợ mất dữ liệu.
++ Chặn các lệnh xóa, ghi đè nguy hiểm trước khi chạy, hỗ trợ nhiều công cụ AI.
+- Dựa vào nhận dạng lệnh nên không bắt được hết. Vẫn cần Git và sao lưu.
+s: nono cách ly mạnh hơn. Nên dùng cả hai nếu được.
+@git-ai
+h: Nhóm muốn biết dòng code nào do AI viết và vì sao.
++ Tự ghi agent, mô hình, câu lệnh gắn với từng dòng, không đổi cách làm.
+- Câu lệnh được lưu kèm dự án, tránh gõ thông tin nhạy cảm. Windows cần WSL.
+s: git blame chỉ cho biết ai commit, không cho biết phần nào do AI.
+@encore
+h: Nhóm backend muốn tự động dựng hạ tầng trên AWS hoặc Google Cloud.
++ Khai báo database, hàng đợi ngay trong code, chạy thử được trên máy.
+- Hạ tầng đám mây tính tiền theo mức dùng. Dịch vụ quản lý của Encore có gói trả phí.
+s: Terraform linh hoạt hơn nhưng viết nhiều hơn.
+@spin
+h: Lập trình viên muốn làm dịch vụ nhỏ bằng WebAssembly.
++ Khởi động cực nhanh, viết bằng Rust, Go, Python, JavaScript.
+- Không phải thư viện nào cũng chạy được trong WebAssembly.
+s: Cloudflare Workers dễ triển khai hơn. Spin tự chạy được trên máy chủ của bạn.
+@zensical
+h: Người viết tài liệu dự án, đang dùng Material for MkDocs.
++ Do chính nhóm làm Material for MkDocs phát triển, đẹp, có tìm kiếm.
+- Còn mới, một số plugin của MkDocs chưa dùng được.
+s: mdBook đơn giản hơn. Zensical hợp cho trang tài liệu lớn.
+@bore
+h: Lập trình viên cần cho người khác xem trang đang chạy trên máy mình.
++ Một lệnh là có địa chỉ công khai, tự dựng máy chủ dễ.
+- Không mã hóa và không có mật khẩu cho người xem. Ai biết địa chỉ là vào được.
+s: ngrok, Cloudflare Tunnel có HTTPS và kiểm soát truy cập.
+@kiri
+h: Người dùng Docker trên máy tính cá nhân và muốn thứ nhẹ hơn.
++ Dùng lại lệnh docker, Compose sẵn có. Chạy trên macOS, Windows, Linux.
+- Dự án mới từ tháng 11/2026, đừng vội dùng cho việc quan trọng.
+s: Docker Desktop đầy đủ nhưng nặng và thu phí với công ty lớn. OrbStack chỉ có cho Mac.
+@youki
+h: Người học về container hoặc quản lý hệ thống Linux.
++ Thay được runc trong Docker, Podman.
+- Chỉ chạy trên Linux. Người dùng Docker bình thường không cần đụng tới.
+s: runc là mặc định và được thử nhiều nhất. crun viết bằng C cũng rất nhẹ.
+@rainfrog
+h: Lập trình viên muốn xem nhanh database trong terminal.
++ Phím kiểu Vim, có lịch sử câu lệnh, nhẹ hơn các app cửa sổ.
+- Hỗ trợ tốt nhất là Postgres, loại khác ở mức thấp hơn.
+s: DBX và Tabularis có cửa sổ, dễ hơn cho người mới.
+@tabiew
+h: Người hay mở file CSV, Parquet lớn để xem nhanh.
++ Mở nhiều định dạng gồm cả Excel, SQLite, lọc và truy vấn bằng SQL.
+- Chỉ để xem, không phải để sửa bảng tính.
+s: qsv mạnh ở xử lý hàng loạt. Tabiew mạnh ở phần xem.
+@qsv
+h: Người xử lý file CSV hàng triệu dòng mà Excel không mở nổi.
++ Hàng chục lệnh lọc, gộp, thống kê, chuyển định dạng, chạy rất nhanh.
+- Nhiều lệnh nên lúc đầu dễ ngợp.
+s: xan gọn hơn. Dùng DuckDB nếu bạn quen SQL.
+@dbt
+h: Người làm phân tích dữ liệu có kho dữ liệu như BigQuery, Snowflake.
++ Viết SQL có kiểm thử, tài liệu, phiên bản như viết phần mềm.
+- Bản 2.0 viết lại bằng Rust. Dự án cũ nên đọc hướng dẫn trước khi nâng cấp.
+s: SQLMesh là đối thủ gần nhất. Dữ liệu nhỏ thì chỉ cần DuckDB.
+@postgres-language-server
+h: Lập trình viên viết nhiều SQL cho Postgres.
++ Gợi ý tên bảng, bắt lỗi cú pháp, cảnh báo khi đổi bảng nguy hiểm.
+- Phải nối tới database để gợi ý đầy đủ. Chỉ dành cho Postgres.
+s: Công cụ SQL chung hỗ trợ nhiều loại nhưng không hiểu Postgres kỹ bằng.
+@spotify-player
+h: Người có Spotify Premium, thích terminal và cần đủ tính năng.
++ Hiện ảnh bìa, lời bài hát, điều khiển máy khác qua Spotify Connect.
+- Cần Premium. Có thể phải tự tạo Client ID để khỏi bị giới hạn lượt.
+s: ncspot nhẹ và đơn giản hơn. Spotifast có cửa sổ.
+@gifski
+h: Người làm ảnh GIF cần đẹp, không bị vỡ màu.
++ Hàng nghìn màu mỗi khung hình, chất lượng cao nhất trong các công cụ GIF.
+- File GIF khá nặng. Bản dòng lệnh cần tách video thành ảnh trước.
+s: Mac có app Gifski với cửa sổ. Đăng web thì video MP4 hoặc WebP nhẹ hơn nhiều.
+@biliup
+h: Người làm nội dung trên Bilibili hoặc lưu lại buổi phát trực tiếp.
++ Tự ghi khi kênh lên sóng, cắt ghép, đăng tự động, có giao diện web.
+- Tài liệu bằng tiếng Trung. Dự án ghi là chỉ để học tập, không hỗ trợ kỹ thuật.
+- Chỉ ghi và đăng lại nội dung bạn có quyền.
+s: Chỉ cần quay màn hình thì dùng OBS hoặc Cap.
+@svgbob
+h: Người vẽ sơ đồ bằng ký tự trong tài liệu và muốn có hình đẹp.
++ Biến hình ASCII thành SVG, vẫn sửa được dưới dạng chữ.
+- Vẽ bằng ký tự mất công, sơ đồ phức tạp rất khó sửa.
+s: Mermaid viết sơ đồ bằng mô tả và được GitHub hỗ trợ sẵn.
+@pixel-snapper
+h: Người làm game dùng AI tạo pixel art và bị lệch ô.
++ Kéo điểm ảnh về đúng lưới, gom màu về một bảng màu. Có bản trên web.
+- Ảnh quá lệch vẫn phải sửa tay.
+s: Sửa tiếp bằng Aseprite hoặc LibreSprite.
+@rustnet
+h: Người muốn biết app nào đang nối mạng, tới đâu.
++ Hiện tên app cho từng kết nối, chạy được qua SSH, không gửi dữ liệu đi đâu.
+- Cần quyền quản trị để bắt gói tin.
+s: Sniffnet có cửa sổ, dễ hơn cho người dùng phổ thông. bandwhich đơn giản hơn nhưng ít cập nhật.
+@netwatch
+h: Người hay phải tìm nguyên nhân mạng chậm.
++ Gộp danh sách kết nối, độ trễ từng chặng và gói tin vào một màn hình.
+- Xem gói tin cần cấp quyền thêm.
+s: Trippy chuyên về đường đi. NetWatch cho cái nhìn chung.
+@bandwhich
+! Dự án chỉ còn được bảo trì tối thiểu, không thêm tính năng mới.
+h: Người muốn biết ngay chương trình nào đang ngốn mạng.
++ Một lệnh là thấy theo chương trình, kết nối và địa chỉ.
+- Cần quyền quản trị.
+s: RustNet đang được phát triển tích cực và nhiều thông tin hơn.
+@trippy
+h: Người bị lag và muốn biết nghẽn ở chặng nào.
++ Gộp ping và traceroute, có biểu đồ theo thời gian và bản đồ.
+- Cần quyền quản trị. Nhiều chặng không trả lời là chuyện bình thường.
+s: WinMTR quen thuộc trên Windows. gping chỉ đo tới đích.
+@gping
+h: Người muốn xem mạng có ổn định không.
++ Vẽ biểu đồ độ trễ, so nhiều địa chỉ cùng lúc, đo cả thời gian chạy lệnh.
+- Không cho biết nghẽn ở đâu trên đường đi.
+s: Trippy tìm ra chặng bị nghẽn.
+@easytier
+h: Người muốn vào máy ở nhà từ xa hoặc chơi game mạng LAN với bạn.
++ Các máy nối thẳng với nhau, không bắt buộc có máy chủ riêng. Có app Android.
+- Phải đặt tên mạng và mật khẩu đủ mạnh, ai biết là vào được mạng của bạn.
+s: Tailscale dễ cài hơn nhưng cần tài khoản. EasyTier tự chủ hơn.
+@innernet
+h: Quản trị viên muốn mạng riêng theo nhóm, dựa trên WireGuard.
++ Chia quyền theo dải địa chỉ, tự dựng hoàn toàn.
+- Dự án ghi là thử nghiệm và chưa được kiểm định bảo mật độc lập.
+s: EasyTier hoặc Tailscale dễ hơn cho cá nhân. NetBird có giao diện quản lý.
+@shadowsocks-rust
+h: Người tự dựng máy chủ proxy để vượt chặn mạng.
++ Nhanh, nhẹ, có cả phần máy chủ và máy khách.
+- Chỉ có dòng lệnh. Xem quy định ở nơi bạn sống trước khi dùng.
+s: Clash Verge Rev có giao diện và dùng được máy chủ Shadowsocks.
+@wstunnel
+h: Người ở mạng chỉ cho lướt web mà cần nối tới máy chủ của mình.
++ Gói mọi kết nối vào WebSocket nên đi qua được hầu hết tường lửa.
+- Vượt tường lửa của công ty, trường học có thể vi phạm nội quy.
+s: Cloudflare Tunnel dễ hơn nếu chỉ cần mở một dịch vụ ra ngoài.
+@dalfox
+h: Người kiểm thử bảo mật tìm lỗi XSS trên trang được phép.
++ Tự tìm tham số, thử nhiều cách và xác minh lỗi thật.
+- Chỉ dùng khi chủ trang đồng ý. Quét trang người khác là phạm pháp.
+s: Burp Suite toàn diện hơn. Dalfox chuyên về XSS.
+@zizmor
+h: Người dùng GitHub Actions, kể cả dự án nhỏ.
++ Tìm lỗi hay gặp như lộ khóa, quyền quá rộng, chèn lệnh. Tự sửa được một số lỗi.
+- Báo nhiều lúc đầu, nên xử lý mức nặng trước.
+s: actionlint bắt lỗi cú pháp. Nên dùng cả hai.
+@binwalk
+h: Người nghiên cứu bảo mật thiết bị như router, camera.
++ Tìm và tách file nằm trong firmware, nhận ra vùng bị nén hay mã hóa.
+- Cần nhiều công cụ đi kèm, dễ nhất là chạy bằng Docker.
+s: unblob là lựa chọn mới hơn. Người dùng thường không cần công cụ này.
+@ciphey
+h: Người chơi giải mã, học bảo mật gặp chuỗi lạ.
++ Tự đoán Base64, hex, Caesar, Morse và hơn 120 kiểu khác, nhiều lớp chồng nhau.
+- Không phá được mã hóa thật như AES khi không có khóa.
+s: CyberChef cho tự chọn từng bước. Ciphey tự làm hết.
+@pywhat
+h: Người gặp một đoạn chữ lạ và muốn biết nó là gì.
++ Nhận ra hơn 500 dạng: email, địa chỉ ví, khóa API, link video.
+- Chỉ nói đó là loại gì, không giải mã.
+s: Ciphey giải mã luôn. pyWhat hợp để quét file tìm thông tin nhạy cảm.
+@rayhunter
+h: Nhà báo, nhà hoạt động, người quan tâm tới giám sát di động.
++ Do tổ chức EFF làm, chạy trên cục phát WiFi giá rẻ, cảnh báo khi có trạm phát đáng ngờ.
+- Phải có đúng loại thiết bị hỗ trợ. Có thể báo nhầm.
+s: App trên điện thoại khó phát hiện chính xác vì không đọc được đủ dữ liệu sóng.
