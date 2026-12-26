@@ -1,0 +1,147 @@
+# English vocabulary for the search box, one line per line of TEXT in site/tim.js, same order: name | what people type (* = only for reading the question). The third column stays the same.
+note taking|note,notes,note taking,notebook,write things down
+sticky notes|sticky note,post it,*pin a note,*notes on my screen
+handwriting|handwriting,handwritten,stylus,*write by hand,pen tablet
+to-do list|to do,todo,to do list,task list,tasks,task manager app,*things to do
+calendar|calendar,schedule,timetable,agenda
+reminders|reminder,remind me,alarm
+focus|focus,pomodoro,timer,*stop getting distracted,concentrate
+screen time|screen time,time tracker,app usage,*how long i use,time spent
+vocabulary|vocabulary,flashcard,memorize,learn a language,learn languages,learning languages,spaced repetition,*remember words
+dictionary|dictionary,look up words
+translation|translate,translation,translator
+grammar check|grammar,spelling,spell check,proofread
+reading e-books|ebook,e book,epub,read books
+reading comics|read comics,read manga,comic reader
+comics|comic,manga,webtoon
+news|news,rss,feed reader
+PDF|pdf
+file conversion|convert,converter,conversion,*to pdf,*to mp3,*to mp4,*to word
+word documents|word document,docx,word processor,write documents,*word file
+spreadsheets|spreadsheet,excel,xlsx
+presentations|presentation,slide,slides,powerpoint
+photo editing|edit photo,edit photos,photo editing,photo editor,image editor,photoshop,crop photos,edit pictures,edit images
+image compression|compress images,compress photos,shrink images,smaller images,optimize images,image compression
+photo viewing|view photos,photo gallery,photo library,organize photos,image viewer
+drawing|draw,drawing,paint,sketch,whiteboard
+graphic design|graphic design,design,logo,banner,flyer,vector
+3D from photos|*photos to 3d,*photo to 3d,*3d from photos,gaussian splatting,photogrammetry
+CAD and 3D|cad,technical drawing,3d model,3d modeling,3d
+screenshots|screenshot,screen capture,capture my screen
+annotating screenshots|annotate,arrows on screenshots,draw on screenshots,mark up images
+screen recording|record my screen,record screen,screen recording,screen recorder,screencast
+video editing|edit video,edit videos,video editing,video editor,cut video,trim video,join videos,capcut,premiere
+video stabilization|stabilize video,shaky video,shaky footage,stabilization,stabilize
+watching video|watch movies,watch videos,video player,media player,play videos
+audio editing|edit audio,audio editor,record audio,make music,music production,cut audio
+music|listen to music,music player,play music,music,spotify
+YouTube|youtube
+podcasts|podcast
+voice changing|change my voice,voice changer,*sound like
+voice typing|voice typing,dictation,dictate,type by voice,type with my voice,speech to text,talk instead of typing,*speak instead of typing
+transcription|transcribe,transcription,transcript,subtitle,subtitles,*audio to text,*video to text,*recording to text
+text to speech|text to speech,read aloud,read out loud
+meetings|meeting,meetings,meeting notes,minutes
+text recognition|ocr,text from image,text from images,scan documents
+QR codes|qr code,qr,barcode
+remote control|remote control,remote desktop,teamviewer,anydesk,remote access,*control my computer,*control another computer,*from another computer,*my home computer,*my mom's computer,*help my parents
+sending files|send files,send file,file transfer,transfer files,share files,file sharing,airdrop,*send photos,*move photos,*photos from my phone,*to my phone
+downloading files|download files,download manager,downloader,download faster,idm
+downloading videos|download videos,download video,video downloader,download youtube,save videos
+torrents|torrent,bittorrent
+duplicate files|duplicate,duplicates,duplicate files,duplicate photos,same photos,similar photos
+disk cleanup|clean up,clean my computer,free up space,free space,disk cleaner,cleaner,junk files,*disk full,*disk is full,*drive is full,*drive full,*running out of space,*c drive
+disk usage|disk usage,disk space,what takes up space,*taking up space,*which folder,*using space
+uninstalling apps|uninstall,remove apps,bloatware,preinstalled apps
+file management|file manager,manage files,file explorer,organize files,browse files
+finding files|find files,find a file,search files,file search
+batch renaming|rename files,batch rename,bulk rename
+comparing files|compare files,diff,compare text
+searching inside files|search inside files,*search text in,*find text in,grep
+compressing files|zip,unzip,extract files,compress files,archive,7z,rar
+backup|backup,back up,backups
+file recovery|recover files,file recovery,data recovery,undelete,deleted files
+file encryption|encrypt,encryption,encrypt files,lock files,*password protect
+passwords|password,passwords,password manager
+two-factor codes|two factor,2fa,otp,authenticator
+VPN|vpn
+proxy|proxy,bypass firewall
+ad blocking|block ads,ad blocker,ad blocking
+blocking websites|block websites,block sites,parental control,kids,children,block social media
+firewall|firewall
+virus scanning|virus,malware,antivirus,scan for viruses
+network monitoring|network monitor,monitor network,*where my computer connects,*what my computer sends,network traffic,which app uses the network,*using my bandwidth,bandwidth
+speed test|speed test,internet speed
+who is on the WiFi|*who is on my wifi,*using my wifi,*devices on my network
+WiFi|wifi,wi fi
+watching the computer|task manager,system monitor,*computer is slow,*slow computer,*pc is slow,*using ram,*using cpu,*what is slowing,process,processes,cpu,ram,temperature
+graphics card|graphics card,gpu,overclock
+arranging windows|window manager,arrange windows,tile windows,tiling,split screen
+customizing Windows|customize windows,taskbar,start menu,*make windows look,*prettier desktop,*look nicer,theme
+wallpaper|wallpaper,desktop background
+widgets|widget,status bar
+app launcher|launcher,open apps quickly,app launcher
+clipboard history|clipboard,clipboard history,copy history
+text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies
+input methods|input method,typing chinese,pinyin
+remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap
+mouse settings|mouse,logitech
+second screen|second screen,second monitor,extra monitor,extend my screen,external display
+email|email,mail,gmail
+messaging|messaging,chat app,messenger,discord,whatsapp,telegram,group chat
+social networks|social network,reddit,twitter,facebook,mastodon
+video calls|video call,video calls,video conferencing
+web browser|browser,web browser,browse the web
+saving links|bookmark,bookmarks,save links,read later
+AI chat|chatgpt,ai chat,chat with ai,ai assistant,local ai,run ai,llm,*ai offline
+AI images|ai images,generate images,image generation,ai art
+AI coding|ai coding,coding agent,code with ai,ai writes code,ai agent
+learning to code|learn to code,learn programming,learn coding,learn rust,start coding
+writing code|code editor,write code,ide,text editor,*programming
+Git|git,github,commits
+testing APIs|api,test api,test apis,postman
+databases|database,databases,sql
+terminal|terminal,command line,shell
+building websites|build a website,make a website,website,blog,static site
+managing spending|spending,expenses,budget,personal finance,track money,finance
+investing|stocks,investing,investment,investments,portfolio,shares
+crypto|crypto,bitcoin,cryptocurrency
+selling|invoice,invoices,inventory,shop,point of sale
+health|health,fitness,workout,workouts,lose weight,calories,gym
+drinking water|drink water,water reminder,hydration
+cooking|recipe,recipes,cooking,meals
+maps|map,maps,navigation,directions
+weather|weather
+calculator|calculator,calculate
+VR games|vr,vr headset,virtual reality
+games|game,games,gaming
+emulators|emulator,emulate,*old games,*retro games
+PSP|psp
+PlayStation|playstation,ps1,ps2,ps3,ps4
+Nintendo|nintendo,gameboy,game boy,n64
+Minecraft|minecraft
+game saves|game saves,save games,save files,back up games
+virtual machines|virtual machine,virtual machines,vm
+bootable USB|bootable usb,install windows,usb installer
+cameras|webcam,security camera,camera,cameras
+smart home|smart home,home automation
+linking phone and computer|link my phone,connect my phone,phone and computer,phone link,*phone to my computer
+journal|journal,diary
+diagrams|diagram,diagrams,mind map,flowchart
+papers and reports|thesis,report,latex,paper,papers,essay
+cloud storage|cloud storage,google drive,onedrive,cloud
+project management|project management,manage projects
+family tree|family tree,genealogy
+karaoke|karaoke
+~works offline|offline,without internet,no internet,locally,on my computer,local
+~sync|sync,synchronize
+~works on phones|phone,android,iphone,mobile
+~runs on Windows|windows,windows 10,windows 11
+~runs on Mac|mac,macos,macbook
+~runs on Linux|linux,ubuntu
+~wireless|wireless,without a cable,without cable,over wifi
+~light and fast|light,lightweight,fast,slow laptop,old computer,old laptop
+~easy to use|easy,easy to use,simple,beginner,beginners,for my parents,elderly
+~private|private,privacy,secure,no tracking
+~works with others|team,collaborate,collaboration,together,with others
+~self-hosted|self hosted,self host,my own server,own server

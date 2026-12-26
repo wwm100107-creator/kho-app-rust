@@ -1,0 +1,9 @@
+# English names for ../bo-cai.txt: address | name
+may-moi | New computer
+van-phong | Office work
+hoc-tap | Students
+anh-video | Photo and video
+lap-trinh | Developers
+go-lenh | Command line fans
+lam-dep | A prettier Windows
+choi-game | Gaming

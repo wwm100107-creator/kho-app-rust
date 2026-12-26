@@ -1,0 +1,150 @@
+# English for ../thay-the.txt: @address | software name | what for (after "for"). Same apps in the same order. !: general note
+@teamviewer | TeamViewer, AnyDesk | controlling computers remotely
+RustDesk: Remote control for Windows, macOS, Linux and Android, with your own server if you like.
+! Whichever app you use, never give the access code to a stranger who calls claiming to be support staff.
+@notion | Notion | notes and task management
+AppFlowy: The closest to Notion: pages, tables, calendars and Kanban, with data on your computer.
+Lockbook: Simpler: Markdown notes only, end-to-end encrypted.
+Rnote: For handwritten notes.
+! No app here has as many templates and integrations as Notion. Try a few notes before moving everything.
+@lightroom | Adobe Lightroom | editing RAW photos
+RapidRAW: Non-destructive RAW editing, light and GPU-powered.
+LightCraft: Photo library and color editing. Very new project.
+! Lightroom edits don't carry over, only the original photos.
+@photoshop | Adobe Photoshop | photo editing
+PhotoCraft: Layers, brushes and color curves. Very new, so expect some bugs.
+Graphite: Leans toward vector graphics and runs in the browser.
+! For dependable work, GIMP and Krita are more mature, though not written in Rust.
+@illustrator | Adobe Illustrator | vector drawing
+Graphite: Node-based vector drawing in the browser. Still in testing.
+VectorCraft: A vector app for your computer. Very new project.
+VTracer: Turns ordinary images into SVG.
+! Inkscape is the long-standing, more complete choice if you don't need a Rust app.
+@premiere-capcut | Premiere, CapCut | video editing
+Concat: Open source video editing in the spirit of CapCut.
+FilmCraft: Multi-track editing. Very new project.
+Gyroflow: Not an editor, but excellent at stabilizing footage first.
+! The editors here are young. Export a short clip before starting a real project.
+@after-effects | Adobe After Effects | motion effects
+EffectCraft: Effects and motion graphics. Very new project.
+fframes: Makes video from code, for developers.
+@indesign | Adobe InDesign | page layout
+DesignCraft: Lays out books and flyers. Very new project.
+Typst: Write in text syntax and export a PDF. Good for reports and books.
+@acrobat | Adobe Acrobat | reading and editing PDFs
+PdfCraft: Reads and edits PDFs. Very new project.
+Rnote: Opens PDFs so you can write on them by hand.
+! If you only read PDFs, your browser is enough.
+@figma | Figma | interface design
+OP Studio: Vector design and prototypes, with AI help.
+FigCraft: Interface design and prototypes. Very new project.
+! Real-time teamwork is still where Figma shines.
+@autocad-solidworks | AutoCAD, SolidWorks | technical drawing and 3D
+CADCraft: 2D technical drawing. Very new project.
+SolidCraft: Parametric 3D parts. Very new project.
+! Before sending files to a workshop or client, check the dimensions in the software they use.
+@word | Microsoft Word | writing documents
+WordCraft: A word processor with a familiar interface. Very new project.
+Typst: Good for theses and reports with formulas.
+! Complex Word files may lose their layout. LibreOffice is steadier if you exchange files a lot.
+@excel | Microsoft Excel | spreadsheets
+GridCraft: An open source spreadsheet. Very new project.
+qsv: Filters, joins and summarizes huge CSV files from the command line.
+Tabiew: A quick look at CSV and Parquet files in the terminal.
+! Files with macros usually don't work in other software.
+@powerpoint | Microsoft PowerPoint | presentations
+DeckCraft: Make slides in a graphical app. Very new project.
+presenterm: Markdown slides in the terminal, good for programming talks.
+@ccleaner | CCleaner | cleaning your computer
+MangoDisk: Cleans drives, finds duplicates, uninstalls apps and shows heavy folders.
+Czkawka: Finds duplicate files and photos, and empty folders.
+LightC: A light C: drive cleaner for Windows.
+Windows Cleaner: Frees up a full C: drive. The original interface is Chinese.
+! Windows has Storage Sense for temporary files. Check the list before you delete.
+@idm | Internet Download Manager (IDM) | downloading files
+Prism Download Manager: Multi-connection downloads that hook into your browser.
+FluxDown: HTTP, BitTorrent and video streams.
+misterdownloadmanager: A download manager for Windows, Mac and Linux.
+! All three are new projects. Only download what you have the right to.
+@airdrop | AirDrop | sending files between devices
+Flying Carpet: Sends directly between Android, iPhone, Windows, Mac and Linux.
+DashBeam: Sends files even when the computers are far apart.
+NekoDrop: Receives and sends AirDrop on Windows. Very new project.
+NectarLink: Links an Android phone with your computer.
+@postman | Postman | testing APIs
+Yaak: A compact app with an interface and no forced login.
+Hurl: API tests as text files.
+xh: Quick requests from the command line.
+@vs-code | Visual Studio Code | writing code
+Zed: Very fast, with AI and team features.
+Lapce: Light, with a graphical interface.
+Helix: Runs in the terminal with code suggestions built in.
+RSCode: VS Code rewritten in Rust. Very new project.
+! Check the extensions you can't live without first; each editor has its own store.
+@chatgpt | ChatGPT | AI chat
+Jan: Runs AI models on your computer with a chat interface.
+AIChat: Chat with many models in the terminal.
+llmfit: Shows which models your computer can run.
+! Models on a personal computer are usually weaker than paid services, but they're private.
+@loom | Loom | screen recording
+Cap: Record, trim and share by link.
+@otter-ai | Otter.ai | meeting notes
+Meetily: Records, transcribes and summarizes meetings on your computer.
+Anarlog: Private meeting notes stored on your computer.
+Vibe: Transcribes recordings you already have.
+@textexpander | TextExpander | text shortcuts
+Espanso: Type a short keyword and get the full paragraph.
+@grammarly | Grammarly | checking English grammar
+Harper: Checks grammar on your computer and sends nothing out. English only.
+@quizlet | Quizlet | learning with flashcards
+Anki: Schedules reviews for every card, ideal for long-term study.
+@logitech-options | Logitech Options+ | setting up mice and keyboards
+OpenLogi: Buttons, DPI and scrolling for Logitech devices, with no account.
+Kanata: Remaps keys on any keyboard.
+@task-manager | Windows Task Manager | watching processes
+Argus: A modern view of CPU, RAM, disk and network. Very new project.
+bottom: Runs in the terminal on every operating system.
+@file-explorer | File Explorer | managing files
+Arke: A fast file browser for Windows. Very new project.
+RustyFiles: Tabs and dual panes. Very new project.
+yazi: Browse files from the keyboard in the terminal.
+@duet-display | Duet Display, Spacedesk | using another device as a second screen
+OpenDisplay: Use an iPhone, iPad, Android device or old laptop as a second screen.
+Weylus: Turn a tablet into a drawing pad for your computer.
+@flash-player | Adobe Flash Player | opening Flash games and animations
+Ruffle: Opens old Flash files more safely, without installing Flash Player.
+@bitwarden | Bitwarden (server) | keeping your own password vault
+Vaultwarden: A light server that works with the official Bitwarden apps.
+! Hosting it yourself means doing backups and security yourself. If servers aren't your thing, use the original service.
+@discord-slack | Discord, Slack | group chat
+Stoat: An open source chat platform you can host.
+Buzz: A team communication platform by Block.
+@ngrok | ngrok | putting a home computer on the internet
+bore: Exposes a port with one command.
+rathole: Better for long-running services; needs a server with a public IP.
+! Exposing a port lets outsiders in. Only open what you understand and protect with a password.
+@tmux | tmux | splitting the terminal
+Zellij: Shows shortcuts on screen, so it's easier to learn than tmux.
+WezTerm: A terminal with split panes built in.
+@pip-pyenv | pip, pyenv, virtualenv | managing Python
+uv: Combines many Python tools in one, and is far faster.
+pixi: Good when you need Conda packages.
+@nodejs-npm | Node.js, npm | running JavaScript and installing packages
+Bun: Runs code, installs packages and bundles in one tool.
+Deno: Runs TypeScript directly and is safe by default.
+pnpm: Replaces only npm and keeps Node.js.
+@electron | Electron | building desktop apps with web technology
+Tauri: Much smaller installers, using the browser already on the system.
+Pake: Quickly wraps an existing website, with no code.
+@latex | LaTeX | writing scientific documents
+Typst: Short syntax, clear errors, and results almost instantly.
+@elasticsearch | Elasticsearch | searching websites and logs
+Meilisearch: Website search that forgives typos.
+Quickwit: Searches large amounts of logs.
+Sonic: Very light, for small servers.
+@amazon-s3 | Amazon S3 | storing files
+Garage: Host it on a few small machines.
+RustFS: High performance and S3-compatible.
+@firebase | Firebase | app backends
+TrailBase: A single program with sign-in and an API.
+SurrealDB: A database with a real-time API.

@@ -1,0 +1,3433 @@
+# English articles. Same format as ../bai-viet.txt, plus d: for the one-line description.
+@rustdesk
+d: Control a computer from afar. A TeamViewer replacement you can host yourself.
+h: Anyone who helps family with their computer, fixes machines remotely, or needs their home PC while at work.
++ Works right away with no account: install it on both sides and enter the code.
++ You can run your own server if you don't want data passing through a shared one.
++ Runs on Windows, macOS, Linux and Android.
+- Speed depends on the relay server. For a steady connection, run your own server close to you.
+- Only give the code to people you trust. Scammers often talk victims into installing remote control apps.
+s: Unlike TeamViewer or AnyDesk, RustDesk is open source and can be self-hosted. The price is that you set up your own server if you want one.
+@czkawka
+d: Find and clear out duplicate files, similar photos and empty folders to free up space.
+h: Anyone whose drive has filled up with duplicate photos, videos and documents after years of copying.
++ Finds duplicate files, near-identical photos, similar videos, empty folders and temporary files.
++ Scans quickly because it uses several CPU cores at once.
++ Works entirely on your computer, no internet needed.
+- The new interface is called Krokiet. The old Czkawka one no longer gets releases, so the download button here gives you Krokiet.
+- It only points out matching files; you choose what to delete. Check carefully and send files to the recycle bin first.
+s: If you only want to see which folder takes up space, dust or dua is quicker. Czkawka is at its best finding duplicates.
+@espanso
+d: Text shortcuts: type a few characters and get a whole paragraph, email template or signature.
+h: People who keep typing the same things: customer replies, signatures, addresses, code snippets.
++ A short keyword expands into full text in almost any app.
++ Comes with a hub of ready-made packages, and can insert dates or run scripts.
++ Your data sits in files on your own computer.
+- You set it up in YAML text files; there are few settings screens.
+- If you type with an input method for another language, test your keywords first because the two can interfere.
+s: Compared with paid text expanders, Espanso is free and far more customizable, but you need to get used to config files.
+@rnote
+d: Handwritten notes and sketches with a stylus, exported to PDF.
+h: Students, teachers and anyone with a drawing tablet or touchscreen.
++ Pressure-sensitive handwriting on an endless page.
++ Opens PDFs and images so you can write on top, then exports to PDF.
++ Free, with no ads.
+- Made mainly for Linux, so a few things may look unfamiliar on Windows.
+- No built-in cloud sync; you save files wherever you like.
+s: For typed notes sorted into folders, AppFlowy fits better. Rnote is all about handwriting.
+@appflowy
+d: Notion-style notes and task management with your data on your own machine. Core written in Rust.
+h: People who like the way Notion is organized but want to keep the data themselves.
++ Pages, tables, calendars and Kanban boards in one app.
++ Available for computers, iPhone and Android.
++ You can host your own server for private sync.
+- The interface is built with Flutter; only the core is Rust.
+- Fewer templates and integrations than Notion.
+s: Notion is handier for large teams. AppFlowy suits you if owning your data comes first.
+@handy
+d: Speak into your microphone and get text, processed on your computer without internet.
+h: Slow typists, people with sore hands, or anyone who drafts faster by talking.
++ Press a shortcut, speak, and the text appears where you are typing.
++ Processed on your computer; your voice is never sent online.
++ Free on Windows, macOS and Linux.
+- You download a speech model the first time, and slow computers take longer.
+- Accuracy varies by language and by the model you pick, so test it before relying on it.
+s: Vibe fits better when you already have a recording to transcribe. Handy is for talking instead of typing.
+@anki
+d: Learn vocabulary and facts with spaced repetition flashcards. Core written in Rust.
+h: Anyone studying languages, medicine, law or anything they need to remember for years.
++ Works out when to review each card, so you study less and remember longer.
++ Huge library of shared decks, including vocabulary for many languages.
++ Free on computers, with add-ons.
+- The interface looks dated and takes a session or two to get used to.
+- You need to review every day. Skip a few weeks and the cards pile up.
+s: Quizlet looks nicer and is easier to start with. Anki is stronger over the long run because every card has its own schedule. Its core is Rust, while the interface uses other languages.
+@zed
+d: A very fast code editor with AI and live collaboration.
+h: Developers who want an editor that opens instantly and never lags.
++ Opening projects and scrolling is very smooth because the interface is drawn on the GPU.
++ Has AI features and lets several people edit the same file.
++ Runs on macOS, Linux and Windows.
+- Fewer extensions than VS Code.
+- Some languages and debugging tools may not be as complete as you are used to.
+s: VS Code is still the safe choice if you rely on many extensions. Zed suits you if speed comes first.
+@wezterm
+d: GPU-accelerated terminal with tabs and split panes, configured in Lua.
+h: Heavy terminal users who want to adjust everything.
++ Tabs, split panes and remote connections are built in, with no extra tools.
++ Lua configuration means you can write logic, not just change colors.
+- The last official release is old, although the code still gets updates.
+- The config file can feel daunting for beginners.
+s: Alacritty is leaner with fewer features. WezTerm fits if you want everything in one app.
+@alacritty
+d: A minimal, GPU-accelerated terminal known for being very fast.
+h: People who want a light, quick terminal with nothing extra.
++ Starts and scrolls very quickly.
++ Runs on Windows, macOS, Linux and BSD with the same config file.
+- No tabs or split panes; you add Zellij or tmux for that.
+- Configured through a file, with no settings screen.
+s: If you want tabs built in, pick WezTerm or Rio.
+@nushell
+d: A modern shell where command output is a table you can easily filter and sort.
+h: People who often filter files, JSON or CSV right in the terminal.
++ Output is a table, so filtering and sorting needs no text cutting.
++ Same syntax on Windows, macOS and Linux.
++ Error messages are easy to understand.
+- The syntax differs from Bash, so commands copied from the web may not work.
+- It still changes between versions, and old scripts sometimes need fixing.
+s: If you just want a friendlier shell close to the old style, fish is an easier switch, but it doesn't run natively on Windows.
+@starship
+d: A good-looking prompt that shows your git branch and language versions.
+h: People who want a tidy prompt that tells them which git branch they are on.
++ Works with almost every shell, including PowerShell.
++ One config file for all your machines.
+- You need a Nerd Font installed, or icons show up as empty boxes.
+s: Starship only changes the prompt; it doesn't replace your shell or terminal.
+@ripgrep
+d: Search text across thousands of files in a blink. A grep replacement.
+h: Developers and anyone looking for a piece of text across thousands of files.
++ Very fast, and skips hidden files and anything listed in .gitignore.
++ Ready-to-run builds for Windows, macOS and Linux.
+- It's a command-line tool with no window.
+- Found nothing? The file may be skipped; add -uuu to search everything.
+s: To search inside PDF or Word files, use ripgrep-all. To search by file name, use fd.
+@bat
+d: View files with syntax highlighting and line numbers. A cat replacement.
+h: People who often peek at code or config files in the terminal.
++ Colors by language, with line numbers and marks for lines changed in Git.
++ Replaces cat with almost nothing to relearn.
+- When you pipe output to another command, bat drops the decorations. That's on purpose.
+s: bat is for viewing. To edit in the terminal, use Helix or Edit.
+@yazi
+d: A terminal file manager that previews images and videos.
+h: People who prefer the keyboard for browsing, copying and previewing files.
++ Stays responsive even in folders with huge numbers of files.
++ Previews images, video and code in the terminal, if your terminal supports it.
+- You have to learn shortcuts, which takes a few days.
+- Some previews need extra tools installed.
+s: If you're not used to terminals, Arke or RustyFiles are easier, with a window and mouse support.
+@typst
+d: Write good-looking papers, theses and CVs, far easier than LaTeX.
+h: Students, teachers and anyone writing reports, theses or exams with formulas.
++ Much shorter syntax than LaTeX, with clear error messages.
++ Results appear almost instantly as you edit.
++ Handles math formulas and references.
+- Some universities and journals only accept LaTeX or Word files.
+- The file here is a command-line tool. For an editor, use the Typst website.
+s: LaTeX has more ready-made templates. Typst is easier to learn and faster for new documents.
+@uv
+d: Install Python and its packages many times faster than pip.
+h: Python developers, including beginners.
++ One tool replaces pip, virtualenv, pyenv and pipx.
++ Installs packages many times faster than pip.
++ Downloads the right Python version for each project.
+- Older projects built with other tools may need their config adjusted.
+s: If you need scientific libraries with non-Python parts, the Conda-based pixi may fit better.
+@deno
+d: Runs JavaScript and TypeScript, with the usual tools built in.
+h: People writing JavaScript or TypeScript who want to run it without setup.
++ Runs TypeScript directly, with formatting, linting and testing built in.
++ Blocks file and network access until you allow it.
+- Some older Node.js packages may not work properly.
+s: Bun puts speed and replacing Node.js first. Deno puts safety and built-in tools first.
+@bun
+d: Run JavaScript, install packages, bundle and test with one tool.
+h: People on JavaScript or TypeScript projects who want everything to run faster.
++ One file covers running code, installing packages, bundling and testing.
++ Designed to replace Node.js with few code changes.
+- Test large projects carefully before switching, since small differences from Node.js remain.
+s: If you only need fast, stable package installs, pnpm is enough.
+@helix
+d: A Vim-style editor for the terminal with code suggestions built in.
+h: People who like keyboard-only editing in the terminal but don't want to configure Vim.
++ Code suggestions, highlighting and multiple cursors work without add-ons.
++ You select first and act second, so you see what you're about to change.
+- Shortcuts differ from Vim, so Vim users have to retrain.
+- The plugin system is still limited.
+s: If you want a mouse and menus in the terminal, Fresh is easier to get used to.
+@tauri
+d: Build desktop and mobile apps with web technology. Installers are only a few MB.
+h: Web developers who want to ship a desktop or phone app.
++ Small installers, because it uses the browser already in the operating system.
++ Works with almost any web framework.
+- Deeper system work has to be written in Rust.
+- The interface can look slightly different on Windows, macOS and Linux.
+s: Electron is heavier, but looks the same everywhere and has more documentation.
+@ruffle
+d: Play old Flash games and animations on your computer or in the browser.
+h: Anyone who misses the Flash games and cartoons of the past.
++ Opens .swf files on your computer, and has a browser extension.
++ No need to install the old Flash Player, which no longer gets security fixes.
+- Still being completed; some complex games may glitch or miss graphics.
+s: Try Ruffle first. If a game doesn't run, look for a community remake.
+@ludusavi
+d: Back up saves for thousands of PC games with one click.
+h: PC gamers worried about losing saves when reinstalling.
++ Recognizes saves for over 19,000 games and lets you add your own.
++ Supports Steam, GOG, Epic and many other stores.
++ Has both a window and a command line, so you can schedule it.
+- It backs up to a folder you choose. To survive a dead drive, use another drive or a cloud folder.
+s: Steam Cloud only covers games that support it. Ludusavi handles the rest too.
+@jan
+d: Chat with AI on your own computer, no internet needed. A ChatGPT alternative.
+h: People who want to chat with AI without sending anything online.
++ Download a model and run it locally, even offline.
++ Familiar interface, like the AI chat sites.
++ Can also connect to online AI services if you want.
+- Good models need plenty of RAM, ideally 16 GB or more. Use llmfit to see what your computer can run.
+- Local models are usually weaker than paid services.
+s: ChatGPT answers better and runs on any computer. Jan suits private material or offline use.
+@sniffnet
+d: See where your computer connects on the internet, in an easy interface.
+h: Anyone curious about where their computer sends data.
++ Shows apps, countries and domains your computer talks to at a glance.
++ Lets you set alerts for unusual traffic.
+- On Windows you need to install Npcap to capture traffic.
+- It only watches; it doesn't block. Use a firewall for that.
+s: Wireshark goes deeper but is hard to use. If you prefer the terminal, try RustNet.
+@rapidraw
+d: Edit RAW photos quickly on the GPU without touching the originals.
+h: Photographers who shoot RAW and don't want a monthly subscription.
++ Non-destructive editing, with quick GPU previews.
++ Small installer; runs on Windows, macOS, Linux and Android.
+- The project is young, so some new cameras or lenses may not be fully supported.
+- A decent graphics card is needed for smooth editing.
+s: Lightroom is better at organizing and syncing. RapidRAW is enough for editing one shoot at a time.
+@gyroflow
+d: Stabilize video using your camera's gyroscope data.
+h: People filming with GoPro, Insta360, Sony or drones who want smoother footage.
++ Uses the camera's real motion data, so there is less warping.
++ Real-time preview, with plugins for video editors.
+- Only works when the footage contains gyro data. Phone videos often don't.
+- You need the right lens profile for good results.
+s: Built-in stabilizers in video editors are easier to click, but usually crop and warp more.
+@komorebi
+d: A tiling window manager for Windows that arranges windows for you.
+h: Windows users with many windows who like keyboard control.
++ Fills the screen with neatly tiled windows across several workspaces.
++ Very customizable, with multi-monitor support.
+- Only free for personal use. Work use requires a license.
+- You need to edit a config file and learn shortcuts.
+s: GlazeWM is easier to start with and uses the GPL license.
+@glazewm
+d: A keyboard-driven tiling window manager for Windows and macOS.
+h: People who want to try automatic window tiling on Windows.
++ Configured in one readable YAML file.
++ Supports multiple monitors and per-app rules.
+- A few apps with unusual windows need a rule to be placed properly.
+s: If you only split the screen now and then, the built-in Windows Snap is enough.
+@vaultwarden
+d: A light, self-hosted password server compatible with Bitwarden. Runs on a Raspberry Pi.
+h: People who want to keep their family's or small team's passwords on their own server.
++ Works with the official Bitwarden apps on phones and browsers.
++ Light enough for small machines such as a Raspberry Pi.
+- Backups, updates and security are your job. Lose the server and you lose the vault.
+- It isn't a Bitwarden product.
+s: If servers aren't your thing, use Bitwarden's own service. It's safer and less work.
+@yaak
+d: Test APIs: REST, GraphQL, gRPC. Similar to Postman.
+h: Developers who send test API requests every day.
++ Compact and quick, with REST, GraphQL, gRPC and WebSocket.
++ Data is stored on your computer, no login required.
+- The project is funded by paid licenses, so check the terms for company use.
+- Fewer team features than Postman.
+s: Hurl fits if you want API tests as text files that run automatically.
+@pake
+d: Turn any web page into a desktop app of just a few MB.
+h: People who want a site they use often as its own app.
++ The resulting apps are light, usually under 10 MB.
++ One command with the page's address is all it takes.
+- The free version here is a command-line tool and needs Node.js.
+- The app still needs internet, since it's really the website in its own window.
+s: Chrome and Edge can also install a site as an app, which is enough if you don't need customization.
+@graphite
+d: Edit vector graphics and images right in the browser.
+h: People drawing logos and illustrations who like to try a node-based workflow.
++ Open it in a browser and start; nothing to install.
++ Every step can be changed later, because the original stays intact.
+- Still in alpha, so don't use it for urgent work.
+s: Inkscape is more complete and stable. Graphite is worth a look for its fresh approach.
+@arnis
+d: Turn any real city into a Minecraft map.
+h: Minecraft players who want real places in the game.
++ Pick an area on the map and it builds the houses, roads and terrain.
++ Supports Java and Bedrock editions and a few similar games.
+- It uses OpenStreetMap data, so poorly mapped places will miss buildings.
+- Large areas take long and use a lot of space. Start with a small neighborhood.
+s: Building by hand looks nicer. Arnis gives you a city base to refine.
+@flying-carpet
+d: Send files between Android, iPhone, Windows, Mac and Linux over direct WiFi, no internet needed.
+h: People moving large files between phones and computers of different brands.
++ Sends directly between Android, iPhone, Windows, macOS and Linux.
++ No internet needed; it can create its own WiFi link between two devices.
+- Every device needs version 10 or later. Old and new versions can't talk to each other.
+s: DashBeam fits when the two machines are far apart. Flying Carpet fits when they're side by side.
+@windhawk
+d: A collection of tweaks for Windows: taskbar, Start menu, File Explorer.
+h: People annoyed by the Windows 11 taskbar and Start menu.
++ Plenty of ready-made tweaks you install with one click.
++ Turn each one on or off separately, and remove what you don't like.
+- The tweaks are made by the community and change running programs. Stick to ones with many users.
+- Some may break for a while after a big Windows update.
+s: Seelen UI replaces the whole desktop. Windhawk changes only the bits you want.
+@vibe
+d: Transcribe audio and video files into text on your own computer.
+h: Anyone who needs text from recordings, lectures or interviews.
++ Runs on your computer; files are never uploaded.
++ Exports SRT subtitles, text, Word and PDF, and handles many files at once.
+- You download a model first, and long files take time on slow computers.
+- Read through the result, especially names and noisy recordings.
+s: For notes during a live meeting, look at Meetily. To type by talking, use Handy.
+@meetily
+d: AI meeting notes, transcribed on your own computer.
+h: People with many online meetings who don't want the content on someone else's service.
++ Records, transcribes and summarizes on your computer.
++ Has a free, open source version.
+- Some features are only in the paid PRO version.
+- Ask everyone's permission before recording a meeting.
+s: Vibe is simpler if you just need to transcribe an existing file.
+@cap
+d: Record your screen and share the video. A Loom alternative.
+h: People who record their screen to explain, report bugs or show a product.
++ Record, trim and send a link within minutes.
++ You can use your own storage.
+- Sharing by link needs an account, and some features are paid.
+s: OBS is stronger for streaming or long recordings. Cap is quicker for short clips.
+@bongocat
+d: A cat on your screen that types along with you.
+h: People who like a cute companion while working or streaming.
++ The cat follows the keys, mouse and gamepad buttons you press.
++ Swap in other characters with Live2D models.
+- The app has to read your key presses to move the cat. The code is public and the project says it collects nothing, but download it only from the official page.
+s: KuroCat is similar and adds AI chat, but is still very new.
+@pomotroid
+d: A simple, good-looking Pomodoro timer.
+h: People who lose focus easily and want to work in short stretches.
++ Attractive design with 38 color themes, plus daily and weekly stats.
++ Light, and runs on Windows, macOS and Linux.
+- It's only a timer; no task list and no website blocking.
+s: Your phone's timer works too, but picking up the phone often leads to scrolling.
+@dashbeam
+d: Send files to a computer nearby or far away.
+h: People sending large files to friends without uploading them to the cloud.
++ Goes straight from one computer to the other, even over long distances.
++ Not limited by cloud storage space.
+- Both computers must be on during the transfer.
+- The team is preparing a paid Pro version.
+s: If the other person can't install an app, a Google Drive link is still easier.
+@seelen-ui
+d: Change the whole look of the Windows 10 and 11 desktop.
+h: People who want a completely different-looking Windows 10 or 11.
++ Dock, top bar, app launcher and automatic window tiling.
++ Many community themes and over 70 languages.
+- Uses extra RAM because it runs on top of the original interface.
+- Think twice on slow computers or work machines.
+s: If you only want to change a few taskbar details, Windhawk is lighter.
+@zoxide
+d: A smarter cd that remembers your folders and jumps to them.
+h: People tired of typing long paths in the terminal.
++ Type part of a name to jump to a folder you use often.
++ Supports every common shell, including PowerShell.
+- You have to add a line to your shell config first.
+- It only knows folders you've visited at least once.
+s: To browse the folder tree visually, use broot or yazi.
+@spacedrive
+d: Manage files from many drives and devices in one place.
+h: People whose data is spread over several drives and computers.
++ Combines drives, devices and other storage into one library.
++ Your data stays on your own machines; the cloud is optional.
+- The project is moving to version 2.0 and says test builds may break, so back up before using it on important data.
+s: For quick browsing on a single Windows PC, Arke or rustyfiles is simpler.
+@wealthfolio
+d: Track investments and personal finances with data kept on your computer.
+h: People who want to follow stocks, funds, assets and spending without putting data online.
++ Shows your portfolio, net worth and spending, and runs simulations.
++ Data stays on your computer with no account. There are iOS and Android apps too.
+- Automatic broker sync is a separate service called Wealthfolio Connect.
+- Brokers it doesn't cover have to be entered by hand.
+s: A spreadsheet can record spending too, but Wealthfolio comes with charts and profit and loss.
+@lockbook
+d: End-to-end encrypted Markdown notes that sync across devices.
+h: People who want private notes and files on both computer and phone.
++ End-to-end encrypted: the project says even they can't read your content.
++ Works offline and syncs when you're back online.
++ Has a sketch area besides text notes.
+- In open beta. Free storage is limited, and photos and PDFs use more of it than text.
+- Keep your 24 recovery words safe; lose them and the data is gone.
+s: AppFlowy has more page and table types. Lockbook fits if privacy comes first.
+@rio
+d: A modern terminal that runs on WebGPU.
+h: Daily terminal users who want a fast, good-looking window on several systems.
++ Drawn on the graphics card, with split panes and CRT-style effects.
++ Runs on Windows, macOS and Linux.
+- Set up through a config file, so beginners will need the docs.
+s: Alacritty is more minimal, WezTerm has more features, and Rio sits in between.
+@lapce
+d: A light code editor with a graphical interface.
+h: Developers who want a light editor that opens quickly.
++ Built-in LSP suggestions, terminal and Vim-style editing.
++ Edit code on a remote machine, like VS Code Remote Development.
+- Far fewer plugins than VS Code, so check that your language is supported.
+s: Zed has a bigger community and more team features. Lapce fits if you like a compact interface.
+@goose
+d: An open source AI agent, first built by Block, that runs commands and edits code.
+h: People who want an AI helper that runs commands, edits code and handles multi-step work.
++ Comes as a desktop app and a command line, with a choice of model providers.
++ Can run some models on your own computer.
+- You pay the provider yourself for online models.
+- The agent runs real commands on your machine, so read carefully before approving.
+s: Codex CLI and OpenCode live in the terminal. goose is easier to get used to because it has its own window.
+@veloren
+d: A multiplayer open-world voxel role-playing game.
+h: Fans of open-world games in the spirit of Minecraft or Zelda who play with friends.
++ Free, open source and online multiplayer.
++ Caves, cities, crafting and several character classes.
+- Still in development, and new versions can change a lot.
+- Download it from veloren.net; there is no installer on this page.
+s: If you want free building like Minecraft, Veloren isn't quite that. It leans toward exploring and fighting.
+@hyperspeedcube
+d: Solve Rubik's cubes in 3D and even 4D.
+h: Cube fans who want to try four-dimensional puzzles.
++ Thousands of 3D and 4D puzzles, with adjustable keys and mouse controls.
++ The project says it has been used for many speed-solving records.
+- Version 2.0 is being rewritten, so use the stable version 1.
+s: For a plain 3x3, a website or phone app is enough. This one is for unusual and 4D puzzles.
+@doukutsu-rs
+d: Play Cave Story again on a rebuilt engine.
+h: People who want to replay Cave Story on modern machines, including Android phones.
++ Works with data from the original freeware, Cave Story+ and the Nintendo Switch version.
++ Adds improvements for smoother play on current hardware.
+- Game data isn't included; you supply the files.
+s: It's a rebuilt engine, not an emulator, so it runs lighter and steadier than the old version.
+@gopher64
+d: A Nintendo 64 emulator.
+h: People who want to replay Nintendo 64 games on a computer or Android.
++ Online play, higher resolution, old-TV filters, quick saves and cheats.
++ Create a file called portable.txt next to the app and all data stays in one folder.
+- No games included. Only use copies made from cartridges you own.
+s: Focused on the N64. For many consoles in one app, RetroArch fits better but is more complicated.
+@rustboyadvance-ng
+d: A Game Boy Advance emulator.
+h: People curious how a Game Boy Advance emulator is built, or who want to try one in the browser.
++ A web version runs directly, with nothing to install.
++ Compact, well-separated code that is good for learning.
+- Releases only include an Android file. To run it on a computer you compile it yourself.
+s: If you just want to play, mGBA is more complete and easier to install.
+@touchhle
+d: Run early iPhone apps and games on your computer.
+h: People who want to reopen early iPhone games that new phones can't run.
++ Runs apps from iPhone OS 2, 3 and iOS 4.0 on Windows, macOS and Android.
++ Doesn't need Apple's system files, because it rebuilds the parts it needs.
+- The project says plainly that most old apps still don't work. Check the compatibility list first.
+- Doesn't run 64-bit iOS apps, and there are no plans to.
+s: There is almost no other option for early iPhone games on a computer.
+@obliteration
+d: An experimental rewrite of the PS4 kernel.
+h: Developers who want to study or help a project running PS4 system software on a computer.
++ Open source with its own approach: it rewrites the kernel and runs it in a virtual machine.
+- This isn't for playing games. It's an experiment with no version for ordinary users.
+s: To play PS4 games on a computer, shadPS4 is the more realistic project to follow.
+@mullvad-vpn
+d: A privacy-focused VPN app with its core written in Rust.
+h: People who want a private VPN and don't want to give an email address to sign up.
++ Your account is just a number, with apps for Windows, macOS, Linux, Android and iOS.
++ The app's source code is public.
+- It's a paid service, billed monthly.
+- Get the desktop version from mullvad.net.
+s: EasyTier and WireGuard connect your own machines to each other. Mullvad hides your traffic when you go online.
+@raspirus
+d: Scan for viruses and malware using a set of detection rules.
+h: People who want to check a USB drive or a strange folder with an open source tool.
++ Scans normal and compressed files on your own computer.
+- A major rewrite is under way, and the current version gets few fixes.
+- It doesn't replace always-on protection such as Microsoft Defender.
+s: For most Windows users, the built-in Defender is enough. Use Raspirus only as an extra check.
+@ripasso
+d: A password manager compatible with pass.
+h: Linux users who already keep passwords with pass and want an interface.
++ Passwords are stored as PGP-encrypted files and can sync through git.
++ The terminal version is the most complete one.
+- The GTK window version is unfinished.
+- You need to know how to use PGP keys, so it's not for beginners.
+s: Most people should pick Bitwarden, which you can host yourself with Vaultwarden.
+@hex
+d: Type by voice, processed on your own computer.
+h: People who type a lot, have sore hands, or would rather talk.
++ Hold a key, speak, release, and the text appears at the cursor in any app.
++ Speech is recognized locally. You only need internet once to download a model.
++ Add a list of names so it gets them right.
+- Quality depends on your language and the model you choose, so try a few.
+s: Handy does the same job more simply. Hex adds history and automatic text clean-up steps.
+@openlogi
+d: Set up Logitech mice and keyboards: buttons, DPI, scrolling. No account, unlike Logitech Options+.
+h: Logitech owners who find Logi Options+ heavy or dislike having to log in.
++ Remap buttons, adjust DPI, see the battery and assign gestures, on Linux too.
++ Settings live in one text file you can copy to another computer.
+- The project says it isn't stable yet, so features and settings may still change.
+s: Options+ supports more devices and is official. OpenLogi is lighter and needs no account.
+@argus
+d: A modern Task Manager for Windows.
+h: Windows users who want to know exactly what is slowing the computer down.
++ Shows CPU, RAM, disk, network and graphics card, and which process was busy earlier.
++ Drop a file on the window to see which program is holding it.
++ Manages startup apps and comes in many languages.
+- Needs Windows 10 version 22H2 or later.
+- Be careful stopping services or processes you don't recognize.
+s: The built-in Task Manager covers the basics. Argus is better at looking back in time and finding locked files.
+@winrust
+d: Replacements for parts of Windows: taskbar, file manager, search, disk cleanup.
+! According to the project, winrust.com is not their site. Only download it from GitHub.
+h: Experienced Windows users who like to tinker and have a spare or virtual machine.
++ Swaps the taskbar, file explorer, search and Task Manager for lighter versions.
+- It turns off Windows Search, hides the original taskbar and can replace Explorer. The project suggests a spare machine first.
+- The file isn't signed, so Windows will warn you. Create a restore point before installing.
+s: If you just want Windows to look nicer, Seelen UI interferes less with the system.
+@uad-ng
+d: Remove preinstalled junk from Android phones over USB, without root.
+h: People with an Android phone full of apps that won't uninstall.
++ Removes or disables junk apps over a USB cable, no root needed.
++ A list tells you what is safe to remove and what is dangerous.
+- Removing the wrong system app can break the phone. Stick to recommended items and back up first.
+- You have to turn on USB debugging; turn it off when you're done.
+s: Disabling apps in Settings is safer, but many preinstalled ones can't be disabled. That's when you need UAD-ng.
+@weylus
+d: Turn a tablet into a drawing pad or touchscreen for your computer.
+h: People with an old tablet they'd like to use as a drawing pad.
++ The tablet only needs a browser; no app to install.
++ Control the mouse and see your computer's screen on the tablet.
+- Pen pressure, multi-touch and second-screen mode only work on Linux.
+- On Linux you have to grant uinput access, as explained in the guide.
+s: If you just need a second screen, OpenDisplay fits better. Weylus is strongest for drawing.
+@opendisplay
+d: Use an iPhone, iPad, Android device or old laptop as a second screen.
+h: People with a spare phone, tablet or laptop who want a second monitor.
++ Truly extends the desktop rather than mirroring it, over WiFi or USB.
++ Free, no account, with touch and scrolling.
+- Written for the Mac first. Sending from Windows is still in beta and needs a virtual display driver.
+s: Duet Display charges monthly and Sidecar only works between Apple devices. OpenDisplay is the free choice for mixed brands.
+@lan-mouse
+d: Share one mouse and keyboard between several computers on your home network.
+h: People sitting in front of two or three computers and tired of switching keyboards.
++ Push the mouse past the screen edge to move to the next computer; the keyboard follows.
++ Encrypts what it sends over the network.
+- All computers must be on the same network. On Linux you need a recent desktop environment.
+s: Synergy and ShareMouse do the same for money. Lan Mouse is free, with slightly more manual setup.
+@tai
+d: Track how long you use apps and websites on Windows.
+h: People who want to know where their computer time goes each day.
++ Stats by hour, day, month and activity group.
++ Data stays on your computer. Version 2 can read version 1 data.
+- Windows only.
+s: ActivityWatch covers more platforms. Tai is tidier and easier to read if you only use Windows.
+@windows-cleaner
+d: Clean up a full C: drive on Windows. The original interface is Chinese.
+h: Windows users with a full C: drive who want a quick cleaner.
++ Puts C: drive cleanup jobs in one window. The file is signed.
+- The interface and docs are mostly in Chinese.
+- The license doesn't allow commercial use.
+s: MangoDisk has more languages and a clearer preview. Windows also has Storage Sense for basic cleaning.
+@lightc
+d: A small tool for cleaning the C: drive.
+h: People whose C: drive is full of cache from chat apps, browsers or AI tools.
++ Cleans temporary files, finds large ones, and shows cache from WeChat, QQ, Lark and developer tools.
++ Shows a risk level before deleting.
+- Removing Windows components and old drivers is only for people who know what they're doing.
+- The chat cache part targets apps popular in China.
+s: MangoDisk also runs on macOS and Linux. LightC is only for Windows.
+@niri
+d: A horizontally scrolling window manager for Linux (Wayland).
+h: Linux users comfortable with config files who like arranging windows from the keyboard.
++ Windows sit on a scrolling strip, so opening one doesn't shrink the others.
++ Screenshots, an overview and screen sharing are built in.
+- Only runs on Linux with Wayland. It isn't a full desktop; you add your own status bar and launcher.
+s: Hyprland uses tiles and more effects. niri fits if you keep lots of windows open.
+@eww
+d: Build your own widgets and status bars for the Linux desktop.
+h: Linux users who enjoy making their own bars and widgets.
++ Your widgets work with almost any window manager.
++ Lots of community examples to copy and change.
+- You have to learn its config language and compile it, or install it from your distro.
+s: Waybar is easier if all you need is a status bar.
+@lact
+d: Monitor and tune your graphics card on Linux.
+h: Linux users with an AMD, NVIDIA or Intel card who want to watch and adjust it.
++ Graphs for temperature, clocks and power. Set fan speed and power limits.
++ Switches profiles automatically when a game starts.
+- Wrong overclocking or undervolting can freeze the computer. Change a little at a time.
+s: Think of it as MSI Afterburner for Linux.
+@craft-launcher
+d: Install and open the Craft apps (PhotoCraft, WordCraft…).
+h: People using several Craft apps such as PhotoCraft, WordCraft or FilmCraft.
++ Install, update and open them all in one place, with the right build for your computer.
++ Checks downloads before installing.
+- The suite is only a few months old and many apps are still alpha.
+s: If you only use one of the apps, download it directly and skip this installer.
+@arke
+d: A fast file browser for Windows that replaces File Explorer.
+! The project warns of fake sites spreading malware: arke-explorer.com and the GitHub account arke-file-explorer. Only download it from the project's own GitHub.
+h: Windows users annoyed by File Explorer being slow or freezing on big folders.
++ Copies many small files, deletes and searches much faster, by the project's own measurements.
++ One small .exe, no tracking, no ads, many languages.
+- The project is only a few months old. Use it next to File Explorer before trusting it fully.
+s: rustyfiles adds dual panes and opens archives like folders. Arke concentrates on speed and search.
+@rustyfiles
+d: File manager for Windows and macOS: tabs, dual panes, archives that open like folders.
+! According to the project, rustyfiles.org is not theirs. The right places are rustyfiles.com and the project's GitHub.
+h: People who copy, sort and compress lots of files on Windows or macOS.
++ Tabs, dual panes, archives as folders, and a preview when you press the space bar. Many languages.
++ Opens a folder of 100,000 files almost instantly, by the project's own measurements.
+- The project says Microsoft Defender may flag the download as a trojan and calls it a false alarm. The file isn't signed, so decide for yourself.
+s: Arke is just as quick and simpler. rustyfiles has more features.
+@nectarlink
+d: Link an Android phone to your computer, end-to-end encrypted, no account needed.
+h: People with an Android phone and a Windows or Linux computer.
++ Shows notifications, messages and calls, shares the clipboard, sends files and mirrors the phone screen.
++ End-to-end encrypted, with no account and no cloud.
+- The Mac version is a preview. The project is only a few months old.
+- You grant it many permissions on the phone, so read each one.
+s: For sending files only, LocalSend or Flying Carpet is enough. NectarLink replaces Phone Link and KDE Connect.
+@nekodrop
+d: AirDrop on Windows using your laptop's own WiFi card.
+! The project warns that neko-drop.com is a fake site with malware. The right places are nekodrop.studiozhe.com and the project's GitHub.
+h: Windows laptop owners who want to receive AirDrop files from an iPhone, iPad or Mac.
++ Uses the built-in WiFi card, and you stay online while sending.
++ Also supports Quick Share and the sharing used by Xiaomi, OPPO and Huawei.
+- Only works with certain WiFi cards. Check the compatibility table first.
+- Impostors have posted malicious commands in the Issues section. Don't run commands you find there.
+s: Flying Carpet and LocalSend work on almost any computer, but both sides need the app.
+@misterdownloadmanager
+d: A download manager for Windows, Mac and Linux.
+h: IDM users who want something free with a familiar look.
++ Multi-connection downloads, torrents, and link capture through a browser extension.
++ No ads, 87 languages, and an Android version.
+- It's a new project, and the speed figures are its own measurements.
+s: Prism and FluxDown also replace IDM. Mister Download Manager works most like IDM.
+@prism-download-manager
+d: Multi-connection downloads that hook into your browser. An IDM replacement.
+h: People who often download large files or videos and like a good-looking app.
++ Splits each file into up to 32 connections and resumes after a crash or lost connection.
++ Catches links in the browser; hover over a video to save it as MP4 or MP3.
++ No ads, no account, no tracking.
+- The installer isn't signed, so Windows and macOS warn you the first time.
+- Only download content you have the right to.
+s: FluxDown supports more protocols. Prism is nicer to look at and easier to use.
+@fluxdown
+d: Download over HTTP, FTP, BitTorrent and video streams.
+h: People who download from many sources: web, FTP, torrents, video streams.
++ Supports HTTP, FTP, BitTorrent, eD2K, HLS and DASH.
++ Apps for computers, Android and iOS, plus a web interface and browser extension.
++ Can schedule downloads and follow RSS feeds.
+- With so many features, it takes a while to learn.
+s: If you only need to replace IDM, Prism or Mister Download Manager is simpler.
+@open-video-downloader
+d: An easy interface for the youtube-dl video downloader.
+h: People who want to save videos or audio without touching the command line.
++ Works with hundreds of sites; pick quality and format, or grab whole playlists.
++ Downloads subtitles and keeps yt-dlp up to date.
+- When a site changes, downloads can fail until the next update.
+- Only download what you have the right to. Many sites forbid it in their terms.
+s: Using yt-dlp directly is more flexible, but means typing commands.
+@mangodisk
+d: Clean your drive, find duplicates, uninstall apps and see which folders take up space.
+h: People running out of space who want to see what uses it before deleting.
++ Cleans system, browser and developer caches, finds duplicates and uninstalls apps.
++ Runs on Windows, macOS and Linux in many languages.
+- Check the list before you delete, especially developer data.
+s: Czkawka is better at duplicate photos and videos. dust and dua are quicker if you know the command line.
+@wordcraft
+d: An open source word processor written entirely in Rust.
+h: People who need a Word-style editor without buying Office.
++ Familiar ribbon interface with styles, tables, track changes and mail merge.
++ Reads and writes .docx, and has a web version.
+- New since October 2026. Complex Word files may shift, so keep the original.
+s: LibreOffice has years behind it and handles Office files better. WordCraft is lighter and looks more modern.
+@gridcraft
+d: An open source spreadsheet written in Rust.
+h: People who need an Excel-style spreadsheet for studies or personal records.
++ Over 500 functions, pivot tables, charts and conditional formatting.
++ Runs on your computer and on the web, with a dark mode.
+- Very new. Excel files with macros or unusual formulas may not work properly.
+s: LibreOffice Calc is more mature. GridCraft fits if you like a clean look and speed.
+@deckcraft
+d: Make presentations, written in Rust.
+h: People who need slides quickly and have to open PowerPoint files.
++ Layout templates, 150 ready-made shapes, charts and slide transitions.
++ Opens and saves .pptx, and reads old .ppt files.
+- Still alpha. Rehearse on the computer you'll present with.
+s: LibreOffice Impress is steadier. DeckCraft is good for new slides from scratch.
+@pdfcraft
+d: Read and edit PDFs.
+h: People who often merge, split, annotate or password-protect PDFs.
++ Read, reorder pages, merge, split, protect and fill in forms in one app.
++ Files are handled on your computer, not uploaded to a website.
+- Only a few months old. For important contracts, check the result in another app.
+s: Safer than online PDF sites because files never leave your computer. Adobe Acrobat does more but costs money.
+@flectar-mail
+d: A light email app that opens quickly.
+h: People who want a fast email app with low memory use on several devices.
++ Combines email, calendar and contacts, for computers, iOS and Android.
++ The project says it uses only about 20 MB of memory when idle.
+- Still beta 0.1. Keep your old email app alongside for a while.
+s: Thunderbird has more features and a longer history. Flectar Mail is much lighter.
+@anarlog
+d: Private meeting notes with data kept on your computer.
+h: People in many online meetings who want notes without inviting a bot.
++ Listens to your computer's audio, transcribes and keeps the notes on your machine.
++ Can transcribe locally, with nothing sent out.
+- Windows and Linux versions are still beta. Live transcription needs a Mac with Apple silicon.
+- Online AI, sync and sharing are part of the paid plan.
+- Ask everyone's permission before recording.
+s: Meetily does a similar job, also locally. Anarlog fits if you use a Mac.
+@floral-notepaper
+d: Desktop sticky notes with Markdown.
+h: People who jot down a few lines while working, watching or gaming.
++ A shortcut brings up a note, which you can pin to the screen.
++ Write in Markdown, and import or export .md files.
+- The documentation is mostly in Chinese.
+- The default shortcut Ctrl+Space can clash with input methods, so change it.
+s: Windows Sticky Notes is simpler. Floral Notepaper fits if you already use Markdown.
+@qingjian
+d: A smart Chinese input method that works on your own computer.
+h: People learning or working with Chinese who type pinyin.
++ Type whole sentences; it fixes mistakes and learns your habits. Local, no account.
++ Can show translations next to its suggestions, which helps learners.
+- It only types Chinese.
+- Only download it from the official site or the project's GitHub.
+s: The Chinese input built into Windows covers the basics. Qingjian is better at long sentences.
+@macro
+d: Email, chat, documents, tasks and CRM for a team in one place.
+h: Small teams who want email, chat, documents, tasks and customers together.
++ Everything is linked and searchable together.
+- It's a service that needs an account, and your team's data lives there.
+- Moving a whole team is work, so try it on something small first.
+s: AppFlowy fits better if you only need documents and tasks, and can keep data on your computer.
+@buzz
+d: A team communication platform developed by Block.
+h: Software teams who want people and AI agents working in the same place.
++ You can host it yourself, and it keeps every message and action.
++ Agents can open code, submit fixes and run workflows right in the chat room.
+- You have to run a server or find a hosted one, so it isn't for non-technical users.
+s: Slack and Discord are much easier. Buzz is worth a look if your team uses AI agents daily.
+@zapfast
+d: A light, unofficial WhatsApp client.
+h: Heavy WhatsApp users on a computer who find the official app slow.
++ The project says it uses about 200 MB of RAM against over 1 GB for WhatsApp Web.
++ Link it to your phone by scanning a QR code as usual.
+- It's unofficial. WhatsApp may restrict accounts that use third-party apps.
+- Fewer interface languages than the official app.
+s: If you worry about your account, stay with the official WhatsApp.
+@warp
+d: A modern terminal with a built-in AI agent.
+h: Developers who want a modern terminal that comes with AI.
++ Type commands as in a text editor, with an agent that writes code and runs commands.
++ Works with Claude Code, Codex and Gemini CLI.
+- Get it from warp.dev; there is no file on this page.
+- AI use is limited, and heavy use costs money.
+s: WezTerm and Alacritty are light and have no AI. Warp fits if you want everything included.
+@kaku
+d: A fast Mac terminal that suits AI tools.
+h: Mac users who want a nice terminal without the setup.
++ Fonts, light and dark themes, split panes and familiar Mac shortcuts out of the box.
++ Built on WezTerm, so you can still customize it deeply in Lua.
+- macOS only.
+s: WezTerm runs on many systems but needs configuring. Kaku is the ready-tuned version.
+@gitbutler
+d: A Git app for working on several branches at once.
+h: Developers who juggle tasks and dread complicated git commands.
++ Work on parallel branches, and drag to edit, combine or split commits.
++ A timeline lets you undo any action.
+- Get it from gitbutler.com; there is no file on this page.
+- It works differently from plain Git, so give it a few days.
+s: GitHub Desktop is simpler for beginners. gitui and lazygit fit if you like the terminal.
+@neovide
+d: A graphical interface for Neovim.
+h: Neovim users who want their own window, smoother than a terminal.
++ Smooth cursor and scrolling animations, using your existing Neovim setup.
+- You need Neovim 0.12 or later installed.
+s: It does nothing without Neovim. If you don't use it, look at Zed or Lapce.
+@rscode
+d: VS Code rewritten in Rust. A very new project.
+h: VS Code users curious about a lighter rewrite that keeps their extensions.
++ Reuses your VS Code settings, shortcuts and extensions.
+- Started in November 2026. Keep VS Code installed too.
+s: Zed is a separate editor and more settled. RSCode fits if you depend on VS Code extensions.
+@openidea
+d: An IntelliJ-style IDE written in Rust.
+h: IntelliJ IDEA users who want something light that opens projects fast.
++ Keeps IntelliJ's shortcuts and layout, with debugging, Git and databases.
++ Supports over 60 programming languages.
+- The project admits IDEA analyzes code more deeply. This one is new.
+s: The free IntelliJ IDEA is still stronger for Java and Kotlin. OpenIDEA is quicker on slow computers.
+@cc-switch
+d: Manage and switch settings for Claude Code, Codex and OpenCode in one app.
+! According to the project, ccswitch.io is its only official site.
+h: People who use several AI coding tools and often change providers.
++ Switch settings for Claude Code, Codex, Gemini CLI and others with one click.
++ Manage MCP servers, skills and prompts in one place, without editing files.
+- The app holds your API keys, so only download it from the official source.
+- The project page carries many ads for API resellers. Think before you buy.
+s: If you use one tool with one account, you don't need this.
+@vibe-kanban
+d: A Kanban board for giving work to several coding agents.
+! The project has announced it is shutting down. Don't start using it now.
+h: People who already use it and need to look back at old work.
++ Hands tasks to several agents on a Kanban board, with reviews inside the app.
+- Since it's closing, don't count on bug fixes.
+s: Codeg is an actively developed option for running several agents at once.
+@codeg
+d: Brings sessions from many coding agents into one place.
+h: Developers running several AI agents who want them in one window.
++ Supports over 20 agents, finds old sessions and hands work from one agent to another.
++ Available for computers, your own server, iPhone, iPad and Android.
+- You still pay each AI provider separately.
+s: CC Switch only changes settings. Codeg is where you work with agents every day.
+@openbitfun
+d: A desktop app with an environment for running AI agents.
+h: People who want to control AI agents from computer, phone and browser.
++ The same interface on every device, updated live.
++ Easy to move between home computer, work computer and server.
+- Remote control needs a login and version 2.0 on both ends.
+s: Codeg supports more agents. OpenBitFun stands out for syncing across devices.
+@apache-maka
+d: A workspace for agents that records everything they do.
+h: Developers who run AI agents for long stretches and want to review every step.
++ Work continues in the background when you close the window, and every run and approval is recorded.
++ Apps for computers, terminal and iOS, plus a web version you can host.
+- In Apache's incubator, so it still changes a lot.
+s: goose is easier to start with. Maka fits when you need full history and permission control.
+@skills-manager
+d: Manage and sync skills for over 50 AI tools.
+h: People with several AI coding tools who want one shared set of skills.
++ Install skills from Git, archives or a marketplace, then send them to each tool.
++ Backs up and syncs between computers.
+- Skills are instructions the AI follows, so read them before installing from unknown sources.
+s: If you use a single AI tool, copying skills by hand is enough.
+@openhuman
+d: A platform for running many AI agents cheaply.
+h: Developers who want to run many AI agents on inexpensive servers.
++ A desktop app for users and a Rust library for developers.
+- The project says it's an early beta with rough edges.
+s: If you're new to AI agents, start with goose or Jan.
+@screenpipe
+d: Records your screen locally to find work you could automate.
+h: People with repetitive computer work who want to find what to automate.
++ Records screen and sound on your computer, searchable with plain questions.
++ By default the history stays on your device.
+- It records almost everything you do, including sensitive content. Exclude banking and password apps.
+- Get it from screenpipe.com. The license has restrictions, so it isn't fully open source.
+s: If you only want screen time stats, Tai is simpler and less sensitive.
+@rerun
+d: View and analyze robot data and 3D imagery.
+h: Robotics and computer vision engineers who need to see sensor data over time.
++ Shows images, point clouds, charts and video in sync, and runs in the browser too.
++ Libraries for Python, Rust and C++.
+- Not an app for everyday users.
+s: Unlike RViz, Rerun doesn't tie you to ROS and is easier to install.
+@ladybird
+d: An independent browser with its own engine. Partly written in Rust.
+h: People following a browser built from scratch, not based on Chrome or Firefox.
++ Its own engine, with each page isolated.
+- Still alpha: many sites don't work properly and it sometimes crashes.
+- Don't use it for banking or as your main browser yet.
+s: For daily use pick Firefox, or Ardia if you like a sidebar.
+@browseros
+d: A browser with a built-in AI agent.
+h: People who want Claude Code, Codex or Cursor to do things on the web.
++ Agents use the accounts you're logged in to, each with its own group of tabs.
++ Watch every step live, with history kept on your computer.
+- Agents act with your real accounts. Never leave them unsupervised with payments or purchases.
+- Unknown websites can contain text that tricks an AI, so only let it visit sites you trust.
+s: A normal browser is safer for personal things. Use BrowserOS with a separate work profile.
+@ardia
+d: A Chromium browser with an Arc-style sidebar and built-in ad blocking.
+h: People who like Arc's sidebar and want ads blocked from the start.
++ uBlock Origin built in, up to three split views, separate work and personal profiles.
++ Installs extensions from the Chrome store.
+- A small project, so security fixes depend on how fast it follows Chromium.
+s: Vivaldi and Zen also have sidebars. Ardia suits people coming from Arc.
+@dbx
+d: A light app for managing over 100 kinds of database.
+h: Developers who work with many different databases.
++ Connects to over 100 databases from an app of about 25 MB, with an AI assistant.
++ Available for desktop, Docker and the command line.
+- If you use the AI, your table structure may be sent to the model provider.
+s: DBeaver is older and more complete but heavy. Tabularis is simpler if you only use MySQL, PostgreSQL or SQLite.
+@tabularis
+d: Write SQL for MySQL, PostgreSQL and SQLite.
+h: People writing SQL for MySQL, PostgreSQL or SQLite who like light apps.
++ Plugins add over 30 more databases. The interface comes in several languages.
++ AI agents can read your table structure, but must ask before writing data.
+- A young project, so try it on a test database first.
+s: DBX supports more databases out of the box. Tabularis is more focused.
+@horizon
+d: An unofficial rewrite of Minecraft in Rust.
+! According to the project, only download it from playhorizon.dev or its GitHub. Anything else isn't Horizon.
+h: Minecraft Java owners with a slow computer or who want higher frame rates.
++ Opens your old worlds, joins existing servers, and lets friends in with an invite code.
+- You still have to own Minecraft Java Edition.
+- Unofficial and very new. Back up your worlds first.
+- Uses its own mod system, so Fabric and Forge mods don't work.
+s: Adding Sodium to the original Minecraft is a safer way to speed it up and keeps your mods.
+@opensc2k
+d: An open source remake of SimCity 2000.
+h: People who played SimCity 2000 and want it on a modern computer.
++ Runs on current Windows, macOS and Linux without installing Godot.
+- You need your own copy of SimCity 2000 for the graphics and sound.
+s: OpenTTD is another classic remade as open source, but it's about transport rather than building cities.
+@alvr
+d: Play PC VR games on a VR headset over WiFi.
+h: People with a standalone headset such as a Quest and a gaming PC.
++ Play SteamVR games over WiFi with no cable.
+- Needs good 5 GHz WiFi, and the PC should be on a network cable.
+- Needs a graphics card with video encoding, and some tuning to run smoothly.
+s: Steam Link and Virtual Desktop are easier to set up. ALVR is free and more adjustable.
+@photocraft
+d: An open source photo editor written entirely in Rust.
+h: People used to Photoshop who don't want a subscription.
++ Layers, masks, adjustment layers, text and brushes, with Photoshop-like menus and shortcuts.
++ Opens and saves layered PSD files, and works offline.
+- New since September 2026. Complex PSD files may look different, so keep the original.
+s: GIMP and Krita have long-standing communities. PhotoCraft is easier for people coming from Photoshop.
+@lightcraft
+d: Adjust photo colors without changing the originals.
+h: RAW photographers who want to edit color and manage a photo library.
++ Leaves originals untouched, with masks, presets and a library.
++ Runs on your computer, and there's a web version.
+- Still new. Check that your camera is supported.
+s: RapidRAW is simpler to start with. darktable does more but is hard to learn.
+@vectorcraft
+d: Draw vector graphics.
+h: People drawing logos, icons and vector illustrations.
++ Bézier pen, shape combining, gradients, perspective grid and 3D rotation.
++ Desktop and web versions.
+- A new project; files from Illustrator may not open perfectly.
+s: Inkscape has more learning material. Graphite fits if you want to draw in the browser.
+@filmcraft
+d: Edit and assemble video.
+h: Video editors used to Premiere who want something free.
++ Multi-track editing, color, sound and titles in one app.
++ Runs on your computer with no account.
+- A new project. Save often and export a short test video first.
+s: Concat is easier for short videos. DaVinci Resolve is stronger and steadier but needs a powerful computer.
+@effectcraft
+d: Make effects and motion graphics.
+h: People making animated titles and After Effects-style visuals.
++ Layers, keyframes, over 300 effects, 3D cameras and lights.
++ Runs on the desktop and in the browser.
+- The project calls it alpha, and rendering accuracy is still being improved.
+s: Blender and Natron are steadier. EffectCraft is easier for people coming from After Effects.
+@designcraft
+d: Lay out books, magazines and flyers.
+h: People laying out magazines, booklets and flyers.
++ Master pages, text flowing across columns, text wrap and CMYK color.
+- A new project. Before a large print run, export a PDF and have the printer check it.
+s: Scribus is older and better known to printers. DesignCraft looks more modern.
+@figcraft
+d: Design interfaces and build prototypes.
+h: App and web designers who want to work offline.
++ Frames, auto layout, components, color variables and clickable prototypes.
++ Files stay on your computer with no account. Opens .fig files on a best-effort basis.
+- A new project; designs moved from Figma may shift in places.
+s: Figma is handier for teams. Penpot is a more mature open source option.
+@cadcraft
+d: Technical drawing and CAD.
+h: People drawing floor plans and 2D technical drawings who know AutoCAD commands.
++ Command line, snapping, layers, dimensions, hatching, and DXF reading and writing.
++ Paper sizes, viewports and PDF printing.
+- A new project. Check real construction drawings in your main software.
+s: LibreCAD and QCAD are older choices for 2D. For parametric 3D, see SolidCraft.
+@artcraft
+d: A creative tool for artists, designers and filmmakers.
+h: People making AI images and video who want to control the composition, not just type prompts.
++ Build a 2D or 3D scene first, then let AI produce the image or video.
++ Choose from many image, video, audio and 3D models.
+- Most models run online and charge per use.
+- Respect copyright and other people's likeness when you create.
+s: ComfyUI is free when run locally but much harder to learn.
+@solidcraft
+d: Parametric 3D CAD for desktop and web.
+h: People designing machine parts and 3D prints with exact dimensions.
++ Constrained sketches, extrusions, fillets, threads, sheet metal and assemblies.
++ Change one number and the whole model updates. You can try it in the browser.
+- New since October 2026. Export a STEP file as a backup.
+s: FreeCAD is older with more documentation. For AutoCAD-style 2D, see CADCraft.
+@op-studio
+d: Vector design, prototypes and 3D scenes, with AI.
+h: People who want interface design, clickable prototypes and simple 3D in one app.
++ Runs on desktop and web, with several interface languages.
++ One file holds layouts, transitions, slides and 3D shapes.
+- Recently renamed from OpenPencil, so downloads may still carry the old name.
+s: FigCraft concentrates on interfaces. OP Studio fits when you also need 3D.
+@concat
+d: An open source video editor. A CapCut alternative.
+! According to the project, concatapp.com is the official site. Versions that charge money or show ads are fake.
+h: People making TikTok, Reels or YouTube videos who want to leave CapCut.
++ Automatic subtitles, voice separation, background removal, effects and 4K export.
++ No watermark, no account, and your videos never leave the computer.
+- AI models are downloaded the first time, and slow computers will struggle.
+s: CapCut has more trendy templates and effects. Concat is private with no locked features.
+@spotifast
+d: A light, unofficial Spotify app.
+h: Spotify Premium users who want something lighter than the official app.
++ Opens quickly, with an equalizer, visual effects and a mini window.
+- Playback requires Spotify Premium. Free accounts can only browse and search.
+- It's unofficial, so changes at Spotify may break it.
+s: Psst is lighter but has fewer features and you must register your own key. ncspot suits terminal fans.
+@psst
+d: A light, unofficial Spotify player.
+h: Spotify Premium users with a slow computer who don't mind some setup.
++ Very light, with no embedded browser.
+- Since February 2026 you have to register your own Client ID on Spotify's developer site.
+- The project says features are missing and it isn't stable yet.
+s: Spotifast is more complete and has step-by-step setup.
+@ytm-rs
+d: An unofficial YouTube Music app for computers.
+h: People who listen to YouTube Music all day without keeping a browser open.
++ Recommendations, search and library, and it opens links from other services.
++ Uses about 130 MB of RAM while playing, according to the project.
+- The project is now called Aeri; some files still say ytm-rs.
+- It's unofficial, so YouTube changes can break it for a while.
+s: For Spotify, see Spotifast. For music files on your computer, see Sonora.
+@sonora
+d: A music streaming player.
+h: People who stream music and also keep their own files.
++ Brings streaming services and local files into one app.
+- If a service needs a paid plan, Sonora does too. It doesn't download or copy protected music.
+- Still new, with some parts unfinished.
+s: If you only use Spotify, Spotifast is more specialized.
+@voice-changer
+d: Change your voice in real time.
+h: Gamers, video makers and streamers who want a different voice as they speak.
++ Works on just the CPU; a graphics card lowers the delay. Small download.
++ Sends the changed voice to call apps through a virtual audio device.
+- You supply the voice models and install a virtual audio device yourself.
+- Don't imitate real people without permission. It may be illegal.
+s: Voicemod is easier but paid. This one is free and accepts your own voices.
+@koharu
+d: Translate comics with AI.
+h: Comic translation teams who want text removal and typesetting done for them.
++ Finds speech bubbles, reads, translates and reinserts the text. Reads Japanese, Chinese, Korean and English.
++ Can run on your own computer, so pages aren't sent anywhere.
+- Needs a strong computer, ideally with a graphics card. Machine translations still need editing.
+- Comics are copyrighted; get permission before publishing translations.
+s: This is for translating, not reading. For reading, see manga-tui under All repos.
+@brush
+d: Build 3D scenes from photos.
+h: People who want to turn photos from many angles into a 3D scene you can rotate.
++ Runs on Windows, macOS, Linux, Android and even in Chrome or Edge.
++ No NVIDIA card or complicated setup needed.
+- You must prepare the data in COLMAP or Nerfstudio first; dropping in photos isn't enough.
+s: Polycam and Luma are easier on a phone. Brush suits people who want full control of their data.
+@clash-verge-rev
+d: A graphical manager for the Clash proxy.
+h: People who already have a proxy configuration or plan and need an app for it.
++ Switch servers, set rules and turn on a system-wide proxy from the interface.
+- No servers included; you bring your own.
+- The project page has ads for proxy sellers. A seller can see your traffic, so choose carefully.
+s: Clash Nyanpasu is more customizable. If you just want a simple VPN, Mullvad is easier.
+@clash-nyanpasu
+d: A Clash proxy manager with a customizable interface.
+h: Clash proxy users who want to inspect every connection.
++ Choose between cores, and see traffic by app and destination in an attractive interface.
+- No proxy servers included. Beginners will meet many new terms.
+s: Clash Verge Rev has more users, so guides are easier to find.
+@frpc-desktop
+d: A graphical interface for FRP to reach machines on a private network.
+h: People exposing a home computer to the internet through an FRP server.
++ Set up in an interface instead of files, with several tunnels at once.
++ Also manages Cloudflare Tunnel.
+- You need an FRP server or a Cloudflare account.
+- Opening ports to the internet is risky. Expose only what you need and use strong passwords.
+s: To simply connect your own machines, EasyTier is safer and simpler.
+@airgorah
+d: Check the security of your WiFi network.
+h: People studying security, or administrators testing their own WiFi.
++ Puts the steps of a WiFi check into one interface.
+- Only use it on networks you own or have permission to test. Anything else is illegal.
+- Linux only, with a WiFi card that supports monitor mode.
+s: To see where your own computer connects, Sniffnet suits everyday users better.
+@kanata
+d: Remap keys and add layers, like on a high-end mechanical keyboard.
+h: Heavy typists who want custom keys without buying an expensive keyboard.
++ Key layers, tap and hold for different actions, and key sequences.
++ A web simulator lets you test a setup first.
+- Set up in a text file, so read the guide. A bad setup can make typing hard, so know how to stop it quickly.
+s: PowerToys on Windows is easier for simple remapping. Kanata is for deep customization.
+@zellij
+d: Split the terminal and manage sessions, easier than tmux.
+h: People with many terminal windows who want them together and want sessions to survive.
++ Shortcuts are shown at the bottom, so it's easy to learn.
++ Floating panes, saved layouts and plugins.
+- Some default shortcuts clash with other terminal apps and need changing.
+s: tmux is on every server and is lighter. Zellij is easier for beginners.
+@fish
+d: A friendly shell with automatic suggestions. Version 4.0 was fully rewritten in Rust.
+h: macOS and Linux users who want a comfortable shell without configuration.
++ Suggests commands from history, colors mistakes, and has excellent Tab completion.
+- The syntax differs from bash, so scripts from the web may not run directly.
+- On Windows it runs through WSL.
+s: zsh is closer to bash but needs plugins to be as convenient as fish.
+@atuin
+d: Save and search your command history, synced between computers.
+h: People who often look for old commands, especially across several computers.
++ Filter by folder, computer, success or failure, and how long it took.
++ Stored locally with no account needed. Sync is optional and end-to-end encrypted.
+- If you type passwords in commands, set a filter so they aren't saved.
+s: McFly also searches history cleverly, but has no sync and gets less care.
+@edit
+d: A simple terminal text editor made by Microsoft.
+h: People who need to quickly change a file in the terminal without learning Vim.
++ Familiar keys like Ctrl+S and Ctrl+C, with menus and mouse support.
++ Light, made by Microsoft, for Windows, macOS and Linux.
+- Simple on purpose: no code suggestions or plugins.
+s: nano comes with most Linux systems. Edit feels more natural to Windows users.
+@fd
+d: Find files by name with simpler syntax than find.
+h: Anyone who looks for files by name in the terminal.
++ Just type fd and a name. Fast, with colors.
++ Skips hidden files and anything in .gitignore.
+- Because it skips files, you may miss what you want. Add -H -I to see everything.
+s: find is preinstalled and has more options, but is hard to remember. To search contents, use ripgrep.
+@eza
+d: List files with colors, icons and git status. An ls replacement.
+h: People who find ls hard to read.
++ Colors, icons, git status and a tree view.
+- Icons need a Nerd Font in your terminal.
+s: lsd is similar and also nice. eza shows more Git information.
+@broot
+d: Browse folder trees and find files quickly in the terminal.
+h: People who get lost in deeply nested folders.
++ Fits the whole tree on one screen; type to filter and jump.
++ Has a disk usage mode and file previews.
+- You need to install the br command to be able to change folders.
+s: yazi is more of a file manager. broot is best at finding and jumping.
+@dust
+d: See which folders use the most disk space.
+h: People who want to know right away what is eating their drive.
++ One command shows proportional bars with the heaviest folders standing out.
+- It only shows; it doesn't delete.
+s: dua has an interactive mode for deleting. For a graphical app, use MangoDisk.
+@bottom
+d: Watch CPU, RAM, network and processes in the terminal.
+h: People who want CPU, RAM, network and processes on one terminal screen.
++ Graphs over time, zoomable panels, and process search and kill.
++ Works the same on Windows, macOS and Linux.
+- The command is btm, not bottom.
+s: htop is more familiar on Linux. For a window on Windows, see Argus.
+@delta
+d: Beautiful, readable git diffs with syntax colors.
+h: Developers who read git diffs every day.
++ Colors by language, highlights the exact words changed, and can show two columns.
+- You add a few lines to your Git config. The package is usually named git-delta.
+s: difftastic compares syntax, so it's more accurate when lines wrap, but slower on large files.
+@gitui
+d: A keyboard-driven git interface in the terminal.
+h: People who use Git in the terminal and don't want to memorize commands.
++ Pick single lines to commit, and browse history, branches and stashes from the keyboard.
++ Shows relevant shortcuts and stays fast on large repositories.
+- Not mouse-driven; you need to learn the keys.
+s: lazygit has more features and guides. gitui is lighter and faster.
+@hyperfine
+d: Time commands and compare them.
+h: People who want a reliable answer about which command is faster.
++ Runs many times, calculates mean and deviation, and warns about noisy results.
++ Compares several commands and exports tables.
+- Not meant for timing individual functions inside a program.
+s: The built-in time measures only once. To find slow spots in code, use flamegraph.
+@tokei
+d: Count a project's lines of code by language.
+h: People who want to know how big a project is and what it's written in.
++ Separates code, comments and blank lines for over 150 languages.
++ Counts millions of lines in seconds.
+- Line counts say nothing about quality or effort.
+s: cloc is older and slower. scc adds a complexity estimate.
+@sd
+d: Find and replace text in bulk, easier than sed.
+h: People who need to replace text in many files and can't remember sed syntax.
++ Search and replacement are written separately, with JavaScript-style regex.
+- It edits files directly by default. Preview first, or use Git so you can go back.
+s: sed is everywhere and does more. sd is far more readable for replacing text.
+@tealdeer
+d: Short, practical examples for commands (tldr).
+h: Terminal beginners who forget how commands work.
++ Type tldr and a command name to see a few ready examples. Works offline.
+- Run tldr --update once first to download the data.
+s: man is complete but long. navi lets you fill in values and run the command.
+@procs
+d: A readable list of processes. A ps replacement.
+h: People who find ps hard to read.
++ Colors, multi-column search, network ports and Docker containers.
+- macOS support is still experimental.
+s: bottom shows live graphs. procs is good for quickly printing a list.
+@ouch
+d: Compress and extract zip, tar, 7z and more with a single command.
+h: People who look up the command every time they meet an archive.
++ One command for zip, tar, gz, 7z, zst and others, recognized by file extension.
+- Some formats, such as rar, can only be extracted.
+s: On Windows, 7-Zip has an easier interface. ouch is handy in the terminal.
+@topgrade
+d: Update all your software and package managers with one command.
+h: People who install software from many sources and hate updating each one.
++ Detects winget, brew, apt, npm, cargo and more, and updates them all.
+- Bulk updates can break projects that need exact versions. You can switch parts off.
+s: If you use a single source, a command like winget upgrade --all is enough.
+@uutils-coreutils
+d: The basic Linux commands (ls, cp, mv…) rewritten in Rust.
+h: People who want Linux-style ls, cp and mv elsewhere, or are curious about Rust.
++ Aims to be a drop-in replacement for GNU, and runs on Windows too.
+- A few rare options are missing or behave slightly differently.
+s: On Windows, Microsoft's packaged version (Coreutils for Windows) is easier to install.
+@rustlings
+d: Small exercises for learning Rust from zero.
+h: Rust beginners who prefer fixing code to just reading.
++ Bite-size exercises with hints, checked as soon as you save.
+- Read it alongside The Rust Book.
+s: Exercism has people who review your work. rustlings is compact and works offline.
+@rust
+d: The Rust compiler itself, also written in Rust.
+h: People who want to learn or use Rust.
++ As fast as C, catches many memory bugs at compile time, and explains errors clearly.
+- Hard at first, especially ownership. Install it with rustup rather than from this repository.
+s: Go is easier to learn. Rust fits when you need speed and reliability.
+@ruff
+d: Check and format Python code at extreme speed.
+h: Anyone who writes Python, from individuals to large teams.
++ Much faster than Flake8 and Black, and fixes many problems by itself.
++ Over 900 rules in one config file.
+- It doesn't check types. Use Pyrefly or mypy for that.
+s: Replaces Flake8, isort and Black at once.
+@mdbook
+d: Create books and documentation sites from Markdown.
+h: People writing books, course material or docs in Markdown.
++ Produces a site with contents, search and dark mode. The official Rust book uses it.
+- Fewer themes than other documentation tools.
+s: Zensical and Docusaurus have more features. mdBook is the simplest to start with.
+@biome
+d: Format and lint JavaScript, TypeScript and CSS.
+h: Web developers who want one tool instead of Prettier and ESLint.
++ Formats and checks JavaScript, TypeScript, JSON and CSS very fast.
++ Little setup; one file is enough.
+- Not every ESLint plugin has a match, so check the rules your team needs.
+s: Oxlint is also fast but focuses on linting. ESLint is still the most flexible.
+@turborepo
+d: Fast builds for JavaScript monorepos.
+h: Teams with many JavaScript packages in one repository and slow builds.
++ Remembers results, rebuilds only what changed, and shares results between machines.
+- With a single small package you won't notice much.
+s: Nx has more features and more complexity. Turborepo is easier to add to an existing project.
+@ast-grep
+d: Search and change code by structure, not just text.
+h: Developers who need the same kind of code change in many places.
++ Searches code structure, so comments and strings don't confuse it.
++ Patterns look like normal code, and there's a website for trying them.
+- You have to learn patterns with the $ sign.
+s: ripgrep is enough for plain text. ast-grep is for renaming functions or changing calls in bulk.
+@mise
+d: Manage Node, Python, Go and other versions per project.
+h: Developers whose projects each need different Node or Python versions.
++ One mise.toml holds tools, environment variables and common commands.
++ Installs over 1,000 tools and switches versions when you enter a folder.
+- Less convenient on Windows than on Linux and macOS.
+s: fnm only handles Node, so it's simpler. asdf came first and is slower.
+@just
+d: Save and run your project's common commands.
+h: People who keep retyping long commands in a project.
++ Put commands in a justfile and type just and a name.
++ Readable, with clear errors, on every operating system.
+- It isn't a build tool: it can't skip files that haven't changed.
+s: make is preinstalled but has awkward rules. just does one thing and is easier.
+@wasmer
+d: Run WebAssembly anywhere, with its own package registry.
+h: Developers who want to run WebAssembly, or untrusted code in a sandbox.
++ You decide which files and networks the code can touch.
++ Runs Python and JavaScript ready-made from its registry.
+- Not every program can be compiled to WebAssembly.
+s: Wasmtime follows the standard more closely. Wasmer has a registry and is easier to use.
+@codex-cli
+d: OpenAI's coding agent for the terminal, with its core written in Rust.
+h: Developers with a ChatGPT account or an OpenAI API key.
++ Reads and edits code and runs commands right in your project folder.
++ Can ask before running commands, and has a sandbox.
+- Uses your OpenAI plan or credit. Keep the project in Git so you can undo bad changes.
+s: OpenCode works with more model providers. Codex fits if you already pay OpenAI.
+@rtk
+d: Shortens terminal output so AI agents use fewer tokens.
+h: People whose AI coding agents burn through tokens.
++ Trims command output before it reaches the AI. Install it and keep working as before.
++ One command shows how much you've saved.
+- Trimming can remove details the AI needs. If it misunderstands, try turning it off.
+s: ccusage only measures usage; rtk helps reduce it.
+@worktrunk
+d: Manage git worktrees for running several AI agents in parallel.
+h: People with several AI agents working on one Git project.
++ Create, switch and clean up worktrees as easily as branches, with hooks.
+- You need a basic grasp of Git worktrees.
+s: workmux also ties into tmux. Worktrunk handles only worktrees, so it works in any terminal.
+@zola
+d: Build static websites (blogs, docs) from Markdown.
+h: People making a blog or docs site who like a single-file tool.
++ Nothing else to install: Sass, code highlighting, search and table of contents included.
+- Fewer themes than Hugo.
+s: Hugo has more themes and documentation. Zola's template syntax is more pleasant.
+@pagefind
+d: Add search to a static website without a server.
+h: Owners of static sites who want search without paying for a service.
++ Builds the index with your site, and browsers download only what they need.
++ No server and no monthly cost.
+- When content changes you have to rebuild the index.
+s: Algolia is stronger but depends on an outside service. Meilisearch needs its own server.
+@ferium
+d: Manage and update Minecraft mods from the terminal.
+h: Minecraft players with many mods who hate updating them one by one.
++ Downloads and updates mods from Modrinth, CurseForge and GitHub with one command.
+- Used in the terminal. Always back up your worlds before updating mods.
+s: Prism Launcher has an interface and is easier for most players.
+@chess-tui
+d: Play chess right in the terminal.
+h: Chess fans who spend all day in a terminal.
++ Two players on one computer, games against Stockfish, or online through Lichess.
+- To play the computer you install an engine separately.
+s: The Lichess website does more. This is a fun, compact option.
+@oxipng
+d: Make PNG images smaller without losing quality.
+h: Web and game makers who need light PNGs at full quality.
++ Lossless, multi-threaded, and handles whole folders.
+- Photos saved as PNG will still be heavy; use WebP or JPEG instead.
+s: pngquant makes files even smaller by reducing colors. Oxipng keeps the image identical.
+@vtracer
+d: Convert ordinary images (JPG, PNG) to SVG vectors.
+h: People who need a logo or drawing as an SVG file.
++ Handles color images and gives compact files. There's a website to try.
+- Photos come out looking like paintings, without fine detail.
+s: Potrace is only strong with black and white. To edit the SVG afterwards, open it in Inkscape or VectorCraft.
+@rav1e
+d: Compress video to the AV1 format.
+h: Video makers who want smaller files with AV1.
++ Written in Rust, with 11 speed levels and 10 and 12-bit color.
+- AV1 encoding on a CPU is still slow. It's usually easier to use it through ffmpeg.
+s: SVT-AV1 is currently faster on computers with many cores.
+@ncspot
+d: Listen to Spotify in the terminal.
+h: Spotify Premium users who like the terminal or have a slow computer.
++ Very light, with Vim-style keys, search and playlist management.
+- Requires Spotify Premium. It's an unofficial app.
+s: spotify-player has more features. For a window, see Spotifast.
+@termusic
+d: A music player for the terminal.
+h: People with music files on their computer who like listening in the terminal.
++ Plays music and podcasts, and edits song details.
+- Only download music you have the right to. Cover art needs terminal support.
+s: rmpc looks better but needs MPD. Termusic works by itself.
+@rmpc
+d: Control MPD, with album covers.
+h: People already using MPD who want a good-looking terminal interface.
++ Album art, synced lyrics and a visualizer.
+- You must install and set up MPD first. No Windows version.
+s: ncmpcpp has been around longer. If you don't know what MPD is, termusic is easier to start with.
+@rage
+d: Simple file encryption using the age format.
+h: People who need to encrypt a few files to send or store.
++ Few options, so it's hard to misuse. Short keys, and passwords work too.
++ Compatible with files made by age.
+- Lose the key or password and the file is gone.
+s: GPG does more but is confusing. For encrypting a whole cloud folder, see Cryptomator.
+@rustscan
+d: A very fast network port scanner.
+h: Administrators and security students who need to see which ports are open.
++ Scans every port quickly, then hands the results to nmap for analysis.
+- Scanning too fast can overload the target. Only scan machines you own or have permission for.
+s: nmap is slower but goes deeper. Use RustScan together with nmap.
+@feroxbuster
+d: Find hidden folders and files on a website.
+! According to the project, feroxbuster.com is not theirs. Only get it from GitHub or a package manager.
+h: Website security testers working with the owner's permission.
++ Finds forgotten folders and files, digs into subfolders by itself, and runs fast.
+- Sends a lot of requests. Using it on a site without permission is illegal.
+s: gobuster and ffuf are similar. feroxbuster is strong at going deeper by itself.
+@kingfisher
+d: Find passwords and API keys leaked in code.
+h: Development teams who want to be sure no secrets ended up in Git.
++ Scans code, Git history and cloud storage, then checks whether each key still works.
++ Can revoke some kinds of key right away.
+- Checking calls the real service, so understand it before enabling it at work.
+s: gitleaks is simpler. Kingfisher is better at confirming live keys.
+@sniffglue
+d: Capture and view network packets safely.
+h: People learning networking who want to see packets without Wireshark.
++ A compact view of DNS, TLS and HTTP, designed to be safe on unknown networks.
+- Needs administrator rights. Only listen on networks where you're allowed to.
+s: Wireshark analyzes much more. Everyday users should pick Sniffnet.
+@foundry
+d: Tools for writing and testing Ethereum smart contracts.
+h: Developers writing smart contracts in Solidity.
++ Very fast tests, a local Ethereum network, and tests written in Solidity itself.
+- For people who already know blockchain. Real deployments cost money and can't be edited.
+s: Hardhat uses JavaScript and has many plugins. Foundry is faster and increasingly popular.
+@dua
+d: See folder sizes and delete what you don't need, very quickly.
+h: People who want to find and delete heavy folders in the terminal.
++ dua i lets you browse, mark and delete. Scans SSDs very quickly.
+- Deleting is permanent unless you choose the trash, so check carefully.
+s: dust only shows sizes. MangoDisk has a window and suggests what can go.
+@dufs
+d: Turn a folder into a file sharing page: upload, download, search.
+h: People sharing files at home or in a small office.
++ Makes a folder into a website with upload, download, search and zipped folders.
++ Passwords, permissions and WebDAV.
+- If you allow uploads without a password, anyone on the network can write to it.
+s: miniserve is simpler if you only need downloads. LocalSend is handier for phones.
+@miniserve
+d: Share a folder through the browser with one command.
+h: People who need to get a few files to another machine quickly.
++ One command and you're done, with a QR code for phones.
++ Supports passwords and HTTPS.
+- Sharing stops when you close the terminal.
+s: dufs adds uploads, file editing and WebDAV.
+@simple-http-server
+d: A simple file sharing server.
+h: Developers who need to preview a static website locally.
++ Folder listing, uploads, compression and single-page app support.
+- HTTPS has to be turned on and needs a PKCS#12 certificate.
+s: miniserve is easier and nicer for everyday sharing.
+@monolith
+d: Save a whole web page as one HTML file.
+h: People who want to keep a page to read later, even if the original disappears.
++ Bundles images, styles and scripts into one HTML file that works offline.
+- Pages that load content with JavaScript may be incomplete.
+s: The SingleFile browser extension is easier and saves exactly what you see.
+@magika
+d: Identify file types with AI, from Google.
+h: People handling many unknown files who need to know what they really are.
++ Recognizes over 200 file types with about 99% accuracy according to Google, on your own machine.
+- It isn't antivirus; it only tells you the type.
+s: The file command on Linux covers simple cases. Magika is better with text and code.
+@rustic
+d: Encrypted backups that skip duplicate data.
+h: People who want encrypted backups to an external drive or the cloud.
++ Stores only changes and removes duplicates, so it uses little space.
++ Reads restic repositories.
+- Younger than restic. Test restoring a few files before you rely on it.
+s: restic is more mature. rustic is faster at some things and has a config file.
+@mountpoint-s3
+d: Mount Amazon S3 storage like a drive.
+h: Developers whose programs read large files straight from Amazon S3.
++ Reads large data very quickly and works like a normal folder.
+- Linux only, and you can't edit the middle of a file. S3 charges per request.
+s: rclone supports many storage services and runs on Windows.
+@imessage-exporter
+d: Export iMessage conversations to files for safekeeping.
+h: iPhone and Mac users who want to keep their messages for years.
++ Exports to text or HTML with photos and videos. Read-only, so the original stays intact.
+- Needs a Mac or an iPhone backup on your computer.
+- The exported files aren't encrypted, so store them carefully.
+s: Screenshots are easy, but you can't search them.
+@harper
+d: An English grammar checker that runs on your computer and sends nothing out.
+h: People who write in English for work or study and value privacy.
++ Catches grammar mistakes locally, very quickly, for free.
++ Extensions for browsers, VS Code and Obsidian.
+- English only, with fewer style suggestions than Grammarly.
+s: Grammarly sends your text to a server and charges for it. LanguageTool supports more languages.
+@babeldoc
+d: Translate documents while keeping the layout.
+h: Students and researchers reading PDF papers in another language.
++ Keeps formulas, tables and figures in place, and can produce a side-by-side bilingual copy.
+- You need an API key for an AI service, and machine translation should be checked.
+- The document is sent to the translation service you choose.
+s: Google Translate handles PDFs but often breaks the layout.
+@anydoc
+d: Convert Word, Excel, PowerPoint, PDF and EPUB to Markdown.
+h: People who feed Word, Excel or PDF files into AI or Markdown notes.
++ Very fast, with the same kind of result for every file type. There's a web demo.
+- Can't read scanned PDFs; you need OCR for those.
+s: Pandoc converts in more directions but doesn't read PDF. Microsoft's MarkItDown is similar.
+@presenterm
+d: Show Markdown slides in the terminal.
+h: Developers who want to write slides in Markdown and present from the terminal.
++ Code highlighting, images, running code on a slide, and PDF export.
+- Images need terminal support. The style may surprise some audiences.
+s: DeckCraft or PowerPoint suits ordinary presentations better.
+@himalaya
+d: Read and send email from the command line.
+h: People who like managing email with commands or scripts.
++ Works with Gmail, Outlook and any IMAP mailbox, with JSON output.
+- The first setup takes quite a few steps.
+s: aerc and mutt are fuller mail readers. Himalaya is strong at automation.
+@google-workspace-cli
+d: Use Gmail, Drive, Calendar and more from the command line.
+! This is a community project. Google now has an official tool called gwscli, and this project suggests you may want to switch.
+h: People already using the gws command to automate Gmail, Drive or Calendar.
++ One command for every Google Workspace service, with JSON output.
+- You have to create access in Google Cloud. Giving an AI wide permissions can lead to accidental deletions.
+s: If you're starting fresh, look at Google's gwscli.
+@asciinema
+d: Record a terminal session and share it like a video.
+h: People writing tutorials who want to show terminal work.
++ Tiny files, viewers can copy text from the recording, and it embeds in web pages.
+- No Windows version, so use WSL. Uploads to asciinema.org are public unless you change that.
+s: For picture and sound, recording the screen with Cap fits better.
+@navi
+d: An interactive command cheat sheet: pick, fill in, run.
+! The project only gets bug fixes now, no new features. The author suggests ezlo.
+h: People who forget commands and want a cheat sheet they can run.
++ Pick a command, fill in values from suggestions, and download other people's sheets.
+- Read commands before running them, especially from downloaded sheets.
+s: tealdeer only shows examples but is simpler.
+@mcfly
+d: A smarter way to find commands you've typed before.
+h: People who want Ctrl+R to understand what they're doing.
++ Ranks suggestions by folder and recent commands, processed locally.
+- The author is looking for co-maintainers, so updates are slow.
+s: Atuin is more actively developed and syncs between computers.
+@pueue
+d: Queue and manage long-running commands.
+h: People who run long jobs such as video encoding, downloads or model training.
++ Queue commands, close the terminal and check the results later.
++ Feature-complete, so it's very stable.
+- You need to start the pueued background program first.
+s: tmux only keeps windows open; it doesn't queue. Pueue fits when jobs follow each other.
+@television
+d: Fuzzy search for anything in the terminal.
+h: People who want to find files, text, Git branches or containers by typing a few letters.
++ Many built-in channels with previews, and adding your own is easy.
+- Fewer guides than fzf.
+s: fzf is the most popular and is everywhere. Television is more ready to use, with less wiring.
+@skim
+d: A fuzzy finder similar to fzf.
+h: fzf users who want a Rust version, or to embed one in a Rust program.
++ Filters any list quickly, with an interactive text search mode.
+- The Windows version is less tested.
+s: fzf is faster and has more integrations for most people.
+@sshx
+d: Share a live terminal through the browser and work together.
+h: People teaching or debugging together in a terminal from a distance.
++ Run one command, send the link, and others can watch and type. End-to-end encrypted.
+- Anyone with the link can type commands on your computer. Only send it to people you trust and close it afterwards.
+s: tmate is similar but uses SSH. To control the whole screen, use RustDesk.
+@sudo-for-windows
+d: The sudo command for Windows, by Microsoft.
+h: Windows 11 users who often run commands as administrator.
++ Type sudo before a command instead of opening a separate admin window.
+- Built into Windows 11 version 24H2 and later; turn it on in Settings under For developers. Nothing to download.
+s: gsudo has more options and works on older Windows.
+@genact
+d: Pretend your computer is busy with something important.
+h: People who want to tease friends or need a "hacker" background for a video.
++ Pretends to compile, download or mine without doing anything. There's a web version.
+- It has no purpose other than fun.
+s: If you don't want to install it, just open the web version.
+@weathr
+d: Weather with animated ASCII art.
+h: People who want pretty weather right in the terminal.
++ Animated rain, snow, day and night from real data, with automatic location.
+- Location is guessed from your network address. You can set coordinates yourself.
+s: Typing curl wttr.in also shows the weather with nothing to install.
+@terminal-browser
+d: A web browser that runs in the terminal.
+h: People using AI agents in the terminal who need a web page right beside them.
++ It's a real browser, and agents can act on the page too.
+- Your terminal has to support images. On Windows you need WSL.
+s: For text-only browsing, w3m or lynx is much lighter.
+@coreutils-for-windows
+d: Linux-style commands (ls, cp, cat…) for Windows, by Microsoft.
+h: People used to Linux commands who want the same on Windows.
++ ls, cp, cat, grep and find run natively, with no WSL. Maintained by Microsoft.
+- Still a preview. Some commands share names with PowerShell's own.
+s: WSL gives you a full Linux environment but is heavier.
+@lsd
+d: ls with colors and icons.
+h: People who want colors and icons in ls.
++ Tree view, custom colors, and easy to use in place of ls.
+- Needs a Nerd Font for icons.
+s: eza is nearly the same and adds Git status. Pick the one you find prettier.
+@ripgrep-all
+d: Search inside PDFs, Word files, e-books and archives.
+h: People with lots of PDFs, Word files and e-books looking for a sentence.
++ Also searches archives, video subtitles and SQLite databases.
+- Needs extra tools such as poppler and pandoc to read every file type.
+s: ripgrep only searches text files but is faster. On Windows, Arke finds file names very quickly.
+@hexyl
+d: View a file as colored hex.
+h: Developers and curious people who want to see what's really inside a binary file.
++ Colors by byte type, so text, zeros and the rest stand out.
+- View only, no editing.
+s: xxd is on many machines but has no colors.
+@pastel
+d: Create, analyze and convert colors.
+h: Web designers and developers who often convert color codes.
++ Converts HEX, RGB and HSL, mixes colors, makes gradients and shows a preview.
+- Your terminal needs 24-bit color.
+s: Web color pickers are more visual. pastel is handy in scripts.
+@tailspin
+d: Colors log files so they're easier to read.
+h: Administrators and developers who read logs every day.
++ Highlights dates, numbers, IP addresses and error levels with no setup.
+- The command is tspin. Filter very large logs first.
+s: lnav adds filters and queries. tailspin is simple and works right away.
+@grex
+d: Give it examples and it writes the regular expression.
+h: People who need a regex and can't remember the syntax.
++ Enter a few examples and get a regex that matches exactly those.
+- The result is only certain for your examples; extend and test it yourself.
+s: regex101 helps you understand and test. grex gives you a first draft.
+@htmlq
+d: Pull data out of HTML with CSS selectors.
+h: People who want a few bits of data from a web page on the command line.
++ Uses familiar CSS selectors and pairs well with curl.
+- Doesn't run JavaScript, so pages built with it look empty.
+s: For dynamic pages, see Obscura or Moli.
+@jnv
+d: Filter JSON interactively with jq syntax.
+h: jq users who keep trial-and-erroring their filters.
++ Results update as you type, with field name suggestions. jq isn't required.
+- The author has a newer tool called vy with more ways to view data.
+s: jless is for reading JSON. jnv is for writing filters.
+@jless
+d: View and search JSON files in the terminal.
+h: Developers who read long JSON files.
++ Expand and collapse sections, search with regex, Vim-style keys.
+- No Windows version yet, so use WSL.
+s: jnv is better for filtering. Firefox also displays JSON nicely.
+@viddy
+d: A modern watch command that can rewind to earlier output.
+h: People who watch a repeating command, such as server status.
++ Go back to earlier results, highlight changes and search the output.
+- History only lasts while it runs unless you save it.
+s: watch is preinstalled but can't go back.
+@joshuto
+d: A ranger-style file manager for the terminal.
+h: Linux and macOS users who know ranger and want something faster.
++ Three-column browsing, Vim-like keys and file previews.
+- Image previews need extra setup. Development is fairly slow.
+s: yazi is faster now, previews images out of the box and has more users.
+@xplr
+d: A highly customizable terminal file browser.
+h: People who like assembling their own file browser.
++ Deeply scriptable in Lua and easy to connect to other commands.
+- It takes setup before it's handy. No Windows version.
+s: yazi works right after installing. xplr is for tinkerers.
+@paru
+d: Install packages from the AUR on Arch Linux.
+h: Arch Linux users installing software from the AUR.
++ Works like pacman and asks you to review build files first.
+- AUR packages come from the community, and anyone can publish. Read the PKGBUILD before installing.
+s: yay is nearly the same; either is fine.
+@pnpm
+d: Install JavaScript packages quickly while saving disk space.
+h: JavaScript developers with many projects on one computer.
++ Projects share files, so it saves space and installs quickly.
++ Good for multi-package repositories, and blocks use of undeclared packages.
+- Some old packages expect a flat node_modules and may fail.
+s: Bun is even faster. npm comes with Node, so there's nothing to install.
+@parcel
+d: A web bundler that needs no configuration.
+h: Web developers who don't want to write a build config.
++ Point it at an HTML file and go, with a dev server and instant reload.
+- Version 3, written in Rust, is still alpha. Use version 2 for real projects.
+s: Vite is more popular with far more plugins.
+@farm
+d: A Vite-compatible web build tool.
+h: Vite users who want to try a faster build tool.
++ Compiler written in Rust, and works with many Vite plugins.
+- Smaller community and fewer docs than Vite.
+s: Recent Vite already uses Rolldown, written in Rust, so Farm's speed advantage has shrunk.
+@fnm
+d: Switch between Node.js versions quickly.
+h: Web developers who move between Node versions.
++ Very fast, and follows .nvmrc when you enter a folder. Works on Windows.
+- You add one line to your shell config.
+s: nvm is slower, and its Windows version is a separate project. mise also manages other languages.
+@llrt
+d: A light, experimental JavaScript runtime from AWS.
+h: AWS Lambda developers with small JavaScript functions.
++ Starts many times faster than Node by AWS's measurements.
+- AWS calls it experimental. It doesn't support every Node library.
+s: For complex or long-running functions, Node is still better.
+@perry
+d: Compile TypeScript straight to an executable.
+h: TypeScript developers who want a standalone app without Node.
++ One codebase produces programs for computers and even phones.
+- Started in 2026, so not every npm library will work.
+s: Bun and Deno can also build executables, more reliably but with bigger files.
+@flow
+d: Type checking for JavaScript, by Meta.
+h: Teams maintaining JavaScript projects that already use Flow.
++ Catches type errors without changing how your code runs.
+- The community outside Meta has shrunk a lot.
+s: New projects should choose TypeScript for its libraries and documentation.
+@fallow
+d: Find unused and duplicated code in JavaScript and TypeScript projects.
+h: JavaScript and TypeScript teams cleaning up unused code.
++ Finds unused code, duplicates and import cycles. Can block new problems in pull requests.
+- Double-check before deleting; indirectly used code can be flagged by mistake.
+s: Knip handles unused code. Fallow combines more kinds of check.
+@jscpd
+d: Find copied code in over 220 languages.
+h: Teams who want to know what has been copied around in a project.
++ Supports over 220 formats, with reports and CI use.
+- Duplicate code isn't always bad, so don't merge it blindly.
+s: If your project is only JavaScript, Fallow checks more.
+@jujutsu-jj
+d: Git-compatible version control that's easier to use.
+h: Git users confused by stash, rebase and editing old commits.
++ Easily edit old commits, undo anything, and work in existing Git repositories.
+- It thinks differently from Git, so there's relearning. Some tools don't understand jj yet.
+s: GitButler has a drag-and-drop interface. jj suits command-line people.
+@sapling
+d: Source control for large projects, by Meta.
+h: Teams with very large repositories or who stack small changes.
++ A web interface for viewing and dragging commits, and works with GitHub.
+- Few users outside Meta, so help is hard to find.
+s: Jujutsu also makes editing commits easy, and its community is growing faster.
+@lore
+d: A new version control system from Epic Games.
+h: Game teams with many heavy image and 3D model files.
++ Designed for large data, and for artists as well as programmers.
+- Not at 1.0, so the storage format may change. Don't trust it with important projects yet.
+s: Perforce is today's standard but costs money. Git LFS works for small teams.
+@difftastic
+d: Compare code by syntax rather than by line.
+h: Developers tired of diffs turning red just because a line wrapped.
++ Compares syntax, so it shows the real change, in over 30 languages.
+- Slow on very large files. The output is for reading, not for patching.
+s: delta is quick and pretty for daily viewing.
+@git-cliff
+d: Generate a changelog from your Git history.
+h: People who release software and dread writing change lists.
++ Builds a changelog from commits, with editable templates.
+- The result is only as good as your commit messages.
+s: release-please also creates releases. git-cliff only does changelogs and is very flexible.
+@onefetch
+d: Show a summary of a Git project in the terminal.
+h: People who want to present a Git project in one neat picture.
++ Shows the language logo, line counts, contributors and license, all offline.
+- Mostly for fun.
+s: tokei gives more detailed numbers.
+@git-absorb
+d: Automatically folds fixes into the right earlier commit.
+h: People who often fix a few lines in commits they just made.
++ Finds the right commit for each fix, saving manual rebasing.
+- Only use it on commits you haven't pushed to others.
+s: Jujutsu has a similar command built in.
+@gitlogue
+d: Replay commit history like a film.
+h: People making programming videos or lessons.
++ Turns commits into typing animations for backgrounds or screensavers.
+- No help for everyday code review.
+s: Gource draws a whole project's history as a tree. gitlogue focuses on single commits.
+@gitql
+d: Query Git data with SQL-like syntax.
+h: SQL users who want statistics about Git history.
++ Ask SQL-style questions, such as who commits most.
+- Read-only.
+s: git log with a few options is enough for simple questions.
+@sem
+d: See Git changes by function and class.
+h: People reviewing long changes who want to know which functions really changed.
++ Summarizes changes by function and class instead of by line. Good for feeding to AI.
+- Only understands supported languages.
+s: difftastic shows each detail. sem gives the overview.
+@prek
+d: Run Git hooks quickly. Replaces pre-commit.
+h: Teams using pre-commit who find it slow.
++ Uses your existing config unchanged, as a single program with no Python.
+- A few unusual hooks may behave slightly differently, so test first.
+s: Lefthook has its own config. prek is the easiest switch from pre-commit.
+@hurl
+d: Run and test HTTP requests from text files.
+h: API testers who want tests saved as text.
++ Requests and expected results in readable files that run in CI.
+- No interface, and a syntax to learn.
+s: Yaak or Postman is easier for manual testing.
+@xh
+d: Send HTTP requests with short, readable syntax.
+h: Developers who often call APIs from the terminal.
++ Short syntax, colored output and quick startup.
+- A few rare HTTPie options are missing.
+s: curl is everywhere. xh is easier to type and read.
+@websocat
+d: Connect to WebSockets from the command line.
+h: Developers who need to test WebSocket connections.
++ Type messages back and forth like a chat, and connect it to other commands.
+- Many options and rather dry documentation.
+s: Yaak has an interface for WebSocket. websocat suits scripts.
+@oha
+d: Load-test a website with live charts.
+h: People who want to know how much traffic their site can take.
++ Live charts from a single command, with HTTP/2 support.
+- Only test your own site. Loading someone else's is an attack.
+s: k6 can script complex scenarios. oha is for quick measurements.
+@fresh
+d: An easy code editor for the terminal.
+h: VS Code users who have to edit files on a server.
++ Familiar shortcuts, mouse and menus, and it opens files of several GB.
+- Young, with fewer plugins than Neovim or Helix.
+s: Microsoft's Edit is simpler. Fresh adds programming features.
+@amp
+d: A text editor for the terminal.
+h: Vim fans who want something compact that works once installed.
++ File finder, code highlighting and simplified Vim-style editing.
+- Slow development. It shares its name with an AI agent, so searches get confusing.
+s: Helix is much more actively developed.
+@ox
+d: A simple text editor for the terminal.
+h: Beginners who want a light terminal editor they can grow with.
++ Light, with plugins and Lua customization.
+- Works best on Linux.
+s: Edit and Fresh are easier for Windows users.
+@rustpython
+d: A Python interpreter written in Rust.
+h: People who want to embed Python in a Rust program or run it on the web.
++ You can try it in the browser.
+- It can't replace normal Python: libraries written in C, such as NumPy, don't run.
+s: For everyday Python, install the official one with uv.
+@pixi
+d: Package and environment management based on Conda.
+h: Data scientists who need Python together with C, C++ or R libraries.
++ A separate environment per project, with a lock file for identical installs elsewhere.
+- Uses Conda packages, so the first download is fairly big.
+s: uv is faster if you only need Python packages. Pixi fits when you need more than Python.
+@pyrefly
+d: A fast type checker for Python.
+h: Python developers who want to catch type errors quickly.
++ Very fast on big projects, with suggestions and go-to-definition in your editor.
+- Old projects without types will show many errors at first.
+s: mypy has been around longer. Astral's ty is the closest rival.
+@py-spy
+d: See where a Python program is slow without stopping it.
+h: People with a slow Python program and no idea why.
++ Looks at a running program live, with no code changes or restart.
+- Needs administrator rights on macOS and some Linux systems.
+s: The built-in cProfile slows your program down. Scalene also measures memory.
+@maturin
+d: Package Rust code as a Python library.
+h: People writing Python libraries in Rust.
++ Create a project, build it and publish to PyPI with a few commands.
+- You need to know both Rust and Python packaging.
+s: setuptools-rust suits existing Python projects. maturin is simpler for new ones.
+@gleam
+d: A friendly, type-safe programming language.
+h: People who want to learn a pleasant functional language with clear errors.
++ Small, with good type checking, running on Erlang or JavaScript.
+- Few libraries and few jobs.
+s: Elixir runs on the same platform with a much larger ecosystem.
+@amber
+d: An easy language that compiles to Bash scripts.
+h: People who must write Bash scripts but hate Bash syntax.
++ Write in a readable language with error checks, then compile to Bash.
+- The project says it isn't ready for long-term use.
+s: Longer scripts are usually easier in Python.
+@cargo
+d: Rust's official package manager and build tool.
+h: Everyone who writes Rust.
++ Downloads libraries, builds, tests and creates docs with one tool.
+- Comes with Rust through rustup; no separate install.
+s: There's no popular alternative, and no need for one.
+@rustup
+d: The official way to install Rust.
+h: Anyone who wants Rust on their computer.
++ The official installer, which switches between stable and test versions and updates with one command.
+- Windows also needs Microsoft's C++ build tools; the installer will remind you.
+s: Rust packages in Linux repositories are usually older.
+@rust-analyzer
+d: Rust code suggestions inside your editor.
+h: People writing Rust in VS Code, Neovim, Zed or another editor.
++ Code suggestions, go to definition, and errors as you type.
+- Large projects use a fair amount of RAM.
+s: RustRover is JetBrains' separate IDE. In VS Code, just install the extension of the same name.
+@clippy
+d: Catch common mistakes in Rust code.
+h: Rust writers at any level, especially beginners.
++ Over 800 checks that explain why, with many automatic fixes.
+- Some suggestions are a matter of taste; you don't have to follow them all.
+s: Comes with rustup; run it with cargo clippy. rustfmt handles layout, clippy handles quality.
+@rustfmt
+d: Format Rust code automatically.
+h: Rust writers who want code in the standard style.
++ Run cargo fmt and the team can stop arguing about layout.
+- A few options only exist in test versions of Rust.
+s: Comes with rustup; no separate install.
+@evcxr
+d: Try Rust line by line, including in Jupyter.
+h: Rust learners who want to experiment line by line as in Python.
++ Works in Jupyter, with charts and images.
+- Each run is compiled, so it's slower than Python.
+s: The Rust Playground website needs no install and is good for short snippets.
+@rustowl
+d: See ownership and lifetimes in Rust code.
+h: Rust learners stuck on ownership and lifetimes.
++ Hover over a variable to see its lifetime as colored underlines. There's a web demo.
+- Only analyzes on save, so big projects make you wait.
+s: rust-analyzer handles suggestions. RustOwl adds a visual explanation.
+@cross
+d: Build Rust for other systems without complicated setup.
+h: Rust developers building for a Raspberry Pi or another architecture.
++ No toolchains to install yourself, and it can run tests too.
+- Needs Docker or Podman.
+s: cargo-zigbuild doesn't need Docker and is often faster for Linux.
+@sccache
+d: Cache compile results so the next build is faster.
+h: Teams with slow Rust or C++ builds on many machines.
++ Stores compile results locally or in the cloud for reuse.
+- The first build isn't faster, and some Rust projects gain little.
+s: ccache only covers C and C++. sccache also supports Rust and a shared cache.
+@mold
+d: A fast linker for C, C++ and Rust.
+h: C++ and Rust developers waiting too long for linking.
++ Several times faster than lld by the project's measurements, with a one-line config change.
+- The benefit is clearest with big programs on Linux.
+s: lld comes with LLVM and is fast enough for small projects.
+@bear
+d: Create compile_commands.json for C and C++ projects.
+h: C and C++ developers using Makefiles who want their editor to understand the project.
++ Put bear -- before your build command to get compile_commands.json.
+- You need a full rebuild to record every file.
+s: CMake can create this file itself, so you don't need Bear.
+@flamegraph
+d: Draw flame graphs to find where a program is slow.
+h: People who want to see where a program spends its time.
++ One command gives a flame graph for any program, not just Rust.
+- Needs the operating system's permission for profiling.
+s: The project itself suggests samply, which is interactive and better on macOS.
+@watchexec
+d: Run a command whenever files change.
+h: People who want saving a file to rerun a command, such as tests.
++ Works with any language, skips .gitignore files and groups several changes into one run.
+- It doesn't know which part needs rerunning; it always runs the whole command.
+s: For Rust projects, bacon shows errors more neatly.
+@pkgx
+d: Run tools without installing them first.
+h: People who want to try a tool without installing it.
++ Type pkgx and a name to download and run the right version.
+- Less complete on Windows than on macOS and Linux.
+s: mise fits better for pinning tools to a project.
+@devenv
+d: Identical development environments on every machine, using Nix.
+h: Teams who want everyone on a project to have the same setup.
++ Declare languages, databases and services in one file.
+- Built on Nix, so the first download is heavy and errors can be cryptic. Windows needs WSL.
+s: mise is much easier to learn. Docker Compose is more familiar for services.
+@zerobrew
+d: A faster installer for Homebrew packages.
+h: macOS users who find Homebrew slow.
++ Uses Homebrew's packages but downloads and installs faster.
+- New since 2026. Keep the original Homebrew in case something breaks.
+s: The official Homebrew is still the safest choice.
+@dotenvx
+d: Manage .env files safely, with encryption.
+h: Teams who send .env files over chat and want something safer.
++ Encrypts the values so .env can go into Git, with any language.
+- Keep the private key out of Git. If it leaks, everything leaks.
+s: Services like Doppler and Infisical have per-person permissions. dotenvx needs no server.
+@mirrord
+d: Run local code as if it were inside your Kubernetes cluster.
+h: Developers whose systems run on Kubernetes.
++ Run code locally with the cluster's real data and connections, without deploying to test.
+- Be careful with live environments, since your code can write real data.
+s: Telepresence is similar but changes networking for your whole computer.
+@reacher
+d: Check whether an email address exists without sending anything.
+h: People with an old mailing list who need to remove dead addresses.
++ Checks without sending mail, and you can host it yourself.
+- Needs port 25, which many providers block. Results for Gmail and Outlook aren't always certain.
+- Only email people who agreed to it.
+s: Paid services are easier but mean handing your list to someone else.
+@opencode
+d: An open source coding agent for the terminal.
+h: Developers who want an AI agent in the terminal without being tied to one company.
++ Choose from many model providers, with separate plan-only and edit modes.
++ There's a desktop app too.
+- You pay for the models. Results depend on which one you choose.
+s: Claude Code and Codex are smoother with their own models. OpenCode is the most flexible.
+@cc-switch-cli
+d: The command-line version of CC Switch.
+h: People working on servers who switch settings for several AI agents.
++ An interactive screen plus commands for scripts, synced with the desktop version.
+- It's a spin-off of CC Switch, so features may lag behind.
+s: On a computer with a screen, CC Switch is easier.
+@open-interpreter
+d: A coding agent for open AI models.
+h: People who want a coding agent that works with cheap models.
++ Based on Codex and tuned for open models, so it costs less.
+- The agent runs real commands on your computer. Read before you approve.
+s: OpenCode has more users. Open Interpreter focuses on low-cost models.
+@grok-build
+d: xAI's coding agent for the terminal.
+h: People already using xAI's Grok who want an agent in the terminal.
++ Understands a project, edits files, runs commands, searches the web and works in scripts.
+- Tied to an xAI account. Code is published in batches rather than developed in the open.
+s: OpenCode works with many model providers.
+@forgecode
+d: An AI coding assistant that works with over 300 models.
+h: ZSH users who want AI right in the command line they're typing.
++ Type a colon to ask AI, with over 300 models.
+- Many modes, so read the guide.
+s: aichat is lighter if you just want questions and answers.
+@codewhale
+d: An open source agent for terminal, web and desktop.
+h: People who want an open source agent that works with any model.
++ Desktop app and terminal, with work split between agents, and docs in several languages.
+- No desktop app for Windows yet; use the terminal version there.
+s: OpenCode has a larger community. Codewhale is worth a look for its multi-agent setup.
+@jcode
+d: A high-performance coding agent that runs many agents.
+h: People running many agent sessions who care about speed.
++ Sessions share one background process, so it's light on your computer.
+- Updates quickly and sometimes changes how things work.
+s: Herdr manages agents from many companies. jcode is an agent of its own.
+@prime-agent
+d: An agent for coding and long tasks.
+h: Researchers and developers with long jobs that take AI hours.
++ Remembers what it learned between sessions and splits work among sub-agents.
+- Long jobs use many tokens, so set a spending limit.
+s: For short daily tasks, OpenCode or Codex is simpler.
+@herdr
+d: A place to run and manage coding agents.
+h: People running AI agents on their computer and on servers.
++ Agents keep running when you close the window or lose connection, and you see which one is waiting for you.
+- After a reboot, only supported agents can resume. The Windows version is beta.
+s: tmux keeps sessions alive but doesn't know what the agent is doing.
+@agent-of-empires
+d: Manage many Claude Code and OpenCode sessions at once.
+h: People coordinating several agents on their own machine.
++ Each agent gets its own session and branch, controlled from the terminal or browser.
+- Needs tmux, and only runs on Linux and macOS.
+s: Herdr also runs on Windows. aoe adds automated workflows.
+@workmux
+d: Combines git worktrees and tmux for working in parallel.
+h: tmux users who want one branch and one window per task.
++ One command creates the branch, folder and window, then merges and cleans up when done.
+- Not for you if you don't use tmux or zellij.
+s: Worktrunk doesn't require tmux.
+@impeccable
+d: Guidance that helps AI agents build better-looking interfaces.
+h: People who let AI build web pages and find they all look the same.
++ Adds design guidance for AI, with commands to review and fix an interface. No account.
+- It's only instructions for the AI; you still have to look and decide.
+s: It doesn't replace a designer, but makes the first draft less ugly.
+@rust-anything
+d: Rewrite an app in Rust piece by piece, checked against the original.
+h: Teams moving a program to Rust who fear breaking it.
++ Records the old version's results and compares them with the Rust one, pointing out differences.
++ Estimates whether the move is worth it.
+- It can only check situations you've recorded.
+s: A rewrite isn't always faster. Look at the estimate first.
+@craft-anything
+d: Learn how a piece of software works so you can build your own version.
+h: People who want to understand a website or app and make their own.
++ Analyzes it, has AI rebuild it, then compares with the original.
+- Respect copyright and terms. Don't copy other people's brands, images or content.
+s: Building from scratch teaches you more, but takes longer.
+@fast-anything
+d: Find slow spots, try fixes and measure the result.
+h: Developers with a slow command or program.
++ Measures, tries fixes in a copy, and shows the change and time saved.
+- Needs a recent Node.js. Check yourself that the fix is correct.
+s: hyperfine only measures. Fast Anything also tries to fix it.
+@openresearch
+d: Turns a coding agent into a research agent.
+h: Researchers who want AI help with reading papers and running experiments.
++ Runs on your computer, with a desktop app and docs in several languages.
+- The Windows version is beta. Always check the citations and numbers AI gives you.
+s: For simple questions about documents, NotebookLM is easier.
+@ccusage
+d: See your Claude Code tokens and cost.
+h: Claude Code users who want to know how much they use.
++ Reads logs already on your computer, with totals by day, month and session.
+- Costs are estimates based on API prices, not your actual subscription bill.
+s: tokscale covers more AI tools.
+@tokscale
+d: Track tokens used across many AI tools.
+h: People using several AI coding tools.
++ Puts tokens and costs in one table, with charts.
+- The submit command puts your numbers on a public leaderboard. Skip it if you don't want that.
+s: ccusage is simpler if you only use Claude Code.
+@abtop
+d: Like htop, but for AI agents.
+h: People running three or more agents who often hit limits.
++ Shows tokens, context use, rate limits and forgotten ports for each session.
+- Reads local files, so a format change in an AI tool means waiting for an update.
+s: ccusage looks back by day. abtop watches live.
+@ai-memory
+d: Long-term memory for coding agents.
+h: People who switch between AI agents and are tired of explaining again.
++ One agent can pick up where another stopped, and teams can share it.
+- Don't let agents store passwords or keys in it.
+s: A notes file in the project does most of this if you use only one tool.
+@code2prompt
+d: Turn a whole codebase into one prompt for AI.
+h: People who want ChatGPT or Gemini to read an entire project at once.
++ Merges code into one text, filters files and counts tokens.
+- Check first that you're not sending passwords or your company's private code.
+s: Agents like Codex and OpenCode read projects themselves, so they don't need this step.
+@aichat
+d: Chat with many AI models in the terminal.
+h: People who want to ask AI without leaving the terminal.
++ Over 20 providers, command writing, and questions about your own documents.
+- Needs an API key or a local model.
+s: Jan has an easier window. aichat is good to combine with other commands.
+@llmfit
+d: See which AI models your computer can run.
+h: People who want local AI but don't know what their computer can handle.
++ Reads your hardware and suggests models and compression levels.
+- These are estimates; real speed depends on the software you run.
+s: Once you've picked a model, run it with Jan or Ollama.
+@zeroclaw
+d: A compact personal AI assistant that runs on many systems.
+h: Technical people who want their own AI assistant over Telegram or Discord.
++ One program, over 30 channels and about 20 AI providers.
+- It can run commands and a browser on your computer. Limit its permissions and give it its own machine.
+s: IronClaw puts more weight on security and has guided setup.
+@ironclaw
+d: An AI assistant focused on privacy and security.
+h: People who want a personal AI assistant but worry about safety.
++ Encrypted key storage, a web interface and guided setup.
+- Your questions still go to the model provider you choose.
+s: ZeroClaw has more chat channels. If you only want to chat, Jan is simpler and safer.
+@cua
+d: Let AI control a computer in an isolated environment.
+h: Developers who need AI to click and type in desktop apps.
++ Controls apps and browsers by command or MCP, with virtual machines for isolation.
+- Letting AI control your real computer is risky. Run it isolated.
+s: agent-desktop is simpler. Cua adds macOS virtual machines and a paid cloud service.
+@agent-browser
+d: Let AI agents control a browser. By Vercel.
+h: People who want an AI agent to open, read and click web pages.
++ Returns pages as compact text to save tokens, and keeps the browser open between steps.
+- Unknown pages can contain text that tricks an AI. Never give the agent a banking login.
+s: Playwright suits fixed scripts. agent-browser suits AI finding its own way.
+@agent-desktop
+d: Let AI agents control a computer. By Vercel.
+h: People who want an AI agent to operate apps without screenshots.
++ Reads window structure from the operating system, so it's more accurate and cheaper than images.
+- What it reads may include private content. Apps that draw their own interface are read poorly.
+s: Cua has virtual machines for isolation. agent-desktop works on the real machine.
+@obscura
+d: A headless browser for AI agents and web data.
+h: Developers collecting web data or giving agents a browser, who want something lighter than Chrome.
++ Runs JavaScript, takes screenshots, exports PDF, and works with Puppeteer and Playwright.
+- Not exactly like Chrome, so some pages look wrong.
+- Respect the terms and robots.txt of the sites you use.
+s: Headless Chrome is the most accurate but heavy.
+@moli
+d: A light headless browser for AI agents.
+h: People who need a light browser for AI agents to read and search the web.
++ Turns pages into Markdown, and you can inspect it with Chrome DevTools.
+- Started in August 2026, so complex pages may not work.
+s: Obscura is older with more users. Try both on the pages you need.
+@nemoclaw
+d: Run AI agents more safely inside NVIDIA's OpenShell.
+h: Engineers deploying AI agents with limited permissions at work.
++ Declare the agent, model and network rights in one file and preview before running.
+- Still version 0.1, and the config keeps changing.
+s: To limit an agent on your own computer, nono is simpler.
+@microsandbox
+d: Tiny virtual machines for running untrusted code locally.
+h: People who run unknown or AI-written code and don't want to risk their computer.
++ Real virtual machines that start quickly, use Docker images, and can save and restore state.
+- Your computer must support virtualization.
+s: Docker is more familiar but isolates less than a virtual machine.
+@smolvm
+d: Light virtual machines for running agents safely.
+h: Developers who want small virtual machines in a product or for agents.
++ Each machine has its own kernel, and you can branch from a saved state.
+- On Windows you have to enable the Windows Hypervisor Platform.
+s: microsandbox is similar and more familiar to Docker users.
+@nono
+d: A sandbox that limits what AI agents can do.
+h: Claude Code and Codex users worried about agents reading keys or deleting files.
++ The operating system really blocks access, rather than just asking the AI. Includes a log and restore.
+- On Windows it runs through WSL2. Version 1.0 is on the way, so things still change.
+s: destructive-command-guard only blocks dangerous commands but runs directly on Windows.
+@destructive-command-guard
+d: Blocks destructive commands before an AI agent runs them.
+h: People who let AI agents run commands and fear losing data.
++ Stops dangerous delete and overwrite commands before they run, for many AI tools.
+- It recognizes known patterns, so it can't catch everything. You still need Git and backups.
+s: nono isolates more strongly. Use both if you can.
+@git-ai
+d: Marks which code in Git was written by AI.
+h: Teams who want to know which lines came from AI and why.
++ Records the agent, model and prompt for each line without changing how you work.
+- Prompts are stored with the project, so don't type anything sensitive. Windows needs WSL.
+s: git blame tells you who committed, not which part came from AI.
+@encore
+d: Build backends and deploy them to your own cloud.
+h: Backend teams who want infrastructure on AWS or Google Cloud set up automatically.
++ Declare databases and queues in code, and test it all locally.
+- Cloud infrastructure is billed by use. Encore's managed service has paid plans.
+s: Terraform is more flexible but takes more writing.
+@spin
+d: Build serverless apps with WebAssembly.
+h: Developers who want small services in WebAssembly.
++ Starts extremely fast, written in Rust, Go, Python or JavaScript.
+- Not every library runs in WebAssembly.
+s: Cloudflare Workers is easier to deploy. Spin can run on your own servers.
+@zensical
+d: Documentation sites from the team behind Material for MkDocs.
+h: People writing project docs, especially Material for MkDocs users.
++ Made by the Material for MkDocs team, good-looking, with search.
+- Still new, and some MkDocs plugins don't work yet.
+s: mdBook is simpler. Zensical fits larger documentation sites.
+@bore
+d: Expose a local port to the internet with one command.
+h: Developers who need someone else to see what's running on their machine.
++ One command gives a public address, and hosting your own server is easy.
+- No encryption and no password for visitors. Anyone who knows the address can get in.
+s: ngrok and Cloudflare Tunnel offer HTTPS and access control.
+@kiri
+d: Light containers for macOS, Windows and Linux, with share links.
+h: Docker users on personal computers who want something lighter.
++ Uses your existing docker commands and Compose files on macOS, Windows and Linux.
+- Started in November 2026, so don't rush it into important work.
+s: Docker Desktop is complete but heavy, and large companies pay. OrbStack is Mac only.
+@youki
+d: A container runtime written in Rust.
+h: People learning about containers or managing Linux systems.
++ Replaces runc in Docker and Podman.
+- Linux only. Ordinary Docker users don't need to touch it.
+s: runc is the default and the most tested. crun, written in C, is also very light.
+@rainfrog
+d: Manage databases in the terminal.
+h: Developers who want a quick look at a database from the terminal.
++ Vim-style keys, query history, and lighter than window apps.
+- Works best with Postgres; other databases get less support.
+s: DBX and Tabularis have windows and are easier for beginners.
+@tabiew
+d: View and filter CSV and Parquet files in the terminal.
+h: People who often peek at large CSV or Parquet files.
++ Opens many formats including Excel and SQLite, with filters and SQL queries.
+- For viewing only, not for editing spreadsheets.
+s: qsv is strong at bulk processing. Tabiew is strong at viewing.
+@qsv
+d: Very fast tools for CSV files.
+h: People with million-row CSV files Excel can't open.
++ Dozens of commands to filter, join, summarize and convert, all very fast.
+- So many commands that it's overwhelming at first.
+s: xan is more compact. Use DuckDB if you know SQL.
+@dbt
+d: Transform data in your warehouse with SQL.
+h: Data analysts with a warehouse such as BigQuery or Snowflake.
++ Write SQL with tests, docs and versions, like software.
+- Version 2.0 was rewritten in Rust. Read the upgrade guide for older projects.
+s: SQLMesh is the closest rival. For small data, DuckDB is enough.
+@postgres-language-server
+d: Suggestions and error checks for Postgres SQL.
+h: Developers who write a lot of Postgres SQL.
++ Suggests table names, catches syntax errors and warns about risky table changes.
+- Needs a database connection for full suggestions. Postgres only.
+s: General SQL tools cover more databases but don't know Postgres as well.
+@spotify-player
+d: A full-featured Spotify player for the terminal.
+h: Spotify Premium users who like the terminal and want every feature.
++ Album art, lyrics, and control of other devices through Spotify Connect.
+- Needs Premium. You may have to create your own Client ID to avoid limits.
+s: ncspot is lighter and simpler. Spotifast has a window.
+@gifski
+d: Make high-quality GIFs.
+h: People who need good-looking GIFs without color banding.
++ Thousands of colors per frame, the best quality of any GIF tool.
+- GIF files are heavy. The command-line version needs video split into images first.
+s: The Mac has a Gifski app with a window. For the web, MP4 or WebP is much lighter.
+@biliup
+d: Record livestreams and upload videos to Bilibili automatically.
+h: Bilibili creators and people archiving their own streams.
++ Records when a channel goes live, cuts, joins and uploads, with a web interface.
+- The docs are in Chinese. The project says it's for learning only, with no support.
+- Only record and repost what you have rights to.
+s: If you just want to record your screen, use OBS or Cap.
+@svgbob
+d: Turn text drawings into SVG images.
+h: People who draw diagrams with characters in docs and want them to look good.
++ Converts ASCII drawings to SVG while they stay editable as text.
+- Drawing with characters is slow, and complex diagrams are hard to change.
+s: Mermaid describes diagrams in text and is supported by GitHub.
+@pixel-snapper
+d: Snap AI-made pixel art to a proper grid.
+h: Game makers whose AI pixel art doesn't line up.
++ Pulls pixels onto the grid and reduces colors to a palette. There's a web version.
+- Badly distorted images still need fixing by hand.
+s: Carry on editing in Aseprite or LibreSprite.
+@rustnet
+d: See which apps use the network, in the terminal.
+h: People who want to know which app is online and where it connects.
++ Shows the app behind each connection, works over SSH and sends nothing out.
+- Needs administrator rights to capture packets.
+s: Sniffnet has a window and is easier for everyday users. bandwhich is simpler but rarely updated.
+@netwatch
+d: Diagnose network problems in the terminal.
+h: People who often have to find out why a network is slow.
++ Connections, latency per hop and packets on one screen.
+- Viewing packets needs extra permission.
+s: Trippy specializes in the route. NetWatch gives the overall picture.
+@bandwhich
+d: See which programs use your bandwidth.
+! The project is only minimally maintained, with no new features.
+h: People who want to know right away what is using the network.
++ One command shows usage by program, connection and address.
+- Needs administrator rights.
+s: RustNet is actively developed and shows more.
+@trippy
+d: Find where a network is slow or congested.
+h: People with lag who want to know which hop is to blame.
++ Combines ping and traceroute with charts over time and a map.
+- Needs administrator rights. It's normal for many hops not to answer.
+s: WinMTR is familiar on Windows. gping only measures the destination.
+@gping
+d: ping with a graph.
+h: People who want to see whether their connection is steady.
++ Graphs latency, compares several addresses, and can also time commands.
+- Doesn't tell you where along the way the problem is.
+s: Trippy finds the congested hop.
+@easytier
+d: Join many computers into one private network without a central server.
+h: People reaching their home computer from outside or playing LAN games with friends.
++ Computers connect directly, with no server of your own required. There's an Android app.
+- Choose a strong network name and password. Anyone who knows them can join.
+s: Tailscale is easier to set up but needs an account. EasyTier gives you more independence.
+@innernet
+d: A private network built on WireGuard.
+h: Administrators who want WireGuard networks split into groups.
++ Permissions by address range, entirely self-hosted.
+- The project calls itself experimental and hasn't had an independent security audit.
+s: EasyTier or Tailscale is easier for individuals. NetBird has a management interface.
+@shadowsocks-rust
+d: The Shadowsocks encrypted proxy, written in Rust.
+h: People running their own proxy server to get around network blocks.
++ Fast and light, with both server and client.
+- Command line only. Check the rules where you live before using it.
+s: Clash Verge Rev has an interface and works with Shadowsocks servers.
+@wstunnel
+d: Carry network connections over WebSocket.
+h: People on web-only networks who need to reach their own server.
++ Wraps any connection in WebSocket, so it passes most firewalls.
+- Getting around a work or school firewall may break the rules.
+s: Cloudflare Tunnel is easier if you only need to publish one service.
+@dalfox
+d: Find XSS flaws in websites.
+h: Security testers looking for XSS on sites they're allowed to test.
++ Finds parameters, tries many approaches and confirms real flaws.
+- Only use it with the owner's consent. Scanning other people's sites is illegal.
+s: Burp Suite is more complete. Dalfox specializes in XSS.
+@zizmor
+d: Find security problems in GitHub Actions.
+h: Anyone using GitHub Actions, even on small projects.
++ Finds common problems such as leaked keys, broad permissions and command injection. Fixes some itself.
+- Reports a lot at first, so handle the serious ones first.
+s: actionlint catches syntax errors. Use both.
+@binwalk
+d: Analyze firmware files.
+h: Security researchers studying routers, cameras and other devices.
++ Finds and extracts files inside firmware, and spots compressed or encrypted areas.
+- Needs many helper tools; Docker is the easiest way.
+s: unblob is a newer choice. Ordinary users don't need this.
+@ciphey
+d: Recognize and decode simple encodings automatically.
+h: Puzzle solvers and security students who meet strange strings.
++ Guesses Base64, hex, Caesar, Morse and over 120 others, even in layers.
+- It can't break real encryption such as AES without the key.
+s: CyberChef lets you choose each step. Ciphey does it all.
+@pywhat
+d: Tells you what a piece of text is: email, IP, code…
+h: People who meet an unknown string and want to know what it is.
++ Recognizes over 500 kinds: emails, wallet addresses, API keys, video links.
+- It only identifies; it doesn't decode.
+s: Ciphey decodes too. pyWhat is good for scanning files for sensitive data.
+@rayhunter
+d: Detect fake cell towers. By the EFF.
+h: Journalists, activists and anyone concerned about phone surveillance.
++ Made by the EFF, runs on a cheap mobile hotspot, and warns about suspicious towers.
+- You need a supported device, and false alarms happen.
+s: Phone apps struggle with this because they can't read enough radio data.
+@oxc
+d: High-speed JavaScript tools, including the oxlint linter.
+h: JavaScript and TypeScript developers who want fast linting and compiling.
++ Oxlint works without setup and is many times faster than ESLint.
++ The foundation of Rolldown and the tools around Vite.
+- Not every ESLint rule and plugin is available.
+s: Biome combines formatting and linting. Oxc comes as separate tools.
+@swc
+d: The JavaScript and TypeScript compiler used by Next.js.
+h: Build tool authors and anyone who needs to compile TypeScript quickly.
++ Used by Next.js for millions of pages, and much faster than Babel.
+- Doesn't check types; you still run tsc separately.
+s: Oxc is faster at some jobs. Next.js users already have SWC.
+@rolldown
+d: The JavaScript bundler behind Vite.
+h: Library and web authors using Vite who want faster builds.
++ Works like Rollup, so many plugins carry over.
+- Complex Rollup plugins may need changes.
+s: esbuild is fast but gives less control over splitting files. If you use Vite, Rolldown comes with it.
+@rspack
+d: A webpack-compatible bundler that is much faster.
+h: Teams with a large webpack project and slow builds.
++ Keeps nearly all webpack config and plugins, but runs much faster.
+- A few old webpack plugins don't work yet.
+s: New projects should pick Vite. Rspack is best for upgrading old webpack projects.
+@dioxus
+d: Build web, desktop and mobile apps in Rust, React-style.
+h: React developers who want to write apps in Rust for web, desktop and phone.
++ One codebase for many platforms, live updates while coding, and server features included.
+- A much smaller ecosystem than React. Mobile support is still being finished.
+s: Leptos focuses on the web. Tauri fits if you want to keep a JavaScript interface.
+@slint
+d: A UI toolkit for desktop and embedded devices.
+h: People building interfaces for embedded devices, small screens or desktop apps.
++ Runs on anything from microcontrollers to desktops. Use it from Rust, C++, JavaScript or Python.
+- For closed-source products, read the license options carefully.
+s: egui is easier for internal tools. Slint has its own design language and suits embedded devices.
+@egui
+d: A simple UI library that also runs on the web.
+h: Developers who quickly need internal tools or in-game panels.
++ The easiest Rust UI library to learn, and runs on the web.
+- Looks plain, and complex layouts are hard to make pretty.
+s: iced is better structured for big apps. Slint fits careful design work.
+@polars
+d: Extremely fast data tables. A pandas alternative for Python.
+h: Python data analysts who find pandas slow or run out of RAM.
++ Uses every core, handles data larger than RAM, and accepts SQL.
+- Different syntax from pandas, so there's relearning. Some libraries only accept pandas.
+s: DuckDB fits if you like SQL. For small data, pandas is still fine.
+@wasmtime
+d: Run WebAssembly programs outside the browser.
+h: Developers running WebAssembly on servers or embedding it in apps.
++ Follows the standard closely, takes security seriously, and is backed by several companies.
+- You handle packaging and distribution yourself.
+s: Wasmer has a registry and is easier to use. Many infrastructure projects choose Wasmtime.
+@candle
+d: Hugging Face's compact machine learning framework.
+h: Rust developers who want to run AI models without shipping Python.
++ Compact, with GPU support and many sample models, and it runs in the browser.
+- Fewer docs than PyTorch, and not meant for researching new models.
+s: Burn is stronger for training. If you just want to chat with AI, use Jan.
+@burn
+d: A deep learning framework for many kinds of GPU.
+h: Rust developers who want to train and run models from one codebase.
++ Runs on many GPUs, CPUs and even browsers.
+- Smaller community and fewer ready-made models than PyTorch.
+s: Candle is lighter if you only run existing models.
+@tokenizers
+d: Splits text into tokens for AI models. Very widely used.
+h: People working with language models who need to tokenize text.
++ Very fast, usable from Python, Node or Rust, and a standard in the AI world.
+- Version 1.0 doesn't have everything 0.23 had yet, so read the changes.
+s: tiktoken is only for OpenAI models. The transformers library already includes it.
+@mistral-rs
+d: Run large language models on your own computer.
+h: Technical people running their own AI models with images and audio.
++ Supports many recent models, offers an OpenAI-style API and compresses models on loading.
+- Plenty to configure, and you need a graphics card for speed.
+s: Ollama and Jan are easier for beginners.
+@tabby
+d: A self-hosted code suggestion assistant.
+h: Teams already running Tabby who need a reference.
++ Runs on your own server, so code isn't sent out.
+- The repository is no longer developed and won't get fixes. Don't install it now.
+s: Consider moving to OpenCode or Continue with a local model.
+@tensorzero
+d: An LLM gateway with monitoring and quality evaluation.
+h: Teams already running TensorZero who need a reference.
++ Combines a model gateway, monitoring and evaluation.
+- The repository is no longer developed. Don't start new projects with it.
+s: LiteLLM and Langfuse are still maintained. agentgateway also covers the gateway part.
+@cocoindex
+d: Prepare and update data for AI and RAG systems.
+h: Developers building document question answering who need fresh data.
++ Processes only what changed, saving time and AI costs.
+- You need to know Python and what embeddings are.
+s: LlamaIndex is broader. CocoIndex specializes in keeping data up to date.
+@servo
+d: A web browser engine written in Rust.
+h: People looking for a web engine to embed, or following new browsers.
++ Written in Rust, uses many cores, and is independent of Chrome.
+- Still experimental; many websites don't display correctly.
+s: For daily browsing, pick Firefox. Ladybird is another independent project.
+@pingora
+d: The proxy framework Cloudflare uses for its traffic.
+h: Engineers building their own proxy or load balancer for large systems.
++ Handles over 40 million requests per second at Cloudflare.
+- It's a library for writing code, not ready-to-run software like Nginx.
+s: For an ordinary proxy, use Nginx, Caddy or Traefik.
+@tokio
+d: The async runtime nearly every Rust server uses.
+h: Most Rust developers writing network software.
++ Stable and well documented, and almost every network library builds on it.
+- Async Rust is hard at first.
+s: Small programs that run step by step don't need Tokio.
+@axum
+d: Rust's popular web API framework.
+h: Rust developers building web APIs.
++ Made by the Tokio team, concise, and reuses much of Tower.
+- Compiler errors can be hard to read.
+s: Actix Web is about as fast. Loco includes more for building whole sites.
+@leptos
+d: A full-stack web framework in Rust.
+h: Developers who want whole websites in Rust, browser side included.
++ Updates only what changed, so it's fast, with server rendering.
+- Few ready-made UI libraries, and slow compiles.
+s: Yew is older. Dioxus also makes desktop and phone apps.
+@vector
+d: Collect, process and forward logs and system metrics.
+h: Administrators gathering logs from many machines in one place.
++ A single light program that connects to a huge number of services.
+- Its configuration has its own processing language to learn.
+s: Fluent Bit is similarly light. Logstash has many plugins but is heavy.
+@quickwit
+d: Search through enormous amounts of logs.
+h: Teams with lots of logs who want cheap cloud storage.
++ Fast search on S3, with Elasticsearch-style access, Grafana and Jaeger.
+- Updates have slowed since the team joined Datadog.
+s: OpenObserve has a built-in interface and is developed more steadily.
+@openobserve
+d: A monitoring platform for logs, metrics and traces.
+h: Teams replacing Datadog or Elasticsearch to save money.
++ Logs, metrics and traces in one place, with an interface, easy to host.
+- Some features are only in the enterprise version.
+s: Grafana with Loki is more flexible but has more parts to assemble.
+@hyperswitch
+d: Open source payment orchestration.
+h: Businesses taking payments through many processors in many countries.
++ One API for many processors, with automatic switching on failure.
+- Running payments yourself means card security compliance and a technical team.
+s: For a small shop, using one payment provider directly is much simpler.
+@lemmy
+d: A decentralized, self-hosted Reddit-style forum.
+h: Communities who want their own ad-free, Reddit-like forum.
++ Servers talk to each other, and there are many phone apps.
+- Hosting means moderating content and keeping backups.
+s: Discourse suits traditional forums. If you just want to join in, sign up on an existing server.
+@firecracker
+d: Ultra-light virtual machines, the base of AWS Lambda.
+h: Infrastructure engineers running many customers' code on shared servers.
++ Starts in an instant with real virtual machine isolation. AWS Lambda runs on it.
+- Only for Linux with KVM. No interface; you write the control layer.
+s: microsandbox is easier for developers. Kata Containers suits Kubernetes.
+@garage
+d: S3-compatible storage you host on a few small machines.
+h: People hosting S3-style storage on machines at home or the office.
++ Light, copies data across locations, and survives a machine failing.
+- Lacks some S3 features, and is mostly managed from the command line.
+s: RustFS aims at speed and big data. Garage suits weak hardware.
+@rathole
+d: Publish services from your home network. Similar to ngrok.
+h: People with a rented server who want to expose services at home.
++ Very light and fast, with a separate secret for each service.
+- Needs a server with a public IP and hand-written config.
+s: frp has more features, with Frpc-Desktop as its interface. Cloudflare Tunnel needs no server.
+@surrealdb
+d: A multi-purpose database: tables, documents and graphs in one.
+h: Developers who want one database for tables, documents, graphs and search.
++ Combines many data types, with sign-in and live updates included.
+- Its own query language that few people know. The license limits reselling it as a service.
+s: Postgres is still the safe choice for most projects.
+@qdrant
+d: A vector database that's very popular for AI and RAG.
+h: Developers building semantic search, recommendations or document Q&A.
++ Fast, with strong filtering and a free cloud tier to try.
+- Handles only vectors; you still need a main database.
+s: If you already use Postgres, try pgvector first. Chroma is easier to start with; Qdrant fits large data.
+@meilisearch
+d: Search for websites that forgives typos.
+h: Owners of shops and blogs who need good search.
++ Tolerates typos, shows results as you type, and is easy to install.
+- Data should fit in memory. Not meant for logs.
+s: Algolia needs no hosting but charges. For small static sites, Pagefind is enough.
+@lancedb
+d: A vector database embedded in your AI app.
+h: AI developers who need a vector database inside their application.
++ No server, stores images and video next to vectors, and versions your data.
+- Many simultaneous writers need the cloud version.
+s: Qdrant fits when you want a separate server. LanceDB is like SQLite for vectors.
+@turso
+d: A SQLite-compatible database rewritten in Rust.
+h: SQLite developers who want a newer take written in Rust.
++ Reads SQLite files and adds features for modern apps.
+- Far younger than SQLite. Back up important data carefully.
+s: The original SQLite is still the most dependable. Try Turso when you need concurrent writes.
+@neon
+d: Serverless Postgres with storage and compute separated.
+h: Developers who want Postgres in the cloud and pay by use.
++ Branch your data like Git, sleeps when idle, and has a free plan.
+- The first request after sleeping is slow. Self-hosting is very complex, so most use the service.
+s: Supabase adds sign-in and file storage. For self-hosting, plain Postgres is simpler.
+@tikv
+d: A distributed key-value database for large systems.
+h: Engineering teams storing huge key-value data across machines.
++ Full transactions, automatic replication, and proven at many large companies.
+- Complex to run and needs many servers.
+s: For SQL, see TiDB, which runs on TiKV. Small projects only need Redis or Postgres.
+@risingwave
+d: Real-time stream processing with SQL.
+h: Data teams who need second-by-second results from many sources.
++ Postgres-style SQL that replaces several stitched-together systems.
+- You need to understand stream processing, and it uses real resources.
+s: Materialize is similar. Flink is more flexible but much harder.
+@materialize
+d: SQL results that update themselves when data changes.
+h: Businesses that need summaries always matching the latest data.
++ Write SQL once and the results stay current and correct.
+- The free self-hosted version limits memory and disk, and the license isn't fully open source.
+s: RisingWave has a more permissive license.
+@databend
+d: A cloud data warehouse for analytics.
+h: Teams analyzing big data stored on S3.
++ Separates storage and compute, so you only pay while queries run.
+- Meant for big data; overkill for a few million rows.
+s: ClickHouse is more popular. DuckDB runs on your computer and is enough for most people.
+@greptimedb
+d: A database for metrics, logs and time-based data.
+h: Operations teams who want metrics, logs and traces together.
++ Query with SQL, cheap cloud storage, and accepts OpenTelemetry data.
+- You need to add Grafana for nice charts.
+s: InfluxDB is the familiar choice for metrics. OpenObserve has a built-in interface.
+@datafusion
+d: A SQL query engine for building your own database.
+h: Developers building their own data query tools.
++ A fast, extensible SQL engine that many new databases are built on.
+- It's a library for building products, not a ready database.
+s: To simply query files, DuckDB is handier.
+@tantivy
+d: A full-text search library similar to Lucene.
+h: Rust developers adding search to their app.
++ Fast, runs inside your program, and has a Python version.
+- You build the server, sync and backups yourself.
+s: Meilisearch comes with a server and API. Tantivy fits when you want control.
+@sled
+d: A simple embedded database for Rust apps.
+h: Rust developers studying how embedded databases work.
++ As simple to use as a BTreeMap.
+- In the middle of a big rewrite, and the docs don't match the new code. Don't pick it for new projects.
+s: redb has a stable file format and better maintenance.
+@prql
+d: A readable query language that compiles to SQL.
+h: People whose long SQL is hard to read and change.
++ Write step by step from top to bottom, with variables and functions, and get normal SQL.
+- Colleagues have to learn a new language, and tooling is thin.
+s: You still need SQL. PRQL suits personal data analysis.
+@bevy
+d: Rust's most popular game engine, built on ECS.
+h: Developers who enjoy making games in code and learning Rust.
++ Free, clearly structured, and the largest community among Rust engines.
+- The project calls itself early, with big changes about every three months. No complete scene editor yet.
+s: Godot and Unity fit better if you want drag and drop. Fyrox includes an editor.
+@fyrox
+d: A 2D and 3D game engine with a scene editor.
+h: People who want to make games in Rust but with a visual editor.
++ Handles 2D and 3D, with an editor and a detailed book.
+- Small community, so ready-made assets are hard to find.
+s: Bevy has more people but is mostly code. Godot is easier for beginners.
+@resvg
+d: Render SVG files accurately.
+h: People converting SVG to PNG accurately and in bulk.
++ Compact, gives the same result on every machine, and has a command-line version.
+- Static SVG only, with no animation or scripts.
+s: Inkscape does more but is heavy. resvg fits automated jobs.
+@spotifyd
+d: Spotify Connect in the background, controlled from your phone.
+h: Spotify Premium users turning a Raspberry Pi into a music speaker.
++ Very light, and shows up in the Spotify app as a device.
+- Needs Premium. No interface and no Windows version.
+s: ncspot and spotify-player have control screens.
+@polaris
+d: Host your own music server, like a private Spotify.
+h: People with a music collection they want on every device.
++ Completely free, handles over 100,000 songs, and installs easily on Windows.
+- To listen away from home, you must open your network safely.
+s: Navidrome works with more phone apps. Jellyfin also does movies.
+@glicol
+d: Make music by writing code in the browser.
+h: People who enjoy live-coding music or teach programming through it.
++ Try it right in the browser, with short syntax and instant sound.
+- Small community and few tutorials.
+s: Strudel and Sonic Pi have more lessons.
+@symphonia
+d: A decoding library for MP3, FLAC, AAC and more.
+h: Rust developers building music players or audio tools.
++ Reads most common formats with no C libraries.
+- Only decodes; it doesn't play sound or encode.
+s: FFmpeg supports more but is harder to ship. For playback, pair it with cpal or rodio.
+@libafl
+d: A fuzzing library for finding software bugs automatically.
+h: Security researchers building their own fuzzers.
++ Assemble the parts you want, running fast across cores and machines.
+- Hard to learn; you need to understand fuzzing first.
+s: AFL++ works out of the box. cargo-fuzz is easiest for Rust projects.
+@boringtun
+d: Cloudflare's userspace WireGuard VPN.
+h: Developers embedding WireGuard in apps or on systems without kernel support.
++ Used by Cloudflare on millions of phones.
+- The main branch is being reorganized; the project recommends the crates.io version.
+s: Ordinary users should install the official WireGuard app. EasyTier is easier for linking many computers.
+@rustls
+d: A modern, safe TLS library.
+h: Rust developers who need secure HTTPS.
++ Free of the memory bugs seen in OpenSSL, with safe defaults.
+- Doesn't support old standards such as TLS 1.0, so very old devices can't connect.
+s: OpenSSL has wider support. Many Rust libraries already use rustls.
+@redox-os
+d: A complete operating system in Rust with a microkernel.
+h: People curious about operating systems who want something other than Linux.
++ Has a desktop and file manager, and runs in a virtual machine.
+- Not ready for daily use, with limited hardware support.
+s: For real use, choose Linux. Redox is for learning and exploring.
+@asterinas
+d: A Linux-compatible kernel written in Rust.
+h: Researchers and engineers interested in a safer kernel than Linux.
++ Runs Linux programs, aiming at virtual machines for secure containers.
+- Not ready to replace Linux on production servers.
+s: Redox has its own design and isn't Linux-compatible at kernel level.
+@theseus
+d: A research operating system with an unusual design.
+h: Students and researchers of operating systems.
++ A fresh idea: the compiler takes over much of the kernel's work, with papers to read.
+- For research only; it doesn't run ordinary apps.
+s: Beginners should start with the Writing an OS in Rust series.
+@tock
+d: A safe operating system for microcontrollers.
+h: Embedded engineers running several apps that don't trust each other.
++ Isolates each app even on tiny microcontrollers.
+- Only runs on certain supported boards.
+s: Embassy fits devices that run a single program.
+@moros
+d: A small hobby operating system that runs in a virtual machine.
+h: Fans of DOS-style homemade operating systems.
++ Compact, with a command line, an editor and basic networking.
+- A hobby project, not for work.
+s: Redox is more complete. MOROS has easier code to study.
+@magisk
+d: Root and customize Android. Partly written in Rust.
+! According to the project, GitHub is the only official source of Magisk. Other "Magisk" sites are not theirs.
+h: Experienced Android users who want root for deep customization.
++ Leaves the system partition untouched, has many modules, and supports Android 7 and up.
+- Unlocking the bootloader wipes the phone and may void the warranty.
+- Banking apps may stop working. Mistakes can brick the phone.
+s: To just remove junk apps, UAD-ng works without root.
+@embassy
+d: Async programming for microcontrollers: STM32, nRF, RP2040.
+h: People writing microcontroller software in Rust.
++ Does several things at once without an operating system, saves power, and supports many chips.
+- You need Rust and basic electronics.
+s: RTIC is lighter and based on interrupts. For electronics beginners, Arduino is easier.
+@rtic
+d: Safe concurrency on microcontrollers.
+h: Embedded engineers who need precise timing on Cortex-M chips.
++ Prevents data races at compile time with almost no overhead.
+- The docs assume you already know embedded programming.
+s: Embassy includes more networking and USB libraries.
+@rmk
+d: Firmware for homemade mechanical keyboards.
+h: Keyboard builders who want modern firmware.
++ Wireless support, live key changes with Vial, and many chips.
+- You need to know how to compile and flash firmware.
+s: QMK and ZMK support more keyboards. To just remap keys on your computer, use Kanata.
+@reth
+d: High-performance Ethereum node software.
+h: Ethereum node operators and blockchain developers.
++ Syncs quickly, with clear modules for customizing.
+- Needs several TB of SSD, a stable connection and a consensus client beside it.
+s: Geth is the most common. Running a less common client makes the network sturdier.
+@lighthouse
+d: A consensus client for Ethereum.
+h: People staking on Ethereum with their own node.
++ Audited several times, with good documentation.
+- A wrong setup can cost you real money. Read the guide and use a test network first.
+s: Prysm, Teku and Nimbus are other clients. Lighthouse runs next to Reth or Geth.
+@revm
+d: The Ethereum Virtual Machine in Rust.
+h: Developers building tools around Ethereum.
++ Fast and stable, used by Reth and Foundry.
+- It's a library, not a ready tool.
+s: To write and test smart contracts, use Foundry.
+@agave
+d: Validator software for the Solana network.
+h: Solana validator operators.
++ The main client, used by most of the Solana network.
+- Needs a very powerful server and high monthly costs.
+s: Firedancer is another client in development. To write apps, you only need Anchor.
+@anchor
+d: A framework for writing Solana programs.
+h: Developers writing programs on Solana.
++ Handles many safety checks and generates a TypeScript library.
+- You still need an audit before holding other people's money.
+s: Plain Rust for Solana gives more control but is easier to get wrong.
+@sui
+d: A blockchain that uses the Move language.
+h: Developers building apps on the Sui blockchain.
++ Move helps avoid some asset bugs, and transactions are fast.
+- Smaller ecosystem than Ethereum. Coin prices swing a lot.
+s: Aptos also uses Move but models data differently.
+@polkadot-sdk
+d: Tools for building blockchains in the Polkadot family.
+h: Teams building their own blockchain connected to Polkadot.
++ Many ready-made parts, and network upgrades without splits.
+- Hard to learn and slow to compile.
+s: If you just need one app, a smart contract on an existing network is far cheaper.
+@rust-bitcoin
+d: A library for working with Bitcoin.
+h: Rust developers writing Bitcoin software.
++ Handles transactions, blocks, addresses and keys by the standard.
+- The project warns against using it to decide consensus instead of Bitcoin Core.
+s: BDK is easier if you want to build a wallet.
+@ldk
+d: A library for adding Bitcoin's Lightning network.
+h: Wallet teams adding Lightning payments.
++ Follows the full Lightning standard, and you choose storage and networking.
+- You assemble many parts, and mistakes can lose money.
+s: LND and Core Lightning are ready-to-run software, not libraries.
+@electrs
+d: An Electrum server for Bitcoin wallets.
+h: Bitcoin holders who don't want their wallet asking someone else's server.
++ Light, works with Electrum and many other wallets, and keeps things private.
+- Needs a full Bitcoin Core, which takes hundreds of GB.
+s: Fulcrum is faster with many users but heavier.
+@rustdesk-server
+d: The server part for hosting your own RustDesk.
+h: RustDesk users who want fast, private connections through their own server.
++ Free, light, with a Docker version.
+- Needs a public IP and the right ports open. The free version has no admin page.
+s: For occasional personal use, RustDesk's public server is enough.
+@piik
+d: A self-hosted online room for screen sharing, talking, watching and playing together.
+h: Groups of friends who want a private room to talk, share screens and play.
++ Friends join through a browser link with no account.
+- You run the app or a server yourself. Anyone with the link can enter, so be careful who gets it.
+s: Discord is more convenient, but your data sits with another company.
+@stoat
+d: The server behind Stoat, an open source chat platform.
+h: People who want to host a Discord-like chat platform.
++ Open source and familiar to Discord users. Formerly called Revolt.
+- Hosting takes quite a few steps. This page is for the server, not the app.
+s: Matrix with Element has more servers. To use it right away, sign up on Stoat's site.
+@ryot
+d: Track movies, books, games and workouts on your own server.
+h: People who like recording what they watch, read, play and train.
++ Everything in one place, with statistics and imports from many services.
+- You host it with Docker. Some features are paid.
+s: Trakt and Goodreads need no hosting, but your data isn't on your machine.
+@xberg
+d: Extract text, tables and data from over 100 file types, with OCR.
+h: Developers pulling text from many file types for AI systems.
++ Reads 116 formats, includes OCR for scans, and works from many languages.
+- Test OCR on your own documents, especially in languages other than English.
+s: AnyDoc is simpler for turning office files into Markdown.
+@lightning-css
+d: Process and shrink CSS extremely fast.
+h: Web developers who want smaller CSS and modern syntax in older browsers.
++ Small, fast output that replaces many PostCSS plugins.
+- Doesn't replace Sass. Your own PostCSS plugins need rewriting.
+s: Vite and Parcel can both use Lightning CSS.
+@boa
+d: A JavaScript engine for embedding in Rust apps.
+h: Rust developers who want JavaScript inside their program.
++ Pure Rust, easy to compile, and passes over 90% of the standard. There's a demo page.
+- Much slower than V8 and still labeled experimental.
+s: For speed, use V8 through deno_core. Rhai is simpler if you don't need JavaScript.
+@relay
+d: Fetch GraphQL data for React. By Meta.
+h: Large teams using React and GraphQL.
++ Each part of the interface declares its data, avoiding extra loading.
+- Hard to learn, and needs a GraphQL server that follows its conventions.
+s: Apollo Client and urql are easier for small and medium projects.
+@panda-css
+d: Write CSS in JavaScript with type checking.
+h: People who like styling in JavaScript without slowing the page down.
++ Generates CSS at build time, with typed suggestions, for many frameworks.
+- Adds a build step to configure.
+s: Tailwind CSS is far more popular. Panda suits people who dislike long class lists.
+@gitoxide
+d: Git rewritten entirely in Rust.
+h: Rust developers reading and writing Git repositories in code.
++ Fast and safe, used by Cargo and many tools.
+- The gix command is mainly for testing the library and can't replace daily git.
+s: libgit2 is more complete but written in C. For daily Git, see GitUI or GitButler.
+@aws-emulator
+d: Imitates AWS services on your computer for testing.
+h: AWS developers who want to test locally without paying.
++ No AWS account needed, works in CI, and made by AWS itself.
+- Not identical to real AWS, so test there before releasing.
+s: LocalStack is older and supports many services, but part of it is paid.
+@tree-sitter
+d: Code parsing used by many editors.
+h: Authors of code editors and code analysis tools.
++ Understands syntax as you type, even with errors, for a great many languages.
+- Writing a grammar for a new language is hard.
+s: To search code by structure, ast-grep already uses tree-sitter.
+@fff
+d: Fast file search for AI agents and Neovim.
+h: Neovim users and AI agent builders who need very quick file search.
++ Tolerates typos, favors files you open often, and keeps an index ready.
+- The advantage shows with repeated searches; one search makes little difference.
+s: Television and fzf suit direct use in a terminal.
+@iced
+d: Cross-platform interfaces in Rust.
+h: Rust developers who want well-structured desktop apps.
++ Easy to follow, Elm-style, on Windows, macOS, Linux and web.
+- The API still changes between versions, and docs are incomplete.
+s: egui is quicker for small tools. Slint has a live preview.
+@gpui
+d: The GPU-powered UI framework behind Zed.
+h: Developers who want desktop apps as smooth as Zed.
++ Drawn on the GPU, so it's very fast, on macOS, Windows and Linux.
+- Not at 1.0, so versions may break your code. Few ready-made components.
+s: Use it with GPUI Kit for ready-made buttons, tables and inputs.
+@gpui-kit
+d: Ready-made UI components for GPUI.
+h: People who chose GPUI and don't want to draw every button.
++ Over 75 documented components, large data tables, an editor and dark mode.
+- Depends on GPUI, so it changes along with it.
+s: egui and iced include basic components, with no extra package.
+@native-shell
+d: A UI framework for phones, computers and the web.
+h: Developers who want one codebase with each system's native buttons and menus.
++ Supports iOS, Android, macOS, Windows, Linux, web and even the terminal.
+- New since October 2026, so don't use it for real products yet.
+s: React Native and Flutter have been used for years.
+@exact
+d: Expo's cross-platform app framework. Still very new.
+h: People who like trying new technology from the Expo team.
++ Aims at web, phone, desktop and games from one codebase, written so AI agents can use it.
+- Released in November 2026 and still changing a lot.
+s: For real phone apps, Expo with React Native is still the solid choice.
+@rune
+d: A native UI framework.
+h: Developers curious about a new GPU-drawn Rust UI library.
++ Runs without a screen, which makes automated testing easy.
+- Very new, with few users and little documentation.
+s: GPUI and iced have larger communities to ask for help.
+@makepad
+d: Build apps and interactive graphics in Rust.
+h: People making visually rich apps in Rust.
++ Design changes show immediately, and it runs on web and phones too.
+- Does things its own way, with little documentation.
+s: Slint and iced are easier to learn. Makepad is strong on graphics.
+@ratatui
+d: Build good-looking terminal interfaces.
+h: Rust developers who want attractive terminal apps.
++ Many widgets and rich examples; most Rust terminal apps use it.
+- You handle key input and screen updates yourself.
+s: Bubble Tea is the equivalent for Go.
+@wgpu
+d: A GPU graphics library that runs on every platform.
+h: Graphics programmers targeting every system and the web.
++ One API for Vulkan, Metal, DirectX, OpenGL and WebGPU.
+- Still low-level graphics work; you need to understand GPUs.
+s: For games, Bevy is quicker, since it's built on wgpu.
+@rhai
+d: A scripting language to embed in Rust apps.
+h: People who want users to write scripts inside a Rust app.
++ Easy to embed and safe, with limits on what scripts can use.
+- Slower than Lua, so best for short scripts.
+s: mlua is faster, and more people know Lua.
+@extism
+d: Add a WebAssembly plugin system to your app.
+h: People who want plugins written in many languages.
++ Plugins run isolated and can be used from over a dozen languages.
+- Passing complex data between the two sides takes effort.
+s: Rhai or Lua is simpler if plugins are just a few lines.
+@napi-rs
+d: Write Node.js modules in Rust.
+h: Node developers who need to speed up heavy calculations.
++ Written in Rust, used like a normal npm package, with TypeScript types generated.
+- You have to prebuild for each system.
+s: WebAssembly runs everywhere but a little slower. neon-bindings is another option.
+@opendal
+d: One API for every storage service.
+h: Developers reading and writing files across storage services.
++ The same code for S3, Google Cloud, Azure, local disk and many more.
+- Features unique to one service aren't always available.
+s: rclone is a ready tool. OpenDAL is a library for building software.
+@automerge
+d: Let many people edit the same data and merge it automatically.
+h: Developers of collaborative apps that also work offline.
++ Merges changes without losing data, with sync included.
+- You design data its way, and big documents use memory.
+s: Yjs is more popular for web editors. Loro is faster at some things.
+@loro
+d: Collaborative data with version history.
+h: Developers of collaborative apps who need to look back at changes.
++ Supports text, lists and trees, and going back to old versions. Use it from Rust, JavaScript or Swift.
+- Newer than Yjs and Automerge, so fewer real examples.
+s: Yjs is the safer pick if you need many companion libraries.
+@memvid
+d: Memory for AI agents in a single file.
+h: AI agent builders who want compact memory in one file.
++ No database to set up; copy the file to take it with you.
+- The comparison figures are the project's own. Not suited to many simultaneous writers.
+s: Qdrant and LanceDB suit larger data.
+@magnitude
+d: Run large AI models by splitting them across GPU, RAM and SSD.
+h: People who want big AI models but lack graphics memory.
++ Splits a model across GPU, RAM and SSD, and connects to agents in one click.
+- Parts in RAM or on SSD run much slower than on the GPU.
+s: Ollama is easy for models that fit. Use llmfit to find the right size for your computer.
+@shimmy
+d: Run GGUF models on any GPU with an OpenAI-style API.
+h: People who need a small local AI server with an OpenAI-style API.
++ Compact, reads GGUF files, and works on many GPUs.
+- The project lists hardware and models it hasn't tested, so check first.
+s: Ollama has more ready models and guides.
+@text-embeddings-inference
+d: Fast embedding model server by Hugging Face.
+h: Semantic search teams generating vectors in bulk.
++ Fast, batches requests automatically, with Docker images for CPU and GPU.
+- Only runs embedding, reranking and classification models; no chat.
+s: For small data, Python's sentence-transformers is enough.
+@dynamo
+d: Run AI models across many servers.
+h: Companies running AI models on many GPU servers.
++ Coordinates vLLM, SGLang and TensorRT-LLM to use GPUs better.
+- Only makes sense at data center scale.
+s: On one machine, run vLLM directly. Dynamo sits above them rather than replacing them.
+@zluda
+d: Run CUDA software on non-NVIDIA cards.
+h: AMD and Intel card owners whose software demands CUDA.
++ Runs some CUDA programs unchanged.
+- Not everything works. Check the list of tested software first.
+s: If the software has a ROCm or Vulkan version, that's more reliable.
+@openshell
+d: A safe, private environment for running AI agents.
+h: Teams running many automated agents who need permission control.
++ Limits the files, network and keys an agent can use. Now part of the CNCF.
+- On Windows it needs WSL 2 and is experimental. The repository moved recently, so old links may break.
+s: nono is lighter for personal computers. NemoClaw adds agent configuration.
+@sandstorm
+d: Run thousands of sandboxes for AI agents.
+h: Service teams running thousands of sandboxes on few machines.
++ Puts sandboxes to sleep and wakes them quickly, with gVisor or Firecracker.
+- Linux only, for people who operate systems.
+s: microsandbox suits personal computers.
+@monty
+d: Run AI-written Python code safely.
+h: AI app developers who need to run Python written by AI.
++ Starts almost instantly without Docker, and can't touch the computer by default.
+- Supports only part of Python, and can't install libraries like NumPy.
+s: For full Python, use microsandbox.
+@agentgateway
+d: A gateway for AI agents and MCP servers.
+h: Companies with many AI agents and MCP tools to manage together.
++ Spending limits, permissions and monitoring in one place.
+- Overkill for one person with one or two agents.
+s: LiteLLM focuses on model calls. agentgateway also covers MCP and agents.
+@plano
+d: A proxy for AI apps: model choice, monitoring, orchestration.
+h: AI app teams who want model choice and monitoring out of their code.
++ Picks a model by type of question, with safety filters and logs.
+- One more component to run. No Windows version yet.
+s: agentgateway is similar, with more emphasis on security and MCP.
+@rig
+d: Build LLM applications in Rust.
+h: Rust developers making apps with language models.
++ One way to write for many providers, with tools, memory and document search.
+- The API changes fairly quickly between versions.
+s: LangChain has more features but uses Python or JavaScript.
+@baml
+d: A language for structured prompts and agents.
+h: Developers who need AI to return data in an exact shape.
++ Declare the data shape, get code for Python, TypeScript and others, and test in your editor.
+- One more language to learn.
+s: Pydantic AI or Zod is simpler if you only use one language.
+@liteparse
+d: Fast document reading for AI apps.
+h: People who need PDF text quickly for AI.
++ Runs on your computer, keeps text positions on the page, and needs no cloud.
+- Scans, dense tables and handwriting give poor results.
+s: AnyDoc also reads Word and Excel. Xberg has OCR for scans.
+@jacobi
+d: A machine learning framework for Rust.
+h: Machine learning researchers who want Rust instead of Python.
++ Feels like PyTorch and compiles for CPU, GPU and TPU.
+- Recently changed direction from an older project, with a small community.
+s: Burn in Rust and PyTorch in Python have more documentation.
+@dora
+d: A platform for building AI-powered robots.
+h: Robot builders who want something lighter than ROS 2.
++ Connects parts through data flows, with Python and Rust and low latency.
+- Fewer drivers and docs than ROS 2.
+s: ROS 2 is the industry standard. dora fits new AI robot projects.
+@rustfs
+d: High-performance S3-compatible storage.
+h: People who need S3-style storage on their own servers.
++ Permissive license, management interface, fast, and works with existing S3 tools.
+- Still young. Keep another copy of important data.
+s: MinIO is more popular but has a stricter license. Garage is lighter for weak machines.
+@stalwart
+d: An all-in-one mail, calendar and contacts server.
+h: People hosting email for a company or family.
++ Email, calendar, contacts and spam filtering in one program, with an admin page.
+- The hard part of hosting email is staying out of spam folders. You need a clean IP and correct DNS.
+s: Mailcow combines familiar programs. If you don't want to run it yourself, use a service.
+@windmill
+d: Turn scripts into automations and internal apps.
+h: Technical teams turning scripts into tools for the whole company.
++ Scripts get an interface, schedules and permissions. Supports over 20 languages.
+- Some features are paid. Needs Postgres.
+s: n8n is easier for people who don't code. Windmill is stronger if you do.
+@komodo
+d: Install and manage software on many servers.
+h: People managing Docker across several servers.
++ Deploys from Git, shows status, and has no server limit. There's a demo site.
+- It has great power over your servers, so protect the login page well.
+s: Portainer is easier for beginners. Coolify leans toward deploying websites.
+@trailbase
+d: A backend in a single file. A Firebase alternative.
+h: Developers who need a quick, compact backend for small and medium apps.
++ One program with an API, sign-in, admin page and live updates.
+- Based on SQLite, so not for systems with heavy writing. Still young.
+s: PocketBase is similar with more users. Supabase does more but is heavy.
+@redlib
+d: Browse Reddit privately without ads.
+h: People who want to read Reddit without tracking or ads.
++ No JavaScript, light, and hides you from Reddit.
+- Read only, no commenting. Reddit often blocks it, so public pages break now and then.
+s: Hosting your own copy is steadier than using a public one.
+@rivet
+d: Coordinates long-running work for apps and AI agents.
+h: Developers of games, chats and agents that keep state for a long time.
++ Each room or user gets its own process with a small database.
+- You need to learn the actor way of thinking.
+s: Cloudflare Durable Objects is similar but tied to Cloudflare.
+@kata-containers
+d: Containers inside light virtual machines for extra safety.
+h: Kubernetes operators who need strong isolation between customers.
++ Used like containers, but each sits in a light virtual machine.
+- Uses more memory, and servers must support virtualization.
+s: gVisor is lighter, but some programs don't run in it.
+@cloud-hypervisor
+d: A virtual machine manager for cloud systems.
+h: Engineers building virtual machine services for the cloud.
++ Compact, drops old devices, and supports Linux and Windows guests.
+- No interface, and not for everyday users.
+s: Firecracker is even more minimal. On a personal computer, use VirtualBox or VMware.
+@hickory-dns
+d: A DNS server and library.
+h: Rust developers who look up DNS or run their own DNS server.
++ Written safely, with encrypted DNS. Formerly called Trust-DNS.
+- The server has little documentation for beginners.
+s: BIND and Unbound are the familiar choices. To block ads for the whole house, see AdGuard Home.
+@apache-iggy
+d: High-speed message and data streaming.
+h: Developers who send millions of messages per second and like compact tools.
++ One program with QUIC, TCP, HTTP and WebSocket, and low latency.
+- Support for Kafka clients is in progress, not released yet.
+s: Kafka has the largest ecosystem. NATS is also light and older.
+@fluvio
+d: Real-time event stream processing.
+h: People processing sensor data and events as they arrive.
++ Transforms data with WebAssembly inside the stream, and runs on small devices.
+- Small community with few ready-made connectors.
+s: Kafka with Flink is stronger for large companies.
+@jocko
+d: Kafka rewritten as a single program.
+h: People who want to try Kafka without installing Java.
++ One program that works with existing Kafka libraries.
+- Not widely used yet, so don't trust it with important data.
+s: Redpanda is also a single program and is used by many companies.
+@actix-web
+d: A fast, dependable web framework.
+h: Rust API developers who need speed and stability.
++ Always among the fastest, used for years, and well documented.
+- Some new libraries support Axum first.
+s: Axum is becoming more popular. The speed difference hardly matters for most sites.
+@rocket
+d: An easy-to-write web framework for Rust.
+h: Beginners to Rust web work who like short, readable code.
++ Concise, checks incoming data for you, and has a detailed guide.
+- New versions are rare.
+s: Axum is updated more steadily and has more companion libraries.
+@yew
+d: Build web interfaces in Rust and WebAssembly.
+h: React developers who want to try Rust for the web.
++ Familiar, well documented and long established.
+- WebAssembly files are fairly large, and compiling is slow.
+s: Leptos and Dioxus are newer and update pages more efficiently.
+@loco
+d: A full web framework in the style of Rails.
+h: Ruby on Rails users who want to build websites in Rust.
++ Database, sign-in, background jobs, email and code generators included.
+- Plenty of conventions to follow.
+s: Axum is only the frame; you assemble the rest. Loco is built on Axum with everything in place.
+@topcoat
+d: An all-in-one web framework from the Tokio team.
+h: People who like trying new web frameworks from the makers of Tokio.
++ Renders on the server and adds interactivity with little code.
+- The project calls itself experimental and expects big changes.
+s: Leptos or Loco fits real products better.
+@quiche
+d: Cloudflare's QUIC and HTTP/3 implementation.
+h: Developers who need low-level HTTP/3.
++ Used in production by Cloudflare, and runs on phones too.
+- You handle packet sending and the event loop yourself.
+s: quinn is easier in Rust. If you just make web requests, use reqwest.
+@iroh
+d: Direct connections between machines, through firewalls.
+h: Developers of apps that connect two machines without a server.
++ Connects by key instead of IP address, gets through firewalls, with backup relays.
+- When a direct link isn't possible it uses a relay, which is slower.
+s: libp2p has more features but is more complex. Everyday users should see EasyTier.
+@rust-libp2p
+d: A peer-to-peer networking library.
+h: Teams building peer-to-peer networks or blockchains.
++ Many protocols included, compatible with the Go and JavaScript versions.
+- Hard to learn, with many concepts.
+s: iroh is simpler if you just need to connect two machines.
+@influxdb
+d: A database for metrics over time.
+h: People storing sensor and server measurements.
++ Version 3 was rewritten in Rust, uses SQL, and connects to many tools.
+- The free Core version has fewer features than Enterprise. Very different from versions 1 and 2.
+s: TimescaleDB fits if you already use Postgres. GreptimeDB adds logs.
+@spacetimedb
+d: A database and server in one for games and real-time apps.
+h: Makers of multiplayer games and live-updating apps.
++ Your logic runs inside the database, so there's no separate server.
+- Closely tied to its own approach, so it's hard to leave. The license has conditions; read it.
+s: Colyseus and Nakama are other options for games.
+@chroma
+d: A vector database for AI apps.
+h: Beginners building document Q&A with AI.
++ A few functions get you running, from Python or JavaScript.
+- Very large data needs the cloud version or another solution.
+s: Qdrant is stronger for large products.
+@paradedb
+d: Adds full-text and vector search to Postgres.
+h: Postgres teams who want good search without running Elasticsearch.
++ Full-text search, vectors and analytics inside Postgres.
+- Hosted Postgres services may not allow this extension.
+s: Postgres' built-in search is enough for small sites.
+@pgrust
+d: Postgres rewritten in Rust.
+h: People following the rewrite of Postgres in Rust.
++ Works with existing Postgres tools and libraries, aiming at fast analytics.
+- Only beta 0.4; the project expects to be ready in early 2027. Not for real data yet.
+s: Official Postgres is still the right choice for products.
+@falkordb
+d: A high-speed graph database.
+h: Developers building relationship graphs for AI or fraud detection.
++ Very fast graph queries using the familiar Cypher language.
+- Data lives in memory, so big graphs need lots of RAM.
+s: Neo4j is older with more tools.
+@helixdb
+d: A graph database with vector search.
+h: AI memory builders who need both graphs and vectors.
++ Graphs, vectors and text search in one system on cloud storage.
+- Young, with few users to ask. Trying it locally needs Docker or Podman.
+s: FalkorDB uses the more common Cypher.
+@hydradb
+d: A graph database on object storage.
+h: People who want to try a graph database backed by object storage.
++ A cloud version with trial credit and a self-hosted one.
+- New since July 2026, and the cloud trial is limited.
+s: Neo4j and FalkorDB have more documentation.
+@xerj
+d: Search code, documents and logs for AI agents.
+h: AI agent builders searching code, documents and logs.
++ One program, with plain-language questions.
+- A pre-1.0 test version that changes constantly.
+s: Meilisearch is steadier for websites.
+@sonic
+d: A light search server that uses only a few MB of RAM.
+h: People with a weak server who need simple search.
++ Uses only a few MB of RAM and suggests results quickly.
+- Version 1 only gets bug fixes while the team works on version 2. It returns result IDs, not content.
+s: Meilisearch is easier and more complete if you have the RAM.
+@redisearch
+d: Adds search and indexing to Redis. Partly written in Rust.
+h: Redis users who want to search their data.
++ Text search, filters and vectors inside Redis.
+- Built into Redis since version 8, so there's nothing separate to install.
+s: Redis 8 or later is all you need.
+@pgdog
+d: Load balancing and sharding for PostgreSQL.
+h: Teams whose Postgres has too many connections or must be split across machines.
++ Pools connections, spreads reads and splits tables with few app changes.
+- Splitting data is hard to undo, so test thoroughly.
+s: PgBouncer only pools connections but is very stable.
+@readyset
+d: A cache that makes MySQL and Postgres answer faster.
+h: Websites on MySQL or Postgres with a few slow, repeated queries.
++ Remembers results and updates them when data changes, with no code changes.
+- Uses RAM and can't cache every kind of query.
+s: Redis is more flexible, but you handle stale data yourself.
+@arroyo
+d: Process data streams with SQL.
+h: Data teams who want streaming SQL without Flink.
++ Compact, with a web interface, handling millions of events per second.
+- Fewer connectors than Flink.
+s: RisingWave also stores results for queries. Arroyo focuses on processing.
+@cube
+d: A shared data layer for reports and AI.
+h: Companies who want every report and AI to use the same definitions.
++ Define a metric once and use it over SQL, REST or GraphQL, with caching.
+- The open version has no reporting interface; build one or connect another tool.
+s: dbt also has a metrics layer. Small teams can just use Metabase.
+@daft
+d: Process big data: images, audio, video and tables.
+h: People processing large amounts of images, audio or video for AI in Python.
++ Works like a data table, on one computer or a cluster.
+- Little benefit if you only have number tables.
+s: Polars is faster and simpler for ordinary tables. Spark suits companies with clusters.
+@lance
+d: A data storage format for AI.
+h: AI teams storing training data with images and vectors.
++ Fetches random rows much faster than Parquet, with data versions.
+- Fewer tools can read it than Parquet.
+s: Parquet is the common standard. LanceDB is a database built on Lance.
+@turbovec
+d: A fast vector index you can use from Python.
+h: Python developers searching vectors with little RAM.
++ Shrinks 10 million vectors from 31 GB to 4 GB by the project's measurements.
+- Only an index; it doesn't store or filter like a database.
+s: FAISS offers more algorithms.
+@perspective
+d: Tables and charts for large data on the web.
+h: People building reports on large, constantly updated data.
++ Viewers drag and drop to group, filter and chart. Works in Jupyter.
+- Deep visual customization is somewhat hard.
+s: AG Grid is strong for tables, but the full version is paid.
+@sqlx
+d: Write SQL in Rust, checked at compile time.
+h: Rust developers who like writing SQL directly.
++ Checks your SQL against the database while compiling, with async support.
+- Compile-time checks need a running database or saved metadata.
+s: Diesel and SeaORM use Rust code instead of SQL.
+@diesel
+d: A type-safe ORM for Rust.
+h: Rust developers who want safe queries and early errors.
++ Very stable and fast; wrong types simply don't compile.
+- Error messages are long and hard to read. Async needs an extra package.
+s: SeaORM feels more familiar to ORM users from other languages.
+@seaorm
+d: An async ORM for Rust.
+h: Rust API developers used to Rails or Django-style ORMs.
++ Table relations are easy to declare, async is built in, and there are migration tools.
+- Compile-time checks are looser than Diesel's.
+s: SQLx fits if you want to write SQL yourself.
+@redb
+d: An embedded key-value database written entirely in Rust.
+h: Rust developers storing data in one file without SQL.
++ Survives power loss, has a stable file format, and uses no C libraries.
+- No SQL queries.
+s: SQLite fits better for related data. redb is a good replacement for sled.
+@gluesql
+d: A SQL engine that attaches to many kinds of storage.
+h: People who want SQL over JSON, CSV or browser storage.
++ Plugs into many stores and runs on the web.
+- Not as fast as a dedicated database.
+s: SQLite and DuckDB are stronger if you don't need custom storage.
+@pumpkin
+d: A fast, light Minecraft server.
+h: People hosting a light Minecraft server for friends.
++ Uses less RAM than Java servers and runs as a single program.
+- Under heavy development and missing features of the original. It has its own plugins; Bukkit ones don't work directly.
+s: Paper is stable with the most plugins.
+@pyxel
+d: Make retro-style games in Python.
+h: Students and Python beginners who want to make old-school games.
++ Drawing and music editors included, and it runs on the web. The 16-color limit makes starting easy.
+- Not for big games or modern graphics.
+s: Pygame is freer. PICO-8 is similar but paid.
+@godot-rust
+d: Write Godot 4 games in Rust.
+h: Godot 4 users who need heavy logic to run fast.
++ Write in Rust while still using the Godot editor.
+- You recompile after changes, and it's more complicated than GDScript.
+s: GDScript is enough for most games. C# is the middle option.
+@rapier
+d: A 2D and 3D physics engine.
+h: Game and simulation makers who need realistic collisions and motion.
++ Fast, with repeatable results, and usable from JavaScript.
+- You connect it to graphics yourself.
+s: Bevy has a ready-made integration. Box2D is the older choice for 2D.
+@fframes
+d: Create videos with code.
+h: Developers producing many videos from code.
++ Renders very quickly with instant preview, and has a guide for AI agents.
+- You write code; there's no drag and drop.
+s: Remotion is more popular and uses React. To edit video by hand, see Concat.
+@nannou
+d: Interactive art in Rust.
+h: Artists and students who enjoy interactive graphics and sound.
++ Graphics, sound and lasers in one toolkit.
+- You need Rust, and updates are irregular.
+s: Processing and p5.js are much easier for beginners.
+@scanopy
+d: Draws and updates your network map automatically.
+h: People managing a large home or office network.
++ Scans and draws the map by itself, updated on a schedule.
+- Only scan networks you're allowed to. Company use needs a look at the commercial license.
+s: Diagrams drawn by hand in draw.io go out of date.
+@warpgate
+d: A secure gateway to SSH, web and internal databases.
+h: Teams who give others server access without sharing real passwords.
++ Records sessions, with SSH, web, database and remote desktop through one gateway.
+- It's the door to your systems, so keep it updated and turn on two-factor sign-in.
+s: Teleport has more features but is heavier.
+@lldap
+d: Light user account management (LDAP).
+! The project has announced slower development; even non-urgent security fixes may take months.
+h: People hosting several services at home who want shared accounts.
++ Very light, with an easy admin page.
+- It only stores accounts; single sign-on needs Authelia as well.
+s: Kanidm is developed more steadily and includes single sign-on.
+@kanidm
+d: Identity and sign-in management.
+h: Administrators who need secure shared sign-in.
++ Single sign-on, security keys and Linux machine management included.
+- Many enforced security rules, and mostly managed from the command line.
+s: Keycloak has more features but is heavy. Authentik has an easier interface.
+@openvas-scanner
+d: Scan your network for security holes. Partly written in Rust.
+h: Administrators looking for weaknesses in their own network.
++ A large, regularly updated set of checks, for free.
+- Many parts to install, and scans take long. Only scan systems you're allowed to.
+s: Nessus is easier but the full version is paid. The Greenbone Community Edition is the easiest install.
+@libsignal
+d: The encryption protocol Signal uses.
+h: Developers studying message encryption.
++ End-to-end encryption that experts have tested for years.
+- Made for the Signal app first; use elsewhere isn't officially supported.
+s: If you just want secure messaging, install Signal.
+@bottlerocket
+d: An operating system made for running containers.
+h: Teams running containers on AWS who want lean, secure servers.
++ Only what containers need, with whole-image updates you can roll back.
+- You can't install software as on normal Linux.
+s: Talos Linux is similar and not tied to AWS.
+@nvdriver
+d: An NVIDIA driver for Linux written in Rust. Still very new.
+h: Technical Linux users following a new open source NVIDIA driver.
++ Rewritten in Rust and works with existing NVIDIA software.
+- New since November 2026. A driver fault can leave you with no display, so don't install it on your main computer.
+s: NVIDIA's official driver is still the safest.
+@nautilustrader
+d: Build and test automated trading strategies.
+h: Developers testing and running automated trading strategies.
++ Backtest and trade live with the same code, controlled from Python.
+- Automated trading can lose money very quickly. Backtests don't guarantee the future.
+s: Backtrader is simpler for learning.
+@aptos
+d: The Aptos blockchain.
+h: Developers building apps on the Aptos blockchain.
++ Uses the Move language, with fast transactions and command-line tools.
+- Smaller ecosystem than Ethereum. Coin prices swing a lot.
+s: Sui also uses Move but organizes data differently.

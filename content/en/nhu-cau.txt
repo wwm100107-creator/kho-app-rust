@@ -1,0 +1,21 @@
+# English for ../nhu-cau.txt: @vietnamese-address | english-address | short name | intro. The app lists come from the Vietnamese file.
+@don-may | clean-up-disk | Clean up and free disk space | Drive full, or too many duplicates? Start with MangoDisk or Czkawka, and check the list before you delete.
+@chinh-anh | edit-photos | Edit photos | From adjusting colors to compressing images for the web.
+@lam-video | record-edit-video | Record and edit video | Screen recording, stabilizing, editing and effects.
+@gui-file | send-files | Send files between devices | Move photos, videos and documents between phone and computer without a cable.
+@tai-file | download-files | Download files and videos | Faster than a browser, and resumes after a lost connection. Only download what you have the right to.
+@hoc-tap | study | Study | Remember longer, write by hand, stay focused and write papers.
+@ghi-chu | notes-tasks | Notes and tasks | Pick by how you take notes: typing, handwriting or recording meetings.
+@van-phong | office-work | Office work | Documents, spreadsheets, slides, PDF and email. The Craft suite is very new, so test it before important work.
+@giong-noi | voice-typing | Voice typing and transcription | Speak to type, or turn recordings into text on your own computer.
+@dieu-khien-tu-xa | remote-control | Control a computer remotely | Help family, use your home computer from elsewhere, or share one mouse and keyboard.
+@tuy-bien-windows | customize-windows | Customize Windows | Change the taskbar, tile windows, remap keys, add a pet.
+@theo-doi-may | monitor-computer | Monitor your computer and network | See which apps use resources, where your computer connects, and how long you use it.
+@choi-game | games-emulators | Games and emulators | Reopen old games, back up saves, build Minecraft worlds.
+@nghe-nhac | listen-to-music | Listen to music | Light alternatives to the official apps. The Spotify apps here are unofficial and usually need a paid account.
+@chat-ai | local-ai | Run AI on your computer | AI without internet that keeps your content private.
+@code-voi-ai | code-with-ai | Code with AI | Agents that write code, cost tracking and session management.
+@moi-hoc-code | learn-to-code | New to programming | A small set of tools to get started without much setup.
+@dep-terminal | better-terminal | A nicer, faster terminal | New terminals, prompts and everyday commands.
+@bao-mat | privacy-security | Privacy and security | Keep passwords, encrypt files, spot strange connections, remove junk apps.
+@lam-web | build-websites | Build websites | From a simple blog to search and your own server.
