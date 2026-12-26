@@ -305,6 +305,8 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .app-head > div { min-width: 0; }
 .app-head h1 { overflow-wrap: anywhere; margin-top: -6px; }
 .app-head .note { margin: 6px 0 0; }
+/* Dòng tra virus dưới nút tải */
+.tra { display: flex; gap: 8px; margin: 12px 0 0; font-size: var(--t2); color: var(--muted); } .tra[hidden] { display: none; } .tra svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--up); } .tra a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
 .acts .size { margin: 0 8px 0 4px; font-size: var(--t2); }
 .also { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
@@ -472,7 +474,8 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .search { flex-basis: 100%; }
   .kbd { display: none; }
   .toggle .dem { position: absolute; top: -8px; right: -5px; } #t-fav { position: relative; }
-  .toggles { width: 100%; } .toggles .toggle { flex: 1 1 auto; padding-inline: 8px; }
+  /* Năm nút lọc nằm trên một hàng, vuốt ngang để xem hết */
+  .toggles { width: calc(100% + 32px); margin: -8px -16px 0; padding: 8px 16px 0; overflow-x: auto; scrollbar-width: none; } .toggles .toggle { flex: none; padding-inline: 11px; }
   .home { padding-block: 18px 0; }
   .group-head p { display: none; }
   .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; } .need { padding: 14px; min-height: 104px; font-size: var(--t2); }

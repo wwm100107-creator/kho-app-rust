@@ -146,3 +146,4 @@ karaoke|karaoke
 ~private|private,privacy,secure,no tracking
 ~works with others|team,collaborate,collaboration,together,with others
 ~self-hosted|self hosted,self host,my own server,own server
+~Vietnamese interface|in vietnamese,vietnamese interface,vietnamese translation

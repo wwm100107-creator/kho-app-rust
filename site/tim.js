@@ -149,7 +149,8 @@ karaoke|karaoke|karaoke|karaoke lyrics
 ~dễ dùng|đơn giản,dễ dùng,dễ xài,dễ sử dụng,người già,người lớn tuổi,người mới|simple,easy to use,easy,intuitive,user friendly,beginner friendly
 ~riêng tư|riêng tư,bảo mật,không thu thập,an toàn|privacy,private,end to end encrypted,end to end
 ~làm chung nhiều người|nhiều người,làm chung,cộng tác,cả nhóm|collaboration,collaborative,real time collaboration,team
-~tự dựng máy chủ|tự dựng,tự host,self host,máy chủ riêng|self hosted,self host`;
+~tự dựng máy chủ|tự dựng,tự host,self host,máy chủ riêng|self hosted,self host
+~có tiếng Việt|có tiếng việt,giao diện tiếng việt,hỗ trợ tiếng việt,bằng tiếng việt|vietnamese interface`;
 
   const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   const lower = s => String(s ?? "").toLowerCase().normalize("NFC");
@@ -234,7 +235,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
     let n = 0, main = 0, w = 0; const hit = [], onlyOdd = !ideas.some(i => !i.side && !i.odd);
     for (const i of ideas.map(ready)) {
       let s = 0;
-      if (facts && i.side) { if (/Windows/.test(i.t)) s = facts.win ? 1 : 0; else if (/Mac/.test(i.t)) s = facts.mac ? 1 : 0; else if (/Linux/.test(i.t)) s = facts.linux ? 1 : 0; }
+      if (facts && i.side) { if (/Ti\u1ebfng Vi|ti\u1ebfng Vi|Vietnamese/.test(i.t)) s = facts.viet ? 1 : 0; else if (/Windows/.test(i.t)) s = facts.win ? 1 : 0; else if (/Mac/.test(i.t)) s = facts.mac ? 1 : 0; else if (/Linux/.test(i.t)) s = facts.linux ? 1 : 0; }
       if (!s && i.say.some(p => d.vi.includes(p))) s = 2;
       if (i.re) { if (i.re.test(d.top)) s = Math.max(s, 2) + .5; else if (!s && i.re.test(d.en)) s = 1.5; }
       if (s && !i.side && i.each) s += Math.min(i.each.filter(r => r.test(d.top) || r.test(d.en)).length + i.say.filter(p => d.vi.includes(p)).length - 1, 4) * .15;
@@ -287,7 +288,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
   }
   // ---- Ô tìm ở trang chủ ----
   const key = s => strip(lower(s)).trim(), cut = s => key(s).split(/[^a-z0-9]+/).filter(Boolean);
-  const prep = a => ({ a, name: key(a.name), names: cut(a.name), words: cut(a.desc), dau: lower(a.name + " " + a.desc).split(/[^\p{L}\p{N}]+/u).filter(Boolean), path: key(new URL(a.url).pathname), doc: doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts: { win: a.win || a.winFile, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux") } });
+  const prep = a => ({ a, name: key(a.name), names: cut(a.name), words: cut(a.desc), dau: lower(a.name + " " + a.desc).split(/[^\p{L}\p{N}]+/u).filter(Boolean), path: key(new URL(a.url).pathname), doc: doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts: { win: a.win || a.winFile, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux"), viet: !!a.viet } });
   // Câu nhiều chữ: chữ ngắn như "gõ", "ổ" phải đúng nguyên chữ, trừ chữ cuối vì có thể đang gõ dở.
   // Gõ có dấu thì so có dấu, để "ảnh" không ra "Gõ Nhanh".
   const has = (ws, x, marked) => ws.every((w, k) => marked ? x.dau.some(y => ws.length > 1 && (w.length === 1 || (w.length < 4 && k < ws.length - 1)) ? y === w : y.startsWith(w)) : bare(ws, x, w, k));

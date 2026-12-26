@@ -306,7 +306,7 @@ async function telegram(req, body) {
     if (/^\d+$/.test(id ?? '')) {
       const w = pairs((await redis(['HGETALL', 'y:' + id]))[0]);
       if (!w.can) done = 'Ý này không còn.';
-      else if (act === 'ok') { await redis(['ZREM', 'y:cho', id], ['ZADD', 'y:duyet', Date.now(), id], ['SADD', 'phieu:' + id, w.phieu]); done = '✅ Đã duyệt'; }
+      else if (act === 'ok') { await redis(['ZREM', 'y:cho', id], ['ZADD', 'y:duyet', Date.now(), id], ['SADD', 'phieu:' + id, w.phieu]); const n = (await redis(['ZRANGE', 'y:duyet', 0, -1]))[0].length; done = `✅ Đã duyệt, được ${n}/${OPEN_AT} ý` + (n === OPEN_AT ? '. Bảng ý tưởng đã đủ ý để mở, nhờ Claude đưa link lên chân trang.' : ''); }
       else if (act === 'no') { await redis(['ZREM', 'y:cho', id], ['DEL', 'y:' + id]); done = '❌ Đã bỏ'; }
       else if (act === 'gop' && /^\d+$/.test(into ?? '')) { await redis(['ZREM', 'y:cho', id], ['SADD', 'phieu:' + into, w.phieu], ['DEL', 'y:' + id]); done = `Đã gộp vào ý #${into}`; }
       else if (act === 'cu' || act === 'thoi') { await redis(['HSET', 'y:' + id, 'cu', act === 'cu' ? 1 : '']); done = act === 'cu' ? '📌 Đã đề cử' : 'Đã bỏ đề cử'; }

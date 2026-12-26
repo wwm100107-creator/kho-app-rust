@@ -65,7 +65,7 @@ function english(s, where) {
   return s.replace(/\u0001(\d+)\u0001/g, (_, i) => keep[i]);
 }
 // Trang chính là file nguồn nên giữ dấu <!--giu-->, trang khác thì bỏ.
-const save = (url, s) => { if (EN) s = english(s, url.pathname.split('/site/')[1]); return fs.writeFile(url, url.pathname.endsWith('/site/index.html') ? s : s.replace(/<!--\/?giu-->/g, '')); };
+const save = (url, s) => { if (EN) s = english(s.replace(/<!--viet-->[\s\S]*?<!--\/viet-->/g, ''), url.pathname.split('/site/')[1]); return fs.writeFile(url, url.pathname.endsWith('/site/index.html') ? s : s.replace(/<!--\/?(giu|viet)-->/g, '')); };
 const saveJs = (name, s) => { s = s.replace(/\r\n/g, '\n'); if (EN) { s = s.replace(/^\s*\/\/.*\n/gm, '').replace(/[ \t]+\/\/ [^\n"`]*$/gm, '').replace(/\/\* (?!END|ICONS)[^*]*\*\//g, ''); if (name === 'tim') s = enSearch(s); s = english(s, name + '.js'); new vm.Script(s, { filename: 'site/en/' + name + '.js' }); } return fs.writeFile(new URL(name + '.js', root), s); };
 // Vốn từ của ô tìm: giữ từ khóa tiếng Anh, thay tên ý và cách nói bằng bản trong content/en/tim.txt.
 function enSearch(s) {
@@ -149,7 +149,7 @@ function manual(a) {
     steps.push(a.kind === 'gui' ? `Mở ${esc(a.name)} từ menu Start.` : 'Mở một cửa sổ terminal mới rồi gõ tên lệnh để dùng.');
   } else steps.push(a.kind === 'gui' ? 'Mở file vừa tải để cài hoặc chạy app.' : 'Đặt file vào một thư mục, mở terminal ở đó rồi chạy file kèm <code>--help</code> để xem cách dùng.');
   return `${perOs(H, [['dl', 'Windows', `<ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
-      <p class="note">Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không quét virus các file.</p>`], ...installOther(a)])}
+      <p class="note">Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không tự quét virus, nhưng có link tra trên VirusTotal ở đầu trang.</p>`], ...installOther(a)])}
       <p>Cần bản khác? Xem ${rel}.${a.os?.length ? ` Bản mới nhất có file cho ${a.os.join(', ')}.` : ''}</p>`;
 }
 
@@ -185,7 +185,12 @@ ${path === '/404.html' ? '' : pair(path)}
 <script src="/mau.js"></script>
 <link rel="stylesheet" href="/app.css">`;
 
+// Bảng ý tưởng chưa đủ 10 ý thì chưa dẫn link tới, khỏi đưa người xem vào trang trống. Bot Telegram sẽ nhắn khi đủ, lúc đó đổi thành true.
+const Y_TUONG_MO = false;
 const LIC = 'https://spdx.org/licenses/';
+// Mã SHA-256 của file tải, để dẫn thẳng tới kết quả quét trên VirusTotal. app.js đổi lại khi dự án ra bản mới hơn trang này.
+const MA = JSON.parse(await fs.readFile(new URL('ma.json', pub), 'utf8')).ma, sum = (a, x) => { const [name, hex] = MA[a.page]?.[x.k] ?? []; return name === x.d.name && /^[0-9a-f]{64}$/.test(hex) ? hex : ''; };
+const SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 2.800v5.700c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V5.800z"/><path d="m8.800 12 2.300 2.300 4.300-4.600"/></svg>';
 // ---- Phần dùng chung ----
 const ICONS = new Set(Object.keys(JSON.parse(await fs.readFile(new URL('../content/bieu-tuong.json', import.meta.url), 'utf8'))));
 // Chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu. Đoạn này được chép sang trang chính.
@@ -213,20 +218,21 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
     <p id="meta"></p>
     <details><summary>Cách chọn app và lấy số liệu</summary>
       <p>Danh sách bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab.</p>
-      <p>Mục <b>Bản Windows</b> gồm app có file Windows trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app. App chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu.</p>
-      <p>Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó.</p>
+      <p>Bộ lọc Windows, macOS, Linux dựa vào file trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai.<!--viet--> App <b>Có tiếng Việt</b> là app có bản dịch trong mã nguồn, dịch đủ hoặc một phần, soát tháng 12/2026.<!--/viet--> Biểu tượng là của từng dự án, dùng để nhận ra app. App chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu.</p>
+      <p>Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không tự quét virus các file đó. Trang từng app có link tra file trên VirusTotal.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>` : ''}
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li><li><a href="/y-tuong/">Ý tưởng app</a></li><li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
   <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul></div>
 </div></div></footer>`;
-const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ');
+const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ') + viet(a);
+const viet = a => a.viet && !EN ? `<br>Có tiếng Việt${a.viet === 1 ? ' (một phần)' : ''}` : '';
 // App không có cửa sổ thì ghi rõ loại, và nút dẫn tới cách cài thay vì tải thẳng: tải về rồi bấm đúp cũng không mở được.
 const TAG = { cli: 'Dòng lệnh', server: 'Phần mềm máy chủ', lib: 'Thư viện cho lập trình viên', os: 'Hệ điều hành, firmware' }, typed = a => a.kind === 'cli' || a.kind === 'server';
 const tag = a => TAG[a.kind] ? ` <span class="new">${TAG[a.kind]}</span>` : '';
 const tile = (a, why, H = 'h2') => { const p = files(a)[0], pic = SHOTS[a.page];
-  return `<li${pic ? ' class="has-pic"' : ''}>${icon(a, 'mid')}<div class="t"><${H}><a href="/app/${a.page}/">${esc(a.name)}</a>${tag(a)}${badge(a)}</${H}><p>${esc(why ?? a.desc)}</p></div>${pic ? `<img class="pic" src="/anh/${a.page}-nho.webp" width="480" height="300" loading="lazy" alt="">` : ''}<div class="go">${typed(a) ? `<a class="get xem" href="/app/${a.page}/#cach-cai" aria-label="Xem cách cài ${esc(a.name)}">Xem cách cài</a>${p ? `<span class="os">${SYS_NAMES(a)}</span>` : ''}` : p ? `<a class="get" data-get="${esc(a.repo)}" href="${esc(p.d.url)}" rel="noopener">${DOWN}<span>${p.k === 'dl' ? 'Tải về' : 'Bản ' + SYS.find(x => x[0] === p.k)[1]}</span></a><span class="size">${mb(p.d.size)}</span><span class="os">${SYS_NAMES(a)}</span>` : '<span class="os">Xem cách cài</span>'}</div></li>`; };
+  return `<li${pic ? ' class="has-pic"' : ''}>${icon(a, 'mid')}<div class="t"><${H}><a href="/app/${a.page}/">${esc(a.name)}</a>${tag(a)}${badge(a)}</${H}><p>${esc(why ?? a.desc)}</p></div>${pic ? `<img class="pic" src="/anh/${a.page}-nho.webp" width="480" height="300" loading="lazy" alt="">` : ''}<div class="go">${typed(a) ? `<a class="get xem" href="/app/${a.page}/#cach-cai" aria-label="Xem cách cài ${esc(a.name)}">Xem cách cài</a>${p ? `<span class="os">${SYS_NAMES(a)}</span>` : ''}` : p ? `<a class="get" data-get="${esc(a.repo)}" href="${esc(p.d.url)}" rel="noopener">${DOWN}<span>${p.k === 'dl' ? 'Tải về' : 'Bản ' + SYS.find(x => x[0] === p.k)[1]}</span></a><span class="size">${mb(p.d.size)}</span><span class="os">${SYS_NAMES(a)}</span>` : `<span class="os">Xem cách cài${viet(a)}</span>`}</div></li>`; };
 const entry = b => `<li class="line">${icon(b, 'sm')}<div><a class="t" href="/app/${b.page}/">${esc(b.name)}</a>${badge(b)}<p>${esc(b.desc)}</p></div></li>`;
 const group = (h, name, list, H = 'h3') => `<li class="swap"><${H}><a href="${h}">${esc(name)}</a></${H}><div class="with">${list.map(a => `<span>${icon(a, 'xs')}${esc(a.name)}</span>`).join('')}</div></li>`;
 const pills = l => `<ul class="see">${l.map(([h, t]) => `<li><a class="pill" href="${h}">${esc(t)}</a></li>`).join('')}</ul>`;
@@ -309,7 +315,7 @@ function page(a) {
   const desc = `${a.desc} ${files(a).length ? `Link tải cho ${files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ')}, cách cài` : 'Thông tin'} và các app tương tự.`;
   const ld = { '@context': 'https://schema.org', '@type': a.kind === 'lib' ? 'SoftwareSourceCode' : 'SoftwareApplication', name: a.name, description: a.desc, url: SITE + path, inLanguage: 'vi',
     ...(a.kind === 'lib' ? { codeRepository: a.url, programmingLanguage: 'Rust' } : { applicationCategory: cat, ...(a.os?.length ? { operatingSystem: a.os.join(', ') } : {}), ...(a.version ? { softwareVersion: a.version } : {}), ...(okDl(a) ? { downloadUrl: a.dl.url } : {}) }) };
-  const facts = [['Loại', KIND[a.kind]], ['Nhóm', cat], ['Sao trên GitHub', a.stars == null ? '' : `<span id="stars">${full(a.stars)}</span>`], ['Cập nhật gần nhất', `<span id="updated">${day(a.updated)}</span>`],
+  const facts = [['Loại', KIND[a.kind]], ['Giao diện tiếng Việt', EN || a.kind !== 'gui' ? '' : a.viet === 2 ? 'Có' : a.viet ? 'Có, chưa dịch hết' : 'Chưa thấy'], ['Nhóm', cat], ['Sao trên GitHub', a.stars == null ? '' : `<span id="stars">${full(a.stars)}</span>`], ['Cập nhật gần nhất', `<span id="updated">${day(a.updated)}</span>`],
     ['Phiên bản', a.version ? `<span id="version">${esc(a.version)}</span>` : ''], ['Bắt đầu từ', day(a.created)], ['Giấy phép', esc(a.license)], ['Trang chủ', okUrl(a.home) ? `<a href="${esc(a.home)}" rel="noopener nofollow">${esc(a.home.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : '']].filter(f => f[1]);
   return `${head(title, desc, path)}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -329,7 +335,8 @@ ${menu('kho')}
       <button class="btn" id="save" type="button" data-repo="${esc(a.repo)}" aria-pressed="false">Lưu app</button>
       <button class="btn" id="chia-se" type="button">Chia sẻ</button>
     </div>
-    ${files(a).length > 1 ? `<p class="also" id="also">Bản khác: ${files(a).slice(1).map(x => `<a href="${esc(x.d.url)}" rel="noopener">${esc(x.name)}</a>`).join(', ')}</p>` : ''}
+    ${files(a).length > 1 ? `<p class="also" id="also">Bản khác: ${files(a).slice(1).map(x => `<a href="${esc(x.d.url)}" rel="noopener">${esc(x.name)}</a>`).join(', ')}</p>` : ''}${files(a).length ? `
+    <p class="tra" id="tra"${sum(a, files(a)[0]) ? '' : ' hidden'}>${SHIELD}<span><a href="https://www.virustotal.com/gui/file/${sum(a, files(a)[0])}" target="_blank" rel="noopener">Tra virus file này</a> trên VirusTotal, nơi hơn 70 phần mềm diệt virus cùng quét.</span></p>` : ''}
   </div></div>
   ${shot(a)}
   <div class="cols">
@@ -346,7 +353,7 @@ ${menu('kho')}
   ${side ? '' : `<section class="block"><h2>${likeName(a)}</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
 </div>
 ${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kho App Rust không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
-${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size })) })}
+${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size, h: sum(a, x) })) })}
 </body>
 </html>
 `;
@@ -495,9 +502,12 @@ const home = `<section class="wrap home" id="home">
   <div class="group-head"><h2>Nổi bật</h2></div>
   <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></a>`).join('')}</div>
 </section>`;
+// Danh sách app dựng sẵn bằng đúng đoạn mã của kho.js, coi như người xem dùng Windows. JavaScript tải xong thì vẽ lại theo máy thật.
+const homeList = new Function('CATS', 'esc', 'icon', 'favs', 'hot', 'MY_OS', code.match(/\/\*THE\*\/([\s\S]*?)\/\*END-THE\*\//)[1].replace(EN ? '.replace(".", ",")' : '', '') + '; return list => homeHtml(grouped(list, l => l.sort(byPick)), "win");')(new Function('return ' + code.match(/const CATS = (\[[\s\S]*?\n\]);/)[1])(), esc, icon, new Set(), new Set(), 'dl')(apps.map(a => ({ ...a, win: a.win || a.winFile })));
 // Menu và danh sách biểu tượng trong trang chính
 await save(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
+  .replace(/<!--KHO-->[\s\S]*?<!--\/KHO-->/, () => `<!--KHO-->${homeList}<!--/KHO-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
 const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`);
 { const top = (await fs.readFile(new URL('kho.js', pub), 'utf8')).match(/const TOP = \{([^}]+)\}/)[1]; for (const [, c, k] of top.matchAll(/(\w+): "([a-z0-9-]+)"/g)) if (!SHOTS[k] || byPage.get(k)?.cat !== c) throw new Error(`App lớn của nhóm ${c} trong kho.js không có ảnh hoặc sai nhóm: ${k}`);
@@ -509,7 +519,7 @@ if (EN) {
   await fs.writeFile(new URL('desc.js', root), 'window.DESC=' + JSON.stringify(Object.fromEntries(apps.map(a => [a.page, a.desc]))) + ';\n');
 }
 const today = generated.slice(0, 10);
-if (!EN) await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra, ...apps.map(a => `/app/${a.page}/`)].flatMap(p => [p, enPath(p)]).map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+if (!EN) await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra.filter(p => Y_TUONG_MO || p !== '/y-tuong/'), ...apps.map(a => `/app/${a.page}/`)].flatMap(p => [p, enPath(p)]).map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Đã tạo ${apps.length} trang app, ${NEEDS.length} trang nhu cầu, ${SWAPS.length} trang thay thế, ${REVIEW.size} bài viết kỹ, ${Object.keys(SHOTS).length} ảnh`);
 if (!EN) try { execFileSync(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, NGON: 'en' }, stdio: 'inherit' }); } catch { process.exit(1); }   // lượt tiếng Anh đã tự in lỗi
 else {

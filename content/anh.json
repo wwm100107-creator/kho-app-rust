@@ -1012,5 +1012,35 @@
   "h": 682,
   "src": "https://github.com/unhappychoice/gitlogue/blob/HEAD/docs/assets/demo.gif",
   "license": "ISC"
+ },
+ "czkawka": {
+  "w": 1120,
+  "h": 607,
+  "src": "https://github.com/user-attachments/assets/3cc7ec6a-3d6a-42cb-9d33-4b0f0c547af6",
+  "license": "CC-BY-4.0"
+ },
+ "anki": {
+  "w": 1120,
+  "h": 782,
+  "src": "https://github.com/ankitects/anki/blob/HEAD/docs-site/media/Statistics.png",
+  "license": "AGPL-3.0-or-later"
+ },
+ "jan": {
+  "w": 1120,
+  "h": 902,
+  "src": "https://github.com/janhq/jan/blob/HEAD/docs/public/assets/images/changelog/jan-v0.6.1-ui-revamp.png",
+  "license": "Apache-2.0"
+ },
+ "ruffle": {
+  "w": 902,
+  "h": 736,
+  "src": "https://github.com/ruffle-rs/ruffle/blob/HEAD/desktop/packages/linux/screenshots/light-launcher.png",
+  "license": "MIT"
+ },
+ "handy": {
+  "w": 1000,
+  "h": 765,
+  "src": "https://github.com/cjpais/Handy/blob/HEAD/public/release-notes/0.10.0/model-picker.png",
+  "license": "MIT"
  }
 }

@@ -9,10 +9,24 @@
     const s = el.querySelector("small") ?? (el.nextElementSibling?.classList.contains("size") ? el.nextElementSibling : null); if (s && size) s.textContent = mb(size);
   };
 
+  // Mã SHA-256 của từng file, bản mới nhất trên GitHub. Chậm quá 4 giây thì dùng bản kèm theo web.
+  let codes;
+  const sums = () => codes ??= (async () => {
+    const one = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => d?.ma ?? null).catch(() => null);
+    const own = one("/ma.json"), m = (await Promise.race([one(conf.raw.replace("data.json", "ma.json")), new Promise(ok => setTimeout(ok, 4000))])) ?? await own;
+    return Object.entries(m?.[page.page] ?? {}).filter(([k, v]) => NAME[k] && /^[0-9a-f]{64}$/.test(v?.[1] ?? ""));
+  })();
+  const vt = h => "https://www.virustotal.com/gui/file/" + h;
+  // Link tra virus phải đúng file đang mời tải. File mới hơn trang này thì hỏi lại mã, chưa có mã thì ẩn.
+  async function trace(top) {
+    const box = $("tra"); if (!box) return;
+    const h = "h" in top ? top.h : (await sums()).find(([k, v]) => k === top.k && top.url.endsWith("/" + encodeURIComponent(v[0])))?.[1];
+    box.hidden = !h; if (h) box.querySelector("a").href = vt(h);
+  }
   function draw(list) {
     if (!$("get") || !list.length) return;
     const top = list.find(x => x.k === MINE) ?? list[0], rest = list.filter(x => x !== top);
-    link($("get"), top.url, "Tải cho " + top.name, top.size);
+    link($("get"), top.url, "Tải cho " + top.name, top.size); trace(top);
     if ($("also")) $("also").replaceChildren("Bản khác: ", ...rest.flatMap((x, i) => { const a = document.createElement("a"); a.rel = "noopener"; link(a, x.url, x.name); return i ? [", ", a] : [a]; }));
   }
   const now = document.querySelector(".menu [aria-current]"); if (now) now.parentNode.scrollLeft = now.offsetLeft - 60;
@@ -75,13 +89,8 @@
   // Kiểm tra file tải về: so mã SHA-256 tính trên máy người xem với mã GitHub ghi cho file gốc
   const kiem = $("kiem");
   if (kiem) {
-    let codes; const kq = $("kiem-kq"), OSN = { dl: "Windows", mac: "macOS", linux: "Linux" }, vt = h => "https://www.virustotal.com/gui/file/" + h;
+    const kq = $("kiem-kq"), OSN = NAME, get = sums;
     const el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
-    const get = () => codes ??= (async () => {
-      const one = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => d?.ma ?? null).catch(() => null);
-      const own = one("/ma.json"), m = (await Promise.race([one(conf.raw.replace("data.json", "ma.json")), new Promise(ok => setTimeout(ok, 4000))])) ?? await own;
-      return Object.entries(m?.[page.page] ?? {}).filter(([k, v]) => OSN[k] && /^[0-9a-f]{64}$/.test(v?.[1] ?? ""));
-    })();
     kiem.addEventListener("toggle", async () => {
       if (!kiem.open || $("kiem-ma").children.length) return; const l = await get();
       $("kiem-ma").replaceChildren(...(l.length ? l.map(([k, [f, h]]) => { const li = el("li", ""), a = el("a", "Xem trên VirusTotal", { href: vt(h), target: "_blank", rel: "noopener" }), top = el("span", `${OSN[k]}: ${f}. `), b = el("button", "Chép", { type: "button", className: "btn" }); b.dataset.copy = h; b.setAttribute("aria-label", "Chép mã file " + OSN[k]); top.append(a); li.append(top, el("code", h), b); return li; })
@@ -153,6 +162,6 @@
     if ($("stars") && a.stars != null) $("stars").textContent = a.stars.toLocaleString("vi-VN");
     if ($("updated") && a.updated) $("updated").textContent = a.updated.split("-").reverse().join("/");
     if ($("version") && a.version) $("version").textContent = a.version;
-    draw(["dl", "mac", "linux"].filter(k => OK.test(a[k]?.url ?? "")).map(k => ({ k, name: NAME[k] + (a[k].chip ? ` (${a[k].chip})` : ""), url: a[k].url, size: a[k].size })));
+    draw(["dl", "mac", "linux"].filter(k => OK.test(a[k]?.url ?? "")).map(k => ({ k, name: NAME[k] + (a[k].chip ? ` (${a[k].chip})` : ""), url: a[k].url, size: a[k].size, ...(page.dl.find(x => x.url === a[k].url && x.h) ? { h: page.dl.find(x => x.url === a[k].url).h } : {}) })));
   } catch { /* giữ số liệu có sẵn trong trang */ }
 })();

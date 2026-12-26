@@ -21,6 +21,7 @@ const KINDS = [
   ["lib", "Library / framework"],
   ["os", "Operating system"]
 ];
+const OSES = [["win", "Windows"], ["mac", "macOS"], ["linux", "Linux"]];
 const SORTS = [["pick", "Suggested"], ["stars", "Most stars"], ["updated", "Recently updated"]];
 /*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy aptos ardia argus arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bandwhich bevy biliup binwalk biome boa bongocat boringtun bottlerocket bottom browseros brush bun burn buzz cadcraft cap cargo cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat coreutils-for-windows craft-anything craft-launcher cross cua cube czkawka daft dalfox dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel difftastic dioxus dora dotenvx doukutsu-rs dufs dynamo easytier edit effectcraft egui electrs encore espanso eww exact extism eza falkordb fallow farm fast-anything ferium feroxbuster fff fframes figcraft filmcraft firecracker fish flectar-mail floral-notepaper flow fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitql gitui glazewm gleam glicol gluesql go-nhanh godot-rust gokey goose gopher64 gpui gpui-kit graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hurl hydradb hyperspeedcube hyperswitch iced impeccable influxdb innernet iroh ironclaw jacobi jan jless jujutsu-jj just kaku kanata kanidm kata-containers kingfisher kiri koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse lightning-css liteparse llmfit lockbook loco lore loro lsd ludusavi macro magika magisk magnitude makepad mangodisk materialize maturin mdbook meetily meilisearch memvid microsandbox miniserve mirrord mise misterdownloadmanager moli monolith monty mullvad-vpn nannou napi-rs native-shell nautilustrader navi ncspot nectarlink nekodrop nemoclaw neon neovide niri nono nushell obliteration obscura onefetch op-studio open-video-downloader openbitfun opencode opendisplay openhuman openidea openlogi openobserve openresearch opensc2k openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog pgrust photocraft piik pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat pyxel qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch redlib relay rerun resvg reth revm rhai rig rio ripasso risingwave rivet rmk rnote rocket rolldown rscode rspack rtic rtk ruff ruffle rune rust rust-analyzer rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustdesk-server rustfs rustic rustlings rustls rustnet rustowl rustpython rustscan rustyfiles ryot sandstorm sapling scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin spotifast sqlx sshx stalwart starship stoat sudo-for-windows sui surrealdb swc tabby tabularis tai tauri tealdeer television tensorzero terminal-browser termusic theseus tikv tock tokio touchhle trailbase tree-sitter trippy turborepo turso typst uad-ng uutils-coreutils uv vaultwarden vector vectorcraft vibe vibe-kanban viddy vnkey voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill windows-cleaner winrust wordcraft workmux worktrunk wstunnel xberg xerj xplr yaak yazi yew youki ytm-rs zapfast zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
 /*TILE*/
@@ -32,9 +33,6 @@ const icon = (a, cls = "") => {
   return `<span class="ic l n${t.length} ${a.kind === "cli" ? "m " : ""}${cls}" style="--h:${HUES[h % 6]}" aria-hidden="true">${esc(t)}</span>`;
 };
 /*END-TILE*/
-const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>';
-const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/en/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
-const KIND_SHORT = { gui: "", cli: "Command line", server: "Server software", lib: "Library for developers", os: "Operating system, firmware" };
 
 const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/";
 let APPS = [], ITEMS = [];
@@ -45,7 +43,7 @@ const FAV = "kho-fav";
 const readFavs = () => { try { const v = JSON.parse(localStorage.getItem(FAV)); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); } };
 let favs = readFavs();
 const hot = new Set(); let latest, looked = false;
-const state = { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
+const state = { fav: false, cat: "all", kind: "all", os: "", pick: false, viet: false, q: "", sort: "pick" };
 const $ = id => document.getElementById(id);
 const moTa = a => window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc;
 let loadedAt = "";
@@ -61,14 +59,13 @@ function useData(d) {
   renderChips(); render(); renderRank(); renderAll(); checkStale();
 }
 const load = (url, use) => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(use);
-const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0) + "k" : String(n);
 const day = s => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 function chip(value, label, count, pressed, attr) {
   return `<button class="chip" type="button" data-${attr}="${value}" aria-pressed="${pressed}">${esc(label)}${count != null ? `<span class="n">${count}</span>` : ""}</button>`;
 }
 function renderChips() {
-  const el = document.activeElement, sel = ["cat", "kind", "sort"].filter(k => el?.dataset?.[k]).map(k => `[data-${k}="${el.dataset[k]}"]`)[0];
+  const el = document.activeElement, sel = ["cat", "kind", "sort", "os"].filter(k => el?.dataset?.[k] != null).map(k => `[data-${k}="${el.dataset[k]}"]`)[0];
   $("cats").innerHTML =
     chip("all", "All", APPS.length, state.cat === "all", "cat") +
     CATS.map(([k, label]) => chip(k, label, APPS.filter(a => a.cat === k).length, state.cat === k, "cat")).join("");
@@ -76,10 +73,12 @@ function renderChips() {
     chip("all", "All", null, state.kind === "all", "kind") +
     KINDS.map(([k, label]) => chip(k, label, null, state.kind === k, "kind")).join("");
   $("sorts").innerHTML = SORTS.map(([k, label]) => chip(k, label, null, state.sort === k, "sort")).join("");
-  $("t-win").setAttribute("aria-pressed", state.win);
+  $("oses").innerHTML = chip("", "All", null, !state.os, "os") + OSES.map(([k, label]) => chip(k, label, APPS.filter(a => runsOn(a, k)).length, state.os === k, "os")).join("");
+  $("t-win").setAttribute("aria-pressed", state.os === MINE); $("t-win").lastChild.textContent = OS_NAME[MY_OS];
   $("t-pick").setAttribute("aria-pressed", state.pick);
+  $("t-viet")?.setAttribute("aria-pressed", state.viet);
   $("t-fav").setAttribute("aria-pressed", state.fav);
-  const used = (state.cat !== "all") + (state.kind !== "all") + (state.sort !== "pick") + state.pick;
+  const used = (state.cat !== "all") + (state.kind !== "all") + (state.sort !== "pick") + (!!state.os && state.os !== MINE);
   $("f-toggle").textContent = used ? `Filters (${used})` : "Filters";
   const saved = APPS.filter(a => favs.has(a.repo)).length;
   $("fav-label").textContent = saved ? `Saved (${saved})` : "Saved";
@@ -87,9 +86,16 @@ function renderChips() {
   $("fav-moi").hidden = !n; $("fav-moi").textContent = n; $("fav-moi").title = `${n} saved apps have a new version`;
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
+
+const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
+const MINE = { dl: "win", mac: "mac", linux: "linux" }[MY_OS];
+/*THE*/
+const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>';
+const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/en/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
+const KIND_SHORT = { gui: "", cli: "Command line", server: "Server software", lib: "Library for developers", os: "Operating system, firmware" };
+const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0) + "k" : String(n);
 const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
-const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
 const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
 const typed = a => a.kind === "cli" || a.kind === "server";
 const getHtml = a => {
@@ -113,12 +119,25 @@ const LEAD = ["desktop", "file", "office", "media", "game"];
 const TOP = { desktop: "rustdesk", file: "spacedrive", office: "rnote", media: "rapidraw", game: "ludusavi" };
 const shelf = g => { const t = g.items.find(a => a.page === TOP[g.k] && !a.archived); return t ? `<div class="grid short lead">${card(t, "", true)}${g.items.filter(a => a !== t).slice(0, 4).map(a => card(a)).join("")}</div>` : `<div class="grid short">${g.items.slice(0, 6).map(a => card(a)).join("")}</div>`; };
 
-const passes = a => (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind) && (!state.win || a.win) && (!state.pick || a.pick);
-const MINE = { dl: "win", mac: "mac", linux: "linux" }[MY_OS];
+const byStars = (a, b) => (b.stars ?? 0) - (a.stars ?? 0), byPick = (a, b) => b.pick - a.pick || byStars(a, b);
+const runsOn = (a, os) => os === "win" ? !!(a.win || a.winFile) : os === "mac" ? !!a.mac || !!a.os?.includes("macOS") : !!a.linux || !!a.os?.includes("Linux");
+const grouped = (list, order) => CATS.map(([k, label, blurb]) => ({ k, label, blurb, items: order(list.filter(a => a.cat === k)) })).filter(g => g.items.length);
+function homeHtml(groups, mine) {
+  for (const g of groups) g.items.sort((a, b) => isNew(a) - isNew(b) || (LEAD.includes(g.k) ? (b.kind === "gui") - (a.kind === "gui") || runsOn(b, mine) - runsOn(a, mine) : 0));
+  const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
+  return lead.map(g => `<section aria-label="${esc(g.label)}">
+      <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
+      ${shelf(g)}
+    </section>`).join("") + `<section class="zone" aria-label="For power users"><h2>For power users</h2><p>Command-line tools, development, servers and more advanced things.</p>
+      <div class="panels">${rest.map(g => `<section class="panel" aria-label="${esc(g.label)}"><div class="group-head"><h3>${esc(g.label)}</h3>${moreBtn(g.k, g.label, g.items.length)}</div><ul class="plain">${g.items.slice(0, 5).map(line).join("")}</ul></section>`).join("")}</div></section>`;
+}
+/*END-THE*/
+
+const passes = a => (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind) && (!state.os || runsOn(a, state.os)) && (!state.pick || a.pick) && (!state.viet || a.viet);
 function render() {
   const q = state.q.trim(), items = ITEMS.filter(x => passes(x.a) && (!state.fav || favs.has(x.a.repo)));
   const plan = q ? Tim.plan(q, items, { mine: MINE }) : null, list = plan ? plan.list ?? [] : items.map(x => x.a);
-  const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || state.fav || q;
+  const active = state.cat !== "all" || state.kind !== "all" || state.os || state.pick || state.viet || state.fav || q;
   $("reset").hidden = !active; $("status").hidden = !active;
   syncHome();
   $("count").textContent = active ? `Showing ${list.length} of ${APPS.length} apps` : "";
@@ -129,18 +148,10 @@ function render() {
     $("results").innerHTML = `<div class="empty"><p>${state.fav && !APPS.some(a => favs.has(a.repo)) ? "You haven’t saved any apps. Click the bookmark on an app card to save it." : "No apps match these filters."}</p><button class="linkbtn" type="button" data-reset>Clear filters</button></div>`;
     return;
   }
-  const byStars = (a, b) => (b.stars ?? 0) - (a.stars ?? 0);
-  const order = items => items.sort(state.sort === "stars" ? byStars : state.sort === "updated" ? (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") : (a, b) => b.pick - a.pick || byStars(a, b));
-  const groups = CATS.map(([k, label, blurb]) => ({ k, label, blurb, items: order(list.filter(a => a.cat === k)) })).filter(g => g.items.length);
+  const order = items => items.sort(state.sort === "stars" ? byStars : state.sort === "updated" ? (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") : byPick);
+  const groups = grouped(list, order);
   if (!active) {
-    const runs = new Map(ITEMS.map(x => [x.a, +x.facts[MINE]]));
-    for (const g of groups) g.items.sort((a, b) => isNew(a) - isNew(b) || (LEAD.includes(g.k) ? (b.kind === "gui") - (a.kind === "gui") || runs.get(b) - runs.get(a) : 0));
-    const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
-    $("results").innerHTML = lead.map(g => `<section aria-label="${esc(g.label)}">
-      <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
-      ${shelf(g)}
-    </section>`).join("") + `<section class="zone" aria-label="For power users"><h2>For power users</h2><p>Command-line tools, development, servers and more advanced things.</p>
-      <div class="panels">${rest.map(g => `<section class="panel" aria-label="${esc(g.label)}"><div class="group-head"><h3>${esc(g.label)}</h3>${moreBtn(g.k, g.label, g.items.length)}</div><ul class="plain">${g.items.slice(0, 5).map(line).join("")}</ul></section>`).join("")}</div></section>`;
+    $("results").innerHTML = homeHtml(groups, MINE);
     return;
   }
   if (q || state.fav) {
@@ -214,7 +225,7 @@ function syncHome() {
 }
 
 function resetAll() {
-  Object.assign(state, { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "" });
+  Object.assign(state, { fav: false, cat: "all", kind: "all", os: "", pick: false, viet: false, q: "" });
   $("q").value = "";
   renderChips(); render();
 }
@@ -231,7 +242,9 @@ $("sorts").addEventListener("click", e => {
   const b = e.target.closest("[data-sort]"); if (!b) return;
   state.sort = b.dataset.sort; renderChips(); render();
 });
-$("t-win").addEventListener("click", () => { state.win = !state.win; renderChips(); render(); });
+$("t-win").addEventListener("click", () => { state.os = state.os === MINE ? "" : MINE; renderChips(); render(); });
+$("t-viet")?.addEventListener("click", () => { state.viet = !state.viet; renderChips(); render(); });
+$("oses").addEventListener("click", e => { const b = e.target.closest("[data-os]"); if (b) { state.os = b.dataset.os; renderChips(); render(); } });
 $("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
 $("f-toggle").addEventListener("click", () => {
   const open = $("f-rows").classList.toggle("open");
@@ -471,11 +484,9 @@ $("rank").addEventListener("click", e => {
 });
 window.addEventListener("hashchange", showView);
 showView();
-
-$("results").innerHTML = '<div class="empty"><p>Loading…</p></div>';
 Promise.allSettled([load("/data.json", useData), load(REMOTE + "data.json", d => {
   for (const a of Goi.fresh(latest = d)) hot.add(a.repo);
   useData(d); if (hot.size) { renderChips(); render(); }
 })]).then(() => {
-  if (!APPS.length) $("results").innerHTML = '<div class="empty"><p>Couldn’t load the list. Check your connection and reload.</p></div>';
+  if (!APPS.length) { $("stale").hidden = false; $("stale").textContent = "Fresh data didn’t load, so search and filters aren’t available. Check your connection and reload the page."; }
 });

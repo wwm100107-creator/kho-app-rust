@@ -146,7 +146,8 @@ karaoke|karaoke|karaoke|karaoke lyrics
 ~easy to use|easy,easy to use,simple,beginner,beginners,for my parents,elderly|simple,easy to use,easy,intuitive,user friendly,beginner friendly
 ~private|private,privacy,secure,no tracking|privacy,private,end to end encrypted,end to end
 ~works with others|team,collaborate,collaboration,together,with others|collaboration,collaborative,real time collaboration,team
-~self-hosted|self hosted,self host,my own server,own server|self hosted,self host`;
+~self-hosted|self hosted,self host,my own server,own server|self hosted,self host
+~Vietnamese interface|in vietnamese,vietnamese interface,vietnamese translation|vietnamese interface`;
 
   const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   const lower = s => String(s ?? "").toLowerCase().normalize("NFC");
@@ -215,7 +216,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
     let n = 0, main = 0, w = 0; const hit = [], onlyOdd = !ideas.some(i => !i.side && !i.odd);
     for (const i of ideas.map(ready)) {
       let s = 0;
-      if (facts && i.side) { if (/Windows/.test(i.t)) s = facts.win ? 1 : 0; else if (/Mac/.test(i.t)) s = facts.mac ? 1 : 0; else if (/Linux/.test(i.t)) s = facts.linux ? 1 : 0; }
+      if (facts && i.side) { if (/Ti\u1ebfng Vi|ti\u1ebfng Vi|Vietnamese/.test(i.t)) s = facts.viet ? 1 : 0; else if (/Windows/.test(i.t)) s = facts.win ? 1 : 0; else if (/Mac/.test(i.t)) s = facts.mac ? 1 : 0; else if (/Linux/.test(i.t)) s = facts.linux ? 1 : 0; }
       if (!s && i.say.some(p => d.vi.includes(p))) s = 2;
       if (i.re) { if (i.re.test(d.top)) s = Math.max(s, 2) + .5; else if (!s && i.re.test(d.en)) s = 1.5; }
       if (s && !i.side && i.each) s += Math.min(i.each.filter(r => r.test(d.top) || r.test(d.en)).length + i.say.filter(p => d.vi.includes(p)).length - 1, 4) * .15;
@@ -261,7 +262,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
       .map(x => { const lead = x.r.doc.en.slice(0, 64) + " "; return { ...x, s: x.m.w + (own?.length ? score(own, x.r.doc).w * .5 : 0) + (core.some(i => i.re?.test(lead)) ? 1.2 : 0) + Math.log10(x.r.stars + 1) * .6 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }; }).sort(byFit);
   }
   const key = s => strip(lower(s)).trim(), cut = s => key(s).split(/[^a-z0-9]+/).filter(Boolean);
-  const prep = a => ({ a, name: key(a.name), names: cut(a.name), words: cut(a.desc), dau: lower(a.name + " " + a.desc).split(/[^\p{L}\p{N}]+/u).filter(Boolean), path: key(new URL(a.url).pathname), doc: doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts: { win: a.win || a.winFile, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux") } });
+  const prep = a => ({ a, name: key(a.name), names: cut(a.name), words: cut(a.desc), dau: lower(a.name + " " + a.desc).split(/[^\p{L}\p{N}]+/u).filter(Boolean), path: key(new URL(a.url).pathname), doc: doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts: { win: a.win || a.winFile, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux"), viet: !!a.viet } });
   const has = (ws, x, marked) => ws.every((w, k) => marked ? x.dau.some(y => ws.length > 1 && (w.length === 1 || (w.length < 4 && k < ws.length - 1)) ? y === w : y.startsWith(w)) : bare(ws, x, w, k));
   const bare = (ws, x, w, k) => (() => { const last = k === ws.length - 1; return ws.length > 1 && (w.length === 1 || (w.length < 4 && !last)) ? x.words.includes(w) || x.names.includes(w) : ws.length > 1 && w.length < 4 ? [...x.words, ...x.names].some(y => y.startsWith(w)) : x.name.includes(w) || x.words.some(y => y.startsWith(w)) || (w.length > 3 && x.path.includes(w)); })();
   function plan(text, items, opt) {

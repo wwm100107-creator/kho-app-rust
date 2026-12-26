@@ -60,7 +60,6 @@ Cài nhiều app một lượt => Install many apps at once
 Chọn theo nhu cầu => Choose by need
 Thay thế phần mềm => Alternatives
 Bảng xếp hạng => Rankings
-Ý tưởng app => App ideas
 Tất cả repo => All repos
 Nguồn khác => Other sources
 Quyền riêng tư => Privacy
@@ -109,7 +108,6 @@ Mở file vừa tải và làm theo các bước cài đặt. => Open the downlo
 Mở một cửa sổ terminal mới rồi gõ tên lệnh để dùng. => Open a new terminal window and type the command name.
 Mở file vừa tải để cài hoặc chạy app. => Open the downloaded file to install or run the app.
 Đặt file vào một thư mục, mở terminal ở đó rồi chạy file kèm  => Put the file in a folder, open a terminal there and run it with 
-Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không quét virus các file. => If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn't scan files for viruses.
 Cần bản khác? Xem  => Need another version? See 
 trang phát hành trên GitHub => the releases page on GitHub
 hướng dẫn trên GitHub => the guide on GitHub
@@ -220,10 +218,6 @@ Tên các phần mềm thuộc về chủ sở hữu của chúng. Kho App Rust 
 /Tới trang tải của ([^<]+)</ => Go to $1's download page<
 /Tới trang của ([^<]+)</ => Go to $1's page<
 # ---- trang chính ----
-Danh sách ứng dụng và công cụ nổi bật viết bằng Rust, có mô tả tiếng Việt, lọc theo nhóm và bản Windows. => Popular apps and tools written in Rust, with plain-English descriptions, filters by category and Windows downloads.
-Ứng dụng và công cụ nổi bật viết bằng Rust, có mô tả tiếng Việt. => Popular apps and tools written in Rust, explained in plain English.
-App viết bằng Rust, có hướng dẫn tiếng Việt => Apps written in Rust, explained simply
-<title>Kho App Rust</title> => <title>Kho App Rust: apps written in Rust, explained simply</title>
 Chọn việc cần làm hoặc gõ tên app. Mỗi app có mô tả, cách cài và link tải. => Pick what you want to do, or type an app name. Every app has a description, install steps and a download link.
 Tên app, hoặc điều bạn cần => App name, or what you need
 Tìm app theo tên hoặc mô tả điều bạn cần => Find apps by name or describe what you need
@@ -243,8 +237,6 @@ Lọc theo nhóm => Filter by category
 Lọc theo loại => Filter by type
 Xếp theo => Sort by
 Cách sắp xếp => Sort order
-Chỉ hiện => Show only
-Dễ dùng, nên thử trước => Easy to use, good first picks
 Đang tải danh sách… => Loading…
 Bỏ hết bộ lọc => Clear filters
 Phạm vi xếp hạng => Ranking scope
@@ -259,8 +251,6 @@ Tất cả ngôn ngữ => All languages
 Danh sách này lấy tự động từ GitHub, chưa có ai duyệt. Repo có dấu hiệu bơm sao được ẩn tự động nhưng vẫn có thể còn sót, nên kiểm tra kỹ trước khi cài. Khi tìm trực tiếp, từ khóa được gửi thẳng từ trình duyệt của bạn tới GitHub. => This list comes straight from GitHub and hasn't been reviewed. Repos that look like they have fake stars are hidden automatically, but some may slip through, so check carefully before installing. When you search directly, your keywords go from your browser to GitHub.
 Cách chọn app và lấy số liệu => How apps are chosen and where figures come from
 Danh sách bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng nên không phải là toàn bộ. Số sao và ngày cập nhật lấy tự động từ GitHub và GitLab. => The list leaves out small libraries, learning material and stopped projects, so it isn't everything. Stars and update dates come automatically from GitHub and GitLab.
-Mục <b>Bản Windows</b> gồm app có file Windows trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app. App chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu. => The <b>Windows</b> filter covers apps with a Windows file in their latest release, or known to run there, so it can be wrong. Icons belong to each project and are used to identify the app. Apps without an icon show their command or initials.
-Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không kiểm tra virus các file đó. => The <b>Download</b> button matches your computer (Windows, macOS, Linux) and takes the 64-bit file from the project's own latest GitHub release, picked by a script. This site doesn't store those files or scan them for viruses.
 Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài. => The <b>New</b> label marks projects less than 6 months old. They change a lot and haven't been tested for long, so think before installing.
 # ---- cài nhiều app ----
 Cài nhiều app một lượt trên Windows, macOS => Install many apps at once on Windows and macOS
@@ -478,7 +468,6 @@ Không kết nối được tới GitHub. Kiểm tra mạng rồi thử lại. =
 6 tiếng một lần => every 6 hours
 khoảng mỗi giờ => about every hour
 Số liệu trang này đang cũ: lần cập nhật gần nhất là ${when(t)}, cách đây ${h < 48 ? Math.floor(h) + " giờ" : Math.floor(h / 24) + " ngày"}. Bình thường trang cập nhật ${pace}. => These figures are old: the last update was at ${when(t)}, ${h < 48 ? Math.floor(h) + " hours" : Math.floor(h / 24) + " days"} ago. Normally this updates ${pace}.
-Không tải được danh sách. Kiểm tra mạng rồi tải lại trang. => Couldn't load the list. Check your connection and reload.
 # app.js
 "Tải cho " => "Download for "
 "Bản khác: " => "Also for: "
@@ -622,3 +611,27 @@ Không có app nào tên “ => There's no app called “
 ”. Có phải bạn tìm app dưới đây? => ”. Did you mean one of these?
 App có tên gần giống => Apps with a similar name
 /Xem thêm \$\{Math\.min\(12, top\.length - ask\.top\)\} app/ => Show ${Math.min(12, top.length - ask.top)} more apps
+# Đợt sửa 2, 27/12/2026: tiêu đề, danh sách dựng sẵn, bộ lọc, VirusTotal
+App mã nguồn mở viết bằng Rust, có hướng dẫn tiếng Việt => Open source apps written in Rust, explained simply
+Kho App Rust: app mã nguồn mở, có hướng dẫn tiếng Việt => Kho App Rust: open source apps, explained simply
+Hơn 500 app mã nguồn mở viết bằng Rust cho Windows, macOS, Linux. Mô tả, cách cài và link tải bằng tiếng Việt, chọn theo việc bạn cần làm. => Over 500 open source apps written in Rust for Windows, macOS and Linux, with plain descriptions, install steps and downloads. Pick one by what you need to do.
+Chọn việc cần làm để thấy app phù hợp, kèm cách cài và link tải. => Pick a task to see apps that fit, with install steps and downloads.
+/aria-label="Lưu ([^"]+)"/ => aria-label="Save $1"
+/aria-label="Tải ([^"]+?) cho (Windows|macOS|Linux), (\d+ [MK]B)"/ => aria-label="Download $1 for $2, $3"
+/aria-label="Xem cả (\d+) app nhóm ([^"]+)"/ => aria-label="See all $1 apps in $2"
+Bộ lọc Windows, macOS, Linux dựa vào file trong bản phát hành mới nhất, hoặc theo hiểu biết chung nên có thể sai. Biểu tượng là của từng dự án, dùng để nhận ra app. App chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu. => The Windows, macOS and Linux filters go by the files in the latest release, or by general knowledge, so they can be wrong. Icons belong to each project and are used to identify the app. Apps without an icon show their command or initials.
+Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không tự quét virus các file đó. Trang từng app có link tra file trên VirusTotal. => The <b>Download</b> button follows your computer (Windows, macOS, Linux) and links to the 64-bit file in the project's latest GitHub release, picked by a script. This site doesn't store or scan those files. Each app page has a link to look the file up on VirusTotal.
+"Bản " + OS_NAME[MY_OS] => OS_NAME[MY_OS]
+Không tải được số liệu mới nên ô tìm và bộ lọc chưa dùng được. Kiểm tra mạng rồi tải lại trang. => Fresh data didn't load, so search and filters aren't available. Check your connection and reload the page.
+App dễ cài, dễ dùng, nên thử trước => Easy to install and use, good first picks
+Dễ dùng</button> => Easy to use</button>
+Tra virus file này</a> trên VirusTotal, nơi hơn 70 phần mềm diệt virus cùng quét. => Look this file up</a> on VirusTotal, where over 70 antivirus tools scan it.
+Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không tự quét virus, nhưng có link tra trên VirusTotal ở đầu trang. => If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn't scan files itself, but there is a VirusTotal link at the top of the page.
+<span class="flabel">Chạy trên</span> => <span class="flabel">Runs on</span>
+Lọc theo hệ máy => Filter by system
+title="Lưu app"> => title="Save app">
+"Giao diện tiếng Việt" => "Vietnamese interface"
+"Có, chưa dịch hết" => "Yes, partly translated"
+? "Có" : => ? "Yes" :
+"Chưa thấy" => "Not found"
+"Không có giao diện" => "No interface"
