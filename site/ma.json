@@ -302,5 +302,7 @@
 "ciphey":{"dl":["ciphey-windows-x86_64.zip","349f93f5b687e69e7a0f5c4dc4c2890e82a70fce96db3fb8d12b4b66a6c54f82"],"mac":["ciphey-macos-aarch64.tar.gz","51b49796e937da7d7fe0007ae88a2615384da43c987f322677534fec539efdf4"],"linux":["ciphey-linux-x86_64.tar.gz","06320ac629baa4a08f6e36b75e1ac863ad7eb377305c9d578fb34984fa841845"]},
 "airgorah":{"linux":["airgorah_0.9.0_x86_64.deb","08e35c50ddfb2a4477b34280581791b3fbae9328409c896128dc860597c14832"]},
 "rayhunter":{"dl":["rayhunter-v0.13.0-windows-x86_64.zip","70bf4b8543fb72f56cc3a2097a5c80b6fbb16a9a93da6929a60e450249bcc526"],"mac":["rayhunter-v0.13.0-macos-arm.zip","bdf0086ef4c358d4c795506b2641b40c6939df2029eb5174ffcf64eea0fbf7aa"],"linux":["rayhunter-v0.13.0-linux-x64.zip","314fba3e9246f6ed6de8247304389324e243e04468115ecec94aa56bffa839d1"]},
-"aptos":{"dl":["aptos-cli-9.7.0-Windows-x86_64.zip","d1121f414f1718fe8e68e12d2d8ead4b88b3c956b1528c4a1648c096e15ebedc"]}
+"aptos":{"dl":["aptos-cli-9.7.0-Windows-x86_64.zip","d1121f414f1718fe8e68e12d2d8ead4b88b3c956b1528c4a1648c096e15ebedc"]},
+"vnkey":{"dl":["vnkey.exe","9d0d18c50a940b8fb6f33aef72263553c82dae19844a718438ebf255da58cfb8"],"mac":["VnKey.dmg","1084414a8c17f30b751ad32e268a5ceefe41cf76105a332ceee2ff4819176059"],"linux":["vnkey-ibus_1.0.3_amd64.deb","6e14c3e119851a2d6322c3f088c408967ff0105ea38ba889de1c6ba206a52f5f"]},
+"go-nhanh":{"mac":["GoNhanh.dmg","2d4c6dcd3422efc0573151415f7cad56bc0ef3f8423784047a50ad43091ffd1f"]}
 }}
