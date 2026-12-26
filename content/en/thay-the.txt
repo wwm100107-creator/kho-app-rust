@@ -8,7 +8,7 @@ Lockbook: Simpler: Markdown notes only, end-to-end encrypted.
 Rnote: For handwritten notes.
 ! No app here has as many templates and integrations as Notion. Try a few notes before moving everything.
 @lightroom | Adobe Lightroom | editing RAW photos
-RapidRAW: Non-destructive RAW editing, light and GPU-powered.
+RapidRAW: Non-destructive RAW editing, with quick previews on your GPU.
 LightCraft: Photo library and color editing. Very new project.
 ! Lightroom edits don't carry over, only the original photos.
 @photoshop | Adobe Photoshop | photo editing
@@ -18,12 +18,12 @@ Graphite: Leans toward vector graphics and runs in the browser.
 @illustrator | Adobe Illustrator | vector drawing
 Graphite: Node-based vector drawing in the browser. Still in testing.
 VectorCraft: A vector app for your computer. Very new project.
-VTracer: Turns ordinary images into SVG.
++ VTracer: Turns ordinary images into SVG.
 ! Inkscape is the long-standing, more complete choice if you don't need a Rust app.
 @premiere-capcut | Premiere, CapCut | video editing
 Concat: Open source video editing in the spirit of CapCut.
 FilmCraft: Multi-track editing. Very new project.
-Gyroflow: Not an editor, but excellent at stabilizing footage first.
++ Gyroflow: Stabilizes shaky video before you edit it.
 ! The editors here are young. Export a short clip before starting a real project.
 @after-effects | Adobe After Effects | motion effects
 EffectCraft: Effects and motion graphics. Very new project.
@@ -33,7 +33,7 @@ DesignCraft: Lays out books and flyers. Very new project.
 Typst: Write in text syntax and export a PDF. Good for reports and books.
 @acrobat | Adobe Acrobat | reading and editing PDFs
 PdfCraft: Reads and edits PDFs. Very new project.
-Rnote: Opens PDFs so you can write on them by hand.
++ Rnote: Opens PDFs so you can write on them by hand.
 ! If you only read PDFs, your browser is enough.
 @figma | Figma | interface design
 OP Studio: Vector design and prototypes, with AI help.
@@ -49,8 +49,8 @@ Typst: Good for theses and reports with formulas.
 ! Complex Word files may lose their layout. LibreOffice is steadier if you exchange files a lot.
 @excel | Microsoft Excel | spreadsheets
 GridCraft: An open source spreadsheet. Very new project.
-qsv: Filters, joins and summarizes huge CSV files from the command line.
-Tabiew: A quick look at CSV and Parquet files in the terminal.
++ qsv: Filters, joins and summarizes huge CSV files from the command line.
++ Tabiew: A quick look at CSV and Parquet files in the terminal.
 ! Files with macros usually don't work in other software.
 @powerpoint | Microsoft PowerPoint | presentations
 DeckCraft: Make slides in a graphical app. Very new project.
@@ -84,7 +84,6 @@ RSCode: VS Code rewritten in Rust. Very new project.
 @chatgpt | ChatGPT | AI chat
 Jan: Runs AI models on your computer with a chat interface.
 AIChat: Chat with many models in the terminal.
-llmfit: Shows which models your computer can run.
 ! Models on a personal computer are usually weaker than paid services, but they're private.
 @loom | Loom | screen recording
 Cap: Record, trim and share by link.

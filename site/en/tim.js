@@ -50,7 +50,7 @@ sending files|send files,send file,file transfer,transfer files,share files,file
 downloading files|download files,download manager,downloader,download faster,idm|download manager,downloader,download accelerator
 downloading videos|download videos,download video,video downloader,download youtube,save videos|video downloader,youtube dl,yt dlp,youtube downloader
 torrents|torrent,bittorrent|torrent,bittorrent
-duplicate files|duplicate,duplicates,duplicate files,duplicate photos,same photos,similar photos|duplicate file,duplicate finder,find duplicate,duplicates,dedup
+duplicate files|duplicate,duplicates,duplicate files,duplicate photos,same photos,similar photos|duplicate file,duplicate finder,find duplicate,duplicate image,duplicate photo,similar image|duplicate code,code duplicate,code duplication,copy paste detector,code clone
 disk cleanup|clean up,clean my computer,free up space,free space,disk cleaner,cleaner,junk files,*disk full,*disk is full,*drive is full,*drive full,*running out of space,*c drive|disk cleaner,disk cleanup,cleaner,clean up,junk file,free up space,cleanup
 disk usage|disk usage,disk space,what takes up space,*taking up space,*which folder,*using space|disk usage,disk space,disk analyzer
 uninstalling apps|uninstall,remove apps,bloatware,preinstalled apps|uninstall,uninstaller,debloat,bloatware
@@ -84,7 +84,8 @@ widgets|widget,status bar|widget,status bar
 app launcher|launcher,open apps quickly,app launcher|app launcher,application launcher
 clipboard history|clipboard,clipboard history,copy history|clipboard manager,clipboard history,clipboard
 text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies|text expander,text expansion
-input methods|input method,typing chinese,pinyin|input method,vietnamese input,ime
+Vietnamese typing|type vietnamese,typing vietnamese,vietnamese typing,vietnamese keyboard,write vietnamese,telex,*unikey|vietnamese input,vietnamese ime,vietnamese language
+other input methods|input method,typing chinese,type chinese,type japanese,type korean,pinyin|input method,pinyin,ime
 remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap|key remapping,keyboard remapper,hotkey daemon,keyboard customization
 mouse settings|mouse,logitech|mouse
 second screen|second screen,second monitor,extra monitor,extend my screen,external display|second monitor,second display,secondary display,extra display,extend display
@@ -92,7 +93,7 @@ email|email,mail,gmail|email client,mail client,imap
 messaging|messaging,chat app,messenger,discord,whatsapp,telegram,group chat|messenger,messaging,chat app,instant messaging,chat platform
 social networks|social network,reddit,twitter,facebook,mastodon|social network,mastodon,reddit client,fediverse
 video calls|video call,video calls,video conferencing|video call,video conferencing,voip
-web browser|browser,web browser,browse the web|web browser,browser
+web browser|browser,web browser,browse the web|web browser,browser|file browser,browser extension,file manager,in the browser,download manager,for agents,ai agent,emulator,flash player
 saving links|bookmark,bookmarks,save links,read later|bookmark manager,bookmark,read later
 AI chat|which ai models,*which ai model,*ai model,chatgpt,ai chat,chat with ai,ai assistant,local ai,run ai,llm,*ai offline|chatgpt,ai assistant,local llm,llm chat,chat with ai
 AI images|ai images,generate images,image generation,ai art|image generation,stable diffusion,text to image
@@ -116,7 +117,7 @@ weather|weather|weather
 calculator|calculator,calculate|calculator
 VR games|vr,vr headset,virtual reality|vr,virtual reality
 games|game,games,gaming|game
-emulators|emulator,emulate,*old games,*retro games|emulator,emulation
+emulators|emulator,emulate,*old games,*retro games|emulator,emulation|terminal emulator,input emulation,api emulator
 PSP|psp|psp,ppsspp
 PlayStation|playstation,ps1,ps2,ps3,ps4|playstation,ps2
 Nintendo|nintendo,gameboy,game boy,n64|nintendo,gameboy,game boy advance
@@ -133,7 +134,7 @@ papers and reports|thesis,report,latex,paper,papers,essay|latex,typesetting,typs
 cloud storage|cloud storage,google drive,onedrive,cloud|cloud storage,google drive,webdav,cloud drive
 project management|project management,manage projects|project management
 family tree|family tree,genealogy|genealogy,family tree
-karaoke|karaoke|karaoke
+karaoke|karaoke|karaoke|karaoke lyrics
 ~works offline|offline,without internet,no internet,locally,on my computer,local|offline,local first,on device,locally,runs local
 ~sync|sync,synchronize|sync,synchronization,synchronize
 ~works on phones|phone,android,iphone,mobile|android,ios,mobile,iphone
@@ -150,31 +151,63 @@ karaoke|karaoke|karaoke
   const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   const lower = s => String(s ?? "").toLowerCase().normalize("NFC");
   const flat = s => " " + lower(s).replace(/[^\p{L}\p{N}]+/gu, " ").trim() + " ";
-  const IDEAS = TEXT.trim().split("\n").map(l => { const side = l[0] === "~", [t, v, e] = l.slice(side ? 1 : 0).split("|"); const all = v.split(","); return { t, ask: [...all.map(p => p.replace("*", "")), ...e.split(",")].flatMap(p => /s$/.test(p) ? [p] : [p, p + "s"]), v: all.filter(p => p[0] !== "*"), e: e.split(","), side }; });
+  const IDEAS = TEXT.trim().split("\n").map(l => { const side = l[0] === "~", [t, v, e, no] = l.slice(side ? 1 : 0).split("|"); const all = v.split(","); return { t, ask: [...all.map(p => p.replace("*", "")), ...e.split(",")].flatMap(p => /s$/.test(p) ? [p] : [p, p + "s"]), v: all.filter(p => p[0] !== "*"), e: e.split(","), no: no?.split(","), side }; });
   const PHRASES = IDEAS.flatMap(i => i.ask.map(p => ({ i, p, bare: strip(p) }))).sort((a, b) => b.p.length - a.p.length);
   const STOP = new Set(("how do does did from at by be am are was were your you their our so have has had get got use using make makes when where without into out up not no all something someone one very just also good best better way would could should there here what who why every share sharing much many more lot thing things stuff them they its it's i'm always keep keeps know see show " +
     "i a an the to for of in on my me need want app application program software tool that can with and or is it which some any find looking free open source rust please help like").split(" "));
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const stem = w => w.length > 5 ? w.replace(/(ing|ers|er|ors|or|s)$/, "") : w.length > 3 ? w.replace(/s$/, "") : w;
+  const stem = w => w === "docker" ? w : w.length > 5 ? w.replace(/(ing|ers|er|ors|or|s)$/, "") : w.length > 3 ? w.replace(/s$/, "") : w;
   const pattern = terms => terms.length ? new RegExp("[^a-z0-9](?:" + terms.map(t => { const w = strip(lower(t)).replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean); if (!w.length) return null; const last = w.pop(); return [...w.map(esc), esc(stem(last)) + (last.length > 3 ? "(?:s|es|ing|er|ers|or|ors)?" : "")].join(" ?"); }).filter(Boolean).join("|") + ")(?![a-z0-9])") : null;
-  const ready = i => { i.re ??= pattern(i.e); i.say ??= i.v.map(p => " " + lower(p) + " "); i.each ??= i.e.map(p => pattern([p])).filter(Boolean); return i; };
+  const ready = i => { i.re ??= pattern(i.e); if (i.no) i.bar ??= pattern(i.no); i.say ??= i.v.map(p => " " + lower(p) + " "); i.each ??= i.e.map(p => pattern([p])).filter(Boolean); return i; };
+  function far(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let two = [], one = Array.from({ length: b.length + 1 }, (_, k) => k);
+    for (let i = 1; i <= a.length; i++) {
+      const now = [i];
+      for (let j = 1; j <= b.length; j++) {
+        now[j] = Math.min(one[j] + 1, now[j - 1] + 1, one[j - 1] + (a[i - 1] !== b[j - 1]));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], two[j - 2] + 1);
+      }
+      if (Math.min(...now) > max) return max + 1;
+      two = one; one = now;
+    }
+    return one[b.length];
+  }
+  function guess(run) {
+    let best = null, low = 9;
+    for (let n = Math.min(5, run.length); n > 0; n--) for (let k = 0; k + n <= run.length; k++) {
+      const s = strip(run.slice(k, k + n).join(" ")), max = s.length > 11 ? 2 : 1; if (s.length < 6) continue;
+      for (const { i, bare } of PHRASES) if (bare.length > 5 && bare.split(" ").length === n && (n > 1 || s.length > 8 || bare.slice(0, 2) === s.slice(0, 2))) { const d = far(s, bare, max); if (d <= max && d < low) { low = d; best = { i, k, n }; } }
+      if (best && !low) return best;
+    }
+    return best;
+  }
+  const tight = s => strip(lower(s)).replace(/[^a-z0-9]/g, "");
+  function near(text, apps) {
+    const q = tight(text), max = q.length > 6 ? 2 : 1; if (q.length < 4) return [];
+    return apps.map(a => { const l = [tight(a.name), tight(a.repo.split("/").pop())]; return { a, d: Math.min(...l.filter(n => n.length > 3).map(n => far(q, n, max) + (n[0] === q[0] ? 0 : .5))) }; })
+      .filter(x => x.d <= max).sort((x, y) => x.d - y.d || (y.a.stars ?? 0) - (x.a.stars ?? 0)).filter((x, _, l) => x.d <= l[0].d + .5).slice(0, 3).map(x => x.a);
+  }
   function understand(text) {
     const typed = flat(text), marked = true;
     let rest = marked ? typed : strip(typed);
     const found = [], at = new Map();
     for (const { i, p, bare } of PHRASES) {
       const key = " " + (marked ? p : bare) + " ", k = rest.indexOf(key);
-      if (k < 0 || (!marked && bare.length < 4)) continue;
+      if (k < 0 || (!marked && bare.length < 4 && p !== bare)) continue;
       rest = rest.slice(0, k) + " " + "¤".repeat(key.length - 2) + " " + rest.slice(k + key.length);
       if (!at.has(i)) { at.set(i, k); found.push(i); }
     }
     let run = [], pos = 0; const more = [];
-    const close = end => { const w = run.filter(x => !STOP.has(x)); if (w.length && w.join("").length > 2) more.push({ t: run.join(" "), v: [run.join(" ")], e: /^[a-z0-9 ]+$/.test(run.join(" ")) ? w : [], side: false, odd: true, at: end }); run = []; };
+    const close = end => {
+      const g = run.length && run.length < 9 ? guess(run) : null;
+      if (g) { if (!at.has(g.i)) { at.set(g.i, end); found.push(g.i); } run.splice(g.k, g.n); }
+      const w = run.filter(x => !STOP.has(x)); if (w.length && w.join("").length > 2) more.push({ t: run.join(" "), v: [run.join(" ")], e: /^[a-z0-9 ]+$/.test(run.join(" ")) ? w : [], side: false, odd: true, at: end }); run = []; };
     for (const w of rest.trim().split(" ")) { pos += w.length + 1; if (!w || w[0] === "¤" || STOP.has(w)) close(pos); else run.push(w); }
     close(pos);
     const real = found.some(i => !i.side), keep = more.filter(m => !real || m.t.includes(" ") || (marked && /^[a-z0-9]{4,}$/.test(m.t)));
     const all = [...found.map(i => ({ ...i, at: at.get(i) })), ...keep].sort((a, b) => a.at - b.at);
-    let odd = 0; return all.filter(i => !i.odd || odd++ < 2).slice(0, 6).map(({ t, v, e, side, odd }) => ({ t, v, e, side, odd: !!odd }));
+    let odd = 0; return all.filter(i => !i.odd || odd++ < 2).slice(0, 6).map(({ t, v, e, no, side, odd }) => ({ t, v, e, ...(no ? { no } : {}), side, odd: !!odd }));
   }
   const doc = (top, vi, en) => ({ top: strip(flat(top)), vi: flat(vi), en: strip(flat(en)) });
 
@@ -186,13 +219,14 @@ karaoke|karaoke|karaoke
       if (!s && i.say.some(p => d.vi.includes(p))) s = 2;
       if (i.re) { if (i.re.test(d.top)) s = Math.max(s, 2) + .5; else if (!s && i.re.test(d.en)) s = 1.5; }
       if (s && !i.side && i.each) s += Math.min(i.each.filter(r => r.test(d.top) || r.test(d.en)).length + i.say.filter(p => d.vi.includes(p)).length - 1, 4) * .15;
+      if (s && i.bar && (i.bar.test(d.top) || i.bar.test(d.en))) s = 0;
       hit.push(s > 0); if (s) { n++; if (!i.side && (!i.odd || onlyOdd)) main++; w += i.side ? s * .4 : i.odd ? s * .7 : s; }
     }
     return { n, main, w, hit };
   }
   const norm = p => strip(lower(p)).replace(/[^a-z0-9]+/g, " ").trim().split(" ").map(stem).join(" ");
   const join = (a, b) => [...new Map([...a, ...b].map(p => [lower(p), p])).values()];
-  const VAGUE = new Set("learning study client server app tool manager viewer editor player reader desktop mobile online data file files text audio video image web search system control monitor storage cleaner recorder".split(" "));
+  const VAGUE = new Set("learning study client server app tool manager viewer editor player reader desktop mobile online data file files text audio video image web search system control monitor storage cleaner recorder duplicate duplicates duplication dedup dedupe deduplicate deduplication deduplicator".split(" "));
   function merge(gem, text) {
     const own = understand(text).filter(i => !i.odd), used = new Set();
     gem = gem.map(g => ({ ...g, e: g.e.filter(p => !VAGUE.has(p)) }));
@@ -208,10 +242,37 @@ karaoke|karaoke|karaoke
       const sure = mine ? top >= 1.5 : say.has(lower(best?.t)) || top > Math.max(1, g.e.length / 2);
       if (!best || used.has(best.t) || !sure) return { t: g.t, v: g.v, e: g.e, side: g.side, odd: false };
       used.add(best.t);
-      return { t: g.t, v: join(best.v, g.v), e: join(best.e, g.e), side: g.side, odd: false, as: best.t };
+      return { t: g.t, v: join(best.v, g.v), e: join(best.e, g.e), ...(best.no ? { no: best.no } : {}), side: g.side, odd: false, as: best.t };
     });
     for (const o of own) if (o.side && !used.has(o.t) && out.length < 6) out.push(o);
     return out;
   }
-  root.Tim = { understand, merge, doc, score, IDEAS };
+  const mains = ideas => ideas.filter(i => !i.side && !i.odd).length || ideas.filter(i => !i.side).length;
+  const byFit = (x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s;
+  function rank(ideas, items, { own, mine } = {}) {
+    const need = mains(ideas);
+    return items.map(x => ({ ...x, m: score(ideas, x.doc, x.facts) })).filter(x => x.m.n && (!need || x.m.main))
+      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 })).sort(byFit);
+  }
+  const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
+  function rankRepos(ideas, rows, { own } = {}) {
+    const need = mains(ideas), old = Date.now() - 730 * 864e5, core = ideas.filter(i => !i.side).map(ready);
+    return rows.map(r => ({ r, m: score(ideas, r.doc) })).filter(x => x.m.n && (!need || x.m.main >= Math.ceil(need / 2)))
+      .map(x => { const lead = x.r.doc.en.slice(0, 64) + " "; return { ...x, s: x.m.w + (own?.length ? score(own, x.r.doc).w * .5 : 0) + (core.some(i => i.re?.test(lead)) ? 1.2 : 0) + Math.log10(x.r.stars + 1) * .6 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }; }).sort(byFit);
+  }
+  const key = s => strip(lower(s)).trim(), cut = s => key(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const prep = a => ({ a, name: key(a.name), names: cut(a.name), words: cut(a.desc), dau: lower(a.name + " " + a.desc).split(/[^\p{L}\p{N}]+/u).filter(Boolean), path: key(new URL(a.url).pathname), doc: doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts: { win: a.win || a.winFile, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux") } });
+  const has = (ws, x, marked) => ws.every((w, k) => marked ? x.dau.some(y => ws.length > 1 && (w.length === 1 || (w.length < 4 && k < ws.length - 1)) ? y === w : y.startsWith(w)) : bare(ws, x, w, k));
+  const bare = (ws, x, w, k) => (() => { const last = k === ws.length - 1; return ws.length > 1 && (w.length === 1 || (w.length < 4 && !last)) ? x.words.includes(w) || x.names.includes(w) : ws.length > 1 && w.length < 4 ? [...x.words, ...x.names].some(y => y.startsWith(w)) : x.name.includes(w) || x.words.some(y => y.startsWith(w)) || (w.length > 3 && x.path.includes(w)); })();
+  function plan(text, items, opt) {
+    const q = key(text), ws = q.split(/\s+/), t = tight(text), typed = lower(text).trim(), marked = typed !== strip(typed), vs = typed.split(/\s+/), ideas = understand(text);
+    let list = items.filter(x => has(marked ? vs : ws, x, marked)); if (!list.length && marked) list = items.filter(x => has(ws, x));
+    const hit = x => { const n = tight(x.a.name); if (n === t) return 3; if (marked) return lower(x.a.name).includes(typed) ? 2 : 0; return n.startsWith(t) ? 2 : t.length < 4 ? +x.names.some(y => y.startsWith(t)) : +(n.includes(t) || x.path.replace(/[^a-z0-9]/g, "").includes(t)); }, named = !!t && items.some(hit);
+    const known = ideas.some(i => !i.side && !i.odd) && !ideas.some(i => i.odd), fit = known ? rank(ideas, items.filter(x => !x.a.archived), opt) : [];
+    const need = !named && (ws.length > 3 || (!list.length && q.length > 2) || fit.length > 0);
+    if (need) return { need, ideas, like: known || ws.length > 3 ? [] : near(text, items.map(x => x.a)) };
+    const first = new Set(fit.map(x => x.a)), old = list.map(x => x.a), order = new Map([...fit.map(x => x.a), ...old.filter(a => !first.has(a))].map((a, k) => [a, k]));
+    return { need, ideas, list: [...items.filter(x => order.has(x.a) || hit(x))].sort((x, y) => (hit(y) > 2) - (hit(x) > 2) || first.has(y.a) - first.has(x.a) || (first.has(x.a) ? 0 : hit(y) - hit(x)) || (order.get(x.a) ?? 1e6) - (order.get(y.a) ?? 1e6)).map(x => x.a) };
+  }
+  root.Tim = { understand, merge, doc, score, near, mains, rank, rankRepos, prep, plan, IDEAS };
 })(typeof window === "undefined" ? globalThis : window);

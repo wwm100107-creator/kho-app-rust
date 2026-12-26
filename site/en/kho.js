@@ -22,7 +22,7 @@ const KINDS = [
   ["os", "Operating system"]
 ];
 const SORTS = [["pick", "Suggested"], ["stars", "Most stars"], ["updated", "Recently updated"]];
-/*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy aptos ardia argus arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bandwhich bevy biliup binwalk biome boa bongocat boringtun bottlerocket bottom browseros brush bun burn buzz cadcraft cap cargo cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat coreutils-for-windows craft-anything craft-launcher cross cua cube czkawka daft dalfox dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel difftastic dioxus dora dotenvx doukutsu-rs dufs dynamo easytier edit effectcraft egui electrs encore espanso eww exact extism eza falkordb fallow farm fast-anything ferium feroxbuster fff fframes figcraft filmcraft firecracker fish flectar-mail floral-notepaper flow fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitql gitui glazewm gleam glicol gluesql godot-rust goose gopher64 gpui gpui-kit graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hurl hydradb hyperspeedcube hyperswitch iced impeccable influxdb innernet iroh ironclaw jacobi jan jless jujutsu-jj just kaku kanata kanidm kata-containers kingfisher kiri koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse lightning-css liteparse llmfit lockbook loco lore loro lsd ludusavi macro magika magisk magnitude makepad mangodisk materialize maturin mdbook meetily meilisearch memvid microsandbox miniserve mirrord mise misterdownloadmanager moli monolith monty mullvad-vpn nannou napi-rs native-shell nautilustrader navi ncspot nectarlink nekodrop nemoclaw neon neovide niri nono nushell obliteration obscura onefetch op-studio open-video-downloader openbitfun opencode opendisplay openhuman openidea openlogi openobserve openresearch opensc2k openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog pgrust photocraft piik pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat pyxel qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch redlib relay rerun resvg reth revm rhai rig rio ripasso risingwave rivet rmk rnote rocket rolldown rscode rspack rtic rtk ruff ruffle rune rust rust-analyzer rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustdesk-server rustfs rustic rustlings rustls rustnet rustowl rustpython rustscan rustyfiles ryot sandstorm sapling scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin spotifast sqlx sshx stalwart starship stoat sudo-for-windows sui surrealdb swc tabby tabularis tai tauri tealdeer television tensorzero terminal-browser termusic theseus tikv tock tokio touchhle trailbase tree-sitter trippy turborepo turso typst uad-ng uutils-coreutils uv vaultwarden vector vectorcraft vibe vibe-kanban viddy voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill windows-cleaner winrust wordcraft workmux worktrunk wstunnel xberg xerj xplr yaak yazi yew youki ytm-rs zapfast zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
+/*ICONS*/const ICONS = new Set("actix-web agave agent-of-empires agentgateway ai-memory airgorah alacritty alvr amber anarlog anchor anki anydoc apache-iggy apache-maka appflowy aptos ardia argus arke arnis arroyo artcraft asciinema ast-grep asterinas atuin automerge aws-emulator babeldoc baml bandwhich bevy biliup binwalk biome boa bongocat boringtun bottlerocket bottom browseros brush bun burn buzz cadcraft cap cargo cc-switch cc-switch-cli ccusage chess-tui chroma clash-nyanpasu clash-verge-rev cloud-hypervisor cocoindex codeg codewhale codex-cli concat coreutils-for-windows craft-anything craft-launcher cross cua cube czkawka daft dalfox dashbeam databend dbt dbx deckcraft deno designcraft devenv diesel difftastic dioxus dora dotenvx doukutsu-rs dufs dynamo easytier edit effectcraft egui electrs encore espanso eww exact extism eza falkordb fallow farm fast-anything ferium feroxbuster fff fframes figcraft filmcraft firecracker fish flectar-mail floral-notepaper flow fluvio fluxdown flying-carpet forgecode foundry fresh frpc-desktop fyrox garage gifski git-ai git-cliff gitbutler gitoxide gitql gitui glazewm gleam glicol gluesql go-nhanh godot-rust gokey goose gopher64 gpui gpui-kit graphite greptimedb gridcraft grok-build gyroflow handy harper helix helixdb herdr hex hickory-dns himalaya horizon hurl hydradb hyperspeedcube hyperswitch iced impeccable influxdb innernet iroh ironclaw jacobi jan jless jujutsu-jj just kaku kanata kanidm kata-containers kingfisher kiri koharu komodo ladybird lance lancedb lapce ldk lemmy leptos libafl libsignal lightc lightcraft lighthouse lightning-css liteparse llmfit lockbook loco lore loro lsd ludusavi macro magika magisk magnitude makepad mangodisk materialize maturin mdbook meetily meilisearch memvid microsandbox miniserve mirrord mise misterdownloadmanager moli monolith monty mullvad-vpn nannou napi-rs native-shell nautilustrader navi ncspot nectarlink nekodrop nemoclaw neon neovide niri nono nushell obliteration obscura onefetch op-studio open-video-downloader openbitfun opencode opendisplay openhuman openidea openlogi openobserve openresearch opensc2k openshell openvas-scanner ouch ox oxc oxipng pagefind pake panda-css paradedb parcel pdfcraft perry perspective pgdog pgrust photocraft piik pixi pkgx plano pnpm polars polkadot-sdk pomotroid postgres-language-server prime-agent prism-download-manager prql psst pumpkin pyrefly pywhat pyxel qdrant qingjian qsv quickwit rapidraw rapier raspirus ratatui rathole rav1e rayhunter reacher readyset redisearch redlib relay rerun resvg reth revm rhai rig rio ripasso risingwave rivet rmk rnote rocket rolldown rscode rspack rtic rtk ruff ruffle rune rust rust-analyzer rust-anything rust-bitcoin rust-libp2p rustboyadvance-ng rustdesk rustdesk-server rustfs rustic rustlings rustls rustnet rustowl rustpython rustscan rustyfiles ryot sandstorm sapling scanopy sccache screenpipe seaorm seelen-ui sem servo shadowsocks-rust skills-manager skim slint smolvm sniffnet solidcraft sonora spacedrive spacetimedb spin spotifast sqlx sshx stalwart starship stoat sudo-for-windows sui surrealdb swc tabby tabularis tai tauri tealdeer television tensorzero terminal-browser termusic theseus tikv tock tokio touchhle trailbase tree-sitter trippy turborepo turso typst uad-ng uutils-coreutils uv vaultwarden vector vectorcraft vibe vibe-kanban viddy vnkey voice-changer vtracer warp warpgate wasmer wasmtime watchexec wealthfolio wezterm wgpu windhawk windmill windows-cleaner winrust wordcraft workmux worktrunk wstunnel xberg xerj xplr yaak yazi yew youki ytm-rs zapfast zed zellij zensical zerobrew zeroclaw zizmor zola".split(" "));/*END*/
 /*TILE*/
 const HUES = [25, 70, 150, 195, 250, 310], CMD = { ripgrep: "rg", "ripgrep-all": "rga" };
 const mark = n => { const w = n.split(/[\s_-]+/).filter(Boolean), caps = n.match(/[A-Z]/g) ?? []; return CMD[n] ?? (n.length <= 4 ? n : w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : caps.length > 1 ? caps[0] + caps[1] : n.slice(0, 2)); };
@@ -37,7 +37,7 @@ const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/en/app/${a.page}
 const KIND_SHORT = { gui: "", cli: "Command line", server: "Server software", lib: "Library for developers", os: "Operating system, firmware" };
 
 const REMOTE = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/";
-let APPS = [];
+let APPS = [], ITEMS = [];
 
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -54,9 +54,9 @@ function useData(d) {
   loadedAt = d.generated;
   APPS = d.apps.filter(a => /^https:\/\//.test(a.url) && a.kind in KIND_SHORT).map(a => {
     const slug = a.url.replace("https://", "");
-    const desc = moTa(a);
-    return { ...a, slug, desc, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
+    return { ...a, slug, name: window.DESC && a.nameEn || a.name, desc: moTa(a), win: a.win || a.winFile };
   });
+  ITEMS = APPS.map(Tim.prep);
   $("meta").textContent = `${APPS.length} apps in ${CATS.length} categories, ${APPS.filter(a => a.win).length} with a Windows version. Figures from ${when(d.generated)}, refreshed about every hour.`;
   renderChips(); render(); renderRank(); renderAll(); checkStale();
 }
@@ -91,7 +91,9 @@ const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/down
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const UA = navigator.userAgent, MY_OS = /Android|iPhone|iPad/.test(UA) ? "dl" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "dl";
 const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
+const typed = a => a.kind === "cli" || a.kind === "server";
 const getHtml = a => {
+  if (typed(a)) return /^[a-z0-9-]+$/.test(a.page ?? "") ? `<a class="get xem" href="/en/app/${a.page}/#cach-cai" aria-label="How to install ${esc(a.name)}">How to install</a>` : '<span class="how">How to install</span>';
   const k = [MY_OS, "dl", "mac", "linux"].find(k => okDl(a[k])); if (!k) return '<span class="how">How to install</span>';
   return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}" aria-label="Download ${esc(a.name)} for ${OS_NAME[k]}, ${mb(a[k].size)}">${DOWN}<span>${k === MY_OS ? "Download" : "For " + OS_NAME[k]}</span></a><span class="size">${mb(a[k].size)}</span>`;
 };
@@ -108,24 +110,19 @@ function card(a, fit, big) {
 const line = a => `<li class="line">${icon(a, "sm")}<div><a class="t" ${pageOf(a)}>${esc(a.name)}</a>${a.stars == null ? "" : ` <span class="size" title="GitHub stars">★ ${num(a.stars)}</span>`}<p>${esc(a.desc)}</p></div></li>`;
 const moreBtn = (k, label, n) => `<button class="linkbtn" type="button" data-more="${k}" aria-label="See all ${n} apps in ${esc(label)}">See all ${n}</button>`;
 const LEAD = ["desktop", "file", "office", "media", "game"];
-const TOP = { desktop: "rustdesk", file: "spacedrive", office: "rnote", media: "photocraft", game: "ludusavi" };
+const TOP = { desktop: "rustdesk", file: "spacedrive", office: "rnote", media: "rapidraw", game: "ludusavi" };
 const shelf = g => { const t = g.items.find(a => a.page === TOP[g.k] && !a.archived); return t ? `<div class="grid short lead">${card(t, "", true)}${g.items.filter(a => a !== t).slice(0, 4).map(a => card(a)).join("")}</div>` : `<div class="grid short">${g.items.slice(0, 6).map(a => card(a)).join("")}</div>`; };
 
+const passes = a => (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind) && (!state.win || a.win) && (!state.pick || a.pick);
+const MINE = { dl: "win", mac: "mac", linux: "linux" }[MY_OS];
 function render() {
-  const q = norm(state.q.trim());
-  const list = APPS.filter(a =>
-    (state.cat === "all" || a.cat === state.cat) &&
-    (state.kind === "all" || a.kind === state.kind) &&
-    (!state.win || a.win) &&
-    (!state.pick || a.pick) &&
-    (!state.fav || favs.has(a.repo)) &&
-    (!q || q.split(/\s+/).every((w, _, all) => (w.length === 1 && all.length > 1) ? a.words.includes(w) : a.nameKey.includes(w) || a.words.some(x => x.startsWith(w)) || (w.length > 3 && a.repoKey.includes(w))))
-  );
+  const q = state.q.trim(), items = ITEMS.filter(x => passes(x.a) && (!state.fav || favs.has(x.a.repo)));
+  const plan = q ? Tim.plan(q, items, { mine: MINE }) : null, list = plan ? plan.list ?? [] : items.map(x => x.a);
   const active = state.cat !== "all" || state.kind !== "all" || state.win || state.pick || state.fav || q;
   $("reset").hidden = !active; $("status").hidden = !active;
   syncHome();
   $("count").textContent = active ? `Showing ${list.length} of ${APPS.length} apps` : "";
-  if (q && !state.fav && (q.split(/\s+/).length >= 4 || (!list.length && q.length > 2))) return renderNeed(state.q.trim());
+  if (plan?.need && !state.fav) return renderNeed(q, plan.like);
   ask.text = "";
 
   if (!list.length) {
@@ -136,6 +133,8 @@ function render() {
   const order = items => items.sort(state.sort === "stars" ? byStars : state.sort === "updated" ? (a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") : (a, b) => b.pick - a.pick || byStars(a, b));
   const groups = CATS.map(([k, label, blurb]) => ({ k, label, blurb, items: order(list.filter(a => a.cat === k)) })).filter(g => g.items.length);
   if (!active) {
+    const runs = new Map(ITEMS.map(x => [x.a, +x.facts[MINE]]));
+    for (const g of groups) g.items.sort((a, b) => isNew(a) - isNew(b) || (LEAD.includes(g.k) ? (b.kind === "gui") - (a.kind === "gui") || runs.get(b) - runs.get(a) : 0));
     const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
     $("results").innerHTML = lead.map(g => `<section aria-label="${esc(g.label)}">
       <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
@@ -145,8 +144,7 @@ function render() {
     return;
   }
   if (q || state.fav) {
-    const hit = a => q && a.nameKey.includes(q) ? (a.nameKey.startsWith(q) ? 2 : 1) : 0;
-    $("results").innerHTML = `<div class="grid">${order(list).sort((a, b) => hit(b) - hit(a)).map(a => card(a)).join("")}</div>`;
+    $("results").innerHTML = `<div class="grid">${(q && state.sort === "pick" ? list : order(list)).map(a => card(a)).join("")}</div>`;
     return;
   }
   $("results").innerHTML = groups.map(g => `<section aria-label="${esc(g.label)}">
@@ -154,46 +152,35 @@ function render() {
       <div class="grid">${g.items.map(a => card(a)).join("")}</div>
     </section>`).join("");
 }
-const ask = { text: "", ideas: [], off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20, sent: "" };
+const ask = { text: "", ideas: [], off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20, sent: "", top: 12 };
 let server = { ai: false, kho: false };
 Goi.state().then(s => { server = s; if (ask.text) render(); });
-const facts = a => ({ win: a.win, mac: !!a.mac || a.os?.includes("macOS"), linux: !!a.linux || a.os?.includes("Linux") });
-const mains = ideas => { const real = ideas.filter(i => !i.side && !i.odd).length; return real || ideas.filter(i => !i.side).length; };
 const names = (ideas, hit, want) => ideas.filter((_, k) => hit[k] === want).map(i => i.t.toLowerCase()).join(", ");
 const fitText = (ideas, m) => `<b>Matches ${m.n} of ${ideas.length}</b>${m.n ? `: ${esc(names(ideas, m.hit, true))}` : ""}${m.n < ideas.length ? `. <span class="gap">Not mentioned: ${esc(names(ideas, m.hit, false))}</span>` : ""}`;
-const agree = (d, f) => ask.own?.length && !ask.off.size ? Tim.score(ask.own, d, f).w * .5 : 0;
-function rankApps(ideas) {
-  const need = mains(ideas);
-  return APPS.filter(a => !a.archived && (!state.win || a.win) && (!state.pick || a.pick) && (state.cat === "all" || a.cat === state.cat) && (state.kind === "all" || a.kind === state.kind))
-    .map(a => ({ a, m: Tim.score(ideas, a.doc ??= Tim.doc(a.name + " " + (a.topics ?? ""), a.desc, a.about), facts(a)) }))
-    .filter(x => x.m.n && (!need || x.m.main))
-    .map(x => ({ ...x, s: x.m.w + agree(x.a.doc, facts(x.a)) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 }))
-    .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
-}
-const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
+const own = () => ask.off.size ? null : ask.own;
+const rankApps = ideas => Tim.rank(ideas, ITEMS.filter(x => !x.a.archived && passes(x.a)), { own: own(), mine: MINE });
 function rankRepos(ideas) {
-  const need = mains(ideas), mine = myApps(), old = Date.now() - 730 * 864e5;
-  return every.rows.rust.filter(r => !r.dead && !mine.has(r.repo.toLowerCase()))
-    .map(r => ({ r, m: Tim.score(ideas, r.doc ??= Tim.doc(r.repo + " " + r.topics, VI[r.repo.toLowerCase()], r.desc)) }))
-    .filter(x => x.m.n && (!need || x.m.main >= Math.ceil(need / 2)))
-    .map(x => ({ ...x, s: x.m.w + agree(x.r.doc) + Math.log10(x.r.stars + 1) * .3 - (LIBRARY.test(x.r.doc.en) ? 1.5 : 0) - (Date.parse(x.r.pushed) < old ? .7 : 0) }))
-    .sort((x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s);
+  const mine = myApps(), rows = every.rows.rust.filter(r => !r.dead && !mine.has(r.repo.toLowerCase()));
+  for (const r of rows) r.doc ??= Tim.doc(r.repo + " " + r.topics, VI[r.repo.toLowerCase()], r.desc);
+  return Tim.rankRepos(ideas, rows, { own: own() });
 }
-function renderNeed(text) {
-  if (ask.text !== text) Object.assign(ask, { text, ideas: Tim.understand(text), own: null, off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20 });
-  const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)), need = mains(ideas), top = ideas.length ? rankApps(ideas) : [], many = every.meta ? full(every.meta.rust.count) : "nearly 26,000";
+function renderNeed(text, like = []) {
+  if (ask.text !== text) Object.assign(ask, { text, ideas: Tim.understand(text), own: null, off: new Set(), note: "", busy: false, deep: false, rows: null, show: 20, top: 12 });
+  const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)), need = Tim.mains(ideas), top = ideas.length ? rankApps(ideas) : [], many = every.meta ? full(every.meta.rust.count) : "nearly 26,000";
   const best = Math.max(top[0]?.m.main ?? 0, ask.rows?.[0]?.m.main ?? 0), lacking = ideas.length > 0 && need > 0 && best < need;
-  $("count").textContent = top.length ? `${top.length} related apps in the list` : "No app in the list yet";
-  let out = `<section class="ask" aria-label="What you need"><p>${ask.ideas.length ? "You need:" : "Not sure what you need. Try naming a task, for example: cut video, take notes, free up disk space."}</p>
-    ${ask.ideas.length ? `<div class="chips">${ask.ideas.map((i, k) => `<button class="chip" type="button" data-idea="${k}" aria-pressed="${!ask.off.has(k)}" title="Click to remove or add this back">${esc(i.t)}</button>`).join("")}</div>` : ""}
+  if (ask.deep || top.length) like = [];
+  $("count").textContent = top.length ? `${top.length} related apps in the list` : like.length ? `${like.length} apps with a similar name` : "No app in the list yet";
+  let out = `<section class="ask" aria-label="What you need"><p>${like.length ? `There’s no app called “${esc(text)}”. Did you mean one of these?` : ask.ideas.length ? "You need:" : "Not sure what you need. Try naming a task, for example: cut video, take notes, free up disk space."}</p>
+    ${ask.ideas.length && !like.length ? `<div class="chips">${ask.ideas.map((i, k) => `<button class="chip" type="button" data-idea="${k}" aria-pressed="${!ask.off.has(k)}" title="Click to remove or add this back">${esc(i.t)}</button>`).join("")}</div>` : ""}
     ${ask.busy ? '<p class="note" role="status">Searching deeper…</p>' : ask.deep ? "" : `<div class="acts"><button class="btn dark" type="button" data-deep>Search deeper</button><span class="note">${server.ai ? `Gemini reads your sentence, then searches ${many} Rust repos. The sentence is sent to Google, so leave out anything private.` : `Also search ${many} Rust repos on GitHub.`}</span></div>`}
     ${ask.note ? `<p class="note">${esc(ask.note)}</p>` : ""}</section>`;
-  if (top.length) out += `<section aria-label="Apps in the list"><div class="group-head"><h2>In the list, reviewed</h2></div><div class="grid">${top.slice(0, 12).map(x => card(x.a, fitText(ideas, x.m))).join("")}</div></section>`;
+  if (like.length) out += `<section aria-label="Apps with a similar name"><div class="grid">${like.map(a => card(a)).join("")}</div></section>`;
+  if (top.length) out += `<section aria-label="Apps in the list"><div class="group-head"><h2>In the list, reviewed</h2></div><div class="grid">${top.slice(0, ask.top).map(x => card(x.a, fitText(ideas, x.m))).join("")}</div>${top.length > ask.top ? `<button class="btn more" type="button" data-them-app>Show ${Math.min(12, top.length - ask.top)} more apps</button>` : ""}</section>`;
   if (ask.rows?.length) out += `<section aria-label="Other repos on GitHub"><div class="group-head"><h2>Other repos on GitHub</h2><p>Not reviewed. Check carefully before installing.</p></div>
     <ul class="ranks near">${ask.rows.slice(0, ask.show).map(x => `<li>${whoHtml(x.r, null, []).replace("</p></div>", `</p><p class="fit">${fitText(ideas, x.m)}</p></div>`)}<span class="val">★ ${full(x.r.stars)}</span></li>`).join("")}</ul>
     ${ask.rows.length > ask.show ? '<button class="btn more" type="button" data-nearer>Show 20 more repos</button>' : ""}</section>`;
   if (ask.deep && lacking) out += wishHtml(best > 0);
-  else if (!ask.deep && lacking && !top.length) out += '<div class="empty"><p>No matching app in the list yet. Click “Search deeper” to look in other repos.</p></div>';
+  else if (!ask.deep && lacking && !top.length && !like.length) out += '<div class="empty"><p>No matching app in the list yet. Click “Search deeper” to look in other repos.</p></div>';
   $("results").innerHTML = out;
 }
 const wishHtml = some => !server.kho ? `<div class="empty"><p>${some ? "No app does all of this yet." : "No app matches what you need yet."}</p></div>`
@@ -262,6 +249,7 @@ $("results").addEventListener("click", e => {
   if (e.target.closest("[data-reset]")) return resetAll();
   if (e.target.closest("[data-deep]")) return goDeep();
   if (e.target.closest("[data-nearer]")) { ask.show += 20; return render(); }
+  if (e.target.closest("[data-them-app]")) { const n = ask.top; ask.top += 12; render(); return $("results").querySelectorAll(".card h3 a")[n]?.focus({ preventScroll: true }); }
   const idea = e.target.closest("[data-idea]");
   if (idea) { const k = Number(idea.dataset.idea); ask.off.has(k) ? ask.off.delete(k) : ask.off.add(k); again(); render(); return $("results").querySelector(`[data-idea="${k}"]`)?.focus({ preventScroll: true }); }
   const save = e.target.closest("[data-save]");
@@ -465,7 +453,7 @@ function showView() {
   const on = location.hash === "#ranking", onAll = location.hash === "#all";
   for (const el of [$("hero"), document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
   $("rank").hidden = !on; $("all").hidden = !onAll;
-  $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-all").toggleAttribute("aria-current", onAll); $("v-rank").toggleAttribute("aria-current", on);
+  $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-rank").toggleAttribute("aria-current", on || onAll);
   if (on && !rank.asked) {
     rank.asked = true;
     Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });

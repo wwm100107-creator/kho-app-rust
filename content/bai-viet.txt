@@ -12,7 +12,8 @@ h: Người có ổ cứng đầy ảnh, video, tài liệu trùng nhau sau nhi�
 + Tìm được file trùng, ảnh gần giống nhau, video giống nhau, thư mục rỗng, file tạm.
 + Quét nhanh vì dùng nhiều nhân máy cùng lúc.
 + Hoàn toàn chạy trên máy, không cần mạng.
-- Giao diện mới tên là Krokiet. Giao diện Czkawka cũ không còn được phát hành bản mới, nên nút tải ở đây lấy Krokiet.
+- App hiện mang tên Krokiet. Giao diện Czkawka cũ không còn ra bản mới, nên nút tải và lệnh winget ở đây đều lấy Krokiet.
+- Cài bằng winget thì app không hiện trong menu Start. Bấm phím Windows + R, gõ krokiet rồi Enter để mở.
 - App chỉ chỉ ra file giống nhau, bạn vẫn phải tự chọn file nào xóa. Nên xem kỹ và chuyển vào thùng rác trước.
 s: Nếu chỉ cần xem thư mục nào chiếm chỗ, dùng dust hoặc dua sẽ nhanh hơn. Czkawka mạnh nhất ở việc tìm đồ trùng.
 @espanso
@@ -183,7 +184,7 @@ s: Wireshark chi tiết hơn nhưng khó dùng. Thích xem trong terminal thì c
 @rapidraw
 h: Người chụp ảnh RAW muốn chỉnh màu mà không trả phí hằng tháng.
 + Chỉnh không phá ảnh gốc, dùng GPU nên xem trước nhanh.
-+ File cài nhẹ, chạy trên Windows, macOS, Linux và Android.
++ Chạy trên Windows, macOS, Linux và Android. File cài cho Windows và Mac khoảng 60 MB, bản Linux nặng hơn nhiều.
 - Dự án còn trẻ, một số máy ảnh hoặc ống kính mới có thể chưa được hỗ trợ đủ.
 - Nên có card đồ họa khá để chỉnh mượt.
 s: Lightroom có quản lý ảnh và đồng bộ tốt hơn. RapidRAW đủ dùng cho việc chỉnh từng bộ ảnh.
@@ -576,7 +577,7 @@ h: Người cần soạn văn bản kiểu Word mà không mua Office.
 + Giao diện dạng ribbon quen thuộc, có kiểu chữ, bảng, theo dõi sửa đổi, trộn thư.
 + Đọc và ghi file .docx, có cả bản chạy trên web.
 - Dự án mới từ tháng 10/2026. File Word phức tạp có thể lệch, nên giữ bản gốc.
-s: LibreOffice đã có nhiều năm và tương thích file Office tốt hơn. WordCraft nhẹ và giao diện mới hơn.
+s: LibreOffice đã có nhiều năm và tương thích file Office tốt hơn. WordCraft có giao diện mới hơn.
 @gridcraft
 h: Người cần bảng tính kiểu Excel cho việc học, sổ sách cá nhân.
 + Hơn 500 hàm, bảng tổng hợp pivot, biểu đồ, định dạng có điều kiện.
@@ -600,7 +601,7 @@ h: Người muốn app email mở nhanh, ít tốn RAM trên nhiều thiết b�
 + Gộp email, lịch và danh bạ, có bản cho máy tính, iOS và Android.
 + Theo dự án, lúc rảnh chỉ tốn khoảng 20 MB bộ nhớ.
 - Còn là bản beta 0.1. Nên giữ app email cũ song song một thời gian.
-s: Thunderbird nhiều tính năng và lâu đời hơn. Flectar Mail nhẹ hơn nhiều.
+s: Thunderbird nhiều tính năng và lâu đời hơn. Flectar Mail mới hơn, dự án cho biết tốn ít bộ nhớ.
 @anarlog
 h: Người họp trực tuyến nhiều và muốn có biên bản mà không mời bot vào phòng họp.
 + Nghe âm thanh trên máy, chép lời và ghi chú, lưu trong máy bạn.
@@ -668,7 +669,7 @@ h: Người đã dùng Neovim và muốn cửa sổ riêng mượt hơn terminal
 - Phải cài sẵn Neovim bản 0.12 trở lên.
 s: Không dùng Neovim thì app này không có tác dụng. Khi đó nên xem Zed hoặc Lapce.
 @rscode
-h: Người dùng VS Code muốn thử bản viết lại nhẹ hơn mà vẫn giữ tiện ích.
+h: Người dùng VS Code muốn thử bản viết lại bằng Rust mà vẫn giữ tiện ích.
 + Dùng lại cài đặt, phím tắt và tiện ích của VS Code.
 - Dự án mới từ tháng 11/2026. Nên giữ VS Code song song.
 s: Zed là trình soạn code riêng đã ổn định hơn. RSCode hợp nếu bạn phụ thuộc vào tiện ích của VS Code.
@@ -755,7 +756,7 @@ h: Người thích kiểu thanh bên của Arc và muốn chặn quảng cáo s�
 s: Vivaldi và Zen cũng có thanh bên. Ardia hợp với người chuyển từ Arc sang.
 @dbx
 h: Lập trình viên làm việc với nhiều loại database khác nhau.
-+ Nối hơn 100 loại database trong app khoảng 25 MB, có trợ lý AI.
++ Nối hơn 100 loại database trong một app, có trợ lý AI.
 + Có bản desktop, Docker và dòng lệnh.
 - Dùng phần AI thì cấu trúc bảng có thể được gửi tới nhà cung cấp mô hình.
 s: DBeaver lâu đời và đầy đủ hơn nhưng nặng. Tabularis gọn hơn nếu bạn chỉ dùng MySQL, PostgreSQL, SQLite.
@@ -2826,7 +2827,7 @@ h: Người muốn dùng SQL trên file JSON, CSV hoặc bộ nhớ trình duy�
 - Không nhanh bằng database chuyên dụng.
 s: SQLite, DuckDB mạnh hơn khi không cần tự làm nơi lưu.
 @pumpkin
-h: Người muốn mở máy chủ Minecraft nhẹ cho bạn bè.
+h: Người muốn mở máy chủ Minecraft cho bạn bè.
 + Tốn ít RAM hơn máy chủ Java, chạy bằng một file.
 - Đang phát triển mạnh, chưa đủ tính năng của Minecraft gốc. Plugin làm riêng, không dùng thẳng được plugin Bukkit.
 s: Paper ổn định và nhiều plugin nhất.
@@ -2906,3 +2907,28 @@ h: Lập trình viên muốn làm ứng dụng trên blockchain Aptos.
 + Dùng ngôn ngữ Move, giao dịch nhanh, có công cụ dòng lệnh.
 - Hệ sinh thái nhỏ hơn Ethereum. Giá trị tiền số biến động mạnh.
 s: Sui cũng dùng Move nhưng tổ chức dữ liệu khác.
+@vnkey
+h: Người dùng Windows hoặc Linux muốn một bộ gõ tiếng Việt mã nguồn mở, gọn nhẹ.
++ File Windows chỉ khoảng 1 MB, mở lên là gõ được, không cần cài.
++ Có Telex, VNI, VIQR, các bảng mã cũ như TCVN3, VNI Windows và công cụ chuyển mã.
++ Có kiểm tra chính tả và bỏ dấu tự do. Đổi Việt/Anh bằng Ctrl+Shift.
+- Dự án nhỏ, còn ít người dùng, bản gần nhất ra từ tháng 4/2026.
+- Bộ gõ nào cũng đọc được mọi phím bạn gõ, kể cả mật khẩu. Chỉ tải từ link ở đây hoặc trang GitHub của dự án.
+- Trên Linux có gói riêng cho IBus và Fcitx5. Nút tải ở đây lấy gói IBus, loại Ubuntu dùng sẵn.
+s: UniKey và EVKey có nhiều năm và đông người dùng hơn, dù không viết bằng Rust. VnKey hợp khi bạn muốn dùng cùng một bộ gõ trên nhiều hệ máy.
+@go-nhanh
+h: Người dùng Mac hay gõ lẫn tiếng Việt với tiếng Anh, nhất là khi viết code hoặc chat.
++ Từ tiếng Anh bị bỏ dấu nhầm sẽ tự trở lại khi bấm phím cách, hoặc bấm Esc.
++ Nhớ bật hay tắt riêng cho từng app, có gõ tắt và tự viết hoa đầu câu.
++ Theo dự án: miễn phí, không quảng cáo, chạy hoàn toàn trên máy.
+- Bản Windows và Linux còn thử nghiệm. Bản mới nhất chưa có file cho Windows.
+- Phải cấp quyền Accessibility (Trợ năng) trong cài đặt macOS. Quyền này cho app đọc mọi phím bạn gõ, nên chỉ tải từ nguồn chính thức.
+- Vài từ như “mix”, “box” vẫn có thể thành chữ tiếng Việt, bấm Esc để trả lại.
+s: macOS có sẵn bộ gõ tiếng Việt, đủ dùng nếu bạn ít gõ tiếng Anh. Gõkey đơn giản hơn nhưng ít tính năng hơn.
+@gokey
+h: Người dùng Mac chỉ cần gõ Telex hoặc VNI, không muốn thêm tính năng nào khác.
++ Viết hoàn toàn bằng Rust, file tải khoảng 2 MB, giao diện có tiếng Việt.
++ Dự án có từ năm 2023 và vẫn được cập nhật.
+- Chỉ có file tải cho macOS. Bản Linux còn đang thử, phải tự dựng.
+- Phải cho phép quyền Accessibility (Trợ năng) trước khi mở, thiếu bước này app không chạy được. Quyền này cho app đọc mọi phím bạn gõ.
+s: Gõ Nhanh nhiều tính năng hơn, như tự trả lại từ tiếng Anh. Gõkey hợp với người thích đơn giản.

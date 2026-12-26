@@ -1,4 +1,4 @@
-# Thay thế phần mềm quen thuộc. @địa-chỉ | tên phần mềm | loại, rồi mỗi dòng: tên app: lý do. !: lưu ý chung
+# Thay thế phần mềm quen thuộc. @địa-chỉ | tên phần mềm | loại, rồi mỗi dòng: tên app: lý do. !: lưu ý chung. Dòng bắt đầu bằng "+ " là công cụ bổ trợ: không thay được phần mềm đó, chỉ làm tốt một việc đi kèm
 @teamviewer | TeamViewer, AnyDesk | điều khiển máy từ xa
 RustDesk: Điều khiển máy từ xa trên Windows, macOS, Linux, Android. Tự dựng máy chủ được.
 ! Dù dùng app nào, đừng đưa mã truy cập cho người lạ gọi điện nhận là nhân viên hỗ trợ.
@@ -8,7 +8,7 @@ Lockbook: Gọn hơn, chỉ ghi chú Markdown, mã hóa đầu cuối.
 Rnote: Dành cho ghi chú viết tay.
 ! Chưa app nào có đủ kho mẫu và tích hợp như Notion. Nên thử với một phần ghi chú trước khi chuyển hết.
 @lightroom | Adobe Lightroom | chỉnh ảnh RAW
-RapidRAW: Chỉnh ảnh RAW không phá ảnh gốc, nhẹ và dùng GPU.
+RapidRAW: Chỉnh ảnh RAW không phá ảnh gốc, dùng GPU nên xem trước nhanh.
 LightCraft: Quản lý và chỉnh màu ảnh. Dự án rất mới.
 ! Thông số chỉnh của Lightroom không mang sang được, chỉ có ảnh gốc.
 @photoshop | Adobe Photoshop | chỉnh sửa ảnh
@@ -18,12 +18,12 @@ Graphite: Thiên về đồ họa vector, mở ngay trên trình duyệt.
 @illustrator | Adobe Illustrator | vẽ vector
 Graphite: Vẽ vector theo sơ đồ nối khối, chạy trên trình duyệt. Đang ở bản thử nghiệm.
 VectorCraft: App vẽ vector cho máy tính. Dự án rất mới.
-VTracer: Chuyển ảnh thường sang SVG.
++ VTracer: Chuyển ảnh thường sang SVG.
 ! Inkscape là lựa chọn lâu năm và đầy đủ hơn nếu bạn không cần app Rust.
 @premiere-capcut | Premiere, CapCut | dựng video
 Concat: Dựng video mã nguồn mở, làm theo hướng của CapCut.
 FilmCraft: Dựng phim nhiều lớp. Dự án rất mới.
-Gyroflow: Không dựng phim, nhưng chống rung rất tốt trước khi đưa vào dựng.
++ Gyroflow: Chống rung cho video trước khi đưa vào dựng.
 ! Các app dựng phim ở đây còn trẻ. Hãy xuất thử một đoạn ngắn trước khi làm dự án thật.
 @after-effects | Adobe After Effects | hiệu ứng chuyển động
 EffectCraft: Làm hiệu ứng và đồ họa chuyển động. Dự án rất mới.
@@ -33,7 +33,7 @@ DesignCraft: Dàn trang sách, tờ rơi. Dự án rất mới.
 Typst: Viết bằng cú pháp chữ rồi xuất PDF, hợp với báo cáo và sách.
 @acrobat | Adobe Acrobat | đọc và sửa PDF
 PdfCraft: Đọc và chỉnh sửa PDF. Dự án rất mới.
-Rnote: Mở PDF để viết tay, ghi chú lên trên.
++ Rnote: Mở PDF để viết tay, ghi chú lên trên.
 ! Chỉ cần đọc PDF thì trình duyệt có sẵn trên máy là đủ.
 @figma | Figma | thiết kế giao diện
 OP Studio: Thiết kế vector và bản mẫu, có AI hỗ trợ.
@@ -49,8 +49,8 @@ Typst: Hợp với luận văn, báo cáo có công thức.
 ! Mở file Word phức tạp có thể bị lệch bố cục. LibreOffice ổn định hơn nếu bạn trao đổi file nhiều.
 @excel | Microsoft Excel | bảng tính
 GridCraft: Bảng tính mã nguồn mở. Dự án rất mới.
-qsv: Lọc, gộp, thống kê file CSV rất lớn bằng dòng lệnh.
-Tabiew: Xem nhanh file CSV, Parquet trong terminal.
++ qsv: Lọc, gộp, thống kê file CSV rất lớn bằng dòng lệnh.
++ Tabiew: Xem nhanh file CSV, Parquet trong terminal.
 ! File có macro thường không chạy được ở phần mềm khác.
 @powerpoint | Microsoft PowerPoint | thuyết trình
 DeckCraft: Làm slide có giao diện. Dự án rất mới.
@@ -84,7 +84,6 @@ RSCode: Bản viết lại VS Code bằng Rust. Dự án rất mới.
 @chatgpt | ChatGPT | chat AI
 Jan: Chạy mô hình AI ngay trên máy, có giao diện chat.
 AIChat: Chat với nhiều mô hình trong terminal.
-llmfit: Xem máy bạn chạy nổi mô hình nào.
 ! Mô hình chạy trên máy cá nhân thường kém hơn dịch vụ trả phí, đổi lại là riêng tư.
 @loom | Loom | quay màn hình
 Cap: Quay, chỉnh sơ và chia sẻ bằng link.

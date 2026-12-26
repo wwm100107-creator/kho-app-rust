@@ -83,7 +83,8 @@ widgets|widget,status bar
 app launcher|launcher,open apps quickly,app launcher
 clipboard history|clipboard,clipboard history,copy history
 text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies
-input methods|input method,typing chinese,pinyin
+Vietnamese typing|type vietnamese,typing vietnamese,vietnamese typing,vietnamese keyboard,write vietnamese,telex,*unikey
+other input methods|input method,typing chinese,type chinese,type japanese,type korean,pinyin
 remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap
 mouse settings|mouse,logitech
 second screen|second screen,second monitor,extra monitor,extend my screen,external display

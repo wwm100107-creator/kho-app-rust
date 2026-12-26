@@ -106,6 +106,8 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .get { position: relative; z-index: 1; min-height: var(--mid); padding: 6px 14px 6px 12px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: transparent; color: var(--accent); font-weight: 600; }
 /* Nút tải trên thẻ để nhạt vì mỗi trang có hàng chục nút. Màu đậm dành cho nút tải ở trang app. */
 .get:hover { background: var(--accent); color: var(--accent-ink); }
+/* Nút xem cách cài của app dòng lệnh, không có mũi tên tải */
+.get.xem { padding-inline: 14px; }
 .size { color: var(--muted); font-size: var(--t1); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .toggle, .pill { min-height: var(--tall); padding: 8px 14px; font-weight: 500; }
 .chip { min-height: var(--mid); padding: 6px 12px; font-weight: 500; }
@@ -123,6 +125,8 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .seg button { min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--r); background: none; color: var(--muted); font-weight: 500; font-size: var(--t2); line-height: 1.3; white-space: nowrap; }
 .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); font-weight: 600; }
+/* Hai trang trong một mục (Bảng xếp hạng, Tất cả repo): giống nhóm nút nhưng là link */
+.hai { margin-bottom: 20px; } .hai a { display: grid; place-items: center; min-height: 36px; padding: 6px 14px; border-radius: var(--r); color: var(--muted); font-weight: 500; font-size: var(--t2); line-height: 1.3; text-decoration: none; white-space: nowrap; } .hai a:hover { color: var(--ink); } .hai a[aria-current] { background: var(--raise); color: var(--ink); font-weight: 600; }
 
 /* Biểu tượng app. Chưa có biểu tượng thì hiện tên lệnh hoặc chữ đầu, màu theo từng app. */
 .ic { width: 48px; height: 48px; flex: none; border-radius: 23%; display: grid; place-items: center; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
@@ -167,7 +171,7 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .feat a { text-decoration: none; min-width: 0; }
 .feat .one { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
 .feat img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--R); border: 1px solid var(--line); background: var(--raise); }
-.feat .one img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
+.feat .one img { object-position: left top; flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
 .feat a:hover img { border-color: var(--line-2); }
 .feat b { display: block; font: 600 var(--t4)/1.35 var(--f-display); margin-top: 10px; }
 .feat .one b { font-size: var(--t5); }
@@ -300,6 +304,7 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .app-head { display: flex; gap: 24px; align-items: flex-start; padding-bottom: 32px; }
 .app-head > div { min-width: 0; }
 .app-head h1 { overflow-wrap: anywhere; margin-top: -6px; }
+.app-head .note { margin: 6px 0 0; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
 .acts .size { margin: 0 8px 0 4px; font-size: var(--t2); }
 .also { margin: 10px 0 0; font-size: var(--t2); color: var(--muted); }
@@ -431,9 +436,10 @@ footer p { margin: 0 0 10px; max-width: 62ch; }
 footer ul { list-style: none; margin: 0; padding: 0; } footer li a { display: inline-block; padding-block: 5px; text-decoration: none; } footer li a:hover { color: var(--ink); text-decoration: underline; }
 footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: var(--ink); } footer details[open] summary { margin-bottom: 6px; }
 
+/* Menu đủ chữ cần khoảng 1080px, hẹp hơn thì dùng tên ngắn để không đè lên nút ngôn ngữ */
+@media (max-width: 1090px) { .site .wrap { column-gap: 16px; } .brand { flex: none; } .menu .w { display: none; } .menu .s { display: inline; } .ngon + .mau { margin-left: -8px; } }
 @media (max-width: 1020px) {
   .hero { grid-template-columns: minmax(0, 1fr) 340px; }
-  .site .wrap { column-gap: 16px; } .brand { flex: none; } .menu .w { display: none; } .menu .s { display: inline; }
   .tiles li { grid-template-columns: 64px minmax(0, 1fr) 208px; } .tiles .pic { display: none; } .tiles .t, .tiles li:not(.has-pic) .t { grid-column: 2; } .go { grid-column: 3; }
   .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .needs .need:nth-child(n+7) { display: none; }
 }
@@ -442,6 +448,9 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   footer .fcols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } footer .fcols > :first-child { grid-column: 1 / -1; }
 }
+/* Máy bảng dọc và điện thoại không dán lệnh vào Terminal được, nên nhường chỗ mục "Cài nhiều" */
+@media (max-width: 800px) { .menu .may-tinh:not([aria-current]) { display: none; } }
+@media (min-width: 701px) and (max-width: 800px) { .menu a { padding-inline: 5px; font-size: var(--t1); } }
 @media (max-width: 700px) {
   :root { --t5: 21px; --t6: 28px; }
   .lede { font-size: var(--t3); }
@@ -449,7 +458,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .brand { font-size: var(--t4); min-height: var(--mid); } .brand img { width: 28px; height: 28px; }
   .site .wrap { position: relative; } .mau { position: absolute; right: 16px; top: 4px; } .ngon { position: absolute; right: 50px; top: 4px; }
   .menu { justify-content: space-between; gap: 0; }
-  .menu a { padding-inline: 0; } .menu a:last-child:not([aria-current]) { display: none; }
+  .menu a { padding-inline: 0; }
   .dai { grid-template-columns: minmax(0, 1fr); margin: -10px 0 26px; } .dai .btn { justify-self: start; }
   .bo .icons .ic:nth-child(n+5) { display: none; } .tu-chon .search { flex: 1 1 100%; } .tu-chon .seg { width: 100%; } .picks { grid-template-columns: minmax(0, 1fr); }
   .gio-tren { gap: 4px 14px; } .gio-tren .linkbtn { margin-left: auto; } .gio-tren .icons { display: none; } .gio-nut { width: 100%; margin: 0; } .gio-nut .btn { flex: 1 1 0; padding-inline: 8px; } .gio .wrap { gap: 8px; padding-top: 6px; }
@@ -478,7 +487,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .short { background: var(--surface); border: 1px solid var(--line); border-radius: var(--R); padding-inline: 14px; gap: 0; }
   .short .card { grid-template: "ic nm ft" auto "ic tx ft" auto / 48px minmax(0, 1fr) auto; gap: 1px 12px; padding: 13px 0; border: 0; border-radius: 0; background: none; align-items: center; }
   .short .card + .card { border-top: 1px solid var(--line); } .short .card:nth-child(n+6) { display: none; }
-  .short .save, .short .stars, .short .kind, .short .new, .short .size, .short .get span, .short .how { display: none; }
+  .short .save, .short .stars, .short .kind, .short .new, .short .size, .short .get span, .short .how, .short .xem { display: none; }
   .short .nm h3 { font: 600 var(--t3)/1.4 var(--f-body); } .short .card p { color: var(--muted); line-height: 1.45; align-self: start; } .short .nm { align-self: end; }
   .short .card-foot { align-self: center; } .short .get { width: var(--mid); padding: 0; } .short .get svg { width: 18px; height: 18px; }
   .zone { padding-top: 28px; } .panel { padding: 12px 14px 6px; }

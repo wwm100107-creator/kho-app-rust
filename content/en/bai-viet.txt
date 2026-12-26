@@ -9,12 +9,13 @@ h: Anyone who helps family with their computer, fixes machines remotely, or need
 - Only give the code to people you trust. Scammers often talk victims into installing remote control apps.
 s: Unlike TeamViewer or AnyDesk, RustDesk is open source and can be self-hosted. The price is that you set up your own server if you want one.
 @czkawka
-d: Find and clear out duplicate files, similar photos and empty folders to free up space.
+d: Find and clear out duplicate files, similar photos and empty folders to free up space. Now called Krokiet.
 h: Anyone whose drive has filled up with duplicate photos, videos and documents after years of copying.
 + Finds duplicate files, near-identical photos, similar videos, empty folders and temporary files.
 + Scans quickly because it uses several CPU cores at once.
 + Works entirely on your computer, no internet needed.
-- The new interface is called Krokiet. The old Czkawka one no longer gets releases, so the download button here gives you Krokiet.
+- The app is now called Krokiet. The old Czkawka interface no longer gets releases, so both the download button and the winget command here give you Krokiet.
+- Installed with winget, it does not show up in the Start menu. Press Windows + R, type krokiet and press Enter.
 - It only points out matching files; you choose what to delete. Check carefully and send files to the recycle bin first.
 s: If you only want to see which folder takes up space, dust or dua is quicker. Czkawka is at its best finding duplicates.
 @espanso
@@ -209,7 +210,7 @@ s: Wireshark goes deeper but is hard to use. If you prefer the terminal, try Rus
 d: Edit RAW photos quickly on the GPU without touching the originals.
 h: Photographers who shoot RAW and don't want a monthly subscription.
 + Non-destructive editing, with quick GPU previews.
-+ Small installer; runs on Windows, macOS, Linux and Android.
++ Runs on Windows, macOS, Linux and Android. The Windows and Mac installers are about 60 MB; the Linux one is much larger.
 - The project is young, so some new cameras or lenses may not be fully supported.
 - A decent graphics card is needed for smooth editing.
 s: Lightroom is better at organizing and syncing. RapidRAW is enough for editing one shoot at a time.
@@ -660,7 +661,7 @@ h: People who need a Word-style editor without buying Office.
 + Familiar ribbon interface with styles, tables, track changes and mail merge.
 + Reads and writes .docx, and has a web version.
 - New since October 2026. Complex Word files may shift, so keep the original.
-s: LibreOffice has years behind it and handles Office files better. WordCraft is lighter and looks more modern.
+s: LibreOffice has years behind it and handles Office files better. WordCraft looks more modern.
 @gridcraft
 d: An open source spreadsheet written in Rust.
 h: People who need an Excel-style spreadsheet for studies or personal records.
@@ -688,7 +689,7 @@ h: People who want a fast email app with low memory use on several devices.
 + Combines email, calendar and contacts, for computers, iOS and Android.
 + The project says it uses only about 20 MB of memory when idle.
 - Still beta 0.1. Keep your old email app alongside for a while.
-s: Thunderbird has more features and a longer history. Flectar Mail is much lighter.
+s: Thunderbird has more features and a longer history. Flectar Mail is newer, and the project says it needs little memory.
 @anarlog
 d: Private meeting notes with data kept on your computer.
 h: People in many online meetings who want notes without inviting a bot.
@@ -767,7 +768,7 @@ h: Neovim users who want their own window, smoother than a terminal.
 s: It does nothing without Neovim. If you don't use it, look at Zed or Lapce.
 @rscode
 d: VS Code rewritten in Rust. A very new project.
-h: VS Code users curious about a lighter rewrite that keeps their extensions.
+h: VS Code users curious about a Rust rewrite that keeps their extensions.
 + Reuses your VS Code settings, shortcuts and extensions.
 - Started in November 2026. Keep VS Code installed too.
 s: Zed is a separate editor and more settled. RSCode fits if you depend on VS Code extensions.
@@ -866,9 +867,9 @@ h: People who like Arc's sidebar and want ads blocked from the start.
 - A small project, so security fixes depend on how fast it follows Chromium.
 s: Vivaldi and Zen also have sidebars. Ardia suits people coming from Arc.
 @dbx
-d: A light app for managing over 100 kinds of database.
+d: An app for managing over 100 kinds of database.
 h: Developers who work with many different databases.
-+ Connects to over 100 databases from an app of about 25 MB, with an AI assistant.
++ Connects to over 100 databases from one app, with an AI assistant.
 + Available for desktop, Docker and the command line.
 - If you use the AI, your table structure may be sent to the model provider.
 s: DBeaver is older and more complete but heavy. Tabularis is simpler if you only use MySQL, PostgreSQL or SQLite.
@@ -3335,8 +3336,8 @@ h: People who want SQL over JSON, CSV or browser storage.
 - Not as fast as a dedicated database.
 s: SQLite and DuckDB are stronger if you don't need custom storage.
 @pumpkin
-d: A fast, light Minecraft server.
-h: People hosting a light Minecraft server for friends.
+d: A Minecraft server built for speed.
+h: People hosting a Minecraft server for friends.
 + Uses less RAM than Java servers and runs as a single program.
 - Under heavy development and missing features of the original. It has its own plugins; Bukkit ones don't work directly.
 s: Paper is stable with the most plugins.
@@ -3431,3 +3432,31 @@ h: Developers building apps on the Aptos blockchain.
 + Uses the Move language, with fast transactions and command-line tools.
 - Smaller ecosystem than Ethereum. Coin prices swing a lot.
 s: Sui also uses Move but organizes data differently.
+@vnkey
+d: Vietnamese typing for Windows, macOS and Linux, with Telex, VNI and VIQR.
+h: Windows or Linux users who want a small open source app for typing Vietnamese.
++ The Windows file is about 1 MB and runs without installing.
++ Supports Telex, VNI, VIQR and old encodings such as TCVN3, with a converter.
++ Has a spelling check and flexible tone placement. Ctrl+Shift switches between Vietnamese and English.
+- A small project with few users. The latest release is from April 2026.
+- Any typing app can read every key you press, passwords included. Only download it from the link here or the project's GitHub page.
+- Linux has separate packages for IBus and Fcitx5. The button here gets the IBus one, which Ubuntu uses.
+s: UniKey and EVKey are older and far more widely used, though not written in Rust. VnKey fits if you want the same typing app on several systems.
+@go-nhanh
+d: Vietnamese typing for macOS that puts English words back when they get accents by mistake.
+h: Mac users who mix Vietnamese and English, especially when coding or chatting.
++ English words that picked up accents come back when you press space, or Esc.
++ Remembers on or off for each app, with text shortcuts and automatic capitals.
++ According to the project: free, no ads, and everything stays on your computer.
+- The Windows and Linux versions are experimental. The latest release has no Windows file.
+- It needs the Accessibility permission on macOS, which lets it read every key you press. Only download it from the official source.
+- A few words such as “mix” and “box” can still turn into Vietnamese. Press Esc to undo.
+s: macOS has Vietnamese typing built in, which is enough if you rarely type English. GoKey is simpler but does less.
+@gokey
+d: Minimal Vietnamese typing for macOS, with Telex and VNI only.
+h: Mac users who only need Telex or VNI and nothing else.
++ Written entirely in Rust, with a download of about 2 MB.
++ Started in 2023 and still being updated.
+- Downloads are for macOS only. The Linux version is still being tested and must be built by hand.
+- You must allow the Accessibility permission before opening it, or it will not run. That permission lets the app read every key you press.
+s: Go Nhanh does more, such as putting English words back. GoKey suits people who like things simple.

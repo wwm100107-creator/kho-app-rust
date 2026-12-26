@@ -38,7 +38,8 @@ const OTHER = {
 export function pickOther(app, assets, os) {
   if ((app.kind !== 'gui' && app.kind !== 'cli') || app.asset === false) return null;
   const rule = OTHER[os], repo = app.repo.split('/').pop(), names = [squash(repo), squash(app.name)], gui = app.kind === 'gui';
-  const ranked = assets.filter(a => rule.ext.test(a.name) && rule.need.test(a.name) && !rule.skip.test(a.name) && a.downloadUrl.startsWith('https://github.com/')).map(a => {
+  const only = os === 'linux' && app.assetLinux ? new RegExp(app.assetLinux, 'i') : null;   // khi bản Linux có nhiều gói ngang nhau
+  const ranked = assets.filter(a => rule.ext.test(a.name) && rule.need.test(a.name) && !rule.skip.test(a.name) && (!only || only.test(a.name)) && a.downloadUrl.startsWith('https://github.com/')).map(a => {
     const n = a.name.toLowerCase(), flat = squash(n);
     let score = 0;
     if (names.some(x => flat.startsWith(x))) score += 40; else if (names.some(x => flat.includes(x))) score += 15;

@@ -7,6 +7,7 @@
 @hoc-tap | study | Study | Remember longer, write by hand, stay focused and write papers.
 @ghi-chu | notes-tasks | Notes and tasks | Pick by how you take notes: typing, handwriting or recording meetings.
 @van-phong | office-work | Office work | Documents, spreadsheets, slides, PDF and email. The Craft suite is very new, so test it before important work.
+@go-tieng-viet | type-vietnamese | Type Vietnamese | Open source Telex and VNI typing apps. They can read every key you press, so only download them from official sources.
 @giong-noi | voice-typing | Voice typing and transcription | Speak to type, or turn recordings into text on your own computer.
 @dieu-khien-tu-xa | remote-control | Control a computer remotely | Help family, use your home computer from elsewhere, or share one mouse and keyboard.
 @tuy-bien-windows | customize-windows | Customize Windows | Change the taskbar, tile windows, remap keys, add a pet.

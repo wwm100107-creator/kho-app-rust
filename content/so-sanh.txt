@@ -1,0 +1,53 @@
+# App đem ra so sánh với nhau. Mỗi dòng là một nhóm app làm cùng một việc, app đáng thử đứng trước.
+# Các nhóm trong thay-the.txt được tính sẵn, ở đây chỉ ghi thêm. App không có trong nhóm nào thì trang app không hiện phần so sánh.
+GlazeWM, Komorebi, Seelen UI
+Windhawk, WinRust, Seelen UI
+Handy, Hex
+VnKey, Gõ Nhanh, Gõkey
+Arke, RustyFiles, Spacedrive
+RapidRAW, LightCraft
+Spotifast, Psst, ytm-rs, Sonora
+spotify-player, ncspot
+termusic, rmpc
+WezTerm, Alacritty, Rio, Kaku, Warp
+Nushell, fish
+Atuin, McFly
+Codex CLI, OpenCode, Grok Build, ForgeCode
+Agent of Empires, workmux, herdr
+ccusage, tokscale
+CC Switch, CC Switch CLI
+Zed, Lapce, RSCode
+DBX, Tabularis
+Ladybird, BrowserOS, Ardia
+Clash Verge Rev, Clash Nyanpasu
+Sniffnet, RustNet, bandwhich, NetWatch
+Trippy, gping
+eza, LSD
+yazi, broot, xplr, Joshuto
+dust, dua
+television, skim, fff
+uutils coreutils, Coreutils for Windows
+delta, Difftastic
+Jujutsu (jj), Sapling
+dufs, miniserve, simple-http-server
+Biome, Oxc
+Rspack, Rolldown, Farm, Parcel
+Leptos, Yew, Dioxus
+Axum, Actix Web, Rocket, Loco
+egui, iced, Slint, GPUI, Makepad
+SQLx, Diesel, SeaORM
+Polars, Daft, DataFusion
+Bevy, Fyrox
+Qdrant, LanceDB, Chroma
+Meilisearch, Sonic
+Quickwit, OpenObserve
+RisingWave, Materialize, Arroyo
+GreptimeDB, InfluxDB
+Burn, Candle
+Zola, mdBook, Zensical
+innernet, EasyTier
+LLDAP, Kanidm
+microsandbox, smolvm, nono
+Firecracker, Cloud Hypervisor
+Wasmtime, Wasmer
+Embassy, RTIC

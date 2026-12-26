@@ -45,6 +45,8 @@ const index = new Map(), put = (k, p) => { if (k.length > 1) (index.get(k) ?? in
 for (const p of packs) { const w = p.id.split('.'); for (const k of [flat(p.id), flat(w.slice(1).join('')), flat(w.at(-1)), flat(w[1]), flat(p.name), flat(p.moniker)]) put(k, p); }
 const brews = [...formulas.filter(f => !f.deprecated && !f.disabled && !f.name.includes('@')).map(f => ({ t: 'brew', id: f.name, urls: [f.homepage, f.urls?.stable?.url, f.urls?.head?.url] })), ...casks.filter(c => !c.deprecated && !c.disabled && !c.token.includes('@')).map(c => ({ t: 'cask', id: c.token, urls: [c.homepage, c.url] }))];
 const byKey = new Map(); for (const b of brews) for (const k of new Set(b.urls.flatMap(u => [...reposIn(u), ...(u && !reposIn(u).length && site(u) ? ['@' + site(u)] : [])]))) (byKey.get(k) ?? byKey.set(k, []).get(k)).push(b);
+// Gói winget chọn tay khi một repo có nhiều gói: czkawka.gui là giao diện cũ, không còn ra bản mới.
+const FIXED = { czkawka: { winget: 'qarmin.krokiet' } };
 const SKIP = /nightly|beta|preview|canary|insider|alpha|\.dev$/i, out = {};
 let at = 0;
 await Promise.all(Array.from({ length: 10 }, async () => {
@@ -60,6 +62,7 @@ await Promise.all(Array.from({ length: 10 }, async () => {
     const names = [flat(a.name), flat(repo)], mine = [...new Set([a.repo.toLowerCase(), a.url.split('github.com/')[1].toLowerCase(), '@' + (site(a.home) || '-')].flatMap(k => byKey.get(k) ?? []))];
     const good = mine.filter(b => names.includes(flat(b.id)) || (mine.length === 1 && b.urls.some(u => reposIn(u).includes(a.repo.toLowerCase()))));
     const b = good.find(b => b.t === (gui ? 'cask' : 'brew')) ?? good[0]; if (b) x[b.t] = b.id;
+    Object.assign(x, FIXED[a.page]);
     if (Object.keys(x).length) out[a.page] = x;
   }
 }));

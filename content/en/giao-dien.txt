@@ -52,8 +52,6 @@ Thay thế phần mềm</span> => Alternatives</span>
 <span class="s">Thay thế</span> => <span class="s">Alternatives</span>
 Bảng xếp hạng</span> => Rankings</span>
 <span class="s">Xếp hạng</span> => <span class="s">Ranking</span>
-Tất cả repo</span> => All repos</span>
-<span class="s">Repo</span> => <span class="s">Repos</span>
 Đổi ngày đêm => Switch day and night
 Về Kho App Rust => About Kho App Rust
 Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub. Nên xem trang GitHub của từng app trước khi cài. => A list of popular Rust projects on GitHub, chosen by people with help from AI. Look at each app's GitHub page before installing.
@@ -235,8 +233,8 @@ Bạn cần làm gì? => What do you need to do?
 Tích app cần dùng, chép một lệnh, máy tự cài hết. Hợp khi vừa mua hoặc cài lại máy. => Tick the apps you want, copy one command, and they all install. Great for a new or freshly reset computer.
 >Chọn app< => >Choose apps<
 >Nổi bật< => >Featured<
-Chỉnh ảnh RAW như Lightroom => Lightroom-style RAW editing
-Chống rung video => Video stabilizer
+Chống rung video bằng dữ liệu của máy quay => Stabilizes video with camera data
+Gõ tắt cả đoạn văn => Short codes that expand into full text
 Xem máy kết nối tới đâu => See where your computer connects
 Thành phố thật trong Minecraft => Real cities in Minecraft
 Chép lời ghi âm => Transcribe recordings
@@ -610,3 +608,17 @@ Tôi cũng cần => I need this too
 "Bản " + OS[k] => "For " + OS[k]
 # dạng ngắn trong mã
 ? "Tạo" : "Cập nhật"} => ? "Created" : "Updated"} 
+# Đợt sửa 27/12/2026: menu, app dòng lệnh, công cụ bổ trợ, tìm gõ sai
+Theo nhu cầu</span> => By need</span>
+<span class="s">Nhu cầu</span> => <span class="s">Needs</span>
+App cùng nhóm => More in this category
+App dòng lệnh: mở Terminal rồi gõ lệnh để dùng, không có cửa sổ riêng. => A command-line app: open a terminal and type commands. It has no window of its own.
+Phần mềm máy chủ: chạy nền và chỉnh bằng lệnh hoặc file cấu hình, hợp với người rành máy. => Server software: it runs in the background and is set up with commands or config files. Best for experienced users.
+Bản macOS => For macOS
+Công cụ bổ trợ => Helpful extras
+/Không thay được ([^<]+?), nhưng làm tốt một việc đi kèm\./ => Not a replacement for $1, but good at a job that goes with it.
+app có tên gần giống => apps with a similar name
+Không có app nào tên “ => There's no app called “
+”. Có phải bạn tìm app dưới đây? => ”. Did you mean one of these?
+App có tên gần giống => Apps with a similar name
+/Xem thêm \$\{Math\.min\(12, top\.length - ask\.top\)\} app/ => Show ${Math.min(12, top.length - ask.top)} more apps
