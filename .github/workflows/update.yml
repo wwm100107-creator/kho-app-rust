@@ -7,7 +7,7 @@ on:
       full: { type: boolean, default: false, description: "Quét toàn bộ repo" }
   push:
     branches: [main]
-    paths: [apps.json, ignore.json, "scripts/**", "!scripts/thu*", "!scripts/cau-thu.json", "!scripts/pages.mjs", "!scripts/cai.mjs"]
+    paths: [apps.json, ignore.json, "scripts/**", "!scripts/thu*", "!scripts/cau-thu.json", "!scripts/pages.mjs", "!scripts/cai.mjs", "!scripts/anh-chia-se.mjs", "!scripts/lich-su-sao.mjs"]
 permissions:
   contents: write
   actions: write   # để khởi động lại hen-gio.yml khi cần
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data.json site/ranking.json candidates.md
+          git add site/data.json site/ranking.json site/ma.json content/sao.json candidates.md
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật dữ liệu app"
           # Có người vừa lưu trước: giữ số liệu của lượt này vì nó mới hơn

@@ -46,7 +46,7 @@ const old = new Map((await readJson('site/data.json', { apps: [] })).apps.map(a 
 const isWin = n => /windows|win(32|64)|\.msi$|\.exe$/i.test(n) && !/darwin/i.test(n);
 
 const gh = await github(apps.filter(a => !a.repo.startsWith('http')).map(a => a.repo),
-  'nameWithOwner description homepageUrl licenseInfo { spdxId } stargazerCount createdAt pushedAt isArchived repositoryTopics(first: 15) { nodes { topic { name } } } latestRelease { tagName publishedAt releaseAssets(first: 100) { totalCount nodes { name downloadUrl size } } }');
+  'nameWithOwner description homepageUrl licenseInfo { spdxId } stargazerCount createdAt pushedAt isArchived repositoryTopics(first: 15) { nodes { topic { name } } } latestRelease { tagName publishedAt releaseAssets(first: 100) { totalCount nodes { name downloadUrl size digest } } }');
 const gl = new Map(await Promise.all(apps.filter(a => a.repo.startsWith('http')).map(async a => {
   const u = new URL(a.repo);
   try { return [a.repo, await request(`${u.origin}/api/v4/projects/${encodeURIComponent(u.pathname.slice(1))}`)]; }
@@ -59,7 +59,7 @@ await Promise.all(long.map(async a => {
   try {
     const rel = await request(`https://api.github.com/repos/${gh.get(a.repo).nameWithOwner}/releases/latest`, { headers: auth });
     const pages = await Promise.all([1, 2, 3, 4, 5].map(p => request(`https://api.github.com/repos/${gh.get(a.repo).nameWithOwner}/releases/${rel.id}/assets?per_page=100&page=${p}`, { headers: auth })));
-    gh.get(a.repo).latestRelease.releaseAssets.nodes = pages.flat().map(x => ({ name: x.name, downloadUrl: x.browser_download_url, size: x.size }));
+    gh.get(a.repo).latestRelease.releaseAssets.nodes = pages.flat().map(x => ({ name: x.name, downloadUrl: x.browser_download_url, size: x.size, digest: x.digest }));
   } catch (e) { console.warn(`Chưa đọc đủ file của ${a.name}: ${e.message}`); }
 }));
 
@@ -96,6 +96,24 @@ if (missing.length > apps.length * 0.1) { console.error('Lỗi quá nhiều, gi�
 await fs.writeFile(new URL('site/data.json', root),
   '{"generated":' + JSON.stringify(new Date().toISOString()) + ',"apps":[\n' + out.map(a => JSON.stringify(a)).join(',\n') + '\n]}\n');
 console.log(`Đã cập nhật ${out.length - missing.length}/${out.length} app`);
+
+// Mã SHA-256 của từng file tải, do GitHub tính lúc dự án đăng file. Trang app dùng để kiểm tra file tải về.
+const oldSums = (await readJson('site/ma.json', {})).ma ?? {}, sums = {};
+for (const a of out) {
+  const nodes = gh.get(a.repo)?.latestRelease?.releaseAssets.nodes, one = {};
+  for (const k of ['dl', 'mac', 'linux']) { const d = a[k]; if (!d) continue; const hex = nodes ? /^sha256:([0-9a-f]{64})$/.exec(nodes.find(n => n.downloadUrl === d.url)?.digest ?? '')?.[1] : oldSums[a.page]?.[k]?.[1]; if (hex) one[k] = [d.name, hex]; }
+  if (Object.keys(one).length) sums[a.page] = one;
+}
+await fs.writeFile(new URL('site/ma.json', root), '{"ma":{' + Object.entries(sums).map(([k, v]) => `\n${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',') + '\n}}\n');
+
+// Số sao mỗi tuần cho biểu đồ: nửa năm gần nhất giữ từng tuần, cũ hơn thì mỗi tháng một số.
+const sao = await readJson('content/sao.json', {}), week = 6.5 * 864e5, half = new Date(Date.now() - 182 * 864e5).toISOString().slice(0, 10);
+let grew = 0;
+for (const a of out) {
+  if (a.stars == null) continue; const x = sao[a.page] ??= {}, last = x.n?.at(-1)?.[0]; if (last && Date.now() - Date.parse(last) < week) continue;
+  x.n = [...(x.n ?? []), [today, a.stars]].filter(([d], i, l) => d >= half || d.slice(0, 7) !== l[i + 1]?.[0].slice(0, 7)); grew++;
+}
+if (grew) await fs.writeFile(new URL('content/sao.json', root), '{' + Object.entries(sao).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => `\n${JSON.stringify(k)}:${JSON.stringify(x)}`).join(',') + '\n}\n');
 
 // Lượt mỗi giờ chỉ cần số liệu, danh sách chờ duyệt đi cùng lượt quét lớn.
 if (process.env.CANDIDATES === 'false') process.exit(0);

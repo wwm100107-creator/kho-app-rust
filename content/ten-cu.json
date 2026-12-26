@@ -1,0 +1,388 @@
+{
+ "alacritty": [
+  "jwilm/alacritty"
+ ],
+ "alvr": [
+  "JackD83/ALVR"
+ ],
+ "amber": [
+  "Ph0enixKM/Amber"
+ ],
+ "anchor": [
+  "project-serum/anchor",
+  "solana-foundation/anchor"
+ ],
+ "anki": [
+  "dae/anki"
+ ],
+ "apache-iggy": [
+  "iggy-rs/iggy",
+  "spetz/iggy"
+ ],
+ "appflowy": [
+  "AppFlowy-IO/appflowy"
+ ],
+ "asciinema": [
+  "sickill/asciinema"
+ ],
+ "asterinas": [
+  "jinzhao-dev/jinux"
+ ],
+ "biliup": [
+  "ForgQi/biliup"
+ ],
+ "binwalk": [
+  "devttys0/binwalk"
+ ],
+ "burn": [
+  "burn-rs/burn"
+ ],
+ "cap": [
+  "cap-so/cap"
+ ],
+ "ccusage": [
+  "ryoppippi/ccusage"
+ ],
+ "ciphey": [
+  "Ciphey/Ciphey"
+ ],
+ "clash-nyanpasu": [
+  "keiko233/clash-nyanpasu"
+ ],
+ "clippy": [
+  "rust-lang-nursery/rust-clippy"
+ ],
+ "cloud-hypervisor": [
+  "intel/cloud-hypervisor"
+ ],
+ "cross": [
+  "rust-embedded/cross",
+  "japaric/cross"
+ ],
+ "cube": [
+  "statsbotco/cube.js",
+  "cube-js/cube.js"
+ ],
+ "databend": [
+  "datafuselabs/databend",
+  "datafuselabs/datafuse"
+ ],
+ "datafusion": [
+  "apache/arrow-datafusion"
+ ],
+ "dbt": [
+  "fishtown-analytics/dbt"
+ ],
+ "diesel": [
+  "sgrif/diesel"
+ ],
+ "espanso": [
+  "federico-terzi/espanso"
+ ],
+ "evcxr": [
+  "google/evcxr"
+ ],
+ "ferium": [
+  "theRookieCoder/ferium"
+ ],
+ "flamegraph": [
+  "ferrous-systems/flamegraph",
+  "ferrous-systems/cargo-flamegraph"
+ ],
+ "flow": [
+  "facebook/flow"
+ ],
+ "fluvio": [
+  "infinyon/fluvio"
+ ],
+ "fyrox": [
+  "mrDIMAS/rg3d"
+ ],
+ "gitoxide": [
+  "Byron/gitoxide"
+ ],
+ "gitui": [
+  "extrawurst/gitui"
+ ],
+ "glazewm": [
+  "glazerdesktop/GlazeWM",
+  "lars-berger/GlazeWM"
+ ],
+ "gleam": [
+  "lpil/gleam"
+ ],
+ "goose": [
+  "block/goose"
+ ],
+ "graphite": [
+  "Keavon/Graphite"
+ ],
+ "harper": [
+  "elijah-potter/harper"
+ ],
+ "himalaya": [
+  "soywod/himalaya"
+ ],
+ "iced": [
+  "hecrj/iced"
+ ],
+ "influxdb": [
+  "influxdb/influxdb"
+ ],
+ "jujutsu-jj": [
+  "martinvonz/jj"
+ ],
+ "koharu": [
+  "mayocream/koharu"
+ ],
+ "komodo": [
+  "mbecker20/komodo",
+  "mbecker20/monitor"
+ ],
+ "lance": [
+  "lancedb/lance",
+  "eto-ai/lance"
+ ],
+ "ldk": [
+  "rust-bitcoin/rust-lightning"
+ ],
+ "lemmy": [
+  "dessalines/lemmy"
+ ],
+ "leptos": [
+  "gbj/leptos"
+ ],
+ "libsignal": [
+  "signalapp/libsignal-client"
+ ],
+ "lldap": [
+  "nitnelave/lldap"
+ ],
+ "lsd": [
+  "Peltoche/lsd"
+ ],
+ "maturin": [
+  "PyO3/pyo3-pack"
+ ],
+ "mdbook": [
+  "rust-lang-nursery/mdBook"
+ ],
+ "meilisearch": [
+  "meilisearch/MeiliSearch",
+  "meilisearch/MeiliDB"
+ ],
+ "memvid": [
+  "Olow304/memvid"
+ ],
+ "microsandbox": [
+  "microsandbox/microsandbox"
+ ],
+ "mise": [
+  "jdx/rtx",
+  "jdxcode/rtx"
+ ],
+ "neovide": [
+  "Kethku/neovide"
+ ],
+ "niri": [
+  "YaLTeR/niri"
+ ],
+ "open-interpreter": [
+  "KillianLucas/open-interpreter"
+ ],
+ "opencode": [
+  "sst/opencode"
+ ],
+ "opendal": [
+  "datafuselabs/opendal"
+ ],
+ "opensc2k": [
+  "nicholas-ochoa/OpenSC2K",
+  "rage8885/OpenSC2K"
+ ],
+ "oxc": [
+  "Boshen/oxc",
+  "web-infra-dev/oxc"
+ ],
+ "oxipng": [
+  "shssoichiro/oxipng"
+ ],
+ "pagefind": [
+  "CloudCannon/pagefind"
+ ],
+ "perspective": [
+  "finos/perspective",
+  "jpmorganchase/perspective"
+ ],
+ "pnpm": [
+  "rstacruz/pnpm"
+ ],
+ "polars": [
+  "ritchie46/polars"
+ ],
+ "prql": [
+  "prql/prql"
+ ],
+ "pumpkin": [
+  "Snowiiii/Pumpkin"
+ ],
+ "pyrefly": [
+  "facebook/pyrefly"
+ ],
+ "qsv": [
+  "jqnatividad/qsv"
+ ],
+ "quickwit": [
+  "quickwit-inc/quickwit"
+ ],
+ "ratatui": [
+  "tui-rs-revival/ratatui",
+  "ratatui-org/ratatui"
+ ],
+ "rathole": [
+  "rapiz1/rathole"
+ ],
+ "reacher": [
+  "amaurymartiny/check-if-email-exists"
+ ],
+ "redisearch": [
+  "RedisLabsModules/RediSearch"
+ ],
+ "relay": [
+  "facebook/relay"
+ ],
+ "resvg": [
+  "RazrFalcon/resvg"
+ ],
+ "rhai": [
+  "jonathandturner/rhai"
+ ],
+ "risingwave": [
+  "singularity-data/risingwave"
+ ],
+ "rivet": [
+  "rivet-gg/rivet"
+ ],
+ "rmk": [
+  "HaoboGu/rmk"
+ ],
+ "rocket": [
+  "SergioBenitez/Rocket"
+ ],
+ "rtic": [
+  "rtfm-rs/cortex-m-rtfm"
+ ],
+ "ruff": [
+  "charliermarsh/ruff"
+ ],
+ "rust": [
+  "mozilla/rust"
+ ],
+ "rust-analyzer": [
+  "rust-analyzer/rust-analyzer"
+ ],
+ "rustfmt": [
+  "rust-lang-nursery/rustfmt"
+ ],
+ "rustlings": [
+  "fmoko/rustlings",
+  "carols10cents/rustlings",
+  "rustlings/rustlings"
+ ],
+ "rustls": [
+  "ctz/rustls"
+ ],
+ "rustscan": [
+  "brandonskerritt/RustScan",
+  "RustScan/RustScan"
+ ],
+ "ryot": [
+  "IgnisDa/ryot",
+  "ignisda/trackona"
+ ],
+ "sapling": [
+  "facebook/sapling"
+ ],
+ "screenpipe": [
+  "mediar-ai/screenpipe"
+ ],
+ "servo": [
+  "mozilla/servo"
+ ],
+ "shadowsocks-rust": [
+  "zonyitoo/shadowsocks-rust"
+ ],
+ "skim": [
+  "lotabout/skim"
+ ],
+ "spin": [
+  "fermyon/spin"
+ ],
+ "sqlx": [
+  "launchbadge/sqlx"
+ ],
+ "stoat": [
+  "revoltchat/delta"
+ ],
+ "tai": [
+  "Planshit/Tai"
+ ],
+ "tantivy": [
+  "tantivy-search/tantivy",
+  "quickwit-inc/tantivy",
+  "fulmicoton/tantivy"
+ ],
+ "tealdeer": [
+  "dbrgn/tealdeer"
+ ],
+ "tikv": [
+  "pingcap/tikv"
+ ],
+ "tock": [
+  "helena-project/tock"
+ ],
+ "tokei": [
+  "Aaronepower/tokei"
+ ],
+ "touchhle": [
+  "hikari-no-yume/touchHLE"
+ ],
+ "turso": [
+  "tursodatabase/limbo"
+ ],
+ "vaultwarden": [
+  "dani-garcia/bitwarden_rs"
+ ],
+ "vector": [
+  "timberio/vector"
+ ],
+ "wasmtime": [
+  "CraneStation/wasmtime"
+ ],
+ "watchexec": [
+  "mattgreen/watchexec"
+ ],
+ "wealthfolio": [
+  "afadil/wealthfolio"
+ ],
+ "wezterm": [
+  "wez/wezterm"
+ ],
+ "yew": [
+  "DenisKolodin/yew"
+ ],
+ "youki": [
+  "containers/youki"
+ ],
+ "zellij": [
+  "mosaic-org/mosaic",
+  "zellij-org/mosaic"
+ ],
+ "zizmor": [
+  "woodruffw/zizmor"
+ ],
+ "zola": [
+  "Keats/gutenberg",
+  "getzola/gutenberg"
+ ]
+}
