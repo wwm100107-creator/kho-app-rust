@@ -171,7 +171,7 @@ async function traffic(kind, days, skip = 0) {
   return { sum, by: got.map((g, i) => [vnDay(i + skip), pairs(g)]) };
 }
 const vnNum = n => Number(n ?? 0).toLocaleString('vi-VN'), top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
-const AREA = { '/': 'Trang chủ', '/app/': 'Danh sách tất cả app', '/cai-nhieu/': 'Cài nhiều app', '/co-gi-moi/': 'Có gì mới', '/thay-the/': 'Thay thế phần mềm', '/nhu-cau/': 'Chọn theo nhu cầu', '/y-tuong/': 'Ý tưởng', '/rieng-tu/': 'Quyền riêng tư' };
+const AREA = { '/': 'Trang chủ', '/app/': 'Danh sách tất cả app', '/cai-nhieu/': 'Cài nhiều app', '/so-sanh/': 'So sánh app', '/co-gi-moi/': 'Có gì mới', '/thay-the/': 'Thay thế phần mềm', '/nhu-cau/': 'Chọn theo nhu cầu', '/y-tuong/': 'Ý tưởng', '/rieng-tu/': 'Quyền riêng tư' };
 const sources = sum => top(Object.fromEntries(Object.entries(sum).filter(([k]) => k.startsWith('tu:')).map(([k, n]) => [FROM[k.slice(3)] ?? k, n])), 5).map(([k, n]) => `${k} ${vnNum(n)}`).join(', ');
 async function visits(apps, long) {
   await pour(); const [now, before, seen] = await Promise.all([traffic('xem:', 7), traffic('xem:', 7, 7), traffic('xemt:', 7)]), s = now.sum;

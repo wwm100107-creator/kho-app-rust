@@ -71,7 +71,9 @@
   "apache/arrow-datafusion"
  ],
  "dbt": [
-  "fishtown-analytics/dbt"
+  "fishtown-analytics/dbt",
+  "analyst-collective/dbt",
+  "dbt-labs/dbt-core"
  ],
  "diesel": [
   "sgrif/diesel"
@@ -128,6 +130,9 @@
  ],
  "influxdb": [
   "influxdb/influxdb"
+ ],
+ "jan": [
+  "menloresearch/jan"
  ],
  "jujutsu-jj": [
   "martinvonz/jj"
@@ -188,7 +193,9 @@
   "YaLTeR/niri"
  ],
  "open-interpreter": [
-  "KillianLucas/open-interpreter"
+  "KillianLucas/open-interpreter",
+  "OpenInterpreter/open-interpreter",
+  "openinterpreter/open-interpreter"
  ],
  "opencode": [
   "sst/opencode"
@@ -322,7 +329,8 @@
   "launchbadge/sqlx"
  ],
  "stoat": [
-  "revoltchat/delta"
+  "revoltchat/delta",
+  "revoltchat/backend"
  ],
  "tai": [
   "Planshit/Tai"
@@ -355,6 +363,9 @@
  ],
  "vector": [
   "timberio/vector"
+ ],
+ "warp": [
+  "warpdotdev/Warp"
  ],
  "wasmtime": [
   "CraneStation/wasmtime"

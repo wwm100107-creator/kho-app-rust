@@ -48,6 +48,9 @@ function similar(a) {
     .sort((x, y) => y.s - x.s).slice(0, 6).map(x => x.b);
 }
 
+// App đem ra so sánh cùng: ưu tiên app tương tự cùng loại.
+function rivals(a) { const l = similar(a); return [a, ...l.filter(b => b.kind === a.kind), ...l.filter(b => b.kind !== a.kind)].slice(0, 3); }
+
 function installOther(a, H) {
   const out = [];
   if (okFile(a.mac)) { const n = a.mac.name.toLowerCase();
@@ -66,7 +69,18 @@ function quick(a) {
       <p class="note">${c.winget ? 'Trên Windows: bấm phím Windows, gõ <b>terminal</b>, mở lên, dán lệnh rồi bấm Enter. ' : ''}${c.brew || c.cask ? `Lệnh <code>brew</code> cần cài <a href="https://brew.sh" rel="noopener">Homebrew</a> trước. ` : ''}Cách này tự tải đúng bản và kiểm tra file có bị sửa hay không.${LENH[a.page] ? ` <a href="/cai-nhieu/#them=${a.page}">Cài chung với app khác một lượt</a>.` : ''}</p>\n      `;
 }
 
-function install(a) { return quick(a) + (quick(a) && files(a).length ? '<h3>Hoặc tải file về cài</h3>\n      ' : '') + manual(a); }
+function install(a) { return quick(a) + (quick(a) && files(a).length ? '<h3>Hoặc tải file về cài</h3>\n      ' : '') + manual(a) + check(a); }
+// So file vừa tải với mã SHA-256 mà GitHub ghi cho từng file. Mã nằm trong site/ma.json, tính ngay trên máy người xem.
+function check(a) {
+  if (!files(a).length) return '';
+  return `
+      <details class="kiem" id="kiem"><summary>Kiểm tra file tải về có đúng bản gốc không</summary>
+      <p>Chọn file bạn vừa tải. Trình duyệt tính mã của file rồi so với mã GitHub ghi cho file gốc. File ở nguyên trên máy bạn, không gửi đi đâu.</p>
+      <p><label class="btn" for="kiem-file">Chọn file để kiểm tra</label><input id="kiem-file" type="file"></p>
+      <div id="kiem-kq" role="status"></div>
+      <ul class="cmds" id="kiem-ma"></ul>
+      <p class="note">Khớp nghĩa là file đúng bản dự án đã đăng, không bị sửa trên đường tải, chứ không chứng minh app vô hại. Muốn biết thêm thì xem kết quả quét của nhiều phần mềm diệt virus trên VirusTotal.</p></details>`;
+}
 function manual(a) {
   const H = quick(a) ? 'h4' : 'h3';   // giữ đúng bậc tiêu đề
   const rel = `<a href="${esc(a.url)}/releases" rel="noopener">trang phát hành trên GitHub</a>`, read = `<a href="${esc(a.url)}#readme" rel="noopener">hướng dẫn trên GitHub</a>`;
@@ -151,7 +165,7 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>` : ''}
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li><li><a href="/y-tuong/">Ý tưởng app</a></li><li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li><li><a href="/y-tuong/">Ý tưởng app</a></li><li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
   <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul></div>
 </div></div></footer>`;
 const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ');
@@ -174,6 +188,42 @@ function review(a) {
       <h3>So với lựa chọn khác</h3><p>${esc(r.versus)}</p>
       <p class="note">Nhận xét tổng hợp từ tài liệu của dự án và thông tin công khai, có AI hỗ trợ, không phải kết quả dùng thử.</p>`;
 }
+// ---- Biểu đồ số sao ----
+// Số trước 10/2025 lấy từ GH Archive (scripts/lich-su-sao.mjs), số từ 26/12/2026 do scripts/update.mjs ghi. Khoảng giữa không có số nên nối nét đứt.
+const SAO = JSON.parse(await fs.readFile(new URL('../content/sao.json', import.meta.url), 'utf8')), MONTH = 30.44 * 864e5, CUT = Date.UTC(2025, 9, 1);
+const pace = a => { const v = SAO[a.page]?.v?.at(-1), from = v == null ? Date.parse(a.created) : CUT, m = (Date.parse(generated) - from) / MONTH; return a.stars == null || !(m >= 1) || (v == null && from < CUT) ? null : Math.max(0, Math.round((a.stars - (v ?? 0)) / m)); };
+const about = n => { const p = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, n))) - 1); return full(Math.round(n / p) * p); };   // số ước tính chỉ giữ hai chữ số đầu
+const short = n => n >= 1000 ? (n / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + 'k' : String(n);
+function starPoints(a) {
+  const x = SAO[a.page] ?? {}, [y, m] = (x.s ?? '0-0').split('-').map(Number), past = x.v ? [[Date.UTC(y, m - 1), 0], ...x.v.map((v, k) => [Date.UTC(y, m + k), v])] : [];
+  const own = (x.n ?? []).map(([d, v]) => [Date.parse(d), v]); if (a.stars != null) { while (own.length && Date.parse(generated) - own.at(-1)[0] < 864e5) own.pop(); own.push([Date.parse(generated), a.stars]); }
+  if (past.length < 7 && (own.length < 2 || own.at(-1)[0] - own[0][0] < 90 * 864e5)) return null;
+  return { past, own };
+}
+function starChart(a) {
+  const p = starPoints(a); if (!p) return '';
+  const all = [...p.past, ...p.own], t0 = all[0][0], t1 = all.at(-1)[0], top = Math.max(...all.map(q => q[1])), raw = top / 4, unit = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * unit).find(s => s >= raw), max = step * Math.ceil(top / step);
+  const X = t => Math.round((t - t0) / (t1 - t0) * 10000) / 10, Y = v => Math.round((1 - v / max) * 10000) / 10, path = l => l.map(([t, v], i) => (i ? 'L' : 'M') + X(t) + ' ' + Y(v)).join('');
+  const grid = []; for (let v = step; v <= max + 1; v += step) grid.push(v);
+  const y0 = new Date(t0).getUTCFullYear() + 1, y1 = new Date(t1).getUTCFullYear(), every = Math.ceil((y1 - y0 + 1) / 6), years = []; for (let y = y1; y >= y0; y -= every) years.unshift(y);
+  const last = p.past.at(-1), before = p.past.length > 13 ? last[1] - p.past.at(-13)[1] : null, since = last ? a.stars - last[1] : null;
+  const say = `Hiện có ${full(a.stars)} sao.${before > 0 ? ` Trong 12 tháng tới hết 9/2025 tăng khoảng ${about(before)}${since > 0 ? `, từ đó tới nay thêm khoảng ${about(since)}` : ''}.` : ''}`;
+  // Bảng số: cuối mỗi năm, thêm mốc hết 9/2025 và hôm nay
+  const rows = []; for (const [t, v] of p.past.slice(1)) { const d = new Date(t - 864e5); if (d.getUTCMonth() === 11) rows.push(['Cuối ' + d.getUTCFullYear(), v]); } if (last) rows.push(['Hết 9/2025', last[1]]); rows.push([day(generated.slice(0, 10)), a.stars]);
+  const near = X(last?.[0] ?? t0) > 60;
+  return `<h2>Số sao theo thời gian</h2>
+      <p>${say}</p>
+      <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Biểu đồ số sao của ${esc(a.name)}. ${say} Bảng số ở ngay dưới.">
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="${[0, ...grid].map(v => `M0 ${Y(v)}H1000`).join('')}"/>${p.past.length ? `<path class="nen" d="${path(p.past)}V1000H0Z"/><path class="duong" d="${path(p.past)}"/><path class="duong dut" d="${path([last, p.own[0]])}"/>` : ''}${p.own.length > 1 ? `<path class="duong" d="${path(p.own)}"/>` : ''}</svg>
+        ${grid.map(v => `<span class="bd-y" style="top:${Y(v) / 10}%">${short(v)}</span>`).join('')}
+        <span class="bd-cham" style="left:100%;top:${Y(a.stars) / 10}%"></span><b class="bd-cuoi" style="top:${Y(a.stars) / 10}%">${full(a.stars)}</b>
+        <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
+      </div><div class="bd-x" aria-hidden="true">${years.map(y => [y, X(Date.UTC(y, 0, 1)) / 10]).filter(([, x]) => x > 2 && x < 97).map(([y, x]) => `<span style="left:${x}%">${y}</span>`).join('')}</div>
+      ${last ? `<figcaption>Nét đứt: từ 10/2025 tới 12/2026 không có số từng tháng nên chỉ nối hai đầu. Số trước đó là ước tính từ <a href="https://www.gharchive.org/" rel="noopener">GH Archive</a>.</figcaption>` : ''}
+      <details><summary>Xem bảng số</summary><table class="bang"><thead><tr><th scope="col">Thời điểm</th><th scope="col">Số sao</th><th scope="col">Tăng thêm</th></tr></thead><tbody>${rows.map(([k, v], i) => `<tr><th scope="row">${k}</th><td>${full(v)}</td><td>${i ? (v >= rows[i - 1][1] ? '+' : '') + full(v - rows[i - 1][1]) : ''}</td></tr>`).join('')}</tbody></table></details></figure>`;
+}
+const starData = a => { const p = starPoints(a); return p ? [...p.past, ...p.own].map(([t, v]) => [Math.round(t / 864e5), v]) : null; };
+
 // Người xem báo chỗ sai, tin về Telegram của chủ web. Chỉ hiện khi máy chủ đã bật.
 function wrongBox(a) {
   const kinds = [(files(a).length || TAI[a.page]) && ['link', 'Link tải hỏng'], quick(a) && ['lenh', 'Lệnh cài không chạy'], ['mota', 'Mô tả sai'], ['ngung', 'App đã ngừng'], ['nghi', 'Nghi trang giả'], ['khac', 'Lỗi khác']].filter(Boolean);
@@ -226,15 +276,16 @@ ${menu('kho')}
       ${review(a)}
       <h2>Cách cài ${esc(a.name)}</h2>
       ${install(a)}
+      ${starChart(a)}
       ${a.about ? `<h2>Giới thiệu gốc của dự án</h2>\n      <blockquote lang="en">${esc(a.about)}</blockquote>` : ''}
     </main>
-    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${wrongBox(a)}</section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul></section>` : ''}</aside>
+    <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${wrongBox(a)}</section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>App tương tự</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul><p class="so"><a href="/so-sanh/#${rivals(a).map(b => b.page).join(',')}">So sánh ${rivals(a).map(b => esc(b.name)).join(', ')}</a></p></section>` : ''}</aside>
   </div>
   ${links(a)}
   ${side ? '' : `<section class="block"><h2>App tương tự</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
 </div>
 ${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kho App Rust không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
-${script({ repo: a.repo, generated, dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size })) })}
+${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size })) })}
 </body>
 </html>
 `;
@@ -275,7 +326,7 @@ ${script(null, conf)}${more}
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + path, root); await fs.mkdir(d, { recursive: true }); await fs.writeFile(new URL('index.html', d), html); };
-for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'cai-nhieu/', 'co-gi-moi/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
+for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
 const needCard = (n, H) => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4), H), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, `${n.intro} Gồm ${n.list.slice(0, 4).map(a => a.name).join(', ')}.`, `/nhu-cau/${n.k}/`, n.name, n.intro,
@@ -286,7 +337,7 @@ await put('/nhu-cau/', simple('Chọn app theo nhu cầu', 'Dọn máy, chỉnh 
 for (const x of SWAPS) { const names = x.list.map(y => y.a.name), more = around(SWAPS.filter(y => y.group === x.group), x, 6);
   await put(`/thay-the/${x.k}/`, simple(`App thay thế ${x.name}: ${names.slice(0, 2).join(', ')}`, `${names.length > 1 ? `${names.length} app` : names[0]} viết bằng Rust có thể thay ${x.name} để ${x.what}${names.length > 1 ? ': ' + names.join(', ') : ''}.`, `/thay-the/${x.k}/`, `Thay thế ${x.name}`,
     `${names.length > 1 ? 'Các app' : 'App'} viết bằng Rust bạn có thể thử khi cần ${x.what} mà không dùng ${x.name}.`,
-    `<section><ul class="tiles">${x.list.map(y => tile(y.a, y.why)).join('')}</ul>${x.note ? `<p class="tip"><b>Lưu ý:</b> ${esc(x.note)}</p>` : ''}</section>
+    `<section><ul class="tiles">${x.list.map(y => tile(y.a, y.why)).join('')}</ul>${x.note ? `<p class="tip"><b>Lưu ý:</b> ${esc(x.note)}</p>` : ''}${x.list.length > 1 ? `<p class="so"><a class="btn" href="/so-sanh/#${x.list.slice(0, 3).map(y => y.a.page).join(',')}">So sánh ${x.list.length > 3 ? '3 app đầu' : x.list.length + ' app này'}</a></p>` : ''}</section>
   <section class="block"><h2>Thay thế phần mềm khác</h2><ul class="swaps">${more.map(swapCard).join('')}</ul><p><a href="/thay-the/">Xem cả ${SWAPS.length} phần mềm</a></p></section>
   <p class="note block">Tên các phần mềm thuộc về chủ sở hữu của chúng. Kho App Rust không liên kết với các công ty này.</p>`, '<a href="/thay-the/"><span aria-hidden="true">‹</span> Thay thế phần mềm</a>', 'thay-the')); }
 await put('/thay-the/', simple('Thay thế phần mềm quen thuộc bằng app Rust', `Tìm app thay cho ${SWAPS.slice(0, 5).map(x => x.name).join(', ')} và ${SWAPS.length - 5} phần mềm khác.`, '/thay-the/', 'Thay thế phần mềm quen thuộc', 'Chọn phần mềm bạn đang dùng để xem app Rust có thể thay thế.',
@@ -315,6 +366,13 @@ await put('/cai-nhieu/', simple('Cài nhiều app một lượt trên Windows, m
   <p class="note" id="gio-bao" role="status"></p>
 </div></div>
 `, { cai: LENH }));
+// ---- So sánh app ----
+const DUEL = ['vs-code', 'photoshop', 'chatgpt', 'notion', 'tmux', 'airdrop', 'ccleaner', 'illustrator'].map(k => SWAPS.find(x => x.k === k)).filter(x => x?.list.length > 1);
+await fs.writeFile(new URL('bai.json', root), '{' + apps.map(a => { const r = REVIEW.get(a.page) ?? {}; return `\n${JSON.stringify(a.page)}:${JSON.stringify({ h: r.who, g: r.good, n: r.note, t: pace(a), s: similar(a).slice(0, 4).map(b => b.page) })}`; }).join(',') + '\n}\n');
+await put('/so-sanh/', simple('So sánh app: đặt 2, 3 app cạnh nhau', 'So sánh app viết bằng Rust: điểm tốt, điểm cần lưu ý, dung lượng, hệ máy, giấy phép, số sao và lần cập nhật gần nhất.', '/so-sanh/', 'So sánh app', 'Chọn 2 hoặc 3 app để xem khác nhau ở đâu, trước khi quyết định cài.',
+  `<section class="ss-chon"><label class="search" for="ss-tim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ss-tim" type="search" placeholder="Gõ tên app, ví dụ Zed" autocomplete="off" aria-label="Tìm app để so sánh"></label><div class="see" id="ss-ra" aria-live="polite"></div></section>
+  <section id="ss-mau"><h2>Hay được đem ra so sánh</h2><div class="needs bo">${DUEL.map(x => `<a class="need" href="#${x.list.slice(0, 3).map(y => y.a.page).join(',')}"><span>${x.list.slice(0, 3).map(y => esc(y.a.name)).join(', ')}<small>Thay ${esc(x.name)}</small></span><span class="icons">${x.list.slice(0, 3).map(y => icon(y.a, 'xs').replace(' loading="lazy"', '')).join('')}</span></a>`).join('')}</div></section>
+  <section id="ss-bang"></section>`, '', 'kho', '\n<script src="/so-sanh.js" defer></script>'));
 // ---- Có gì mới ----
 await put('/co-gi-moi/', simple('Có gì mới: app Rust vừa ra bản mới', 'App viết bằng Rust vừa ra bản mới hôm nay, hôm qua và trong tháng, app mới vào kho, dự án vừa ra đời.', '/co-gi-moi/', 'Có gì mới', 'App vừa ra bản mới, app mới vào kho, và những app bạn đã lưu.',
   `<section id="cua-toi" class="cua-toi"></section>
@@ -334,7 +392,7 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
-const extra = ['/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
+const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), '/', '/app/', ...extra]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
 // ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
 const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
@@ -343,7 +401,7 @@ const card = (path, title, text, list) => [cardKey(path), { title, text, icons: 
 await fs.writeFile(new URL('../content/the-chia-se.json', import.meta.url), JSON.stringify(Object.fromEntries([
   ...apps.map(a => card(`/app/${a.page}/`, a.name, a.desc, [a])), ...NEEDS.map(n => card(`/nhu-cau/${n.k}/`, n.name, n.intro, n.list)),
   ...SWAPS.map(x => card(`/thay-the/${x.k}/`, 'Thay thế ' + x.name, x.list.length > 1 ? `${x.list.length} app để ${x.what}: ${x.list.slice(0, 3).map(y => y.a.name).join(', ')}${x.list.length > 3 ? '…' : '.'}` : `Dùng ${x.list[0].a.name} để ${x.what}.`, x.list.map(y => y.a))),
-  card('/cai-nhieu/', 'Cài nhiều app một lượt', 'Tích app bạn muốn, chép một lệnh, máy tự tải và cài hết.', BO[0].list), card('/co-gi-moi/', 'Có gì mới', 'App vừa ra bản mới hôm nay, app mới vào kho.', FRONT),
+  card('/cai-nhieu/', 'Cài nhiều app một lượt', 'Tích app bạn muốn, chép một lệnh, máy tự tải và cài hết.', BO[0].list), card('/so-sanh/', 'So sánh app', 'Đặt 2, 3 app cạnh nhau: điểm tốt, dung lượng, hệ máy, số sao.', FRONT), card('/co-gi-moi/', 'Có gì mới', 'App vừa ra bản mới hôm nay, app mới vào kho.', FRONT),
   card('/nhu-cau/', 'Bạn cần làm gì?', 'Chọn việc cần làm để xem app phù hợp.', FRONT), card('/thay-the/', 'Thay thế phần mềm quen thuộc', 'Tìm app thay cho phần mềm bạn đang dùng.', FRONT)
 ]), null, 0).replace(/},"/g, '},\n"') + '\n');
 // ---- Trang không tìm thấy ----
@@ -379,6 +437,7 @@ await fs.writeFile(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
 const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`);
 await fs.writeFile(new URL('kho.js', root), inject(code));
+await fs.writeFile(new URL('so-sanh.js', root), inject(await fs.readFile(new URL('so-sanh.js', root), 'utf8')));
 await fs.writeFile(new URL('co-gi-moi.js', root), inject(await fs.readFile(new URL('co-gi-moi.js', root), 'utf8')));
 const today = generated.slice(0, 10);
 await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra, ...apps.map(a => `/app/${a.page}/`)].map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

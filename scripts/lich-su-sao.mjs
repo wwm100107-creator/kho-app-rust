@@ -15,8 +15,10 @@ const gap = (a, b) => (Number(b.slice(0, 4)) - Number(a.slice(0, 4))) * 12 + Num
 const sum = (a, by) => { const s = {}; for (const n of names(a)) for (const [m, c] of Object.entries(by.get(n) ?? {})) s[m] = (s[m] ?? 0) + c; return s; };
 const old = apps.filter(a => a.created.slice(0, 7) < END); let by = await months([...new Set(old.flatMap(names))]);
 
+// Nửa năm cuối gần như không có sao mới dù hiện nay nhiều sao hơn hẳn: dự án đã sang tên khác giữa chừng.
+const stalled = (a, s) => { const l = Object.entries(s), t = l.reduce((x, [, c]) => x + c, 0), end = l.filter(([m]) => gap(m, END) <= 6).reduce((x, [, c]) => x + c, 0); return (a.stars - t) / 15 > 20 && end / 6 < (a.stars - t) / 15 * .05; };
 if (process.argv.includes('--ten-cu')) {
-  const late = old.filter(a => { const f = Object.keys(sum(a, by)).sort()[0] ?? END; return gap(a.created.slice(0, 7), f) > 3; }), now = new Map(late.map(a => [a.url.replace('https://github.com/', '').toLowerCase(), a]));
+  const late = old.filter(a => { const s = sum(a, by), f = Object.keys(s).sort()[0] ?? END; return gap(a.created.slice(0, 7), f) > 3 || stalled(a, s); }), now = new Map(late.map(a => [a.url.replace('https://github.com/', '').toLowerCase(), a]));
   const shorts = [...new Set(late.flatMap(names).map(n => n.split('/')[1].toLowerCase()))], mine = new Set(old.flatMap(names));
   const seen = (await Promise.all(split(shorts, 3).map(p => query(`SELECT repo_name, count() c FROM github_events WHERE event_type = 'WatchEvent' AND created_at < '${END}-01' AND lower(substring(repo_name, position(repo_name, '/') + 1)) IN (${p.map(s => `'${s}'`).join(',')}) GROUP BY repo_name HAVING c > 100 FORMAT TSV`)))).flat().map(x => x[0]).filter(n => OKN.test(n) && !mine.has(n));
   // GitHub chuyển hướng tên cũ sang tên mới, nên hỏi tên cũ mà ra đúng dự án trong kho thì chắc chắn là cùng một dự án.
@@ -33,6 +35,7 @@ for (const a of old) {
   // Số liệu bắt đầu trễ hơn ngày tạo mà không tìm ra tên cũ: chỉ tin khi tháng đầu bùng lên như lúc ra mắt, hoặc tăng dần từ số nhỏ, hoặc phần có thể thiếu chưa tới 8%.
   if (gap(a.created.slice(0, 7), first) > 3 && first > '2011-04') { const add = v.map((x, k) => x - (v[k - 1] ?? 0)), later = add.slice(3, 15).sort((x, y) => x - y), mid = later[later.length >> 1] || 1, r = Math.max(add[0], add[1] ?? 0) / mid, miss = gap(a.created.slice(0, 7), first) * mid / t; if (r > .4 && r < 1.8 && miss > .08) { unsure.push(a.page); continue; } }
   if (t < 100) continue;
+  if (stalled(a, s)) { unsure.push(a.page); continue; }
   const fix = t > a.stars * .98 ? a.stars * .98 / t : 1;   // có người bỏ sao mà kho lưu không ghi lại, nên tổng có thể cao hơn số thật
   Object.assign(item, { s: first, v: v.map(x => Math.round(x * fix)) }); ok++;
 }

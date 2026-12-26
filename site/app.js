@@ -48,6 +48,49 @@
     setTimeout(() => { share.textContent = "Chia sẻ"; }, 2500);
   });
 
+  // Biểu đồ sao: rê chuột, chạm hoặc dùng phím mũi tên để xem từng mốc
+  const bd = $("bd");
+  if (bd && page?.sao) {
+    const p = page.sao, t0 = p[0][0], t1 = p.at(-1)[0], dot = bd.querySelector(".bd-xem"), ke = bd.querySelector(".bd-ke"), chu = bd.querySelector(".bd-chu"), end = parseFloat(bd.querySelector(".bd-cuoi").style.top), top = p.at(-1)[1] / (1 - end / 100); let i = p.length - 1;
+    const show = k => {
+      i = Math.max(0, Math.min(p.length - 1, k)); const [t, v] = p[i], x = (t - t0) / (t1 - t0) * 100, d = new Date(t * 864e5), exact = t > 20400, m = new Date(d - (exact ? 0 : 864e5));
+      for (const e of [dot, ke, chu]) e.hidden = false; bd.classList.add("dang-xem"); ke.style.left = dot.style.left = x + "%"; dot.style.top = (1 - v / top) * 100 + "%";
+      chu.firstChild.textContent = v.toLocaleString("vi-VN") + " sao"; chu.lastChild.textContent = exact ? d.toLocaleDateString("vi-VN", { timeZone: "UTC" }) : `cuối ${m.getUTCMonth() + 1}/${m.getUTCFullYear()}`;
+      const w = bd.clientWidth, half = chu.offsetWidth / 2; chu.style.left = Math.max(0, Math.min(w - half * 2, w * x / 100 - half)) + "px";
+    };
+    const hide = () => { for (const e of [dot, ke, chu]) e.hidden = true; bd.classList.remove("dang-xem"); };
+    const move = e => { const r = bd.getBoundingClientRect(), t = t0 + (e.clientX - r.left) / r.width * (t1 - t0); show(p.reduce((b, q, k) => Math.abs(q[0] - t) < Math.abs(p[b][0] - t) ? k : b, 0)); };
+    bd.addEventListener("pointermove", move); bd.addEventListener("pointerdown", move); bd.addEventListener("pointerleave", hide); bd.addEventListener("blur", hide);
+    bd.addEventListener("keydown", e => { const s = { ArrowLeft: -1, ArrowRight: 1, Home: -1e4, End: 1e4 }[e.key]; if (s) { e.preventDefault(); show(bd.classList.contains("dang-xem") ? i + s : p.length - 1); } else if (e.key === "Escape") hide(); });
+  }
+
+  // Kiểm tra file tải về: so mã SHA-256 tính trên máy người xem với mã GitHub ghi cho file gốc
+  const kiem = $("kiem");
+  if (kiem) {
+    let codes; const kq = $("kiem-kq"), OSN = { dl: "Windows", mac: "macOS", linux: "Linux" }, vt = h => "https://www.virustotal.com/gui/file/" + h;
+    const el = (tag, text, more = {}) => Object.assign(document.createElement(tag), { textContent: text, ...more });
+    const get = () => codes ??= (async () => {
+      const one = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => d?.ma ?? null).catch(() => null);
+      const own = one("/ma.json"), m = (await Promise.race([one(conf.raw.replace("data.json", "ma.json")), new Promise(ok => setTimeout(ok, 4000))])) ?? await own;
+      return Object.entries(m?.[page.page] ?? {}).filter(([k, v]) => OSN[k] && /^[0-9a-f]{64}$/.test(v?.[1] ?? ""));
+    })();
+    kiem.addEventListener("toggle", async () => {
+      if (!kiem.open || $("kiem-ma").children.length) return; const l = await get();
+      $("kiem-ma").replaceChildren(...(l.length ? l.map(([k, [f, h]]) => { const li = el("li", ""), a = el("a", "Xem trên VirusTotal", { href: vt(h), target: "_blank", rel: "noopener" }), top = el("span", `${OSN[k]}: ${f}. `), b = el("button", "Chép", { type: "button", className: "btn" }); b.dataset.copy = h; b.setAttribute("aria-label", "Chép mã file " + OSN[k]); top.append(a); li.append(top, el("code", h), b); return li; })
+        : [el("li", "Dự án đăng các file này trước khi GitHub ghi mã kiểm tra, nên chưa so được.")]));
+    });
+    $("kiem-file").addEventListener("change", async e => {
+      const f = e.target.files[0]; if (!f) return; const say = (cls, head, text, link) => { const d = el("div", "", { className: "kq " + cls }), t = el("p", text + " "); if (link) t.append(el("a", "Tra file này trên VirusTotal", { href: vt(link), target: "_blank", rel: "noopener" })); d.append(el("b", head), t); kq.replaceChildren(d); };
+      if (f.size > 15e8) return say("", "File quá lớn", "Trình duyệt chỉ kiểm tra được file dưới 1,5 GB.");
+      say("", "Đang tính mã…", f.name); let hex;
+      try { hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch { return say("", "Không đọc được file", "Thử chọn lại file, hoặc đóng app đang mở file đó."); }
+      const l = await get(), hit = l.find(([, v]) => v[1] === hex); e.target.value = "";
+      if (hit) say("dung", "Khớp: đúng file gốc", `${f.name} giống hệt file ${OSN[hit[0]]} mà dự án đăng trên GitHub.`, hex);
+      else if (!l.length) say("", "Chưa so được", "GitHub chưa có mã cho bản này.", hex);
+      else say("sai-file", "Không khớp với bản mới nhất", `${f.name} khác các file ở danh sách dưới. Có thể bạn tải bản cũ hơn hoặc loại file khác. Nếu tải từ trang lạ thì đừng mở, hãy tải lại bằng nút ở đầu trang.`, hex);
+    });
+  }
+
   // Báo sai
   const sai = $("sai");
   if (sai) {
