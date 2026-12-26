@@ -19,7 +19,7 @@ jobs:
       - name: Dựng trang
         run: node scripts/pages.mjs
       - name: Thử ô tìm theo nhu cầu
-        run: node scripts/thu-tim.mjs
+        run: node scripts/thu-tim.mjs && NGON=en node scripts/thu-tim.mjs
       - name: Cài công cụ thử (chỉ dùng ở đây, không vào trang)
         run: npm i --no-save --no-audit --no-fund playwright@1.66.1 @electric-sql/pglite@0.6.4 && npx playwright install --with-deps --only-shell chromium
       - name: Thử máy chủ với Redis giả
