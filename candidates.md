@@ -6,39 +6,39 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 39360 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 39378 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server |
 | [babysor/UniversalThroat](https://github.com/babysor/UniversalThroat) | 36837 | 🚀 Mock a throat to speak, in real-time |
-| [anthropics/rattle](https://github.com/anthropics/rattle) | 33480 |  |
+| [anthropics/rattle](https://github.com/anthropics/rattle) | 33487 |  |
 | [andrewyng/openworker](https://github.com/andrewyng/openworker) | 24225 |  |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 18819 | Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness |
-| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 7103 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
-| [sai2fast/zword](https://github.com/sai2fast/zword) | 6685 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 18821 | Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical, pauses out, loudness |
+| [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc) | 7105 | winc is a desktop editor built with Rust and CPUI, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds t |
+| [sai2fast/zword](https://github.com/sai2fast/zword) | 6687 | The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes. |
 | [lymvista/DeskDive](https://github.com/lymvista/DeskDive) | 6503 | Native Rust alternative to OpenAI Skydive ( = 21 MiB) for Linux, macOS & Windows.  6 ms capture, instant takeover, zero telemetry, any model + MCP. |
 | [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) | 5999 | Open-source AI screen recorder and Loom alternative for Mac, Windows and Linux. Record your screen and talk: AI agents like Claude Code, Codex and Cursor get th |
-| [fursonek/smooth](https://github.com/fursonek/smooth) | 5681 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
+| [fursonek/smooth](https://github.com/fursonek/smooth) | 5716 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
 
 ## Dự án mới trong 6 tháng, trên 1000 sao
 
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
-| [storytold/soundcraft](https://github.com/storytold/soundcraft) | 4905 | SoundCraft: an open-source, clean-room digital audio workstation (DAW) in pure Rust |
+| [storytold/soundcraft](https://github.com/storytold/soundcraft) | 4906 | SoundCraft: an open-source, clean-room digital audio workstation (DAW) in pure Rust |
 | [oinkvm/oink](https://github.com/oinkvm/oink) | 4857 | Your computers, working as one. Share keyboard, mouse, trackpad, clipboard, drag and drop and audio across Macs and PCs. |
 | [nullmoth/nvidia-macos-driver](https://github.com/nullmoth/nvidia-macos-driver) | 4820 | Metal driver for NVIDIA GeForce cards on macOS Sequoia |
+| [elliothux/open-compute](https://github.com/elliothux/open-compute) | 4710 | Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts、Static Assets、Servi |
 | [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | 4708 | Quiet — beautiful, lightweight, high-performance local notes, built in Rust. Made for people and agents to work together. Native Rust + GPUI for macOS, Windows  |
 | [yynxxxxx/Codex-X](https://github.com/yynxxxxx/Codex-X) | 4708 | OpenAI Codex 桌面端/CLI 的可视化管理工具，具有Provider/API 切换、会话同步、提示词注入、Skills/MCP 管理、TOML 配置可视化的跨平台工具。 |
-| [elliothux/open-compute](https://github.com/elliothux/open-compute) | 4705 | Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts、Static Assets、Servi |
-| [tobi/disktree](https://github.com/tobi/disktree) | 4652 | A treemap for finding and removing what fills your disk, for Omarchy. Rust + GPUI. |
+| [tobi/disktree](https://github.com/tobi/disktree) | 4653 | A treemap for finding and removing what fills your disk, for Omarchy. Rust + GPUI. |
 | [hardbeat920/monocode](https://github.com/hardbeat920/monocode) | 4558 | A GUI for your coding agents |
-| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4488 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
+| [Clash-Projects/LastWave-Desktop](https://github.com/Clash-Projects/LastWave-Desktop) | 4491 | YouTube Client built with Rust & Tauri - infinite customization via community plugins. |
 | [zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep) | 4442 | Local-first search across your workspace, built for humans and AI agents. |
 | [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4403 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
-| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4372 | herdr desktop app |
+| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4373 | herdr desktop app |
 | [openai/mcpfs](https://github.com/openai/mcpfs) | 4264 | MCP Filesystem Tools |
 | [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | 4175 | A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust. |
 | [aimod-cc/Agent2API](https://github.com/aimod-cc/Agent2API) | 4157 | Local AI routing gateway with Agent client takeover — reuse existing client logins, call 50+ AI clients through one base URL, with unified OpenAI / Anthropic /  |
 | [xevrion/hatchzip](https://github.com/xevrion/hatchzip) | 4101 | HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free spa |
 | [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4019 | A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents. |
-| [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | 3953 | A fast, native Microsoft Teams chat client. |
+| [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | 3954 | A fast, native Microsoft Teams chat client. |
 | [liseami/CCBaga](https://github.com/liseami/CCBaga) | 3895 |  |
 | [kvcache-ai/AgentENV](https://github.com/kvcache-ai/AgentENV) | 3875 | AgentENV (AENV) is a distributed platform for running agent environments at scale. |
 | [oxc-project/tsrs](https://github.com/oxc-project/tsrs) | 3837 | Rust port of the TypeScript 7 type checker |
@@ -49,12 +49,12 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | [indexable-inc/blaze](https://github.com/indexable-inc/blaze) | 3499 | A programming system for machines that write code. Backed by Y Combinator (F26). |
 | [Ephemeral-AI-Lab/layerfs](https://github.com/Ephemeral-AI-Lab/layerfs) | 3472 | Ephemeral Workspaces, durable shared history. LayerFS gives every agent a complete, writable filesystem Workspace over shared committed history, without copying |
 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | 3409 | UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -  FWSEC/WPR2 -  signed  |
-| [stencil-hq/tern](https://github.com/stencil-hq/tern) | 3351 | ⌥ Terminal with the workspace wired in. Built by Stencil Labs. |
+| [stencil-hq/tern](https://github.com/stencil-hq/tern) | 3352 | ⌥ Terminal with the workspace wired in. Built by Stencil Labs. |
 | [Avaneesh-Inamdar/Stream-Tube-Desktop](https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop) | 3242 | Native YouTube client for Windows, Linux and Android, with SponsorBlock, DeArrow and Return YouTube Dislike built in. No ads, no tracking. |
 | [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) | 3097 | A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI. |
 | [deepseek-ai/deepseek-recipe](https://github.com/deepseek-ai/deepseek-recipe) | 3071 |  |
-| [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) | 3066 | Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players. |
-| [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) | 2992 | Fast and lightweight DB Client made in Rust and GPUI. |
+| [mesamirh/MovieBox-Tui](https://github.com/mesamirh/MovieBox-Tui) | 3067 | Terminal interface to find, download, and stream movies, TV shows, and live TV using local media players. |
+| [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) | 2991 | Fast and lightweight DB Client made in Rust and GPUI. |
 
 ## Có trong awesome-rust, từ 3000 sao
 
