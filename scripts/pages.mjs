@@ -432,7 +432,7 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
-  <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
+  <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, việc cho chạy hay dừng các hàng biểu tượng ở trang chủ, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
 const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 if (!EN) await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), ...['/', '/app/', ...extra].flatMap(p => [p, enPath(p)])]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
@@ -466,7 +466,7 @@ ${foot()}
 // ---- Phần đầu trang chính: nhu cầu và app nổi bật ----
 const FEAT = [['rapidraw', 'Chỉnh ảnh RAW như Lightroom'], ['gyroflow', 'Chống rung video'], ['sniffnet', 'Xem máy kết nối tới đâu'], ['arnis', 'Thành phố thật trong Minecraft'], ['vibe', 'Chép lời ghi âm']];
 // Tường biểu tượng ở đầu trang: để trang trí và bấm bằng chuột, nên bỏ qua khi dùng bàn phím hay trình đọc màn hình.
-const WALL = ['craft-anything anki handy seelen-ui rustdesk uv spacedrive kiri', 'bun espanso zed appflowy sniffnet vibe ruffle nekodrop', 'pake flying-carpet gyroflow windhawk rapidraw jan biliup eww'].map(r => r.split(' '));
+const WALL = ['craft-anything anki handy seelen-ui rustdesk uv spacedrive kiri photocraft concat glazewm pdfcraft gitbutler hex', 'bun espanso zed appflowy sniffnet vibe ruffle nekodrop lightcraft yaak argus open-video-downloader spotifast opendisplay', 'pake flying-carpet gyroflow windhawk rapidraw jan biliup eww figcraft browseros fluxdown winrust ytm-rs vectorcraft'].map(r => r.split(' '));
 const byPage = new Map(apps.map(a => [a.page, a]));
 here = '/';
 const home = `<section class="wrap home" id="home">
@@ -478,7 +478,7 @@ const home = `<section class="wrap home" id="home">
 </section>`;
 // Menu và danh sách biểu tượng trong trang chính
 await save(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
-  .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map(k => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
+  .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="tuong"><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><button class="chay" type="button" data-dung="Dừng các hàng biểu tượng" data-chay="Cho các hàng biểu tượng chạy" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dung" d="M9 7v10M15 7v10"/><path class="i-chay" d="M9 6.8v10.4l8-5.2z"/></svg></button></div><!--/WALL-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
 const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`);
 for (const k of ['kho', 'so-sanh', 'co-gi-moi']) await saveJs(k, inject(await fs.readFile(new URL(k + '.js', pub), 'utf8')));

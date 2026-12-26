@@ -138,9 +138,15 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 540px; gap: 32px; align-items: center; padding-block: 26px 22px; }
 .hero .lede { text-wrap: balance; }
 .wall { display: grid; gap: 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 26%, #000 80%, transparent); }
-.wall div { display: flex; gap: 14px; margin-left: -20px; } .wall div:nth-child(2) { margin-left: -57px; }
+.wall div { display: flex; gap: 14px; margin-left: -20px; will-change: transform; } .wall div:nth-child(2) { margin-left: -57px; }
 .wall a { flex: none; } .wall img { display: block; width: 60px; height: 60px; border-radius: 23%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
 .wall a:hover img { box-shadow: 0 0 0 2px var(--ink); }
+/* Nút chạy hoặc dừng ba hàng biểu tượng: có chuột thì rê vào khung mới hiện, đang dừng thì luôn hiện để biết đường bật lại */
+.tuong { position: relative; min-width: 0; }
+.chay { position: absolute; right: -8px; bottom: -8px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); transition: opacity .2s; } .chay:hover { color: var(--ink); }
+.chay svg { display: block; width: 28px; height: 28px; margin: auto; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line-2); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .chay .i-chay { fill: currentColor; }
+.tuong[data-chay="1"] .i-chay, .tuong[data-chay="0"] .i-dung { display: none; }
+@media (hover: hover) { .tuong[data-chay="1"]:not(:hover) .chay:not(:focus-visible) { opacity: 0; } }
 .stale { margin: 16px 0 0; padding: 10px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line-2); font-size: var(--t2); max-width: 72ch; }
 .bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 .bar .wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-block: 10px; }
@@ -443,7 +449,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .ss, .ss thead, .ss tbody { display: block; } .ss tr { display: grid; grid-template-columns: repeat(var(--n), minmax(150px, 1fr)); } .ss thead td { display: none; } .ss tbody th { grid-column: 1 / -1; width: auto; padding: 10px 14px 0; font-size: var(--t1); } .ss td { padding: 4px 14px 12px; min-width: 0; overflow-wrap: anywhere; } .ss thead th { padding: 16px 14px; } .ss tbody th > * { position: sticky; left: 14px; }
   .ranks.ds li.ra { grid-template: "ic nm" auto "lu lu" auto / 40px minmax(0, 1fr); gap: 4px 14px; padding: 13px 14px 6px; } .ra > .ic { align-self: start; margin-top: 3px; } .ra .luc { grid-area: lu; padding-left: 54px; display: flex; justify-content: space-between; align-items: center; } .ra .luc a { padding-block: 8px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 16px 10px; } .hero .lede { display: none; }
-  .wall { order: -1; gap: 10px; margin-inline: -16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); } .wall div { gap: 10px; margin-left: -14px; } .wall div:nth-child(2) { margin-left: -42px; } .wall div:nth-child(3) { display: none; } .wall img { width: clamp(46px, 12vw, 82px); height: auto; aspect-ratio: 1; }
+  .tuong { order: -1; margin-inline: -16px; } .chay { right: 2px; } .wall { gap: 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); } .wall div { gap: 10px; margin-left: -14px; } .wall div:nth-child(2) { margin-left: -42px; } .wall div:nth-child(3) { display: none; } .wall img { width: clamp(46px, 12vw, 82px); height: auto; aspect-ratio: 1; }
   .bar .wrap { padding-block: 8px; }
   .search { flex-basis: 100%; }
   .kbd { display: none; }

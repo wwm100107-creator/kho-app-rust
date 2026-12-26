@@ -331,7 +331,7 @@ Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duy�
 Khi bạn xem web => When you browse
 Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì. => The site counts page views itself to see which apps people care about. When you leave, your browser sends: the pages you opened, whether this is your first visit today, whether you've been here before, and where you came from (only a category such as Google, Facebook or direct). The server only adds to totals. It stores no device code or network address, so it can't tell who viewed what. In European time zones your browser doesn't store or send the first-visit details.
 Trên máy bạn => On your device
-Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất. => Your saved apps and the versions you've seen, the set you're installing, the date of your last visit, your day or night choice, the browser code and the ideas you clicked all stay in this browser. Clearing site data removes them.
+Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, việc cho chạy hay dừng các hàng biểu tượng ở trang chủ, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất. => Your saved apps and the versions you've seen, the set you're installing, the date of your last visit, your day or night choice, whether the icon rows on the home page move, the browser code and the ideas you clicked all stay in this browser. Clearing site data removes them.
 # ==== trong mã JavaScript ====
 "vi-VN" => "en-GB"
 toLocaleString("vi-VN") => toLocaleString("en-US")
@@ -521,6 +521,8 @@ Không kết nối được máy chủ, thử lại sau. => Couldn't reach the s
 Không gửi được, thử lại sau. => Couldn't send. Try again later.
 Không kết nối được, kiểm tra mạng rồi thử lại. => No connection. Check your network and try again.
 Chuyển sang ban ngày => Switch to day mode
+Dừng các hàng biểu tượng => Pause the icon rows
+Cho các hàng biểu tượng chạy => Play the icon rows
 Chuyển sang ban đêm => Switch to night mode
 # cai-nhieu.js
 Xem thêm ${fit.length - show.size} app => Show ${fit.length - show.size} more
