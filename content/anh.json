@@ -238,5 +238,779 @@
   "h": 820,
   "src": "https://github.com/apache/maka/blob/HEAD/assets/screenshots/hero-workbench.png",
   "license": "Apache-2.0"
+ },
+ "neovide": {
+  "w": 1120,
+  "h": 705,
+  "src": "https://github.com/neovide/neovide/blob/HEAD/website/docs/assets/BasicScreenCap.png",
+  "license": "MIT"
+ },
+ "winrust": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/HuhDept/WinRust/blob/HEAD/docs/screenshots/taskbar.webp",
+  "license": "Apache-2.0"
+ },
+ "rustyfiles": {
+  "w": 1120,
+  "h": 482,
+  "src": "https://github.com/gelenmedya/rustyfiles/blob/HEAD/docs/readme/projects-dark.png",
+  "license": "MIT"
+ },
+ "arke": {
+  "w": 1120,
+  "h": 672,
+  "src": "https://github.com/Koimsurai/Arke/blob/HEAD/.github/assets/hero.webp",
+  "license": "AGPL-3.0"
+ },
+ "niri": {
+  "w": 1120,
+  "h": 637,
+  "src": "https://github.com/niri-wm/niri/blob/HEAD/docs/wiki/img/block-out-from-screencast.png",
+  "license": "GPL-3.0"
+ },
+ "browseros": {
+  "w": 1120,
+  "h": 679,
+  "src": "https://github.com/browseros-ai/BrowserOS/blob/HEAD/docs/images/readme/how-it-works.png",
+  "license": "AGPL-3.0"
+ },
+ "spacedrive": {
+  "w": 1120,
+  "h": 639,
+  "src": "https://github.com/spacedriveapp/spacedrive/blob/HEAD/docs/public/SDGridView.webp",
+  "license": "Apache-2.0"
+ },
+ "vibe-kanban": {
+  "w": 1120,
+  "h": 795,
+  "src": "https://github.com/BloopAI/vibe-kanban/blob/HEAD/packages/public/vibe-kanban-screenshot-overview.png",
+  "license": "Apache-2.0"
+ },
+ "hex": {
+  "w": 1083,
+  "h": 840,
+  "src": "https://github.com/anomalyco/hex/blob/HEAD/docs/images/output.png",
+  "license": "MIT"
+ },
+ "pdfcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/pdfcraft/blob/HEAD/docs/images/pdfcraft-viewer.png",
+  "license": "Apache-2.0"
+ },
+ "psst": {
+  "w": 691,
+  "h": 840,
+  "src": "https://github.com/jpochyla/psst/blob/HEAD/psst-gui/assets/screenshot.png",
+  "license": "MIT"
+ },
+ "yaak": {
+  "w": 1120,
+  "h": 631,
+  "src": "https://github.com/mountain-loop/yaak/blob/HEAD/plugins/auth-aws/screenshot.png",
+  "license": "MIT"
+ },
+ "cadcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/cadcraft/blob/HEAD/docs/images/ui-apartment.png",
+  "license": "Apache-2.0"
+ },
+ "wordcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/wordcraft/blob/HEAD/docs/images/hero.png",
+  "license": "Apache-2.0"
+ },
+ "gridcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/gridcraft/blob/HEAD/docs/images/hero-sales.png",
+  "license": "Apache-2.0"
+ },
+ "openhuman": {
+  "w": 800,
+  "h": 594,
+  "src": "https://github.com/tinyhumansai/openhuman/blob/HEAD/docs/demo.gif",
+  "license": "GPL-3.0"
+ },
+ "filmcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/filmcraft/blob/HEAD/docs/images/filmcraft-assembly.png",
+  "license": "Apache-2.0"
+ },
+ "spotifast": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/crmne/spotifast/blob/HEAD/docs/screenshot.png",
+  "license": "MIT"
+ },
+ "vectorcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/vectorcraft/blob/HEAD/docs/images/shot-1-neon.png",
+  "license": "Apache-2.0"
+ },
+ "effectcraft": {
+  "w": 1120,
+  "h": 680,
+  "src": "https://github.com/storytold/effectcraft/blob/HEAD/docs/images/effectcraft-hero.png",
+  "license": "Apache-2.0"
+ },
+ "craft-launcher": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/craft-launcher/blob/HEAD/docs/screenshots/artcraft-launcher-design-grid-dark.png",
+  "license": "Apache-2.0"
+ },
+ "airgorah": {
+  "w": 1120,
+  "h": 556,
+  "src": "https://github.com/martin-olivier/airgorah/blob/HEAD/.github/assets/illustration.png",
+  "license": "MIT"
+ },
+ "figcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/figcraft/blob/HEAD/docs/images/shot-1-hero.png",
+  "license": "Apache-2.0"
+ },
+ "kaku": {
+  "w": 1120,
+  "h": 616,
+  "src": "https://github.com/tw93/Kaku/blob/HEAD/assets/kaku.jpg",
+  "license": "MIT"
+ },
+ "openbitfun": {
+  "w": 1120,
+  "h": 664,
+  "src": "https://github.com/openBitFun/OpenBitFun/blob/HEAD/png/openbitfun-desktop-session.png",
+  "license": "MIT"
+ },
+ "deckcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/deckcraft/blob/HEAD/docs/images/editor.png",
+  "license": "Apache-2.0"
+ },
+ "zapfast": {
+  "w": 1112,
+  "h": 840,
+  "src": "https://github.com/crmne/zapfast/blob/HEAD/docs/screenshot-light.png",
+  "license": "MIT"
+ },
+ "ripasso": {
+  "w": 1120,
+  "h": 591,
+  "src": "https://github.com/cortex/ripasso/blob/HEAD/doc/ripasso-gtk.png",
+  "license": "GPL-3.0"
+ },
+ "open-video-downloader": {
+  "w": 757,
+  "h": 840,
+  "src": "https://github.com/jely2002/youtube-dl-gui/blob/HEAD/docs/img/screenshot.png",
+  "license": "AGPL-3.0"
+ },
+ "ardia": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/ardia-browser/ardia/blob/HEAD/apps/site/src/assets/shots/window.webp",
+  "license": "GPL-3.0"
+ },
+ "designcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/designcraft/blob/HEAD/docs/images/ui-spread.png",
+  "license": "Apache-2.0"
+ },
+ "rtk": {
+  "w": 921,
+  "h": 651,
+  "src": "https://github.com/rtk-ai/rtk/blob/HEAD/.github/assets/demo.gif",
+  "license": "Apache-2.0"
+ },
+ "llmfit": {
+  "w": 1120,
+  "h": 553,
+  "src": "https://github.com/AlexsJones/llmfit/blob/HEAD/assets/cluster-plan-several.png",
+  "license": "MIT"
+ },
+ "sonora": {
+  "w": 1120,
+  "h": 695,
+  "src": "https://github.com/sonorahq/sonora/blob/HEAD/.github/screenshots/album.png",
+  "license": "GPL-3.0"
+ },
+ "concat": {
+  "w": 1120,
+  "h": 712,
+  "src": "https://github.com/jub0t/Concat/blob/HEAD/assets/editor-dark.png",
+  "license": "AGPL-3.0"
+ },
+ "codeg": {
+  "w": 1120,
+  "h": 758,
+  "src": "https://github.com/spacering-net/codeg/blob/HEAD/docs/images/workspace-light.png",
+  "license": "Apache-2.0"
+ },
+ "opencode": {
+  "w": 1030,
+  "h": 840,
+  "src": "https://github.com/anomalyco/opencode/blob/HEAD/services/site/public/v1/docs/assets/lander/screenshot.png",
+  "license": "MIT"
+ },
+ "ludusavi": {
+  "w": 1026,
+  "h": 800,
+  "src": "https://github.com/mtkennerly/ludusavi/blob/HEAD/docs/demo-gui.gif",
+  "license": "MIT"
+ },
+ "craft-anything": {
+  "w": 1120,
+  "h": 778,
+  "src": "https://github.com/storytold/craft-anything/blob/HEAD/docs/images/make.png",
+  "license": "Apache-2.0"
+ },
+ "codewhale": {
+  "w": 1120,
+  "h": 745,
+  "src": "https://github.com/codewhale-hq/Codewhale/blob/HEAD/web/public/codewhale-tui-latest.png",
+  "license": "MIT"
+ },
+ "difftastic": {
+  "w": 1120,
+  "h": 510,
+  "src": "https://github.com/Wilfred/difftastic/blob/HEAD/img/reformat.png",
+  "license": "MIT"
+ },
+ "herdr": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/herdrdev/herdr/blob/HEAD/assets/screenshot.png",
+  "license": "Apache-2.0"
+ },
+ "just": {
+  "w": 1120,
+  "h": 563,
+  "src": "https://github.com/casey/just/blob/HEAD/etc/screenshot.png",
+  "license": "CC0-1.0"
+ },
+ "nemoclaw": {
+  "w": 1014,
+  "h": 840,
+  "src": "https://github.com/NVIDIA/NemoClaw/blob/HEAD/docs/assets/terminal-lifecycle-verbose.png",
+  "license": "Apache-2.0"
+ },
+ "openobserve": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/openobserve/openobserve/blob/HEAD/screenshots/dashboards.png",
+  "license": "AGPL-3.0"
+ },
+ "macro": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/macro-inc/macro/blob/HEAD/.github/readme/framed/email.png",
+  "license": "AGPL-3.0"
+ },
+ "openshell": {
+  "w": 1024,
+  "h": 510,
+  "src": "https://github.com/ai-openshell/openshell/blob/HEAD/fern/assets/images/openshell-terminal.png",
+  "license": "Apache-2.0"
+ },
+ "frpc-desktop": {
+  "w": 1120,
+  "h": 815,
+  "src": "https://github.com/luckjiawei/frpc-desktop/blob/HEAD/screenshots/en/launch.png",
+  "license": "MIT"
+ },
+ "magika": {
+  "w": 782,
+  "h": 484,
+  "src": "https://github.com/google/magika/blob/HEAD/assets/magika-screenshot.png",
+  "license": "Apache-2.0"
+ },
+ "edit": {
+  "w": 1120,
+  "h": 672,
+  "src": "https://github.com/microsoft/edit/blob/HEAD/assets/edit_hero_image.png",
+  "license": "MIT"
+ },
+ "monolith": {
+  "w": 1120,
+  "h": 494,
+  "src": "https://github.com/Y2Z/monolith/blob/HEAD/assets/screenshots/gui.png",
+  "license": "0BSD"
+ },
+ "easytier": {
+  "w": 646,
+  "h": 840,
+  "src": "https://github.com/EasyTier/EasyTier/blob/HEAD/assets/running-page.png",
+  "license": "LGPL-3.0"
+ },
+ "floral-notepaper": {
+  "w": 1120,
+  "h": 733,
+  "src": "https://github.com/Achilng/floral-notepaper/blob/HEAD/Docs/images/%E4%B8%BB%E7%AA%97%E5%8F%A3%E6%88%AA%E5%9B%BE.png",
+  "license": "MIT"
+ },
+ "komodo": {
+  "w": 1120,
+  "h": 615,
+  "src": "https://github.com/moghtech/komodo/blob/HEAD/screenshots/Dark-Dashboard.png",
+  "license": "GPL-3.0"
+ },
+ "nushell": {
+  "w": 816,
+  "h": 596,
+  "src": "https://github.com/nushell/nushell/blob/HEAD/assets/nushell-autocomplete6.gif",
+  "license": "MIT"
+ },
+ "onefetch": {
+  "w": 794,
+  "h": 623,
+  "src": "https://github.com/o2sh/onefetch/blob/HEAD/assets/screenshot-2.png",
+  "license": "MIT"
+ },
+ "dust": {
+  "w": 1000,
+  "h": 600,
+  "src": "https://github.com/bootandy/dust/blob/HEAD/media/demo.gif",
+  "license": "Apache-2.0"
+ },
+ "kiri": {
+  "w": 1120,
+  "h": 701,
+  "src": "https://github.com/libracoder/kiri/blob/HEAD/docs/images/kiri-window.png",
+  "license": "Apache-2.0"
+ },
+ "moli": {
+  "w": 1120,
+  "h": 645,
+  "src": "https://github.com/lexmount/moli/blob/HEAD/assets/moli-devtools-rust-lang.jpg",
+  "license": "Apache-2.0"
+ },
+ "py-spy": {
+  "w": 1115,
+  "h": 840,
+  "src": "https://github.com/benfred/py-spy/blob/HEAD/images/console_viewer.gif",
+  "license": "MIT"
+ },
+ "eza": {
+  "w": 1120,
+  "h": 607,
+  "src": "https://github.com/eza-community/eza/blob/HEAD/docs/images/screenshots.png",
+  "license": "EUPL-1.2"
+ },
+ "fast-anything": {
+  "w": 1120,
+  "h": 675,
+  "src": "https://github.com/EL4CTEO/fast-anything/blob/HEAD/docs/assets/terminal-v4.png",
+  "license": "Apache-2.0"
+ },
+ "grex": {
+  "w": 1120,
+  "h": 793,
+  "src": "https://github.com/pemistahl/grex/blob/HEAD/demo.gif",
+  "license": "Apache-2.0"
+ },
+ "mise": {
+  "w": 1120,
+  "h": 560,
+  "src": "https://github.com/jdx/mise/blob/HEAD/docs/tapes/demo.gif",
+  "license": "MIT"
+ },
+ "zerobrew": {
+  "w": 906,
+  "h": 650,
+  "src": "https://github.com/zerobrewhq/zerobrew/blob/HEAD/assets/zb-demo-0.4.0.gif",
+  "license": "Apache-2.0"
+ },
+ "broot": {
+  "w": 1120,
+  "h": 660,
+  "src": "https://github.com/Canop/broot/blob/HEAD/website/src/img/20241027-cows.png",
+  "license": "MIT"
+ },
+ "miniserve": {
+  "w": 850,
+  "h": 570,
+  "src": "https://github.com/svenstaro/miniserve/blob/HEAD/screenshot.png",
+  "license": "MIT"
+ },
+ "presenterm": {
+  "w": 1120,
+  "h": 821,
+  "src": "https://github.com/mfontanini/presenterm/blob/HEAD/docs/src/assets/demo.gif",
+  "license": "BSD-2-Clause"
+ },
+ "starship": {
+  "w": 1120,
+  "h": 702,
+  "src": "https://github.com/starship/starship/blob/HEAD/media/demo.gif",
+  "license": "ISC"
+ },
+ "ytm-rs": {
+  "w": 1120,
+  "h": 622,
+  "src": "https://github.com/grapedjuice/ytm-rs/blob/HEAD/docs/readme/v3/hero.webp",
+  "license": "GPL-3.0"
+ },
+ "mcfly": {
+  "w": 1038,
+  "h": 840,
+  "src": "https://github.com/cantino/mcfly/blob/HEAD/docs/screenshot.png",
+  "license": "MIT"
+ },
+ "vtracer": {
+  "w": 1120,
+  "h": 665,
+  "src": "https://github.com/visioncortex/vtracer/blob/HEAD/docs/images/desktop-app.png",
+  "license": "MIT"
+ },
+ "feroxbuster": {
+  "w": 1120,
+  "h": 803,
+  "src": "https://github.com/epi052/feroxbuster/blob/HEAD/img/demo.gif",
+  "license": "MIT"
+ },
+ "agentgateway": {
+  "w": 1038,
+  "h": 840,
+  "src": "https://github.com/agentgateway/agentgateway/blob/HEAD/img/UI-homepage.png",
+  "license": "Apache-2.0"
+ },
+ "ncspot": {
+  "w": 840,
+  "h": 630,
+  "src": "https://github.com/hrkfdn/ncspot/blob/HEAD/images/screenshot.png",
+  "license": "BSD-2-Clause"
+ },
+ "lldap": {
+  "w": 1120,
+  "h": 417,
+  "src": "https://github.com/lldap/lldap/blob/HEAD/screenshot.png",
+  "license": "GPL-3.0"
+ },
+ "foundry": {
+  "w": 840,
+  "h": 840,
+  "src": "https://github.com/foundry-rs/foundry/blob/HEAD/.github/assets/demo.gif",
+  "license": "Apache-2.0"
+ },
+ "tailspin": {
+  "w": 1120,
+  "h": 729,
+  "src": "https://github.com/bensadeh/tailspin/blob/HEAD/assets/main.png",
+  "license": "MIT"
+ },
+ "tealdeer": {
+  "w": 1120,
+  "h": 821,
+  "src": "https://github.com/tealdeer-rs/tealdeer/blob/HEAD/docs/src/screenshot-custom.png",
+  "license": "Apache-2.0"
+ },
+ "ccusage": {
+  "w": 1120,
+  "h": 666,
+  "src": "https://github.com/ccusage/ccusage/blob/HEAD/docs/public/screenshot.png",
+  "license": "MIT"
+ },
+ "television": {
+  "w": 904,
+  "h": 840,
+  "src": "https://github.com/alexpasmantier/television/blob/HEAD/assets/channels/aerospace-windows.png",
+  "license": "MIT"
+ },
+ "pywhat": {
+  "w": 1120,
+  "h": 580,
+  "src": "https://github.com/bee-san/pyWhat/blob/HEAD/images/pcap_demo.gif",
+  "license": "MIT"
+ },
+ "helixdb": {
+  "w": 1120,
+  "h": 496,
+  "src": "https://github.com/HelixDB/helix-db/blob/HEAD/docs/images/dashboard.png",
+  "license": "Apache-2.0"
+ },
+ "scanopy": {
+  "w": 1094,
+  "h": 840,
+  "src": "https://github.com/scanopy/scanopy/blob/HEAD/media/l2.webp",
+  "license": "AGPL-3.0"
+ },
+ "jscpd": {
+  "w": 1120,
+  "h": 741,
+  "src": "https://github.com/kucherenko/jscpd/blob/HEAD/assets/screenshot.png",
+  "license": "MIT"
+ },
+ "sudo-for-windows": {
+  "w": 603,
+  "h": 405,
+  "src": "https://github.com/microsoft/sudo/blob/HEAD/docs/settings-app-toggle.png",
+  "license": "MIT"
+ },
+ "tokscale": {
+  "w": 1120,
+  "h": 790,
+  "src": "https://github.com/junhoyeo/tokscale/blob/HEAD/.github/assets/tui-overview.png",
+  "license": "MIT"
+ },
+ "zensical": {
+  "w": 1120,
+  "h": 637,
+  "src": "https://github.com/zensical/zensical/blob/HEAD/.github/assets/screenshot.png",
+  "license": "MIT"
+ },
+ "oha": {
+  "w": 796,
+  "h": 840,
+  "src": "https://github.com/hatoo/oha/blob/HEAD/demo.gif",
+  "license": "MIT"
+ },
+ "flamegraph": {
+  "w": 1120,
+  "h": 423,
+  "src": "https://github.com/flamegraph-rs/flamegraph/blob/HEAD/example_cropped.png",
+  "license": "Apache-2.0"
+ },
+ "sandstorm": {
+  "w": 1120,
+  "h": 641,
+  "src": "https://github.com/deeplethe/sandstorm/blob/HEAD/docs/assets/console-dark.webp",
+  "license": "Apache-2.0"
+ },
+ "biliup": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/biliup/biliup/blob/HEAD/.github/resource/webui-overview.webp",
+  "license": "MIT"
+ },
+ "cc-switch-cli": {
+  "w": 1120,
+  "h": 565,
+  "src": "https://github.com/SaladDay/cc-switch-cli/blob/HEAD/assets/screenshots/home-en.png",
+  "license": "MIT"
+ },
+ "piik": {
+  "w": 1120,
+  "h": 665,
+  "src": "https://github.com/TNTcraftHIM/Piik/blob/HEAD/docs/assets/guide/channel-room.en.dark.png",
+  "license": "MIT"
+ },
+ "apache-iggy": {
+  "w": 1120,
+  "h": 681,
+  "src": "https://github.com/apache/iggy/blob/HEAD/assets/web_ui.png",
+  "license": "Apache-2.0"
+ },
+ "rustnet": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/domcyrus/rustnet/blob/HEAD/assets/screenshots/overview.png",
+  "license": "Apache-2.0"
+ },
+ "nono": {
+  "w": 1120,
+  "h": 632,
+  "src": "https://github.com/nolabs-ai/nono/blob/HEAD/assets/screenshot.png",
+  "license": "Apache-2.0"
+ },
+ "trippy": {
+  "w": 1042,
+  "h": 840,
+  "src": "https://github.com/fujiapple852/trippy/blob/HEAD/assets/0.12.0/demo.gif",
+  "license": "Apache-2.0"
+ },
+ "netwatch": {
+  "w": 1105,
+  "h": 840,
+  "src": "https://github.com/matthart1983/netwatch/blob/HEAD/screenshots/01-dashboard.png",
+  "license": "MIT"
+ },
+ "code2prompt": {
+  "w": 800,
+  "h": 535,
+  "src": "https://github.com/mufeedvh/code2prompt/blob/HEAD/.assets/demo.gif",
+  "license": "MIT"
+ },
+ "postgres-language-server": {
+  "w": 1120,
+  "h": 494,
+  "src": "https://github.com/supabase-community/postgres-language-server/blob/HEAD/docs/images/lsp-demo.gif",
+  "license": "MIT"
+ },
+ "zellij": {
+  "w": 825,
+  "h": 435,
+  "src": "https://github.com/zellij-org/zellij/blob/HEAD/assets/demo.gif",
+  "license": "MIT"
+ },
+ "bandwhich": {
+  "w": 1120,
+  "h": 590,
+  "src": "https://github.com/imsnif/bandwhich/blob/HEAD/res/demo.gif",
+  "license": "MIT"
+ },
+ "viddy": {
+  "w": 759,
+  "h": 470,
+  "src": "https://github.com/sachaos/viddy/blob/HEAD/images/demo.gif",
+  "license": "MIT"
+ },
+ "rustowl": {
+  "w": 1120,
+  "h": 799,
+  "src": "https://github.com/cordx56/rustowl/blob/HEAD/docs/assets/readme-screenshot-4.png",
+  "license": "MPL-2.0"
+ },
+ "abtop": {
+  "w": 1120,
+  "h": 611,
+  "src": "https://github.com/graykode/abtop/blob/HEAD/assets/themes/btop.png",
+  "license": "MIT"
+ },
+ "lighthouse": {
+  "w": 1120,
+  "h": 577,
+  "src": "https://github.com/sigp/lighthouse/blob/HEAD/book/src/imgs/ui.png",
+  "license": "Apache-2.0"
+ },
+ "gitql": {
+  "w": 688,
+  "h": 390,
+  "src": "https://github.com/AmrDeveloper/GQL/blob/HEAD/media/gitql_demo.gif",
+  "license": "MIT"
+ },
+ "pixel-snapper": {
+  "w": 1120,
+  "h": 614,
+  "src": "https://github.com/Hugo-Dz/spritefusion-pixel-snapper/blob/HEAD/static/hero.png",
+  "license": "MIT"
+ },
+ "joshuto": {
+  "w": 1120,
+  "h": 460,
+  "src": "https://github.com/kamiyaa/joshuto/blob/HEAD/docs/image_previews/preview_text_image_combined.png",
+  "license": "LGPL-3.0"
+ },
+ "simple-http-server": {
+  "w": 1029,
+  "h": 840,
+  "src": "https://github.com/TheWaWaR/simple-http-server/blob/HEAD/screenshot.png",
+  "license": "MIT"
+ },
+ "ferium": {
+  "w": 1120,
+  "h": 525,
+  "src": "https://github.com/gorilla-devs/ferium/blob/HEAD/media/profile_info_and_list.png",
+  "license": "MPL-2.0"
+ },
+ "workmux": {
+  "w": 1120,
+  "h": 679,
+  "src": "https://github.com/raine/workmux/blob/HEAD/docs/src/assets/screenshots/hero-screenshot.webp",
+  "license": "MIT"
+ },
+ "openresearch": {
+  "w": 1120,
+  "h": 743,
+  "src": "https://github.com/alphaXiv/OpenResearch/blob/HEAD/.github/readme-assets/openresearch-demo.gif",
+  "license": "MIT"
+ },
+ "kingfisher": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/mongodb/kingfisher/blob/HEAD/docs/assets/screenshots/investigation-walkthrough.gif",
+  "license": "Apache-2.0"
+ },
+ "misterdownloadmanager": {
+  "w": 930,
+  "h": 507,
+  "src": "https://github.com/anefzaoui/misterdownloadmanager/blob/HEAD/docs/images/main-linux-dark.webp",
+  "license": "GPL-3.0"
+ },
+ "pastel": {
+  "w": 730,
+  "h": 673,
+  "src": "https://github.com/sharkdp/pastel/blob/HEAD/doc/pastel.gif",
+  "license": "Apache-2.0"
+ },
+ "rustdesk": {
+  "w": 1120,
+  "h": 629,
+  "src": "https://github.com/rustdesk/doc.rustdesk.com/blob/HEAD/v3/public/main.png",
+  "license": "MIT"
+ },
+ "fluxdown": {
+  "w": 1120,
+  "h": 708,
+  "src": "https://github.com/zerx-lab/FluxDown/blob/HEAD/website-v2/public/docs/web-ui/main.en.webp",
+  "license": "AGPL-3.0"
+ },
+ "espanso": {
+  "w": 1092,
+  "h": 762,
+  "src": "https://github.com/espanso/website/blob/HEAD/static/img/searchbar-dark.png",
+  "license": "MIT"
+ },
+ "polaris": {
+  "w": 1120,
+  "h": 571,
+  "src": "https://github.com/agersant/polaris/blob/HEAD/res/readme/web_ui.png",
+  "license": "MIT"
+ },
+ "chess-tui": {
+  "w": 1120,
+  "h": 728,
+  "src": "https://github.com/thomas-mauran/chess-tui/blob/HEAD/examples/demo-two-player.gif",
+  "license": "GPL-3.0"
+ },
+ "termusic": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/tramhao/termusic/blob/HEAD/screenshots/tageditor.png",
+  "license": "GPL-3.0"
+ },
+ "rainfrog": {
+  "w": 1120,
+  "h": 622,
+  "src": "https://github.com/achristmascarl/rainfrog/blob/HEAD/vhs/demo.gif",
+  "license": "MIT"
+ },
+ "agent-of-empires": {
+  "w": 960,
+  "h": 576,
+  "src": "https://github.com/agent-of-empires/agent-of-empires/blob/HEAD/docs/assets/demo.gif",
+  "license": "MIT"
+ },
+ "topgrade": {
+  "w": 1120,
+  "h": 715,
+  "src": "https://github.com/topgrade-rs/topgrade/blob/HEAD/doc/topgrade_demo.gif",
+  "license": "GPL-3.0"
+ },
+ "ox": {
+  "w": 1120,
+  "h": 679,
+  "src": "https://github.com/curlpipe/ox/blob/HEAD/assets/showcase.gif",
+  "license": "GPL-2.0"
+ },
+ "mistral-rs": {
+  "w": 1120,
+  "h": 607,
+  "src": "https://github.com/EricLBuehler/mistral.rs/blob/HEAD/res/ui.gif",
+  "license": "MIT"
+ },
+ "gitlogue": {
+  "w": 1120,
+  "h": 682,
+  "src": "https://github.com/unhappychoice/gitlogue/blob/HEAD/docs/assets/demo.gif",
+  "license": "ISC"
  }
 }
