@@ -96,9 +96,9 @@ const getHtml = a => {
   return `<a class="get" href="${esc(a[k].url)}" rel="noopener" title="${esc(a[k].name)}" aria-label="Download ${esc(a.name)} for ${OS_NAME[k]}, ${mb(a[k].size)}">${DOWN}<span>${k === MY_OS ? "Download" : "For " + OS_NAME[k]}</span></a><span class="size">${mb(a[k].size)}</span>`;
 };
 const isNew = a => a.created && Date.now() - Date.parse(a.created) < 180 * 864e5;
-function card(a, fit) {
+function card(a, fit, big) {
   const kind = a.archived ? "Discontinued" : KIND_SHORT[a.kind];
-  return `<article class="card">${icon(a)}
+  return `<article class="card">${big ? `<div class="sh"><img src="/anh/${a.page}.webp" loading="lazy" alt=""></div>` : ""}${icon(a)}
     <div class="nm"><h3${/\S{17}/.test(a.name) ? ' class="long"' : ""}><a ${pageOf(a)}>${esc(a.name)}</a></h3>${kind ? `<span class="kind">${kind}</span> ` : ""}${isNew(a) ? '<span class="new" title="Project less than 6 months old">New</span>' : ""}${hot.has(a.repo) && favs.has(a.repo) ? ' <span class="new hot">New version</span>' : ""}</div>
     <button class="save" type="button" data-save="${esc(a.repo)}" aria-pressed="${favs.has(a.repo)}" aria-label="Save ${esc(a.name)}" title="Save app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z"/></svg></button>
     <p>${esc(a.desc)}</p>${fit ? `<p class="fit">${fit}</p>` : ""}
@@ -108,6 +108,8 @@ function card(a, fit) {
 const line = a => `<li class="line">${icon(a, "sm")}<div><a class="t" ${pageOf(a)}>${esc(a.name)}</a>${a.stars == null ? "" : ` <span class="size" title="GitHub stars">★ ${num(a.stars)}</span>`}<p>${esc(a.desc)}</p></div></li>`;
 const moreBtn = (k, label, n) => `<button class="linkbtn" type="button" data-more="${k}" aria-label="See all ${n} apps in ${esc(label)}">See all ${n}</button>`;
 const LEAD = ["desktop", "file", "office", "media", "game"];
+const TOP = { desktop: "rustdesk", file: "spacedrive", office: "rnote", media: "photocraft", game: "ludusavi" };
+const shelf = g => { const t = g.items.find(a => a.page === TOP[g.k] && !a.archived); return t ? `<div class="grid short lead">${card(t, "", true)}${g.items.filter(a => a !== t).slice(0, 4).map(a => card(a)).join("")}</div>` : `<div class="grid short">${g.items.slice(0, 6).map(a => card(a)).join("")}</div>`; };
 
 function render() {
   const q = norm(state.q.trim());
@@ -137,7 +139,7 @@ function render() {
     const lead = LEAD.map(k => groups.find(g => g.k === k)).filter(Boolean), rest = groups.filter(g => !LEAD.includes(g.k));
     $("results").innerHTML = lead.map(g => `<section aria-label="${esc(g.label)}">
       <div class="group-head"><h2>${esc(g.label)}</h2><p>${esc(g.blurb)}.</p>${moreBtn(g.k, g.label, g.items.length)}</div>
-      <div class="grid short">${g.items.slice(0, 6).map(a => card(a)).join("")}</div>
+      ${shelf(g)}
     </section>`).join("") + `<section class="zone" aria-label="For power users"><h2>For power users</h2><p>Command-line tools, development, servers and more advanced things.</p>
       <div class="panels">${rest.map(g => `<section class="panel" aria-label="${esc(g.label)}"><div class="group-head"><h3>${esc(g.label)}</h3>${moreBtn(g.k, g.label, g.items.length)}</div><ul class="plain">${g.items.slice(0, 5).map(line).join("")}</ul></section>`).join("")}</div></section>`;
     return;

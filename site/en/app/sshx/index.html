@@ -24,11 +24,12 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"sshx","description":"Share a live terminal through the browser and work together.","url":"https://kho-app-rust.vercel.app/en/app/sshx/","inLanguage":"en","applicationCategory":"Terminal & shell","softwareVersion":"v0.4.1"}</script>
 </head>
-<body>
+<body class="sac" style="--sac:#8F7AD9">
 <header class="site"><div class="wrap">
   <a class="brand" href="/en/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Main menu"><a href="/en/#apps" aria-current="page">Apps</a><a href="/en/install/"><span class="w">Install many</span><span class="s">Install</span></a><a href="/en/new/"><span class="w">What’s new</span><span class="s">New</span></a><a href="/en/alternatives/"><span class="w">Alternatives</span><span class="s">Alternatives</span></a><a href="/en/#ranking"><span class="w">Rankings</span><span class="s">Ranking</span></a><a href="/en/#all"><span class="w">All repos</span><span class="s">Repos</span></a></nav>
@@ -66,7 +67,7 @@
       <h2>Stars over time</h2>
       <p>7,750 stars today. Up about 1,000 in the 12 months to September 2025, and about 1,200 more since then.</p>
       <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Star chart for sshx. 7,750 stars today. Up about 1,000 in the 12 months to September 2025, and about 1,200 more since then. The numbers are in the table below.">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L26.1 532.5L53 472L79.9 427.1L105.1 414.1L132 404.4L158.1 376L185 353.8L211 343.8L238 333.8L264.9 327.4L290.9 314.6L317.8 299.9L343.9 289.7L370.8 280.8L397.7 261.4L422.1 254.8L449 247L475 239.4L502 214.5L528 203.7L554.9 198.4L581.9 191.7L607.9 184.5V1000H0Z"/><path class="duong" d="M0 1000L26.1 532.5L53 472L79.9 427.1L105.1 414.1L132 404.4L158.1 376L185 353.8L211 343.8L238 333.8L264.9 327.4L290.9 314.6L317.8 299.9L343.9 289.7L370.8 280.8L397.7 261.4L422.1 254.8L449 247L475 239.4L502 214.5L528 203.7L554.9 198.4L581.9 191.7L607.9 184.5"/><path class="duong dut" d="M607.9 184.5L1000 31.3"/></svg>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L26.1 532.5L53 472L79.9 427.1L105.1 414.1L132 404.4L158.1 376L185 353.8L211 343.8L237.9 333.8L264.9 327.4L290.9 314.6L317.8 299.9L343.9 289.7L370.8 280.8L397.7 261.4L422 254.8L449 247L475 239.4L501.9 214.5L528 203.7L554.9 198.4L581.8 191.7L607.9 184.5V1000H0Z"/><path class="duong" d="M0 1000L26.1 532.5L53 472L79.9 427.1L105.1 414.1L132 404.4L158.1 376L185 353.8L211 343.8L237.9 333.8L264.9 327.4L290.9 314.6L317.8 299.9L343.9 289.7L370.8 280.8L397.7 261.4L422 254.8L449 247L475 239.4L501.9 214.5L528 203.7L554.9 198.4L581.8 191.7L607.9 184.5"/><path class="duong dut" d="M607.9 184.5L1000 31.3"/></svg>
         <span class="bd-y" style="top:75%">2k</span><span class="bd-y" style="top:50%">4k</span><span class="bd-y" style="top:25%">6k</span><span class="bd-y" style="top:0%">8k</span>
         <span class="bd-cham" style="left:100%;top:3.13%"></span><b class="bd-cuoi" style="top:3.13%">7,750</b>
         <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
@@ -91,7 +92,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"ekzhang/sshx","page":"sshx","generated":"2026-12-26T11:42:29.882Z","sao":[[19662,0],[19692,3740],[19723,4224],[19754,4583],[19783,4687],[19814,4765],[19844,4992],[19875,5170],[19905,5250],[19936,5330],[19967,5381],[19997,5483],[20028,5601],[20058,5682],[20089,5754],[20120,5909],[20148,5962],[20179,6024],[20209,6085],[20240,6284],[20270,6370],[20301,6413],[20332,6466],[20362,6524],[20813,7750]],"dl":[]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"ekzhang/sshx","page":"sshx","generated":"2026-12-26T12:42:46.885Z","sao":[[19662,0],[19692,3740],[19723,4224],[19754,4583],[19783,4687],[19814,4765],[19844,4992],[19875,5170],[19905,5250],[19936,5330],[19967,5381],[19997,5483],[20028,5601],[20058,5682],[20089,5754],[20120,5909],[20148,5962],[20179,6024],[20209,6085],[20240,6284],[20270,6370],[20301,6413],[20332,6466],[20362,6524],[20814,7750]],"dl":[]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>

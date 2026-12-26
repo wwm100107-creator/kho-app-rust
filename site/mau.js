@@ -30,6 +30,26 @@
     t.finished.finally(() => done(t));
   };
 
+  // Sang trang khác: biểu tượng app bay từ thẻ vừa bấm tới đầu trang app, bấm quay lại thì bay về thẻ cũ.
+  // Trình duyệt chưa có chuyển trang kiểu này, hoặc máy đặt giảm chuyển động, thì trang chỉ mờ dần hoặc mở như thường.
+  let clicked, held; const APP = /^\/(en\/)?app\/[a-z0-9-]+\/$/, head = () => document.querySelector(".app-head .ic");
+  const seen = e => { const k = e?.getBoundingClientRect(); return k?.width && k.bottom > 0 && k.top < innerHeight && k.right > 0 && k.left < innerWidth ? e : null; };
+  const iconOf = a => seen(a.closest(".wall") ? a.querySelector("img") : a.querySelector(".ic") ?? a.closest(".card, .line, li")?.querySelector(".ic"));
+  const linkTo = path => { for (const a of document.querySelectorAll(`a[href="${path}"]`)) { const i = iconOf(a); if (i) return i; } return null; };
+  const hold = (e, t) => { held?.style.removeProperty("view-transition-name"); held = e; if (!e) return; e.style.viewTransitionName = "bieu-tuong"; t.finished.catch(() => {}).then(() => { if (held === e) hold(null); }); };
+  const quiet = t => { for (const p of [t?.ready, t?.finished]) p?.catch(() => { /* trình duyệt bỏ qua chuyển động thì trang vẫn mở */ }); };
+  document.addEventListener("click", e => { clicked = e.target.closest?.("a[href]"); }, true);
+  addEventListener("pageswap", e => {
+    quiet(e.viewTransition);
+    if (!e.viewTransition || calm.matches || !e.activation?.entry?.url) return; const to = new URL(e.activation.entry.url).pathname;
+    hold(clicked?.pathname === to && APP.test(to) ? iconOf(clicked) : e.activation.navigationType === "traverse" && APP.test(location.pathname) ? seen(head()) : null, e.viewTransition); clicked = null;
+  });
+  addEventListener("pagereveal", e => {
+    quiet(e.viewTransition);
+    if (!e.viewTransition || calm.matches) return hold(null); const act = window.navigation?.activation, from = act?.from?.url ? new URL(act.from.url).pathname : "";
+    hold(act?.navigationType === "traverse" && APP.test(from) ? linkTo(from) : APP.test(location.pathname) ? seen(head()) : null, e.viewTransition);
+  });
+
   sync();
   document.addEventListener("DOMContentLoaded", sync);
   document.addEventListener("click", e => { const b = e.target.closest?.(".mau"); if (b) flip(b); });

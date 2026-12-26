@@ -24,11 +24,12 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GitQL","description":"Query Git data with SQL-like syntax.","url":"https://kho-app-rust.vercel.app/en/app/gitql/","inLanguage":"en","applicationCategory":"Development","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.43.0","downloadUrl":"https://github.com/AmrDeveloper/GQL/releases/download/0.43.0/gql-x86_64-windows.exe"}</script>
 </head>
-<body>
+<body class="sac" style="--sac:#D36756">
 <header class="site"><div class="wrap">
   <a class="brand" href="/en/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Main menu"><a href="/en/#apps" aria-current="page">Apps</a><a href="/en/install/"><span class="w">Install many</span><span class="s">Install</span></a><a href="/en/new/"><span class="w">What’s new</span><span class="s">New</span></a><a href="/en/alternatives/"><span class="w">Alternatives</span><span class="s">Alternatives</span></a><a href="/en/#ranking"><span class="w">Rankings</span><span class="s">Ranking</span></a><a href="/en/#all"><span class="w">All repos</span><span class="s">Repos</span></a></nav>
@@ -49,7 +50,7 @@
     </div>
     
   </div></div>
-  <figure style="max-width:688px"><img src="/anh/gitql.webp" width="688" height="390" alt="Screenshot of GitQL"><figcaption>Image by the GitQL project, <a href="https://github.com/AmrDeveloper/GQL/blob/HEAD/media/gitql_demo.gif" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a>. Resized.</figcaption></figure>
+  <figure class="san"><div><img src="/anh/gitql.webp" width="688" height="390" style="max-width:min(100%, 688px)" alt="Screenshot of GitQL"></div><figcaption>Image by the GitQL project, <a href="https://github.com/AmrDeveloper/GQL/blob/HEAD/media/gitql_demo.gif" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a>. Resized.</figcaption></figure>
   <div class="cols">
     <main>
       <h2>Should you use GitQL?</h2>
@@ -65,7 +66,6 @@
       <h3>Or download the file</h3>
       <h4>On Windows</h4><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Put the file in a folder, open a terminal there and run it with <code>--help</code> to see how to use it.</li></ol>
       <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p>
-      
       <p>Need another version? See <a href="https://github.com/AmrDeveloper/GQL/releases" rel="noopener">the releases page on GitHub</a>. The latest release has files for Windows, macOS, Linux.</p>
       <details class="kiem" id="kiem"><summary>Check that your download is the original file</summary>
       <p>Choose the file you downloaded. Your browser calculates its checksum and compares it with the one GitHub recorded for the original. The file stays on your computer.</p>
@@ -76,7 +76,7 @@
       <h2>Stars over time</h2>
       <p>3,505 stars today. Up about 250 in the 12 months to September 2025, and about 510 more since then.</p>
       <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Star chart for GitQL. 3,505 stars today. Up about 250 in the 12 months to September 2025, and about 510 more since then. The numbers are in the table below.">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L23 906.5L46.8 897.8L70.5 886.3L93.5 862.5L117.3 858.3L140.3 831L164 474.5L187.8 443.3L210 389.3L233.8 373.8L256.8 356.8L280.6 349.2L303.6 330.3L327.3 327L351.1 318.3L374.1 313.3L397.9 302.3L420.9 286L444.6 275.8L468.4 270.5L489.8 265.8L513.6 262.8L536.6 260L560.4 256.5L583.4 255.2L607.1 254.2L630.9 252.8L653.9 251.8V1000H0Z"/><path class="duong" d="M0 1000L23 906.5L46.8 897.8L70.5 886.3L93.5 862.5L117.3 858.3L140.3 831L164 474.5L187.8 443.3L210 389.3L233.8 373.8L256.8 356.8L280.6 349.2L303.6 330.3L327.3 327L351.1 318.3L374.1 313.3L397.9 302.3L420.9 286L444.6 275.8L468.4 270.5L489.8 265.8L513.6 262.8L536.6 260L560.4 256.5L583.4 255.2L607.1 254.2L630.9 252.8L653.9 251.8"/><path class="duong dut" d="M653.9 251.8L1000 123.8"/></svg>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L23 906.5L46.8 897.8L70.5 886.3L93.5 862.5L117.3 858.3L140.3 831L164 474.5L187.8 443.3L210 389.3L233.8 373.8L256.8 356.8L280.6 349.2L303.6 330.3L327.3 327L351.1 318.3L374.1 313.3L397.8 302.3L420.8 286L444.6 275.8L468.4 270.5L489.8 265.8L513.6 262.8L536.6 260L560.4 256.5L583.4 255.2L607.1 254.2L630.9 252.8L653.9 251.8V1000H0Z"/><path class="duong" d="M0 1000L23 906.5L46.8 897.8L70.5 886.3L93.5 862.5L117.3 858.3L140.3 831L164 474.5L187.8 443.3L210 389.3L233.8 373.8L256.8 356.8L280.6 349.2L303.6 330.3L327.3 327L351.1 318.3L374.1 313.3L397.8 302.3L420.8 286L444.6 275.8L468.4 270.5L489.8 265.8L513.6 262.8L536.6 260L560.4 256.5L583.4 255.2L607.1 254.2L630.9 252.8L653.9 251.8"/><path class="duong dut" d="M653.9 251.8L1000 123.8"/></svg>
         <span class="bd-y" style="top:75%">1k</span><span class="bd-y" style="top:50%">2k</span><span class="bd-y" style="top:25%">3k</span><span class="bd-y" style="top:0%">4k</span>
         <span class="bd-cham" style="left:100%;top:12.379999999999999%"></span><b class="bd-cuoi" style="top:12.379999999999999%">3,505</b>
         <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
@@ -101,7 +101,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"AmrDeveloper/GQL","page":"gitql","generated":"2026-12-26T11:42:29.882Z","sao":[[19509,0],[19539,374],[19570,409],[19601,455],[19631,550],[19662,567],[19692,676],[19723,2102],[19754,2227],[19783,2443],[19814,2505],[19844,2573],[19875,2603],[19905,2679],[19936,2692],[19967,2727],[19997,2747],[20028,2791],[20058,2856],[20089,2897],[20120,2918],[20148,2937],[20179,2949],[20209,2960],[20240,2974],[20270,2979],[20301,2983],[20332,2989],[20362,2993],[20813,3505]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/AmrDeveloper/GQL/releases/download/0.43.0/gql-x86_64-windows.exe","size":6110208}]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"AmrDeveloper/GQL","page":"gitql","generated":"2026-12-26T12:42:46.885Z","sao":[[19509,0],[19539,374],[19570,409],[19601,455],[19631,550],[19662,567],[19692,676],[19723,2102],[19754,2227],[19783,2443],[19814,2505],[19844,2573],[19875,2603],[19905,2679],[19936,2692],[19967,2727],[19997,2747],[20028,2791],[20058,2856],[20089,2897],[20120,2918],[20148,2937],[20179,2949],[20209,2960],[20240,2974],[20270,2979],[20301,2983],[20332,2989],[20362,2993],[20814,3505]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/AmrDeveloper/GQL/releases/download/0.43.0/gql-x86_64-windows.exe","size":6110208}]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>

@@ -24,11 +24,12 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"chess-tui","description":"Play chess right in the terminal.","url":"https://kho-app-rust.vercel.app/en/app/chess-tui/","inLanguage":"en","applicationCategory":"Games & emulators","operatingSystem":"Windows, macOS, Linux","softwareVersion":"2.9.0","downloadUrl":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-x86_64-pc-windows-msvc.tar.gz"}</script>
 </head>
-<body>
+<body class="sac" style="--sac:#D26A49">
 <header class="site"><div class="wrap">
   <a class="brand" href="/en/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Main menu"><a href="/en/#apps" aria-current="page">Apps</a><a href="/en/install/"><span class="w">Install many</span><span class="s">Install</span></a><a href="/en/new/"><span class="w">What’s new</span><span class="s">New</span></a><a href="/en/alternatives/"><span class="w">Alternatives</span><span class="s">Alternatives</span></a><a href="/en/#ranking"><span class="w">Rankings</span><span class="s">Ranking</span></a><a href="/en/#all"><span class="w">All repos</span><span class="s">Repos</span></a></nav>
@@ -49,7 +50,7 @@
     </div>
     <p class="also" id="also">Also for: <a href="https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-aarch64-apple-darwin.tar.gz" rel="noopener">macOS (Apple Silicon)</a>, <a href="https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui_2.9.0-1_amd64.deb" rel="noopener">Linux</a></p>
   </div></div>
-  <figure style="max-width:954px"><img src="/anh/chess-tui.webp" width="1120" height="728" alt="Screenshot of chess-tui"><figcaption>Image by the chess-tui project, <a href="https://github.com/thomas-mauran/chess-tui/blob/HEAD/examples/demo-two-player.gif" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/GPL-3.0.html" rel="noopener">GPL-3.0</a>. Resized.</figcaption></figure>
+  <figure class="san"><div><img src="/anh/chess-tui.webp" width="1120" height="728" style="max-width:min(100%, 862px)" alt="Screenshot of chess-tui"></div><figcaption>Image by the chess-tui project, <a href="https://github.com/thomas-mauran/chess-tui/blob/HEAD/examples/demo-two-player.gif" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/GPL-3.0.html" rel="noopener">GPL-3.0</a>. Resized.</figcaption></figure>
   <div class="cols">
     <main>
       <h2>Should you use chess-tui?</h2>
@@ -59,10 +60,11 @@
       <h3>Compared with others</h3><p>The Lichess website does more. This is a fun, compact option.</p>
       <p class="note">Put together from the project’s documentation and public information with help from AI. Not a hands-on review.</p>
       <h2>How to install chess-tui</h2>
-      <h3>On Windows</h3><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Right-click the downloaded file and choose <b>Extract All</b>.</li><li>Open a terminal in the extracted folder and type the name of the <code>.exe</code> file followed by <code>--help</code> to see how to use it.</li></ol>
-      <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p>
-      <h3>On macOS</h3><p>Extract it and run the file inside from Terminal. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p>
-      <h3>On Linux</h3><p>On Ubuntu or Debian, run <code>sudo apt install ./file-name.deb</code> in the download folder. This file is for 64-bit computers (x86_64).</p>
+      <div class="may"><div class="seg" role="group" aria-label="Choose your system"><button type="button" data-may="dl" aria-pressed="true">Windows</button><button type="button" data-may="mac" aria-pressed="false">macOS</button><button type="button" data-may="linux" aria-pressed="false">Linux</button></div>
+      <section data-k="dl"><h3>On Windows</h3><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Right-click the downloaded file and choose <b>Extract All</b>.</li><li>Open a terminal in the extracted folder and type the name of the <code>.exe</code> file followed by <code>--help</code> to see how to use it.</li></ol>
+      <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p></section>
+      <section data-k="mac"><h3>On macOS</h3><p>Extract it and run the file inside from Terminal. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p></section>
+      <section data-k="linux"><h3>On Linux</h3><p>On Ubuntu or Debian, run <code>sudo apt install ./file-name.deb</code> in the download folder. This file is for 64-bit computers (x86_64).</p></section></div>
       <p>Need another version? See <a href="https://github.com/thomas-mauran/chess-tui/releases" rel="noopener">the releases page on GitHub</a>. The latest release has files for Windows, macOS, Linux.</p>
       <details class="kiem" id="kiem"><summary>Check that your download is the original file</summary>
       <p>Choose the file you downloaded. Your browser calculates its checksum and compares it with the one GitHub recorded for the original. The file stays on your computer.</p>
@@ -73,7 +75,7 @@
       <h2>Stars over time</h2>
       <p>1,247 stars today. Up about 290 in the 12 months to September 2025, and about 630 more since then.</p>
       <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Star chart for chess-tui. 1,247 stars today. Up about 290 in the 12 months to September 2025, and about 630 more since then. The numbers are in the table below.">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 666.7H1000M0 333.3H1000M0 0H1000"/><path class="nen" d="M0 1000L26.1 996L53 880L79.9 865.3L105.1 862L132 848L158.1 819.3L185 808L211 800L238 794.7L264.9 790.7L290.9 784L317.8 774.7L343.9 763.3L370.8 691.3L397.7 653.3L422.1 640.7L449 635.3L475 631.3L502 624L528 618.7L554.9 612.7L581.9 602L607.9 591.3V1000H0Z"/><path class="duong" d="M0 1000L26.1 996L53 880L79.9 865.3L105.1 862L132 848L158.1 819.3L185 808L211 800L238 794.7L264.9 790.7L290.9 784L317.8 774.7L343.9 763.3L370.8 691.3L397.7 653.3L422.1 640.7L449 635.3L475 631.3L502 624L528 618.7L554.9 612.7L581.9 602L607.9 591.3"/><path class="duong dut" d="M607.9 591.3L1000 168.7"/></svg>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 666.7H1000M0 333.3H1000M0 0H1000"/><path class="nen" d="M0 1000L26.1 996L53 880L79.9 865.3L105.1 862L132 848L158.1 819.3L185 808L211 800L237.9 794.7L264.9 790.7L290.9 784L317.8 774.7L343.9 763.3L370.8 691.3L397.7 653.3L422 640.7L449 635.3L475 631.3L501.9 624L528 618.7L554.9 612.7L581.8 602L607.9 591.3V1000H0Z"/><path class="duong" d="M0 1000L26.1 996L53 880L79.9 865.3L105.1 862L132 848L158.1 819.3L185 808L211 800L237.9 794.7L264.9 790.7L290.9 784L317.8 774.7L343.9 763.3L370.8 691.3L397.7 653.3L422 640.7L449 635.3L475 631.3L501.9 624L528 618.7L554.9 612.7L581.8 602L607.9 591.3"/><path class="duong dut" d="M607.9 591.3L1000 168.7"/></svg>
         <span class="bd-y" style="top:66.67%">500</span><span class="bd-y" style="top:33.33%">1k</span><span class="bd-y" style="top:0%">1.5k</span>
         <span class="bd-cham" style="left:100%;top:16.869999999999997%"></span><b class="bd-cuoi" style="top:16.869999999999997%">1,247</b>
         <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
@@ -98,7 +100,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"thomas-mauran/chess-tui","page":"chess-tui","generated":"2026-12-26T11:42:29.882Z","sao":[[19662,0],[19692,6],[19723,180],[19754,202],[19783,207],[19814,228],[19844,271],[19875,288],[19905,300],[19936,308],[19967,314],[19997,324],[20028,338],[20058,355],[20089,463],[20120,520],[20148,539],[20179,547],[20209,553],[20240,564],[20270,572],[20301,581],[20332,597],[20362,613],[20813,1247]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-x86_64-pc-windows-msvc.tar.gz","size":2592231},{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-aarch64-apple-darwin.tar.gz","size":2530306},{"k":"linux","name":"Linux","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui_2.9.0-1_amd64.deb","size":2165436}]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"thomas-mauran/chess-tui","page":"chess-tui","generated":"2026-12-26T12:42:46.885Z","sao":[[19662,0],[19692,6],[19723,180],[19754,202],[19783,207],[19814,228],[19844,271],[19875,288],[19905,300],[19936,308],[19967,314],[19997,324],[20028,338],[20058,355],[20089,463],[20120,520],[20148,539],[20179,547],[20209,553],[20240,564],[20270,572],[20301,581],[20332,597],[20362,613],[20814,1247]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-x86_64-pc-windows-msvc.tar.gz","size":2592231},{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui-2.9.0-aarch64-apple-darwin.tar.gz","size":2530306},{"k":"linux","name":"Linux","url":"https://github.com/thomas-mauran/chess-tui/releases/download/2.9.0/chess-tui_2.9.0-1_amd64.deb","size":2165436}]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>

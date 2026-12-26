@@ -24,11 +24,12 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RustFS","description":"High-performance S3-compatible storage.","url":"https://kho-app-rust.vercel.app/en/app/rustfs/","inLanguage":"en","applicationCategory":"Web & infrastructure","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.1.0","downloadUrl":"https://github.com/rustfs/rustfs/releases/download/1.1.0/rustfs-windows-x86_64-v1.1.0.zip"}</script>
 </head>
-<body>
+<body class="sac" style="--sac:#558CE0">
 <header class="site"><div class="wrap">
   <a class="brand" href="/en/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Main menu"><a href="/en/#apps" aria-current="page">Apps</a><a href="/en/install/"><span class="w">Install many</span><span class="s">Install</span></a><a href="/en/new/"><span class="w">What’s new</span><span class="s">New</span></a><a href="/en/alternatives/"><span class="w">Alternatives</span><span class="s">Alternatives</span></a><a href="/en/#ranking"><span class="w">Rankings</span><span class="s">Ranking</span></a><a href="/en/#all"><span class="w">All repos</span><span class="s">Repos</span></a></nav>
@@ -61,7 +62,6 @@
       <h2>How to install RustFS</h2>
       <h3>On Windows</h3><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Right-click the downloaded file and choose <b>Extract All</b>.</li><li>Open a terminal in the extracted folder and type the name of the <code>.exe</code> file followed by <code>--help</code> to see how to use it.</li></ol>
       <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p>
-      
       <p>Need another version? See <a href="https://github.com/rustfs/rustfs/releases" rel="noopener">the releases page on GitHub</a>. The latest release has files for Windows, macOS, Linux.</p>
       <details class="kiem" id="kiem"><summary>Check that your download is the original file</summary>
       <p>Choose the file you downloaded. Your browser calculates its checksum and compares it with the one GitHub recorded for the original. The file stays on your computer.</p>
@@ -72,7 +72,7 @@
       <h2>Stars over time</h2>
       <p>37,569 stars today. Up about 5,200 in the 12 months to September 2025, and about 32,000 more since then.</p>
       <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Star chart for RustFS. 37,569 stars today. Up about 5,200 in the 12 months to September 2025, and about 32,000 more since then. The numbers are in the table below.">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L32 1000L65 999.9L98 999.7L130 999.6L163 999.5L195 999.1L228 999L261.1 998.7L290.9 998.4L323.9 998.2L355.9 998L388.9 997.7L420.9 996.6L453.9 902.4L487 880L518.9 870.5V1000H0Z"/><path class="duong" d="M0 1000L32 1000L65 999.9L98 999.7L130 999.6L163 999.5L195 999.1L228 999L261.1 998.7L290.9 998.4L323.9 998.2L355.9 998L388.9 997.7L420.9 996.6L453.9 902.4L487 880L518.9 870.5"/><path class="duong dut" d="M518.9 870.5L1000 60.8"/></svg>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 750H1000M0 500H1000M0 250H1000M0 0H1000"/><path class="nen" d="M0 1000L32 1000L65 999.9L98 999.7L130 999.6L163 999.5L195 999.1L228 999L261 998.7L290.9 998.4L323.9 998.2L355.9 998L388.9 997.7L420.9 996.6L453.9 902.4L486.9 880L518.9 870.5V1000H0Z"/><path class="duong" d="M0 1000L32 1000L65 999.9L98 999.7L130 999.6L163 999.5L195 999.1L228 999L261 998.7L290.9 998.4L323.9 998.2L355.9 998L388.9 997.7L420.9 996.6L453.9 902.4L486.9 880L518.9 870.5"/><path class="duong dut" d="M518.9 870.5L1000 60.8"/></svg>
         <span class="bd-y" style="top:75%">10k</span><span class="bd-y" style="top:50%">20k</span><span class="bd-y" style="top:25%">30k</span><span class="bd-y" style="top:0%">40k</span>
         <span class="bd-cham" style="left:100%;top:6.08%"></span><b class="bd-cuoi" style="top:6.08%">37,569</b>
         <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
@@ -97,7 +97,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"rustfs/rustfs","page":"rustfs","generated":"2026-12-26T11:42:29.882Z","sao":[[19875,0],[19905,1],[19936,5],[19967,13],[19997,16],[20028,21],[20058,37],[20089,42],[20120,53],[20148,66],[20179,72],[20209,81],[20240,91],[20270,136],[20301,3904],[20332,4799],[20362,5179],[20813,37569]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/rustfs/rustfs/releases/download/1.1.0/rustfs-windows-x86_64-v1.1.0.zip","size":222638299}]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"rustfs/rustfs","page":"rustfs","generated":"2026-12-26T12:42:46.885Z","sao":[[19875,0],[19905,1],[19936,5],[19967,13],[19997,16],[20028,21],[20058,37],[20089,42],[20120,53],[20148,66],[20179,72],[20209,81],[20240,91],[20270,136],[20301,3904],[20332,4799],[20362,5179],[20814,37569]],"dl":[{"k":"dl","name":"Windows","url":"https://github.com/rustfs/rustfs/releases/download/1.1.0/rustfs-windows-x86_64-v1.1.0.zip","size":222638299}]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>

@@ -24,6 +24,7 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenBitFun","description":"A desktop app with an environment for running AI agents.","url":"https://kho-app-rust.vercel.app/en/app/openbitfun/","inLanguage":"en","applicationCategory":"AI & LLM","operatingSystem":"Windows, macOS, Linux, Android","softwareVersion":"v2.0.0-preview.2","downloadUrl":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-windows-x64.exe"}</script>
@@ -49,7 +50,7 @@
     </div>
     <p class="also" id="also">Also for: <a href="https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-macos-arm64.dmg" rel="noopener">macOS (Apple Silicon)</a>, <a href="https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-linux-x64.AppImage" rel="noopener">Linux</a></p>
   </div></div>
-  <figure style="max-width:1046px"><img src="/anh/openbitfun.webp" width="1120" height="664" alt="Screenshot of OpenBitFun"><figcaption>Image by the OpenBitFun project, <a href="https://github.com/openBitFun/OpenBitFun/blob/HEAD/png/openbitfun-desktop-session.png" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a>. Resized.</figcaption></figure>
+  <figure><img src="/anh/openbitfun.webp" width="1120" height="664" alt="Screenshot of OpenBitFun"><figcaption>Image by the OpenBitFun project, <a href="https://github.com/openBitFun/OpenBitFun/blob/HEAD/png/openbitfun-desktop-session.png" rel="noopener">original file</a>, license <a href="https://spdx.org/licenses/MIT.html" rel="noopener">MIT</a>. Resized.</figcaption></figure>
   <div class="cols">
     <main>
       <h2>Should you use OpenBitFun?</h2>
@@ -59,10 +60,11 @@
       <h3>Compared with others</h3><p>Codeg supports more agents. OpenBitFun stands out for syncing across devices.</p>
       <p class="note">Put together from the project’s documentation and public information with help from AI. Not a hands-on review.</p>
       <h2>How to install OpenBitFun</h2>
-      <h3>On Windows</h3><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Open the downloaded file to install or run the app.</li></ol>
-      <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p>
-      <h3>On macOS</h3><p>Open the <code>.dmg</code> file, then drag OpenBitFun into the Applications folder. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p>
-      <h3>On Linux</h3><p>Make the file executable with <code>chmod +x file-name.AppImage</code> and open it. This file is for 64-bit computers (x86_64).</p>
+      <div class="may"><div class="seg" role="group" aria-label="Choose your system"><button type="button" data-may="dl" aria-pressed="true">Windows</button><button type="button" data-may="mac" aria-pressed="false">macOS</button><button type="button" data-may="linux" aria-pressed="false">Linux</button></div>
+      <section data-k="dl"><h3>On Windows</h3><ol><li>Click <b>Download for Windows</b> at the top of the page.</li><li>Open the downloaded file to install or run the app.</li></ol>
+      <p class="note">If Windows shows a SmartScreen warning, only continue if you trust the source. This site doesn’t scan files for viruses.</p></section>
+      <section data-k="mac"><h3>On macOS</h3><p>Open the <code>.dmg</code> file, then drag OpenBitFun into the Applications folder. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p></section>
+      <section data-k="linux"><h3>On Linux</h3><p>Make the file executable with <code>chmod +x file-name.AppImage</code> and open it. This file is for 64-bit computers (x86_64).</p></section></div>
       <p>Need another version? See <a href="https://github.com/openBitFun/OpenBitFun/releases" rel="noopener">the releases page on GitHub</a>. The latest release has files for Windows, macOS, Linux, Android.</p>
       <details class="kiem" id="kiem"><summary>Check that your download is the original file</summary>
       <p>Choose the file you downloaded. Your browser calculates its checksum and compares it with the one GitHub recorded for the original. The file stays on your computer.</p>
@@ -89,7 +91,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"openBitFun/OpenBitFun","page":"openbitfun","generated":"2026-12-26T11:42:29.882Z","sao":null,"dl":[{"k":"dl","name":"Windows","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-windows-x64.exe","size":105621784},{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-macos-arm64.dmg","size":108885430},{"k":"linux","name":"Linux","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-linux-x64.AppImage","size":248916472}]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"openBitFun/OpenBitFun","page":"openbitfun","generated":"2026-12-26T12:42:46.885Z","sao":null,"dl":[{"k":"dl","name":"Windows","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-windows-x64.exe","size":105621784},{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-macos-arm64.dmg","size":108885430},{"k":"linux","name":"Linux","url":"https://github.com/openBitFun/OpenBitFun/releases/download/v2.0.0-preview.2/OpenBitFun-Desktop-2.0.0-preview.2-linux-x64.AppImage","size":248916472}]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>

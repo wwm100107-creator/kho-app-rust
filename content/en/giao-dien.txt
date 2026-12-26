@@ -95,6 +95,7 @@ Cách này tự tải đúng bản và kiểm tra file có bị sửa hay không
 Cài chung với app khác một lượt => Install it together with other apps
 Hoặc tải file về cài => Or download the file
 >Trên Windows< => >On Windows<
+"Chọn máy bạn dùng" => "Choose your system"
 >Trên macOS< => >On macOS<
 >Trên Linux< => >On Linux<
 Bấm nút  => Click 

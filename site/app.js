@@ -18,6 +18,14 @@
   const now = document.querySelector(".menu [aria-current]"); if (now) now.parentNode.scrollLeft = now.offsetLeft - 60;
   if (page) draw(page.dl);
 
+  // Cách cài: mở sẵn phần của máy đang dùng, bấm để xem máy khác
+  const may = document.querySelector(".may");
+  if (may) {
+    const pick = k => { for (const b of may.querySelectorAll("[data-may]")) b.setAttribute("aria-pressed", b.dataset.may === k); for (const s of may.querySelectorAll("section")) s.classList.toggle("chon", s.dataset.k === k); };
+    may.addEventListener("click", e => { const b = e.target.closest("[data-may]"); if (b) pick(b.dataset.may); });
+    pick((may.querySelector(`[data-may="${MINE}"]`) ?? may.querySelector("[data-may]")).dataset.may);
+  }
+
   // Nút chép lệnh cài
   document.addEventListener("click", async e => {
     const b = e.target.closest("[data-copy]"); if (!b) return;

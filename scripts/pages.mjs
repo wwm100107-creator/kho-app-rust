@@ -26,7 +26,7 @@ const text = async f => { const s = await fs.readFile(new URL('../content/' + f,
 const enText = async f => EN ? await text('en/' + f) : [];
 const byName = new Map(apps.map(a => [a.name.toLowerCase(), a]));
 const app = n => byName.get(n.trim().toLowerCase()) ?? (() => { throw new Error('Không có app tên ' + n); })();
-const SHOTS = JSON.parse(await fs.readFile(new URL('../content/anh.json', import.meta.url), 'utf8'));
+const SHOTS = JSON.parse(await fs.readFile(new URL('../content/anh.json', import.meta.url), 'utf8')), MAU = JSON.parse(await fs.readFile(new URL('../content/mau-icon.json', import.meta.url), 'utf8'));
 const REVIEW = new Map(); { let r; for (const l of await text(EN ? 'en/bai-viet.txt' : 'bai-viet.txt')) { if (l[0] === '@') { if (REVIEW.has(l.slice(1))) throw new Error('Hai bài cho ' + l); REVIEW.set(l.slice(1), r = { good: [], note: [] }); } else if (l[0] === '!') r.warn = l.slice(2); else if (l[0] === '+') r.good.push(l.slice(2)); else if (l[0] === '-') r.note.push(l.slice(2)); else r[{ h: 'who', s: 'versus', d: 'desc' }[l[0]]] = l.slice(3); } }
 if (EN) for (const a of apps) a.desc = REVIEW.get(a.page)?.desc ?? (a.about || a.name);   // app chưa dịch thì dùng câu giới thiệu gốc của dự án
 const CAI = JSON.parse(await fs.readFile(new URL('../content/cai.json', import.meta.url), 'utf8'));      // lệnh cài, do scripts/cai.mjs tìm
@@ -91,13 +91,17 @@ function similar(a) {
 // App đem ra so sánh cùng: ưu tiên app tương tự cùng loại.
 function rivals(a) { const l = similar(a); return [a, ...l.filter(b => b.kind === a.kind), ...l.filter(b => b.kind !== a.kind)].slice(0, 3); }
 
-function installOther(a, H) {
+// Cách cài từng máy: có từ hai máy trở lên thì gom thành nút chọn. Trình duyệt tắt JavaScript vẫn thấy đủ các phần, có tiêu đề riêng.
+const perOs = (H, l) => { const one = ([k, t, h]) => `<section data-k="${k}"><${H}>Trên ${t}</${H}>${h}</section>`;
+  return l.length < 2 ? l.map(([, t, h]) => `<${H}>Trên ${t}</${H}>${h}`).join('') : `<div class="may"><div class="seg" role="group" aria-label="Chọn máy bạn dùng">${l.map(([k, t], i) => `<button type="button" data-may="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
+      ${l.map(one).join('\n      ')}</div>`; };
+function installOther(a) {
   const out = [];
   if (okFile(a.mac)) { const n = a.mac.name.toLowerCase();
-    out.push(`<${H}>Trên macOS</${H}><p>${/\.dmg$/.test(n) ? `Mở file <code>.dmg</code> rồi kéo ${esc(a.name)} vào thư mục Applications.` : /\.pkg$/.test(n) ? 'Mở file <code>.pkg</code> và làm theo các bước.' : a.kind === 'gui' ? 'Giải nén rồi mở app bên trong.' : 'Giải nén rồi chạy file bên trong bằng Terminal.'}${a.mac.chip === 'Apple Silicon' ? ' Bản này dành cho máy Mac chip Apple (M1 trở lên).' : a.mac.chip === 'Intel' ? ' Bản này dành cho máy Mac chip Intel.' : ''} Nếu macOS chặn app, vào System Settings, mục Privacy &amp; Security để cho phép, khi bạn tin nguồn tải.</p>`); }
+    out.push(['mac', 'macOS', `<p>${/\.dmg$/.test(n) ? `Mở file <code>.dmg</code> rồi kéo ${esc(a.name)} vào thư mục Applications.` : /\.pkg$/.test(n) ? 'Mở file <code>.pkg</code> và làm theo các bước.' : a.kind === 'gui' ? 'Giải nén rồi mở app bên trong.' : 'Giải nén rồi chạy file bên trong bằng Terminal.'}${a.mac.chip === 'Apple Silicon' ? ' Bản này dành cho máy Mac chip Apple (M1 trở lên).' : a.mac.chip === 'Intel' ? ' Bản này dành cho máy Mac chip Intel.' : ''} Nếu macOS chặn app, vào System Settings, mục Privacy &amp; Security để cho phép, khi bạn tin nguồn tải.</p>`]); }
   if (okFile(a.linux)) { const n = a.linux.name.toLowerCase();
-    out.push(`<${H}>Trên Linux</${H}><p>${/\.appimage$/.test(n) ? 'Cho phép file chạy bằng <code>chmod +x tên-file.AppImage</code> rồi mở nó.' : /\.deb$/.test(n) ? 'Trên Ubuntu, Debian: chạy <code>sudo apt install ./tên-file.deb</code> trong thư mục vừa tải.' : 'Giải nén rồi chạy file bên trong bằng terminal.'} File ở đây dành cho máy 64-bit (x86_64).</p>`); }
-  return out.join('\n      ');
+    out.push(['linux', 'Linux', `<p>${/\.appimage$/.test(n) ? 'Cho phép file chạy bằng <code>chmod +x tên-file.AppImage</code> rồi mở nó.' : /\.deb$/.test(n) ? 'Trên Ubuntu, Debian: chạy <code>sudo apt install ./tên-file.deb</code> trong thư mục vừa tải.' : 'Giải nén rồi chạy file bên trong bằng terminal.'} File ở đây dành cho máy 64-bit (x86_64).</p>`]); }
+  return out;
 }
 
 // Lệnh cài một dòng: winget và Homebrew tự tải đúng bản, tự kiểm tra mã băm của file.
@@ -128,7 +132,7 @@ function manual(a) {
   if (a.kind === 'os') return `<p>Phần này không cài như app thông thường. Xem yêu cầu phần cứng và cách cài ở ${read}.</p>`;
   if (TAI[a.page] && !files(a).length) return `<p>Tải ở <a href="${esc(TAI[a.page][0])}" rel="noopener">trang chính thức của ${esc(a.name)}</a>. Dự án không để file cài trên GitHub.</p>`;
   if (!okDl(a) && !files(a).length && CAI[a.page]) return `<p>Cách khác: xem ${read}.</p>`;
-  if (!okDl(a) && files(a).length) return `<p>Trang này chưa có link tải trực tiếp cho Windows, xem thêm ở ${read}.</p>\n      ${installOther(a, H)}`;
+  if (!okDl(a) && files(a).length) return `<p>Trang này chưa có link tải trực tiếp cho Windows, xem thêm ở ${read}.</p>\n      ${perOs(H, installOther(a))}`;
   if (!okDl(a)) return `<p>Trang này chưa có link tải trực tiếp. Xem cách cài ở ${read}${a.url.includes('github.com') ? ` hoặc tìm file ở ${rel}` : ''}.</p>`;
   const n = a.dl.name.toLowerCase(), steps = ['Bấm nút <b>Tải cho Windows</b> ở đầu trang.'];
   if (/\.(zip|tar\.gz)$/.test(n)) {
@@ -138,9 +142,8 @@ function manual(a) {
     steps.push('Mở file vừa tải và làm theo các bước cài đặt.');
     steps.push(a.kind === 'gui' ? `Mở ${esc(a.name)} từ menu Start.` : 'Mở một cửa sổ terminal mới rồi gõ tên lệnh để dùng.');
   } else steps.push(a.kind === 'gui' ? 'Mở file vừa tải để cài hoặc chạy app.' : 'Đặt file vào một thư mục, mở terminal ở đó rồi chạy file kèm <code>--help</code> để xem cách dùng.');
-  return `<${H}>Trên Windows</${H}><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
-      <p class="note">Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không quét virus các file.</p>
-      ${installOther(a, H)}
+  return `${perOs(H, [['dl', 'Windows', `<ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <p class="note">Nếu Windows hiện cảnh báo SmartScreen, chỉ chạy tiếp khi bạn tin nguồn tải. Trang này không quét virus các file.</p>`], ...installOther(a)])}
       <p>Cần bản khác? Xem ${rel}.${a.os?.length ? ` Bản mới nhất có file cho ${a.os.join(', ')}.` : ''}</p>`;
 }
 
@@ -172,6 +175,7 @@ ${path === '/404.html' ? '' : pair(path)}
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/mau.js"></script>
 <link rel="stylesheet" href="/app.css">`;
 
@@ -187,6 +191,7 @@ const icon = (a, cls = "") => {
   return \`<span class="ic l n\${t.length} \${a.kind === "cli" ? "m " : ""}\${cls}" style="--h:\${HUES[h % 6]}" aria-hidden="true">\${esc(t)}</span>\`;
 };`;
 const icon = new Function('ICONS', 'esc', TILE + '; return icon;')(ICONS, esc);
+const MARK = new Function(TILE + '; return { mark, hue: a => HUES[[...a.name].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 9973, 7) % 6] };')();
 const DOWN = code.match(/const DOWN = '(.*?)';/)[1];
 const badge = a => isNew(a) ? ' <span class="new">Mới ra</span>' : '';
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
@@ -274,9 +279,13 @@ function wrongBox(a) {
       <label>Ghi thêm, không bắt buộc<input name="ghi" type="text" maxlength="200" autocomplete="off"></label><input class="web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn dark" type="submit">Gửi</button></form><p class="note" id="sai-bao" role="status"></p></details>`;
 }
+// Màu nổi nhất của biểu tượng, để pha nền đầu trang. Biểu tượng chữ thì theo màu ô chữ, biểu tượng đen trắng thì để nền trung tính.
+const sac = a => { const m = ICONS.has(a.page) ? MAU[a.page] : `oklch(.64 .1 ${MARK.hue(a)})`; return m ? ` class="sac" style="--sac:${m}"` : ''; };
+// Ảnh ngang đủ lớn thì chạy hết bề rộng trang. Ảnh cao hoặc nhỏ thì đặt giữa một khung nền, để mép phải trang nào cũng thẳng.
 function shot(a) {
   const p = SHOTS[a.page]; if (!p) return '';
-  return `<figure style="max-width:${Math.min(p.w, Math.round(620 * p.w / p.h))}px"><img src="/anh/${a.page}.webp" width="${p.w}" height="${p.h}" alt="Giao diện của ${esc(a.name)}"><figcaption>Ảnh của dự án ${esc(a.name)}, <a href="${esc(p.src)}" rel="noopener">xem file gốc</a>, giấy phép <a href="${LIC}${esc(p.license)}.html" rel="noopener">${esc(p.license)}</a>. Đã thu nhỏ.</figcaption></figure>`;
+  const full = p.w >= 1000 && 1120 * p.h / p.w <= 720, img = `<img src="/anh/${a.page}.webp" width="${p.w}" height="${p.h}"${full ? '' : ` style="max-width:min(100%, ${Math.min(p.w, Math.round(560 * p.w / p.h))}px)"`} alt="Giao diện của ${esc(a.name)}">`;
+  return `<figure${full ? '' : ' class="san"'}>${full ? img : `<div>${img}</div>`}<figcaption>Ảnh của dự án ${esc(a.name)}, <a href="${esc(p.src)}" rel="noopener">xem file gốc</a>, giấy phép <a href="${LIC}${esc(p.license)}.html" rel="noopener">${esc(p.license)}</a>. Đã thu nhỏ.</figcaption></figure>`;
 }
 function links(a) {
   const s = SWAPS.filter(x => x.list.some(y => y.a === a)), n = NEEDS.filter(x => x.list.includes(a));
@@ -296,7 +305,7 @@ function page(a) {
   return `${head(title, desc, path)}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
+<body${sac(a)}>
 ${menu('kho')}
 <div class="wrap page">
   <nav class="crumb" aria-label="Đường dẫn"><a href="/app/">Tất cả app</a> <span aria-hidden="true">›</span> <a href="/app/#${a.cat}">${esc(cat)}</a></nav>
@@ -438,7 +447,6 @@ const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-t
 if (!EN) await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), ...['/', '/app/', ...extra].flatMap(p => [p, enPath(p)])]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
 // ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
 const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
-const MARK = new Function(TILE + '; return { mark, hue: a => HUES[[...a.name].reduce((x, c) => (x * 31 + c.charCodeAt(0)) % 9973, 7) % 6] };')();
 const card = (path, title, text, list) => [cardKey(path), { title: EN ? english(title, 'the-chia-se.json') : title, text: EN ? english(text, 'the-chia-se.json') : text, icons: list.slice(0, 5).map(sign) }];
 await fs.writeFile(new URL(`../content/${EN ? 'en/' : ''}the-chia-se.json`, import.meta.url), JSON.stringify(Object.fromEntries([
   ...apps.map(a => card(`/app/${a.page}/`, a.name, a.desc, [a])), ...NEEDS.map(n => card(`/nhu-cau/${n.k}/`, n.name, n.intro, n.list)),
@@ -481,6 +489,7 @@ await save(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/M
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
 const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`);
+{ const top = (await fs.readFile(new URL('kho.js', pub), 'utf8')).match(/const TOP = \{([^}]+)\}/)[1]; for (const [, c, k] of top.matchAll(/(\w+): "([a-z0-9-]+)"/g)) if (!SHOTS[k] || byPage.get(k)?.cat !== c) throw new Error(`App lớn của nhóm ${c} trong kho.js không có ảnh hoặc sai nhóm: ${k}`); }
 for (const k of ['kho', 'so-sanh', 'co-gi-moi']) await saveJs(k, inject(await fs.readFile(new URL(k + '.js', pub), 'utf8')));
 if (EN) {
   for (const k of EN_JS) if (!['kho', 'so-sanh', 'co-gi-moi'].includes(k)) await saveJs(k, await fs.readFile(new URL(k + '.js', pub), 'utf8'));

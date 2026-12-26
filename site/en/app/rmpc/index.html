@@ -24,11 +24,12 @@
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
+<style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"rmpc","description":"Control MPD, with album covers.","url":"https://kho-app-rust.vercel.app/en/app/rmpc/","inLanguage":"en","applicationCategory":"Music, photo, video & design","operatingSystem":"macOS, Linux","softwareVersion":"v0.12.0"}</script>
 </head>
-<body>
+<body class="sac" style="--sac:oklch(.64 .1 25)">
 <header class="site"><div class="wrap">
   <a class="brand" href="/en/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
   <nav class="menu" aria-label="Main menu"><a href="/en/#apps" aria-current="page">Apps</a><a href="/en/install/"><span class="w">Install many</span><span class="s">Install</span></a><a href="/en/new/"><span class="w">What’s new</span><span class="s">New</span></a><a href="/en/alternatives/"><span class="w">Alternatives</span><span class="s">Alternatives</span></a><a href="/en/#ranking"><span class="w">Rankings</span><span class="s">Ranking</span></a><a href="/en/#all"><span class="w">All repos</span><span class="s">Repos</span></a></nav>
@@ -64,8 +65,9 @@
       <p class="note">The <code>brew</code> command needs <a href="https://brew.sh" rel="noopener">Homebrew</a> first. This downloads the right version and checks that the file hasn’t been altered. <a href="/en/install/#them=rmpc">Install it together with other apps</a>.</p>
       <h3>Or download the file</h3>
       <p>There’s no direct Windows download here. See <a href="https://github.com/mierak/rmpc#readme" rel="noopener">the guide on GitHub</a>.</p>
-      <h4>On macOS</h4><p>Extract it and run the file inside from Terminal. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p>
-      <h4>On Linux</h4><p>Extract it and run the file inside from a terminal. This file is for 64-bit computers (x86_64).</p>
+      <div class="may"><div class="seg" role="group" aria-label="Choose your system"><button type="button" data-may="mac" aria-pressed="true">macOS</button><button type="button" data-may="linux" aria-pressed="false">Linux</button></div>
+      <section data-k="mac"><h4>On macOS</h4><p>Extract it and run the file inside from Terminal. This version is for Macs with Apple silicon (M1 or later). If macOS blocks the app, allow it in System Settings under Privacy &amp; Security, if you trust the source.</p></section>
+      <section data-k="linux"><h4>On Linux</h4><p>Extract it and run the file inside from a terminal. This file is for 64-bit computers (x86_64).</p></section></div>
       <details class="kiem" id="kiem"><summary>Check that your download is the original file</summary>
       <p>Choose the file you downloaded. Your browser calculates its checksum and compares it with the one GitHub recorded for the original. The file stays on your computer.</p>
       <p><label class="btn" for="kiem-file">Choose a file to check</label><input id="kiem-file" type="file"></p>
@@ -91,7 +93,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/ideas/">App ideas</a></li><li><a href="/en/app/">All 528 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/en/privacy/">Privacy</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"mierak/rmpc","page":"rmpc","generated":"2026-12-26T11:42:29.882Z","sao":null,"dl":[{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/mierak/rmpc/releases/download/v0.12.0/rmpc-v0.12.0-aarch64-apple-darwin.tar.gz","size":6179966},{"k":"linux","name":"Linux","url":"https://github.com/mierak/rmpc/releases/download/v0.12.0/rmpc-v0.12.0-x86_64-unknown-linux-musl.tar.gz","size":7128986}]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"mierak/rmpc","page":"rmpc","generated":"2026-12-26T12:42:46.885Z","sao":null,"dl":[{"k":"mac","name":"macOS (Apple Silicon)","url":"https://github.com/mierak/rmpc/releases/download/v0.12.0/rmpc-v0.12.0-aarch64-apple-darwin.tar.gz","size":6179966},{"k":"linux","name":"Linux","url":"https://github.com/mierak/rmpc/releases/download/v0.12.0/rmpc-v0.12.0-x86_64-unknown-linux-musl.tar.gz","size":7128986}]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 </body>
