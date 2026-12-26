@@ -58,7 +58,7 @@ const icon = (a, cls = "") => {
   $("ss-tim").addEventListener("keydown", e => { const f = $("ss-ra").querySelector("[data-them]"); if (e.key === "Enter" && f && e.target.value.trim()) { e.preventDefault(); add(f.dataset.them); } });
   addEventListener("hashchange", () => { chosen = hash(); draw(); scrollTo(0, 0); });
   // Hiện ngay bằng số liệu đi kèm web, rồi thay bằng bản mới hơn trên GitHub.
-  const use = d => { if (Array.isArray(d.apps) && d.generated > at) { at = d.generated; by = new Map(d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page)).map(a => [a.page, a])); draw(); } };
+  const use = d => { if (Array.isArray(d.apps) && d.generated > at) { at = d.generated; by = new Map(d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page)).map(a => [a.page, { ...a, desc: window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc }])); draw(); } };
   chosen = hash();
   await Promise.allSettled([read("/bai.json").then(d => { bai = d; if (at) draw(); }), read("/data.json").then(use), read(raw).then(use)]);
   if (!at) $("ss-bang").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>';

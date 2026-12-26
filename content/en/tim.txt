@@ -6,7 +6,7 @@ to-do list|to do,todo,to do list,task list,tasks,task manager app,*things to do
 calendar|calendar,schedule,timetable,agenda
 reminders|reminder,remind me,alarm
 focus|focus,pomodoro,timer,*stop getting distracted,concentrate
-screen time|screen time,time tracker,app usage,*how long i use,time spent
+screen time|screen time,time tracker,app usage,how long you use,*how long i use,time spent
 vocabulary|vocabulary,flashcard,memorize,learn a language,learn languages,learning languages,spaced repetition,*remember words
 dictionary|dictionary,look up words
 translation|translate,translation,translator
@@ -26,7 +26,7 @@ photo viewing|view photos,photo gallery,photo library,organize photos,image view
 drawing|draw,drawing,paint,sketch,whiteboard
 graphic design|graphic design,design,logo,banner,flyer,vector
 3D from photos|*photos to 3d,*photo to 3d,*3d from photos,gaussian splatting,photogrammetry
-CAD and 3D|cad,technical drawing,3d model,3d modeling,3d
+CAD and 3D|cad,*floor plan,*floor plans,*floor plan drawing,technical drawing,3d model,3d modeling,3d
 screenshots|screenshot,screen capture,capture my screen
 annotating screenshots|annotate,arrows on screenshots,draw on screenshots,mark up images
 screen recording|record my screen,record screen,screen recording,screen recorder,screencast
@@ -56,7 +56,7 @@ uninstalling apps|uninstall,remove apps,bloatware,preinstalled apps
 file management|file manager,manage files,file explorer,organize files,browse files
 finding files|find files,find a file,search files,file search
 batch renaming|rename files,batch rename,bulk rename
-comparing files|compare files,diff,compare text
+comparing files|compare files,compare code,diff,diffs,compare text,*compare two files
 searching inside files|search inside files,*search text in,*find text in,grep
 compressing files|zip,unzip,extract files,compress files,archive,7z,rar
 backup|backup,back up,backups
@@ -93,7 +93,7 @@ social networks|social network,reddit,twitter,facebook,mastodon
 video calls|video call,video calls,video conferencing
 web browser|browser,web browser,browse the web
 saving links|bookmark,bookmarks,save links,read later
-AI chat|chatgpt,ai chat,chat with ai,ai assistant,local ai,run ai,llm,*ai offline
+AI chat|which ai models,*which ai model,*ai model,chatgpt,ai chat,chat with ai,ai assistant,local ai,run ai,llm,*ai offline
 AI images|ai images,generate images,image generation,ai art
 AI coding|ai coding,coding agent,code with ai,ai writes code,ai agent
 learning to code|learn to code,learn programming,learn coding,learn rust,start coding

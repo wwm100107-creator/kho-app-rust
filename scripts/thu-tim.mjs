@@ -1,11 +1,13 @@
 // Chấm ô tìm theo nhu cầu bằng các câu đã biết đáp án trong cau-thu.json. "-" là chưa có app nào làm được.
 //   node scripts/thu-tim.mjs        chỉ in câu sai và điểm. Thêm "het" để in mọi câu.
+//   NGON=en node scripts/thu-tim.mjs   chấm ô tìm của bản tiếng Anh
 // Phần "gemini" là câu trả lời thật của Gemini đã lưu lại, nên chạy không tốn lượt.
 import fs from 'node:fs';
-await import('../site/tim.js');
+const EN = process.env.NGON === 'en';
+await import(EN ? '../site/en/tim.js' : '../site/tim.js');
 const T = globalThis.Tim, read = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
-const { tuKho, gemini } = read('cau-thu.json'), all = process.argv[2] === 'het';
-const apps = read('../site/data.json').apps.filter(a => !a.archived).map(a => ({ ...a, d: T.doc(a.name + ' ' + (a.topics ?? ''), a.desc, a.about), f: { win: a.win, mac: !!a.mac || a.os?.includes('macOS'), linux: !!a.linux || a.os?.includes('Linux') } }));
+const { tuKho, gemini, tiengAnh } = read('cau-thu.json'), DESC = EN ? JSON.parse(fs.readFileSync(new URL('../site/en/desc.js', import.meta.url), 'utf8').replace(/^window\.DESC=|;\s*$/g, '')) : null, all = process.argv[2] === 'het';
+const apps = read('../site/data.json').apps.filter(a => !a.archived).map(a => ({ ...a, d: T.doc(a.name + ' ' + (a.topics ?? ''), DESC ? DESC[a.page] : a.desc, a.about), f: { win: a.win, mac: !!a.mac || a.os?.includes('macOS'), linux: !!a.linux || a.os?.includes('Linux') } }));
 // Cách xếp phải giống rankApps trong site/kho.js.
 function rank(ideas, own) {
   const main = ideas.filter(i => !i.side && !i.odd).length || ideas.filter(i => !i.side).length;
@@ -24,6 +26,6 @@ function grade(name, list, least) {
   console.log(`${name}: đứng đầu ${first}/${known}, trong 3 đầu ${three}/${known}, báo đúng chưa có app ${noneOk}/${none}`);
   if (three < least * known) { fail++; console.log(`SAI  cần ít nhất ${Math.round(least * 100)}% câu có đáp án trong 3 kết quả đầu`); }
 }
-grade('Bộ từ có sẵn', tuKho, .93);
-grade('Có Gemini', gemini, .9);
+if (EN) grade('Tiếng Anh, bộ từ có sẵn', tiengAnh, .9);
+else { grade('Bộ từ có sẵn', tuKho, .93); grade('Có Gemini', gemini, .9); }
 process.exit(fail ? 1 : 0);

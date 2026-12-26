@@ -41,7 +41,7 @@ export const sent = [];
 const tele = await listen((q, r, b) => { sent.push({ m: q.url.split('/').pop(), ...(b[0] === '{' ? JSON.parse(b) : { file: b }) }); send(r, { ok: true, result: { message_id: sent.length } }); });
 export const ai = { calls: 0, down: false };
 const gem = await listen((q, r, b) => {
-  ai.calls++; const d = JSON.parse(b), text = d.contents[0].parts[0].text;
+  ai.calls++; const d = JSON.parse(b); ai.last = d.systemInstruction.parts[0].text.slice(0, 200); const text = d.contents[0].parts[0].text;
   if (ai.down) return send(r, { error: 'het luot' }, 429);
   if (q.url.includes('3.5')) return send(r, { error: 'khong co mo hinh' }, 404);
   const judge = /kiểm duyệt/.test(d.systemInstruction.parts[0].text);
@@ -133,6 +133,9 @@ if (process.argv[2]) console.log('Mở', url); else {
   await post('thieu', { y: ['Nhắc uống thuốc', 'Nhắc uống thuốc', 'cá cược bóng đá'] }); await post('thieu', { y: ['nhắc uống thuốc', 'http://abc.com'] }); await post('thieu', { y: ['nhắc uống thuốc'] }); await post('thieu', { y: ['xem lịch âm'] });
   const thang = 'can:' + new Date().toISOString().slice(0, 7), so = async f => { const v = await peek(thang, f); return Number(v?.s ?? v?.v ?? 0); };
   ok(await so('nhắc uống thuốc') === 2 && await so('xem lịch âm') === 1, 'đếm nhu cầu thiếu app, bỏ link và bỏ cả lượt nếu có từ cấm', [await so('nhắc uống thuốc')]);
+  // Bản tiếng Anh
+  x = await post('uoc&l=en', { can: 'ngắn' }); ok(x.s === 400 && /at least 10 letters/.test(x.loi), 'báo lỗi bằng tiếng Anh', x); x = await post('uoc&l=en', { can: 'an app that is at https://abc.com now', thieu: 'none' }); ok(/leave out links/.test(x.loi), 'chặn link, báo bằng tiếng Anh', x);
+  { const c0 = ai.calls; await post('hieu&l=en', { q: 'Quản lý chi tiêu không cần mạng', l: 'en' }); ok(ai.calls > c0 && /English/.test(ai.last ?? ''), 'câu tiếng Anh hỏi Gemini bằng lời dặn tiếng Anh, nhớ riêng với tiếng Việt', ai.last); }
   // Báo sai
   const bao = async (b, ip = '30.0.0.1') => post('baosai', { trang: 'zed', loai: 'link', ghi: '', ...(await work()), ...b }, { 'x-forwarded-for': ip });
   x = await bao({ loai: 'bay-ba' }); ok(x.s === 400, 'báo sai: loại lạ bị từ chối', x); x = await bao({ trang: 'khong-co-app-nay' }); ok(x.s === 400, 'báo sai: app không có thật bị từ chối', x);
@@ -144,9 +147,9 @@ if (process.argv[2]) console.log('Mở', url); else {
   for (let i = 0; i < 9; i++) x = await bao({ trang: ['uv', 'bun', 'bat', 'fd', 'anki', 'vibe', 'just', 'zola', 'helix'][i], loai: 'mota' }, '30.0.0.8'); ok(x.s === 429, 'một mạng báo quá 8 lần mỗi ngày thì dừng', x);
   // Đếm lượt xem
   const xem = (b, ip = '20.0.0.1', ua = 'Mozilla/5.0 Chrome/143') => post('xem', b, { 'x-forwarded-for': ip, 'user-agent': ua }), ngay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), dem = async (f, k = 'xem:') => { const v = await peek(k + ngay, f); return Number(v?.s ?? v?.v ?? 0); };
-  await xem({ x: ['/', '/app/zed/', '/app/zed/'], moi: true, lai: false, tu: 'google' }); await xem({ x: ['/cai-nhieu/', '/app/khong-co-that/', '/../../etc'], moi: true, lai: true, tu: 'trang-la-hoac' }, '20.0.0.2'); await xem({ x: ['/app/rustdesk/'], moi: false });
+  await xem({ x: ['/', '/app/zed/', '/app/zed/'], moi: true, lai: false, tu: 'google' }); await xem({ x: ['/cai-nhieu/', '/app/khong-co-that/', '/../../etc'], moi: true, lai: true, tu: 'trang-la-hoac' }, '20.0.0.2'); await xem({ x: ['/en/app/rustdesk/'], moi: false });
   ok(await dem('nguoi') === 2 && await dem('xem') === 5 && await dem('lai') === 1 && await dem('tu:google') === 1 && await dem('tu:khac') === 1, 'đếm khách, lượt xem, khách quay lại, nguồn', [await dem('nguoi'), await dem('xem')]);
-  ok(await dem('zed', 'xemt:') === 2 && await dem('/cai-nhieu/', 'xemt:') === 1 && !(await dump()).includes('khong-co-that'), 'đếm từng trang, bỏ trang không có thật');
+  ok(await dem('zed', 'xemt:') === 2 && await dem('/cai-nhieu/', 'xemt:') === 1 && !(await dump()).includes('khong-co-that'), 'đếm từng trang, bỏ trang không có thật'); ok(await dem('rustdesk', 'xemt:') === 1 && await dem('en') === 1, 'trang app tiếng Anh tính chung cho app, có đếm riêng lượt tiếng Anh');
   await xem({ x: ['/'], moi: true, tu: 'google' }, '20.0.0.3', 'Googlebot/2.1'); await xem({ x: 'hỏng', moi: true }, '20.0.0.4'); ok(await dem('nguoi') === 2, 'bot và dữ liệu hỏng không được tính');
   x = await post('xem', { x: ['/'], moi: true }, { origin: 'https://trang-khac.com' }); ok(x.s === 403 && await dem('nguoi') === 2, 'trang khác không bơm số được', x);
   for (let i = 0; i < 60; i++) await xem({ x: ['/'], moi: true, tu: 'zalo' }, '20.0.0.9'); ok(await dem('nguoi') === 42, 'một mạng gửi dồn dập thì chỉ tính 40 lần trong 10 phút', await dem('nguoi'));

@@ -41,7 +41,9 @@
 (() => {
   if (navigator.webdriver && !window.khoThuDem) return;
   const BAG = "kho-xem", box = { get: (s, k) => { try { return s().getItem(k); } catch { return null; } }, set: (s, k, v) => { try { s().setItem(k, v); } catch { /* bị chặn thì thôi */ } } };
-  const tab = () => sessionStorage, here = () => localStorage;
+  // Khách ở châu Âu (đoán theo múi giờ): không lưu gì trên máy họ để đếm, mỗi trang tự gửi và không nói là khách mới hay cũ.
+  let zone = ""; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? ""; } catch { /* không rõ thì thôi */ }
+  const eu = /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Arctic\/|Asia\/Nicosia)/.test(zone), tab = () => sessionStorage, here = () => localStorage;
   const from = () => {
     const ua = navigator.userAgent; if (/Zalo/i.test(ua)) return "zalo"; if (/FBAN|FBAV|Messenger/.test(ua)) return "facebook"; if (/TikTok|musical_ly/i.test(ua)) return "tiktok";
     let h = ""; try { h = new URL(document.referrer).hostname; } catch { return "thang"; }
@@ -50,14 +52,15 @@
   };
   let bag; try { bag = JSON.parse(box.get(tab, BAG)); } catch { /* hỏng thì làm lại */ }
   if (!Array.isArray(bag?.x)) bag = { x: [], tu: from() };
-  const keep = () => box.set(tab, BAG, JSON.stringify(bag));
+  const keep = () => { if (!eu) box.set(tab, BAG, JSON.stringify(bag)); };
   const seen = () => { bag.x = [...bag.x, location.pathname].slice(-30); keep(); };
   if (document.visibilityState === "visible") seen(); else document.addEventListener("visibilitychange", seen, { once: true });   // trang mở ngầm thì chờ tới khi được nhìn
   // Bấm sang trang khác trong web thì chưa gửi, để cả lượt ghé chỉ tốn một lần gửi.
   let going = 0;
   document.addEventListener("click", e => { const a = e.target.closest?.("a[href]"); if (a && a.origin === location.origin && a.pathname !== location.pathname && !a.target && !e.ctrlKey && !e.metaKey && !e.shiftKey) going = Date.now(); });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "hidden" || Date.now() - going < 4000 || !bag.x.length) return;
+    if (document.visibilityState !== "hidden" || (!eu && Date.now() - going < 4000) || !bag.x.length) return;
+    if (eu) { navigator.sendBeacon("/api/kho/?v=xem", JSON.stringify({ x: bag.x, moi: false, lai: false, tu: "" })); bag = { x: [], tu: "" }; return; }
     const day = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" }), last = box.get(here, "kho-ngay"), first = last !== day;
     if (navigator.sendBeacon("/api/kho/?v=xem", JSON.stringify({ x: bag.x, moi: first, lai: first && !!last, tu: bag.tu }))) { bag = { x: [], tu: "" }; keep(); box.set(here, "kho-ngay", day); }
   });

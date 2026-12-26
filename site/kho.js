@@ -52,13 +52,16 @@ const hot = new Set(); let latest, looked = false;
 const state = { fav: false, cat: "all", kind: "all", win: false, pick: false, q: "", sort: "pick" };
 const $ = id => document.getElementById(id);
 
+// Bản tiếng Anh nạp thêm /en/desc.js (window.DESC). App chưa dịch thì dùng câu giới thiệu gốc của dự án.
+const moTa = a => window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc;
 let loadedAt = "";
 function useData(d) {
   if (!Array.isArray(d.apps) || !d.apps.length || !(d.generated > loadedAt)) return;
   loadedAt = d.generated;
   APPS = d.apps.filter(a => /^https:\/\//.test(a.url) && a.kind in KIND_SHORT).map(a => {
     const slug = a.url.replace("https://", "");
-    return { ...a, slug, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(a.desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
+    const desc = moTa(a);
+    return { ...a, slug, desc, win: a.win || a.winFile, nameKey: norm(a.name), words: norm(desc).split(/[^a-z0-9]+/), repoKey: norm(new URL(a.url).pathname) };
   });
   $("meta").textContent = `Hiện có ${APPS.length} app trong ${CATS.length} nhóm, ${APPS.filter(a => a.win).length} app có bản Windows. Số liệu lúc ${when(d.generated)}, tự làm mới khoảng mỗi giờ.`;
   renderChips(); render(); renderRank(); renderAll(); checkStale();
@@ -222,7 +225,7 @@ async function goDeep() {
   loadVi();
   const load = (async () => { every.meta ??= await grab("index.json"); await need("rust", every.meta.rust.files.length); })();
   if (server.ai) {
-    const r = await Goi.send("hieu", { q: text }, false); if (ask.text !== text) return;
+    const r = await Goi.send("hieu", { q: text, ...(window.DESC ? { l: "en" } : {}) }, false); if (ask.text !== text) return;
     if (r.y?.length) { ask.own = Tim.understand(text); ask.ideas = Tim.merge(r.y, text); ask.off = new Set(); ask.note = "Gemini đã đọc câu của bạn. Ý nào hiểu sai thì bấm vào để bỏ."; }
     else ask.note = r.het ? "Hôm nay đã dùng hết lượt Gemini, đang dùng cách tìm có sẵn." : "";
   }
@@ -314,7 +317,7 @@ let viAsked = false;
 function loadVi() {
   if (viAsked) return; viAsked = true;
   const use = d => { VI = { ...VI, ...d }; renderRank(); renderAll(); };
-  load("vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
+  load("/vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
 }
 
 // App có trong kho thì mở trang tiếng Việt, còn lại mở GitHub.
@@ -497,7 +500,7 @@ function showView() {
   $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-all").toggleAttribute("aria-current", onAll); $("v-rank").toggleAttribute("aria-current", on);
   if (on && !rank.asked) {
     rank.asked = true;
-    Promise.allSettled([load("ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
+    Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
   }
   const now = document.querySelector(".menu [aria-current]"); now.parentNode.scrollLeft = now.offsetLeft - 60;
   syncHome();
@@ -515,7 +518,7 @@ showView();
 
 $("results").innerHTML = '<div class="empty"><p>Đang tải danh sách…</p></div>';
 // Bản kèm theo trang hiện trước, bản mới nhất trên GitHub thay vào nếu mới hơn.
-Promise.allSettled([load("data.json", useData), load(REMOTE + "data.json", d => {
+Promise.allSettled([load("/data.json", useData), load(REMOTE + "data.json", d => {
   // Chỉ so bản mới bằng số liệu lấy từ GitHub: bản kèm theo web có thể cũ vài ngày, so với nó sẽ báo nhầm.
   for (const a of Goi.fresh(latest = d)) hot.add(a.repo);
   useData(d); if (hot.size) { renderChips(); render(); }

@@ -9,9 +9,9 @@ const load = async (env, name) => { const m = await import(process.env[env] ? pa
 const { chromium } = await load('PLAYWRIGHT', 'playwright'), sharp = await load('SHARP', 'sharp');
 const at = p => fileURLToPath(new URL('../' + p, import.meta.url)), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
 const DESIGN = 1;   // đổi kiểu vẽ thì tăng số này để vẽ lại tất cả
-const cards = JSON.parse(fs.readFileSync(at('content/the-chia-se.json'), 'utf8')), book = at('content/the-da-ve.json');
+const list = f => JSON.parse(fs.readFileSync(at(f), 'utf8')), cards = { ...list('content/the-chia-se.json'), ...Object.fromEntries(Object.entries(list('content/en/the-chia-se.json')).map(([k, c]) => ['en/' + k, c])) }, book = at('content/the-da-ve.json');
 const done = fs.existsSync(book) ? JSON.parse(fs.readFileSync(book, 'utf8')) : {}, only = arg('--thu')?.split(','), out = arg('--ra') ?? at('site/the');
-fs.mkdirSync(out, { recursive: true });
+fs.mkdirSync(out + '/en', { recursive: true });
 const data = (f, type) => `data:${type};base64,${fs.readFileSync(at(f)).toString('base64')}`, esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FACE = [['br', 'Bricolage Grotesque', '600 800'], ['be-400', 'Be Vietnam Pro', '400'], ['be-500', 'Be Vietnam Pro', '500'], ['be-600', 'Be Vietnam Pro', '600'], ['jb', 'JetBrains Mono', '400']];
 const files = fs.readdirSync(at('site/chu')), css = fs.readFileSync(at('site/app.css'), 'utf8').split('/*END-FONT*/')[0];
@@ -45,7 +45,7 @@ await Promise.all(Array.from({ length: Math.min(5, todo.length) }, async () => {
 }));
 await b.close();
 if (!only) {
-  for (const f of fs.readdirSync(out)) if (!cards[f.replace('.jpg', '')]) fs.rmSync(`${out}/${f}`);   // trang không còn thì bỏ ảnh
+  for (const d of ['', 'en/']) for (const f of fs.readdirSync(out + '/' + d)) if (f.endsWith('.jpg') && !cards[d + f.replace('.jpg', '')]) fs.rmSync(`${out}/${d}${f}`);   // trang không còn thì bỏ ảnh
   fs.writeFileSync(book, JSON.stringify(Object.fromEntries(Object.keys(cards).sort().map(k => [k, done[k]])), null, 0).replace(/,"/g, ',\n"') + '\n');
 }
 console.log(`Đã vẽ ${todo.length} ảnh${todo.length ? `, trung bình ${Math.round(size / todo.length / 1024)} KB` : ''}`);

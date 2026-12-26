@@ -58,7 +58,7 @@ const icon = (a, cls = "") => {
     if (!Array.isArray(d.apps)) return;
     if (live) hot = new Set(Goi.fresh(d, true).map(a => a.repo));
     if (!(d.generated > at)) { if (hot.size) drawMine(); return; }
-    at = d.generated; apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived); list = newest(); drawMine(); draw(); drawSide();
+    at = d.generated; apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived).map(a => ({ ...a, desc: window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc })); list = newest(); drawMine(); draw(); drawSide();
     $("luc").textContent = `Số liệu lúc ${new Date(d.generated).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}, tự làm mới khoảng mỗi giờ.`;
   }
   await Promise.allSettled([read("/data.json").then(d => use(d)), read(raw).then(d => use(d, true))]);

@@ -113,7 +113,7 @@ tiền mã hóa|crypto,bitcoin,tiền ảo,tiền mã hóa,ví điện tử|bitc
 bán hàng|bán hàng,*hóa đơn,*hoá đơn,kho hàng,cửa hàng|invoice,invoicing,point of sale,inventory management
 sức khỏe|sức khỏe,sức khoẻ,tập gym,tập thể dục,chạy bộ,giảm cân,calo|health tracker,fitness,workout,calorie
 uống nước|uống nước|hydration,water reminder,drink water
-nấu ăn|nấu ăn,công thức món,món ăn|recipe,cooking,meal planner
+nấu ăn|nấu ăn,công thức món,món ăn|recipe,cooking recipes,meal planner
 bản đồ|bản đồ,chỉ đường|map viewer,offline map,navigation
 thời tiết|thời tiết|weather
 tính toán|máy tính bỏ túi,tính toán,giải toán|calculator
