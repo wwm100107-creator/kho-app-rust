@@ -5,7 +5,7 @@ import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 
-export const VERSION = 4;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 6;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -48,7 +48,7 @@ export function licenseOf(t) {
 }
 
 // ---- Lọc ----
-const NOISE = /shields\.io|badgen?\b|badge|codecov|contrib\.rocks|star-history|repobeats|trendshift|producthunt|opencollective|ko-fi|buymeacoffee|travis-ci|circleci|snyk\.io|coveralls|deps\.rs|isitmaintained|img\.crates|docs\.rs\/.*\.svg|komarev|visitor|liberapay|donat|hits\.|api\.netlify|discordapp\.com\/api|discord\.com\/api|weblate|gitpod|sonarcloud|tokei\.rs|repology|bestpractices|octicons|camo\.|avatars\d*\.githubusercontent|contributors-img|sponsors?\.(?:svg|png)|patreon/i;
+const NOISE = /shields\.io|badgen?\b|badge|codecov|contrib\.rocks|star-history|repobeats|trendshift|producthunt|opencollective|ko-fi|buymeacoffee|travis-ci|circleci|snyk\.io|coveralls|deps\.rs|isitmaintained|img\.crates|docs\.rs\/.*\.svg|komarev|visitor|hellogithub|liberapay|donat|hits\.|api\.netlify|discordapp\.com\/api|discord\.com\/api|weblate|gitpod|sonarcloud|tokei\.rs|repology|bestpractices|octicons|camo\.|avatars\d*\.githubusercontent|contributors-img|sponsors?\.(?:svg|png)|patreon/i;
 // Ảnh ở GitHub thì tải thẳng (khớp với img-src trong vercel.json). Ảnh ở trang khác đi qua máy chủ của web (?v=anh), để trang lạ không biết ai đang đọc.
 const IMG_OK = /^https:\/\/(?:(?:raw|user-images|media|private-user-images|cloud)\.githubusercontent\.com|github\.com\/user-attachments\/assets|github\.com\/[\w.-]+\/[\w.-]+\/assets)\//;
 const VIDEO = /^https:\/\/(?:github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\/[\w/-]+|(?:raw|user-images|media)\.githubusercontent\.com\/\S+\.(?:mp4|mov|webm))$/;
@@ -98,7 +98,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
     const src = url(attr(n, 'src'), true), alt = (attr(n, 'alt') ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
     if (!src || NOISE.test(attr(n, 'src')) || !/^https:/.test(src)) return '';
     const own = IMG_OK.test(src), cors = !own || /^https:\/\/raw\.githubusercontent\.com/.test(src) ? ' crossorigin="anonymous"' : '', pct = (attr(n, 'width') ?? '').match(/^(\d{1,3}(?:\.\d+)?)%$/)?.[1];
-    if (/#gh-dark-mode-only$/i.test(src)) cls = 'dem'; if (/#gh-light-mode-only$/i.test(src)) cls = 'ngay';
+    if (/#gh-dark-mode-only$/i.test(src)) cls = 'nen-dem'; if (/#gh-light-mode-only$/i.test(src)) cls = 'nen-ngay';
     const w = parseInt(attr(n, 'width') ?? '', 10), wide = pct && pct < 100 ? ` style="width:${pct}%"` : !/%/.test(attr(n, 'width') ?? '') && w > 0 && w < 2000 ? ` width="${w}"` : '', h = parseInt(attr(n, 'height') ?? '', 10), tall = !wide && h > 0 && h < 1200 ? ` style="max-height:${h}px"` : '';
     return `<img src="${own ? esc(src) : `\u0005${Buffer.from(src).toString('base64url')}\u0005`}" alt="${esc(alt)}"${cors}${wide}${tall}${cls ? ` class="${cls}"` : ''} loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
   };
@@ -108,7 +108,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
     // Có dự án để ảnh nền tối làm mặc định và khai báo riêng ảnh nền sáng, có dự án làm ngược lại.
     const from = re => { const c = (n.childNodes ?? []).find(c => c.tagName === 'source' && re.test(attr(c, 'media') ?? '')); return c && (attr(c, 'srcset') ?? '').trim().split(/[\s,]/)[0]; }, own = attr(img, 'src'), night = from(/dark/) || own, noon = from(/light/) || own;
     if (night === noon) return image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: noon }] });
-    const as = (src, cls) => image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: src }] }, cls), a = as(noon, 'ngay'), b = as(night, 'dem'); return a && b ? a + b : image(img);
+    const as = (src, cls) => image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: src }] }, cls), a = as(noon, 'nen-ngay'), b = as(night, 'nen-dem'); return a && b ? a + b : image(img);
   };
   // Một dãy chữ và thẻ nằm trong dòng thành một đoạn: <1>chữ đậm</1>, <2/> là thứ giữ nguyên như mã lệnh hay ảnh.
   const run = all => {
@@ -146,7 +146,8 @@ export function parse(md, repo, file = 'README.md', name = '') {
   };
   const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
   // Dòng chỉ toàn link sang README tiếng khác thì bỏ.
-  const langs = n => { const a = []; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') a.push(c); f(c); } })(n); return a.length > 1 && a.filter(x => LANGLINK.test(attr(x, 'href') ?? '')).length >= a.length * .6 && textOf(n).length < 600; };
+  const TONGUE = /^[^\p{L}]*(?:english|chinese|简体中文|繁[體体]中文|中文|日本語|한국어|русский|español|français|deutsch|português|italiano|tiếng việt|türkçe|українська|polski|العربية|हिन्दी|bahasa indonesia|简体|繁體)[^\p{L}]*(?:\([^)]*\))?[^\p{L}]*$/iu;
+  const langs = n => { const a = []; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') a.push(c); f(c); } })(n); return a.length > 0 && textOf(n).length < 600 && (a.every(x => TONGUE.test(textOf(x))) || (a.length > 1 && a.filter(x => LANGLINK.test(attr(x, 'href') ?? '')).length >= a.length * .6)); };
   const anchors = n => { let a = 0, h = 0, t = 0; (function f(x, inA) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') { a++; const y = attr(c, 'href') ?? ''; if (y.startsWith('#')) h++; f(c, true); } else if (c.nodeName === '#text') { if (!inA) t += c.value.replace(/[\s|·•,\-–—/&\d.()]+/g, '').length; } else f(c, inA); } })(n); return h >= 3 && h >= a * .85 && t < 12 + h * 4; };
   const ids = new Map(), levels = []; (function f(n) { for (const c of n.childNodes ?? []) { if (/^h[1-6]$/.test(c.tagName ?? '')) levels.push(+c.tagName[1]); f(c); } })(root);
   const heads = [...new Set(levels)].sort(); if (levels.filter(x => x === heads[0]).length === 1 && heads.length > 1) heads.shift();
@@ -170,7 +171,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
       const x = textOf(n).replace(/\s+/g, ' ').trim(), id = slug(x), k = ids.get(id) ?? 0; ids.set(id, k + 1);
       if (!named && /^h[12]$/.test(g)) { named = true; if (!x || [name, repo.split('/')[1]].some(y => same(y) === same(x))) return kidsImages(n); }   // tên dự án đã có ở đầu trang rồi
       const h = run(n.childNodes); if (!h) return ''; const dev = DEV.test(x) ? 'd' : TOCNAME.test(x) ? 't' : 'n', lv = Math.min(5, 3 + Math.max(0, heads.indexOf(+g[1])));
-      return `\u0003${lv}${dev}\u0003<h${lv} id="g-${esc(id + (k ? '-' + k : ''))}">${h}</h${lv}>`;
+      return `\u0003${lv}${dev}\u0003<h${lv}${g === 'h1' && levels.filter(z => z === 1).length === 1 ? ' class="ten-du-an"' : ''} id="g-${esc(id + (k ? '-' + k : ''))}">${h}</h${lv}>`;
     }
     if (g === 'hr') return '';
     if (g === 'pre') { const x = textOf(n).replace(/\n+$/, '').replace(/^\n+/, ''), lang = (attr((n.childNodes ?? []).find(c => c.tagName === 'code') ?? n, 'class') ?? '').match(/language-([\w+#-]+)/)?.[1] ?? ''; if (!x.trim()) return ''; size += x.length / 4; const code = `<pre><code>${paint(x.length > 9000 ? x.slice(0, 9000) + '\n…' : x, lang)}</code></pre>`; return lang === 'mermaid' ? `<details><summary>\u0004SODO\u0004</summary>${code}</details>` : code; }
@@ -209,8 +210,8 @@ export function parse(md, repo, file = 'README.md', name = '') {
     k += `<details class="phu"><summary>${p.h}</summary>${b}</details>`;
   }
   // Từ hai ảnh lớn đứng liền nhau thì xếp thành lưới.
-  const big = i => { const m = t[i], bare = u[i].replace(/<\/?\d+\/?>|\s/g, ''); if (bare) return 0; return m.filter(x => x?.length === 1 && /^<img/.test(x[0]) && !/ width="(?:\d|\d\d|1\d\d|2[0-4]\d)"|max-height:(?:\d|\d\d|1\d\d)px|width:[1-2]?\d(?:\.\d+)?%/.test(x[0]) && !/class="dem"/.test(x[0])).length; };
-  k = k.replace(/(?:<p>\u0002\d+\u0002<\/p>)+/g, m => { const l = [...m.matchAll(/\u0002(\d+)\u0002/g)].map(x => +x[1]); let o = '', g = []; const end = () => { if (g.reduce((a, i) => a + big(i), 0) >= 2) o += `<div class="luoi">${g.map(i => `<p>\u0002${i}\u0002</p>`).join('')}</div>`; else o += g.map(i => `<p>\u0002${i}\u0002</p>`).join(''); g = []; }; for (const i of l) if (big(i)) g.push(i); else { end(); o += `<p>\u0002${i}\u0002</p>`; } end(); return o; });
+  const big = i => { const m = t[i], bare = u[i].replace(/<\/?\d+\/?>|\s/g, ''); if (bare) return 0; return m.filter(x => x?.length === 1 && /^<img/.test(x[0]) && !/ width="(?:\d|\d\d|1\d\d|2[0-4]\d)"|max-height:(?:\d|\d\d|1\d\d)px|width:[1-2]?\d(?:\.\d+)?%/.test(x[0]) && !/class="nen-dem"/.test(x[0])).length; };
+  k = k.replace(/(?:<p>\u0002\d+\u0002<\/p>)+/g, m => { const l = [...m.matchAll(/\u0002(\d+)\u0002/g)].map(x => +x[1]); let o = '', g = []; const end = () => { if (g.reduce((a, i) => a + big(i), 0) >= 2) o += `<div class="luoi-anh">${g.map(i => `<p>\u0002${i}\u0002</p>`).join('')}</div>`; else o += g.map(i => `<p>\u0002${i}\u0002</p>`).join(''); g = []; }; for (const i of l) if (big(i)) g.push(i); else { end(); o += `<p>\u0002${i}\u0002</p>`; } end(); return o; });
   // Link tới mục trong trang: tên mục viết hơi khác (emoji, dấu câu) thì dò gần đúng, không có mục đó thì bỏ link, giữ chữ.
   { const have = [...k.matchAll(/ id="g-([^"]*)"/g)].map(m => m[1]), bare = x => x.replace(/[^\p{L}\p{N}]/gu, ''), find = x => { if (have.includes(x)) return x; const b = bare(x); return b.length > 2 ? have.find(h => bare(h) === b) ?? have.find(h => bare(h).length > 3 && (b.endsWith(bare(h)) || bare(h).endsWith(b))) : undefined; };
     for (const list of t) for (const [n, x] of list.entries()) { const m = x?.[0]?.match(/^<a href="#g-([^"]*)">$/); if (!m) continue; const to = find(m[1]); list[n] = to == null ? ['', ''] : [`<a href="#g-${to}">`, '</a>']; } }
@@ -240,7 +241,7 @@ export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.
 const WORDS = [[/Điều kiện tiên quyết/g, 'Cần chuẩn bị'], [/điều kiện tiên quyết/g, 'thứ cần chuẩn bị'], [/Tải xuống/g, 'Tải về'], [/tải xuống/g, 'tải về'], [/(?<!\p{L})tệp(?: tin)?(?!\p{L})/gu, 'file'], [/(?<!\p{L})Tệp(?: tin)?(?!\p{L})/gu, 'File'], [/(?<!\p{L})kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'repo'], [/(?<!\p{L})Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'Repo'], [/(bức )?tường phí/g, 'khoản phí'], [/phiên bản sản xuất/g, 'bản chính thức'], [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'], [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy']];
 export const soft = s => WORDS.reduce((x, [a, b]) => x.replace(a, b), s.normalize('NFC').replace(/\s+/g, ' ').trim());
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
-export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill((vi && d.d?.[i]) || d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill((vi && d.d?.[i]) || d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
 export async function fetchDoc(repo, name) {
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);

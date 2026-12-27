@@ -17,7 +17,7 @@
   box.closest(".cols")?.querySelector("aside")?.append(side); body.before(top); let spy;
   const go = id => { grow(); const h = document.getElementById(id); if (!h) return; for (let d = h.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   function contents() {
-    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li") && h.querySelectorAll("a").length < 3 && h.textContent.trim()); if (hs[0] && hs[0].textContent.toLowerCase().includes(repo.split("/")[1].toLowerCase()) && [...body.children].indexOf(hs[0]) < 3) hs.shift(); const show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
+    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li") && h.querySelectorAll("a").length < 3 && h.textContent.trim() && !h.classList.contains("ten-du-an")), show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
     const list = () => { const o = el("ol", ""); for (const h of hs) { const li = el("li", ""), a = el("a", h.textContent.trim(), { href: "#" + h.id }); li.append(a); o.append(li); } return o; };
     side.replaceChildren(el("h2", "Trong phần giới thiệu"), list()); top.replaceChildren(el("summary", `Mục lục, ${hs.length} phần`), list());
     const links = new Map([...side.querySelectorAll("a")].map((a, i) => [hs[i], a])), seen = new Set();
@@ -28,7 +28,7 @@
   // ---- Chép lệnh: bỏ dấu $ ở đầu dòng và các dòng kết quả đi kèm ----
   function copies() {
     for (const pre of body.querySelectorAll("pre")) {
-      const wrap = el("div", "", { className: "ma" }), b = el("button", "Chép", { type: "button", className: "chep" }); pre.replaceWith(wrap); wrap.append(pre, b); pre.tabIndex = 0;
+      const wrap = el("div", "", { className: "khung-ma" }), b = el("button", "Chép", { type: "button", className: "chep" }); pre.replaceWith(wrap); wrap.append(pre, b); pre.tabIndex = 0;
       b.addEventListener("click", async () => { const t = pre.textContent, cmd = t.split("\n").filter(l => /^\s*[$❯] /.test(l)); try { await navigator.clipboard.writeText(cmd.length ? cmd.map(l => l.replace(/^\s*[$❯] /, "")).join("\n") : t); b.textContent = "Đã chép"; } catch { b.textContent = "Chưa chép được"; } setTimeout(() => b.textContent = "Chép", 1600); });
     }
   }
@@ -45,18 +45,18 @@
     try {
       const c = document.createElement("canvas"), n = 28; c.width = c.height = n; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; let solid = 0, dark = 0, light = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 90) { solid++; const l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; if (l < 75) dark++; else if (l > 205) light++; }
-      if (!solid || solid > n * n * .55) return; if (dark > solid * .55) img.classList.add("toi"); else if (light > solid * .75) img.classList.add("sang");
+      if (!solid || solid > n * n * .55) return; if (dark > solid * .55) img.classList.add("lot-sang"); else if (light > solid * .75) img.classList.add("lot-toi");
     } catch { /* máy chủ ảnh không cho đọc điểm ảnh */ }
   }
-  body.addEventListener("load", e => { if (e.target.tagName !== "IMG") return; e.target.classList.add("xong"); plate(e.target); const a = e.target.closest("a"); if (canZoom(e.target) && (!a || pic.test(a.href))) { e.target.classList.add("phong-to"); if (!a) { e.target.tabIndex = 0; e.target.setAttribute("role", "button"); } } fit(); }, true);
+  body.addEventListener("load", e => { if (e.target.tagName !== "IMG") return; e.target.classList.add("da-tai"); plate(e.target); const a = e.target.closest("a"); if (canZoom(e.target) && (!a || pic.test(a.href))) { e.target.classList.add("phong-to"); if (!a) { e.target.tabIndex = 0; e.target.setAttribute("role", "button"); } } fit(); }, true);
   body.addEventListener("click", e => { const i = e.target.closest("img.phong-to"); if (!i) return; e.preventDefault(); grow(); zoom(i); });
   body.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("img.phong-to")) { e.preventDefault(); zoom(e.target); } });
-  body.addEventListener("error", e => { if (/^(?:IMG|VIDEO)$/.test(e.target.tagName)) { const g = e.target.closest(".luoi, p"); e.target.remove(); if (g && !g.textContent.trim() && !g.querySelector("img, video")) g.remove(); } }, true);
+  body.addEventListener("error", e => { if (/^(?:IMG|VIDEO)$/.test(e.target.tagName)) { const g = e.target.closest(".luoi-anh, p"); e.target.remove(); if (g && !g.textContent.trim() && !g.querySelector("img, video")) g.remove(); } }, true);
 
   function draw(d, extra) {
     body.classList.remove("cho"); body.innerHTML = d.html; body.lang = d.vi ? "vi" : "";
     // Ảnh đã có ở đầu trang app thì khỏi hiện lại.
-    const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { const p = i.closest("p"); i.remove(); if (p && !p.textContent.trim() && !p.querySelector("img, video")) p.remove(); break; }
+    const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { const p = i.closest("p"); i.remove(); if (p && !p.textContent.trim() && !p.querySelector("img, video")) { const h = p.previousElementSibling, n = p.nextElementSibling; p.remove(); if (/^H\d$/.test(h?.tagName) && (!n || (/^H\d$/.test(n.tagName) && n.tagName <= h.tagName) || n.matches(".phu"))) h.remove(); } break; }
     if (d.cut) { const p = el("p", "Trang gốc còn dài. ", { className: "note" }); p.append(out("Đọc tiếp trên GitHub")); body.append(p); }
     copies(); contents();
     const src = [d.may ? "Bản dịch máy từ " : "Lấy nguyên từ ", out("trang gốc của dự án"), `, theo giấy phép ${d.lic}.`, d.may ? " Có thể có chỗ dịch chưa chuẩn." : ""];
