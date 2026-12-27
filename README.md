@@ -22,4 +22,4 @@ Trang: https://kho-app-rust.vercel.app
 - `.github/workflows/update.yml`: cập nhật kho app khoảng mỗi giờ, quét toàn bộ repo khoảng 6 tiếng một lần. `scripts/due.mjs` xem số liệu nào đã cũ để chạy đúng phần đó.
 - `.github/workflows/hen-gio.yml`: hẹn giờ dự phòng vì lịch của GitHub hay bỏ lượt. Chờ 60 phút, gọi `update.yml`, rồi tự đặt lượt kế tiếp.
 - Trang đọc `data.json` thẳng từ GitHub nên không cần đăng lại khi chỉ có dữ liệu đổi.
-- Đăng web: `node scripts/pages.mjs` rồi `npx vercel deploy --prod` trong thư mục `site/`. Gom các sửa đổi lại, thử trên máy rồi mới đăng.
+- Đăng web: `node scripts/dang.mjs`. Lệnh này dựng trang, chạy hết bài thử, đăng lên Vercel rồi gọi thử web thật; hỏng thì tự quay về bản trước. Đừng gọi `vercel deploy` trực tiếp. Gom các sửa đổi lại, thử trên máy rồi mới đăng.

@@ -500,14 +500,14 @@ async function tryAll(input, deadline, back, hay) {
         console.error('dich', model, r.status, String(e.message ?? '').replace(/AIza[\w-]+|AQ\.[\w-]+/g, '…').replace(/\s+/g, ' ').slice(0, 420));
         if (r.status === 429) await rest(/PerDay/i.test(q) || /limit: 0\b/.test(e.message) ? untilPacific() : Math.max(15, Math.min(90, parseFloat(q.match(/"retryDelay":"([\d.]+)s/)?.[1] ?? '30'))));
         else if (r.status === 404 || r.status === 400 || r.status === 403) await rest(86400);
-        else await rest(60);
+        else await rest(model === WRITERS[0] ? 20 : 240);
         continue;
       }
       const d = await r.json(), s = (d.candidates?.[0]?.content?.parts ?? []).filter(p => !p.thought).map(p => p.text ?? '').join('');
       let out; try { out = JSON.parse(s); } catch { out = [...s.matchAll(/\{\s*"i"\s*:\s*(\d+)\s*,\s*"t"\s*:\s*("(?:[^"\\]|\\.)*")\s*\}/g)].map(m => { try { return { i: +m[1], t: JSON.parse(m[2]) }; } catch { return {}; } }); }   // câu trả lời bị cắt giữa chừng thì vẫn lấy phần đã xong
       if (Array.isArray(out) && out.length) return { model, out };
       console.error('dich', model, 'trả lời hỏng', d.candidates?.[0]?.finishReason);
-    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(900); }
+    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(model === WRITERS[0] ? 25 : 600); /* mô hình chính chỉ chậm nhất thời, cho nghỉ lâu là cả web đứng theo */ }
   }
   return null;
 }
@@ -528,7 +528,7 @@ async function makeDoc(repo, app, row, old) {
   if (old?.sha === d.sha && old.v === d.v) return { ...old, at: today() };
   if (!app && row?.[2] && needs(row[2])) { d.a = d.u.push(row[2]) - 1; d.t.push([]); }   // câu mô tả ngắn của repo, dịch kèm
   const had = new Map(old?.v === VERSION ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all);
-  return { ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: d.u.map(s => had.get(s) ?? null), viet: viet ? 1 : 0, xong: viet || !d.u.some(needs) ? 1 : 0 };
+  return { ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: d.u.map(s => had.get(s) ?? null), viet: viet ? 1 : 0, xong: viet || !d.u.some(needs) ? 1 : 0 };
 }
 // Dịch những đoạn còn thiếu. first: chỉ dịch phần đầu, để người đang chờ có cái đọc ngay. Trả về true nếu dịch được thêm.
 async function translate(d, deadline, wide, { back, hay, first } = {}) {
@@ -551,7 +551,7 @@ async function translate(d, deadline, wide, { back, hay, first } = {}) {
   if (!hay) d.xong = 1; else { d.d = d.u.map((s, i) => d.h[i] ?? d.d[i]); delete d.h; d.hay = 1; d.xong = 1; }
   return true;
 }
-const CREDIT = d => ({ ...(d.app ? { app: d.app } : {}), lic: d.lic, file: d.file, cut: !!d.cut, luc: d.at });
+const CREDIT = d => ({ ...(d.app ? { app: d.app } : {}), ...(d.so ? { so: d.so } : {}), lic: d.lic, file: d.file, cut: !!d.cut, luc: d.at });
 // Ảnh ở trang ngoài GitHub đi qua ?v=anh, có chữ ký để không ai mượn máy chủ này tải thứ khác.
 const viaUs = u => '/api/kho/?v=anh&u=' + Buffer.from(u).toString('base64url') + '&k=' + sign('anh|' + u);
 const shown = (d, vi) => { const some = vi && !d.viet && d.d?.some(Boolean); return { html: render(d, some || d.viet, viaUs), vi: !!(some || d.viet), may: !!some, can: vi && !d.xong, ...(d.a != null ? { ta: (vi && d.d[d.a]) || d.u[d.a] } : {}), ...CREDIT(d) }; };
@@ -560,7 +560,7 @@ async function doc(req, u) {
   const repo = u.searchParams.get('r') ?? '', vi = u.searchParams.get('ng') !== 'goc'; if (!okRepo(repo)) return no('Thiếu tên dự án.');
   let d = await readDoc(repo); if (d && d.v !== VERSION && (!d.app || d.khong)) d = null;   // cách dịch cũ: repo ngoài kho thì làm lại, app thì hiện tạm cho tới khi máy dịch xong bản mới
   if (!d) {
-    if (!await within('goc-ip:' + mark(ipOf(req)), 80, 3600)) return no('Bạn mở nhanh quá, thử lại sau ít phút.', 429);
+    if (!await within('goc-ip:' + mark(ipOf(req)), 300, 3600)) return no('Bạn mở nhanh quá, thử lại sau ít phút.', 429);
     const { app, row } = await place(repo); if (!app && !row) return json({ khong: 'ngoai' }, 200, 'public, max-age=0, s-maxage=600');
     d = await makeDoc(app?.repo ?? row[0], app, row); if (!d) return no('Chưa lấy được trang gốc, thử lại sau.', 502);
     await saveDoc(repo, d, app);
@@ -575,7 +575,7 @@ async function askDoc(req, body) {
   if (!GEMINI || NO_FREE_AI.has(req.headers.get('x-vercel-ip-country'))) return json({ khong: 'vung' });
   if (!await checkTicket(body)) return no('Phiên đã hết hạn, bấm lại nhé.', 409);
   const app = (await inKho().catch(() => null))?.get(repo.toLowerCase());
-  if (!body.tiep && (!await within(`dich-ip:${today()}:${mark(ipOf(req))}`, 15, 90000) || (!app && !await within('dich-tong:' + today(), Number(E.DICH_NGAY) || 150, 90000)))) return json({ khong: 'het' });
+  if (!body.tiep && (!await within(`dich-ip:${today()}:${mark(ipOf(req))}`, 40, 90000) || (!app && !await within('dich-tong:' + today(), Number(E.DICH_NGAY) || 150, 90000)))) return json({ khong: 'het' });
   const [free] = await redis(['SET', 'dich-khoa:' + repo.toLowerCase(), 1, 'NX', 'EX', 110]); if (free !== 'OK') return json({ cho: true });
   try {
     // Lượt đầu chỉ dịch phần mở bài để có cái đọc ngay, trình duyệt gọi tiếp phần còn lại.
