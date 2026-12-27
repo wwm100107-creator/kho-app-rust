@@ -17,7 +17,7 @@
   box.closest(".cols")?.querySelector("aside")?.append(side); body.before(top); let spy;
   const go = id => { grow(); const h = document.getElementById(id); if (!h) return; for (let d = h.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   function contents() {
-    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li") && h.querySelectorAll("a").length < 3 && h.textContent.trim() && !h.classList.contains("ten-du-an")), show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
+    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li") && h.querySelectorAll("a").length < 3 && h.textContent.trim() && !h.classList.contains("ten-du-an") && !h.closest(".phu")?.querySelector(":scope > .tai-tro")), show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
     const list = () => { const o = el("ol", ""); for (const h of hs) { const li = el("li", ""), a = el("a", h.textContent.trim(), { href: "#" + h.id }); li.append(a); o.append(li); } return o; };
     side.replaceChildren(el("h2", "Trong phần giới thiệu"), list()); top.replaceChildren(el("summary", `Mục lục, ${hs.length} phần`), list());
     const links = new Map([...side.querySelectorAll("a")].map((a, i) => [hs[i], a])), seen = new Set();

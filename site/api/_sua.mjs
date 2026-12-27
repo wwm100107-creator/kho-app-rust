@@ -9,4 +9,5 @@ export default {
   'storytold/lightcraft': [['công thức AUR', 'gói AUR']],
   'peetzweg/opendisplay': [['trong vỏ UIKit', 'chạy trên nền UIKit']],
   'ayangweb/bongocat': [['Tương ứng với mọi thao tác nhấn phím, nút chuột hoặc nút tay cầm của bạn.', 'Bạn bấm phím, nút chuột hay nút tay cầm nào, mèo cũng có động tác khớp với nút đó.']],
+  'storytold/pdfcraft': [['phông chữ giao diện tiếng Nhật', 'phông chữ giao diện tiếng Trung']],
 };
