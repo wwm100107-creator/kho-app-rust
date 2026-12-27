@@ -303,7 +303,7 @@ function loadVi() {
 const whoHtml = (r, app, tags, cls = "sm") => {
   const name = r.repo.split("/")[1];
   return `${icon(app ?? { name, page: "" }, cls)}
-    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="opens GitHub">↗</span></a>`}<span class="path">${esc(r.repo)}</span>
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="opens GitHub">↗</span></a>` : `<a href="/en/repo/?r=${r.repo}">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
 const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
@@ -429,7 +429,7 @@ async function liveSearch(page) {
     live.total = d.total_count; live.page = page;
     const real = d.items.filter(x => !(x.stargazers_count >= 150 && x.forks_count <= 1 && Date.now() - Date.parse(x.created_at) < 90 * 864e5));
     live.hidden = (live.hidden ?? 0) + d.items.length - real.length;
-    live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
+    live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived, live: true })).filter(safeRepo));
     const mine = myApps(), canMore = page * 50 < Math.min(live.total, 1000) && d.items.length;
     out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} live results for “${esc(live.text)}”</h2><p>Searched ${live.scope === "rust" ? "all Rust repos" : live.lang ? `all repos in ${esc(live.lang)}` : "all public repos"} on GitHub, just now.${live.total > 1000 ? " GitHub only shows the first 1,000 results." : ""}${live.hidden ? ` ${live.hidden} repos with signs of fake stars are hidden.` : ""}</p></div>` +
       (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="btn more" type="button" data-live>Show more live results</button>' : ""}` : '<div class="empty"><p>No repos found.</p></div>');

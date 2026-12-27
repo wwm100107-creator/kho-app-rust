@@ -52,9 +52,9 @@ for (const b of BO) for (const a of b.list) if (!LENH[a.page]?.w || REVIEW.get(a
 const NEED_EN = new Map((await text('en/nhu-cau.txt')).map(l => { const [vi, en, name, intro] = l.slice(1).split('|').map(s => s.trim()); return [vi, { en, name, intro }]; }));
 for (const n of NEEDS) { const e = NEED_EN.get(n.k); if (!e) throw new Error('en/nhu-cau.txt thiếu ' + n.k); if (EN) Object.assign(n, { name: e.name, intro: e.intro }); }
 // ---- Hai ngôn ngữ ----
-const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/404.html': '/en/' };
+const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/repo/': '/en/repo/', '/404.html': '/en/' };
 const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/thay-the\/[a-z0-9-]+\/$/.test(p) ? p.replace('/thay-the/', '/en/alternatives/') : /^\/nhu-cau\/[a-z0-9-]+\/$/.test(p) ? `/en/needs/${NEED_EN.get(p.split('/')[2])?.en ?? (() => { throw new Error('Không có nhu cầu ' + p); })()}/` : null);
-const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan'];
+const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan', 'goc', 'repo'];
 const DICT = (await enText('giao-dien.txt')).map(l => { const cut = l.includes(' ==> ') ? ' ==> ' : ' => ', i = l.indexOf(cut); if (i < 0) throw new Error('giao-dien.txt: ' + l); const a = l.slice(0, i), b = l.slice(i + cut.length), r = a.match(/^\/(.+)\/([gimsu]*)$/s); return r ? [new RegExp(r[1], r[2] + 'g'), b] : [a, b]; }).sort((a, b) => (b[0].source ?? b[0]).length - (a[0].source ?? a[0]).length);
 const USED = new Set(), LEFT = new Map(), VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 const enLinks = s => s.replace(/((?:href|content)="|"url":")(https:\/\/kho-app-rust\.vercel\.app)?(\/[^"#?]*)([#?][^"]*)?"/g, (m, pre, site = '', p, rest = '') => { if (pre.startsWith('content') && !site) return m; const to = enPath(p); return to ? `${pre}${site}${to}${rest}"` : m; }).replace(/src="\/([a-z-]+)\.js"/g, (m, k) => EN_JS.includes(k) ? `src="/en/${k}.js"` : m).replace(/<script src="\/en\/(kho|co-gi-moi|so-sanh)\.js" defer>/, m => '<script src="/en/desc.js" defer></script>\n' + m);
@@ -251,6 +251,13 @@ function review(a) {
       <h3>So với lựa chọn khác</h3><p>${esc(r.versus)}</p>
       <p class="note">Nhận xét tổng hợp từ tài liệu của dự án và thông tin công khai, có AI hỗ trợ, không phải kết quả dùng thử.</p>`;
 }
+// ---- Trang gốc của dự án, tải và dịch lúc xem (goc.js). Không ghi sẵn vào trang, để Google không tính là nội dung chép lại ----
+const readme = (repo, inner, thu = '') => `<section class="goc" id="goc" data-repo="${esc(repo)}"><div class="goc-dau"><h2>${thu ? 'Giới thiệu đầy đủ' : 'Trang giới thiệu'}</h2><div class="seg" id="goc-ng" role="group" aria-label="Ngôn ngữ của phần giới thiệu" hidden><button type="button" data-ng="vi" aria-pressed="true">Tiếng Việt</button><button type="button" data-ng="goc" aria-pressed="false">Bản gốc</button></div></div>
+        <p class="note" id="goc-bao" role="status">Đang lấy trang gốc của dự án…</p>
+        <div class="goc-chu${thu}" id="goc-chu">${inner}</div>
+        <button class="btn" id="goc-mo" type="button" aria-expanded="false" hidden>Đọc tiếp toàn bộ</button></section>`;
+const quote = a => a.about && !(EN && VIET.test(a.about)) ? `<blockquote${VIET.test(a.about) ? '' : ' lang="en"'}>${esc(a.about)}</blockquote>` : '';
+const onHub = a => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(a.url);
 // ---- Biểu đồ số sao ----
 // Số trước 10/2025 lấy từ GH Archive (scripts/lich-su-sao.mjs), số từ 26/12/2026 do scripts/update.mjs ghi. Khoảng giữa không có số nên nối nét đứt.
 const SAO = JSON.parse(await fs.readFile(new URL('../content/sao.json', import.meta.url), 'utf8')), MONTH = 30.44 * 864e5, CUT = Date.UTC(2025, 9, 1);
@@ -343,10 +350,11 @@ ${menu('kho')}
   <div class="cols">
     <main>
       ${review(a)}
+      ${onHub(a) ? readme(a.repo, quote(a), ' thu cho') : ''}
       <h2 id="cach-cai">Cách cài ${esc(a.name)}</h2>
       ${install(a)}
       ${starChart(a)}
-      ${a.about && !(EN && VIET.test(a.about)) ? `<h2>Giới thiệu gốc của dự án</h2>\n      <blockquote${VIET.test(a.about) ? '' : ' lang="en"'}>${esc(a.about)}</blockquote>` : ''}
+      ${!onHub(a) && quote(a) ? `<h2>Giới thiệu gốc của dự án</h2>\n      ${quote(a)}` : ''}
     </main>
     <aside><section class="side"><h2>Thông tin</h2><dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>${wrongBox(a)}</section>${RATED.has(a.kind) ? `<section class="side rate" id="dg" data-trang="${a.page}" hidden><h2>Bạn đã dùng thử chưa?</h2><p class="note" id="dg-so"></p><div class="acts"><button class="btn" type="button" data-tot="1" aria-pressed="false">Dùng tốt</button><button class="btn" type="button" data-tot="0" aria-pressed="false">Không ổn</button></div><div id="dg-vi" hidden><p>Vướng ở đâu? Chọn một hoặc nhiều.</p><div class="chips">${REASONS.map(([k, t]) => `<button class="chip" type="button" data-vi="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn dark" type="button" data-gui>Gửi</button></div><p class="note" id="dg-bao" role="status"></p></section>` : ''}${side ? `<section class="side"><h2>${likeName(a)}</h2><ul class="plain">${similar(a).slice(0, 5).map(entry).join('')}</ul>${rivals(a).length ? `<p class="so"><a href="/so-sanh/#${rivals(a).map(b => b.page).join(',')}">So sánh ${rivals(a).map(b => esc(b.name)).join(', ')}</a></p>` : ''}</section>` : ''}</aside>
   </div>
@@ -354,7 +362,7 @@ ${menu('kho')}
   ${side ? '' : `<section class="block"><h2>${likeName(a)}</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
 </div>
 ${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kho App Rust không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
-${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size, h: sum(a, x) })) })}
+${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size, h: sum(a, x) })) })}${onHub(a) ? '\n<script src="/goc.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -395,7 +403,7 @@ ${script(null, conf)}${more}
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + (EN ? enPath(path) : path), pub); await fs.mkdir(d, { recursive: true }); await save(new URL('index.html', d), html); };
-if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'gioi-thieu/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
+if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'gioi-thieu/', 'repo/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
 const needCard = (n, H) => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4), H), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, `${n.intro} Gồm ${n.list.slice(0, 4).map(a => a.name).join(', ')}.`, `/nhu-cau/${n.k}/`, n.name, n.intro,
@@ -460,9 +468,17 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
   <h2>Khi bạn nhắn cho người làm web</h2><p>Tin nhắn và cách liên hệ bạn ghi được chuyển tới Telegram của người làm web. Máy chủ giữ thêm một bản, xóa khi tin được đánh dấu đã đọc hoặc sau 90 ngày. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt.</p>
+  <h2>Khi bạn đọc phần giới thiệu của dự án</h2><p>Phần này lấy từ trang GitHub của dự án và do Google Gemini dịch, không kèm thông tin nào về bạn. Ảnh trong đó tải thẳng từ GitHub, nên GitHub thấy địa chỉ mạng của bạn như khi bạn mở GitHub. Trang chi tiết repo cũng hỏi GitHub số liệu mới nhất. Địa chỉ mạng được băm và chỉ dùng để chặn gọi hàng loạt.</p>
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
+// ---- Chi tiết một repo ngoài kho. Một trang dùng chung cho mọi repo nên không cho Google lập chỉ mục ----
+await put('/repo/', simple('Chi tiết repo', 'Đọc phần giới thiệu của một repo GitHub bằng tiếng Việt, ngay trong web.', '/repo/', 'Đang mở…', '', '', '<a href="/#xep-hang">Bảng xếp hạng</a> <span aria-hidden="true">›</span> <a href="/#tat-ca">Tất cả repo</a>', 'xep', '\n<script src="/repo.js" defer></script>\n<script src="/goc.js" defer></script>')
+  .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
+  .replace(/<div class="head">[\s\S]*?<\/div>\n/, () => `<div class="head"><h1 id="ten">Đang mở…</h1><p class="note" id="duong"></p><p class="lede" id="mo-ta"></p>
+    <p class="alert" id="ngung" hidden>Dự án này đã ngừng phát triển.</p><p class="alert" id="canh-bao">Repo này lấy tự động từ GitHub, chưa ai trong Kho App Rust kiểm tra. Nội dung bên dưới là lời của tác giả, nên xem kỹ trước khi tải hay chạy lệnh.</p>
+    <div class="acts" id="nut"><a class="btn" id="hub" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" id="tai" href="https://github.com" target="_blank" rel="noopener">Các bản phát hành</a><a class="btn" id="nha" href="https://github.com" target="_blank" rel="noopener nofollow" hidden>Trang chủ</a></div></div>
+  <div class="cols"><main>${readme('', '')}</main><aside><section class="side" id="ben-so" hidden><h2>Thông tin</h2><dl id="so-lieu"></dl></section></aside></div>\n`));
 // ---- Giới thiệu: ai làm, chọn app thế nào, liên hệ ra sao. Lý do làm web là lời của chủ web, đừng thêm bớt khi chưa hỏi ----
 await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kho App Rust, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web.', '/gioi-thieu/', 'Giới thiệu Kho App Rust', `${apps.length} app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm.`,
   `<div class="cols"><main>
@@ -476,7 +492,7 @@ await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kho A
     <label>Cách liên hệ lại (không bắt buộc)<input name="lh" maxlength="120" autocomplete="off" placeholder="Email, Telegram, Facebook"></label>
     <input name="web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="acts"><button class="btn dark" type="submit">Gửi tin nhắn</button><span class="note" id="nhan-bao" role="status">Muốn được trả lời thì ghi cách liên hệ.</span></div></form></aside></div>`, '', '', '\n<script src="/nhan.js" defer></script>'));
-const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/gioi-thieu/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
+const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/gioi-thieu/', '/repo/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 if (!EN) await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), ...['/', '/app/', ...extra].flatMap(p => [p, enPath(p)])]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
 // ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
 const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
@@ -534,7 +550,7 @@ if (EN) {
   await fs.writeFile(new URL('desc.js', root), 'window.DESC=' + JSON.stringify(Object.fromEntries(apps.map(a => [a.page, a.desc]))) + ';\n');
 }
 const today = generated.slice(0, 10);
-if (!EN) await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra.filter(p => Y_TUONG_MO || p !== '/y-tuong/'), ...apps.map(a => `/app/${a.page}/`)].flatMap(p => [p, enPath(p)]).map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+if (!EN) await fs.writeFile(new URL('sitemap.xml', root), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/app/', ...extra.filter(p => p !== '/repo/' && (Y_TUONG_MO || p !== '/y-tuong/')), ...apps.map(a => `/app/${a.page}/`)].flatMap(p => [p, enPath(p)]).map(p => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Đã tạo ${apps.length} trang app, ${NEEDS.length} trang nhu cầu, ${SWAPS.length} trang thay thế, ${REVIEW.size} bài viết kỹ, ${Object.keys(SHOTS).length} ảnh`);
 if (!EN) try { execFileSync(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, NGON: 'en' }, stdio: 'inherit' }); } catch { process.exit(1); }   // lượt tiếng Anh đã tự in lỗi
 else {

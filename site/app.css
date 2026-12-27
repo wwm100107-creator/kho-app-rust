@@ -546,3 +546,18 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
 .app-head .alert { margin: 12px 0 0; }
 .alert.risk { border-color: var(--down); } .alert.risk b { color: var(--down); }
 @media (max-width: 350px) { .menu a { font-size: var(--t1); } }
+
+/* Trang gốc của dự án (goc.js) */
+.goc { margin-top: 40px; } .goc-dau { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 8px; } .goc-dau h2 { margin: 0; } .goc > .note { margin: 0 0 16px; }
+.cols main > .goc:first-child { margin-top: 0; } .goc + h2 { margin-top: 40px; }
+.goc-chu { overflow-wrap: anywhere; } .goc-chu.thu { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); } .goc-chu.thu.cho { min-height: 560px; }
+.cols .goc-chu > :first-child { margin-top: 0; } #goc-mo { margin-top: 14px; }
+.cols .goc-chu h3 { font-size: var(--t5); margin: 32px 0 10px; scroll-margin-top: 20px; } .cols .goc-chu h4 { font: 600 var(--t4)/1.4 var(--f-display); color: var(--ink); margin: 24px 0 8px; scroll-margin-top: 20px; } .cols .goc-chu h5 { font: 600 var(--t3)/1.45 var(--f-body); margin: 20px 0 6px; scroll-margin-top: 20px; }
+.goc-chu img { max-width: 100%; max-height: 520px; height: auto; object-fit: contain; object-position: left; vertical-align: middle; border-radius: 6px; } .goc-chu img.dem, [data-mau="dem"] .goc-chu img.ngay { display: none; } [data-mau="dem"] .goc-chu img.dem { display: inline; }
+.goc-chu pre { margin: 0 0 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; scrollbar-width: thin; } .goc-chu pre code { font-size: 14px; line-height: 1.6; white-space: pre; overflow-wrap: normal; background: none; padding: 0; }
+.goc-chu :not(pre) > code { background: var(--surface); border-radius: 5px; padding: 1px 5px; font-size: .9em; }
+.cuon { overflow-x: auto; margin: 0 0 16px; scrollbar-width: thin; } .cuon table { border-collapse: collapse; font-size: var(--t2); overflow-wrap: normal; } .cuon th, .cuon td { padding: 8px 14px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 90px; } .cuon th { font-weight: 600; }
+.goc-chu blockquote { border-left: 3px solid var(--line-2); padding-left: 16px; margin: 0 0 16px; } .goc-chu blockquote p:last-child { margin-bottom: 0; } .goc-chu .luu-y { border-color: var(--accent); color: var(--ink); } .goc-chu .luu-y p { margin-bottom: 4px; }
+.goc-chu details { margin: 0 0 14px; } .goc-chu summary { cursor: pointer; padding-block: 6px; font-weight: 500; } .goc-chu li > ul, .goc-chu li > ol { margin: 6px 0 0; } .goc-chu li p { margin: 0 0 6px; }
+.head .note + .lede { margin-top: 6px; } .head .alert { margin: 14px 0 0; font-size: var(--t2); } .head .acts { margin-top: 16px; }
+@media (max-width: 800px) { .goc-chu.thu { max-height: 460px; } .goc-chu.thu.cho { min-height: 460px; } }

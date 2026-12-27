@@ -326,11 +326,11 @@ function loadVi() {
   load("/vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
 }
 
-// App có trong kho thì mở trang tiếng Việt, còn lại mở GitHub.
+// App có trong kho thì mở trang app, repo trong danh sách thì mở trang chi tiết trong web. Kết quả tìm trực tiếp (live) chưa qua lọc nên mở GitHub.
 const whoHtml = (r, app, tags, cls = "sm") => {
   const name = r.repo.split("/")[1];
   return `${icon(app ?? { name, page: "" }, cls)}
-    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>`}<span class="path">${esc(r.repo)}</span>
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>` : `<a href="/repo/?r=${r.repo}">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
 const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
@@ -465,7 +465,7 @@ async function liveSearch(page) {
     // Repo mới, nhiều sao mà không ai fork: dấu hiệu bơm sao, thường là hàng mạo danh.
     const real = d.items.filter(x => !(x.stargazers_count >= 150 && x.forks_count <= 1 && Date.now() - Date.parse(x.created_at) < 90 * 864e5));
     live.hidden = (live.hidden ?? 0) + d.items.length - real.length;
-    live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived })).filter(safeRepo));
+    live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived, live: true })).filter(safeRepo));
     const mine = myApps(), canMore = page * 50 < Math.min(live.total, 1000) && d.items.length;
     out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} kết quả trực tiếp cho “${esc(live.text)}”</h2><p>Tìm trên ${live.scope === "rust" ? "mọi repo Rust" : live.lang ? `mọi repo ${esc(live.lang)}` : "mọi repo"} công khai của GitHub, ngay lúc này.${live.total > 1000 ? " GitHub chỉ cho xem 1.000 kết quả đầu." : ""}${live.hidden ? ` Đã ẩn ${live.hidden} repo có dấu hiệu bơm sao.` : ""}</p></div>` +
       (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="btn more" type="button" data-live>Xem thêm kết quả trực tiếp</button>' : ""}` : '<div class="empty"><p>Không tìm thấy repo nào.</p></div>');
