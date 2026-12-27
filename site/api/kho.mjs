@@ -559,7 +559,9 @@ const shown = (d, vi) => { const some = vi && !d.viet && d.d?.some(Boolean); ret
 async function place(repo) { const app = (await inKho()).get(repo.toLowerCase()), row = app ? null : (await inLists()).get(repo.toLowerCase()); return { app, row }; }
 async function doc(req, u) {
   const repo = u.searchParams.get('r') ?? '', vi = u.searchParams.get('ng') !== 'goc'; if (!okRepo(repo)) return no('Thiếu tên dự án.');
-  let d = await readDoc(repo); const old = d; if (d && d.v !== VERSION && (!d.app || d.khong)) d = null;   // cách dịch cũ: repo ngoài kho thì làm lại, app thì hiện tạm cho tới khi máy dịch xong bản mới
+  let d = await readDoc(repo); const old = d; if (d && d.v !== VERSION && (!d.app || d.khong)) d = null;
+  // Cách đọc trang vừa đổi: làm lại ngay bằng các đoạn đã dịch, khỏi chờ máy chạy nền tới lượt.
+  if (d && d.v !== VERSION && d.v >= STYLE) { const app = (await inKho().catch(() => null))?.get(repo.toLowerCase()), n = app && await makeDoc(app.repo, app, null, d); if (n?.xong && !n.khong) { await saveDoc(repo, n, app); d = n; } }   // cách dịch cũ: repo ngoài kho thì làm lại, app thì hiện tạm cho tới khi máy dịch xong bản mới
   if (!d) {
     if (!await within('goc-ip:' + mark(ipOf(req)), 300, 3600)) return no('Bạn mở nhanh quá, thử lại sau ít phút.', 429);
     const { app, row } = await place(repo); if (!app && !row) return json({ khong: 'ngoai' }, 200, 'public, max-age=0, s-maxage=600');

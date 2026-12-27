@@ -5,6 +5,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const listen = (fn, port = 0) => new Promise(ok => { const s = http.createServer(async (q, r) => { let b = ''; for await (const c of q) b += c; try { await fn(q, r, b); } catch (e) { r.writeHead(500); r.end(String(e)); } }).listen(port, '127.0.0.1', () => ok({ s, url: `http://127.0.0.1:${s.address().port}` })); });
@@ -204,6 +205,7 @@ if (process.argv[2]) console.log('Mở', url); else {
   x = await get('dichnen'); ok(x.con === 0 && x.dich === 0 && x.hay === 1 && x.mota === 5, 'dịch nền: app đã dịch thì cho mô hình hay dịch lại, kèm mô tả bảng xếp hạng', x); x = await get('dichnen'); ok(x.hay === 0 && x.mota === 0, 'lượt sau không làm lại việc đã xong', x);
   x = await get('mota'); ok(x['ai-do/moi-ra'] === 'VI Fresh tool for cleaning folders' && !x['zed-industries/zed'], 'mô tả bảng xếp hạng bằng tiếng Việt', x);
   { const r = await fetch(url + '/repo/ai-do/hay-ho/'), t = await r.text(); ok(r.status === 200 && t.includes('<title>hay-ho | Kho App Rust</title>') && t.includes('og:description" content="VI A tool that sorts photos by color"') && t.includes('opengraph.githubassets.com/1/ai-do/hay-ho') && t.includes('noindex'), 'trang repo: chia sẻ có tên, mô tả, ảnh riêng', t.slice(0, 900)); const z = await fetch(url + '/repo/zed-industries/zed/', { redirect: 'manual' }); ok(z.status === 308 && z.headers.get('location') === '/app/zed/', 'repo đã có trong kho thì chuyển sang trang app', z.status); }
+  { const k = 'goc:zed-industries/zed', cu = (await peek(k)).v, o = JSON.parse(brotliDecompressSync(Buffer.from(cu, 'base64'))), n = ai.docs; o.v--; o.k = o.k.replaceAll('luoi-anh', 'ten-cu'); const v = brotliCompressSync(JSON.stringify(o)).toString('base64'); if (pg) await pg.query("update kho set v = $2 where k = $1", [k, v]); else db.set(k, v); x = await goc('zed-industries/zed'); ok(!x.html.includes('ten-cu') && /luoi-anh/.test(x.html) && x.vi && !x.can && ai.docs === n, 'đổi cách đọc trang thì người mở thấy ngay bản mới, không dịch lại', [x.vi, x.can, ai.docs - n]); }
   if (pg) { await pg.query("update kho set s = 1 where k like 'goc-xong:%'"); readme.extra = '\n## New part\n\nA brand new paragraph here.\n'; const n = ai.docs; x = await get('dichnen'); ok(x.xem === 1 && ai.docs - n <= 3, 'trang gốc sửa thì chỉ dịch thêm phần mới', [x, ai.docs - n]); x = await goc('zed-industries/zed'); ok(/VI A brand new paragraph here/.test(x.html) && /VI Zed is a/.test(x.html), 'bản dịch cũ vẫn giữ'); readme.extra = ''; }
   ok(!(await dump()).includes('50.0.0.'), 'đọc trang gốc không lưu địa chỉ mạng');
   // Đếm lượt xem
