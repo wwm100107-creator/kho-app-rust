@@ -24,8 +24,9 @@
     draw(d, "Đang dịch sang tiếng Việt, thường mất chưa tới một phút. Bạn đọc tạm bản gốc nhé.");
     let v = await Goi.send("dich", { r: repo });
     for (let i = 0; v.cho && i < 7; i++) { await new Promise(ok => setTimeout(ok, 15000)); const x = await ask(); if (x && !x.can) v = x; }
+    for (let i = 0; v.khong === "ban" && i < 3; i++) { say.textContent = "Máy dịch đang đông người, tự thử lại sau ít giây. Bạn đọc tạm bản gốc nhé."; await new Promise(ok => setTimeout(ok, 25000)); v = await Goi.send("dich", { r: repo }); }
     if (v.html) { kept.vi = v; if (now === "vi") draw(v); return; }
-    if (now === "vi" || !d.may) say.replaceChildren(v.khong === "het" ? "Hôm nay đã dùng hết lượt dịch miễn phí, mai bạn quay lại nhé. Dưới đây là bản gốc của " : "Chưa dịch được lúc này. Dưới đây là bản gốc của ", out("dự án"), `, theo giấy phép ${d.lic}.`);
+    if (now === "vi" || !d.may) say.replaceChildren(v.khong === "het" ? "Hôm nay đã dùng hết lượt dịch miễn phí, mai bạn quay lại nhé. Dưới đây là bản gốc của " : "Chưa dịch được lúc này, bạn thử lại sau ít phút. Dưới đây là bản gốc của ", out("dự án"), `, theo giấy phép ${d.lic}.`);
     if (!d.may) pick.hidden = true;
   }
   pick?.addEventListener("click", async e => {

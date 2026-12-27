@@ -22,6 +22,7 @@
     draw(d, "Translating into Vietnamese. Here is the original meanwhile.");
     let v = await Goi.send("dich", { r: repo });
     for (let i = 0; v.cho && i < 7; i++) { await new Promise(ok => setTimeout(ok, 15000)); const x = await ask(); if (x && !x.can) v = x; }
+    for (let i = 0; v.khong === "ban" && i < 3; i++) { say.textContent = "The translator is busy and will retry shortly. Here is the original meanwhile."; await new Promise(ok => setTimeout(ok, 25000)); v = await Goi.send("dich", { r: repo }); }
     if (v.html) { kept.vi = v; if (now === "vi") draw(v); return; }
     if (now === "vi" || !d.may) say.replaceChildren(v.khong === "het" ? "Today’s translations are used up. Below is the original from " : "Translation isn’t available right now. Below is the original from ", out("the project"), `, license: ${d.lic}.`);
     if (!d.may) pick.hidden = true;

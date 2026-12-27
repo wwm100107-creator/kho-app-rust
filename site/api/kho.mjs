@@ -442,7 +442,9 @@ async function rate(req, body) {
 // ---- Đọc trang gốc (README) ngay trong web, dịch sang tiếng Việt ----
 // Dịch xong thì cất vào kho dữ liệu, người sau mở là có ngay. App trong kho được dịch dần trong nền (?v=dichnen), repo khác thì khi có người mở.
 // Mỗi mô hình có hạn mức miễn phí riêng, hết cái này thì sang cái khác. gemini-3.5-flash-lite để dành cho ô tìm kiếm.
-const WRITERS = (E.GEMINI_DICH || 'gemini-3.1-flash-lite gemini-3.8-flash gemini-3.6-flash gemini-4-hydrogen gemini-helium gemma-4-31b-it gemma-4-26b-a4b-it').split(' ');
+const WRITERS = (E.GEMINI_DICH || 'gemini-3.1-flash-lite gemini-4-hydrogen gemini-helium gemini-3.6-flash gemma-4-31b-it').split(' ');
+// Mô hình đầu là nhanh và ổn nhất, cho 15 lượt mỗi phút. Dịch nền chỉ được dùng một phần, chỗ còn lại dành cho khách đang mở trang.
+const BACK_MINUTE = 8, BACK_DAY = Number(E.DICH_NEN) || 350, usDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
 const DOC_DAYS = 45, RECHECK_DAYS = 14, BATCH = 7000;
 const TRANS = `Bạn dịch trang giới thiệu của một phần mềm mã nguồn mở sang tiếng Việt cho người đọc phổ thông.
 Đầu vào là mảng JSON, mỗi phần tử có "i" là số thứ tự và "t" là đoạn cần dịch. Trả về mảng JSON cùng số phần tử, giữ nguyên "i", "t" là bản dịch.
@@ -455,16 +457,27 @@ Quy tắc:
 const PAIRS = { type: 'ARRAY', items: { type: 'OBJECT', properties: { i: { type: 'INTEGER' }, t: STR }, required: ['i', 't'] } };
 const resting = new Map();     // mô hình → nghỉ tới lúc nào
 const untilPacific = () => { const h = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })); return 86400 - (h.getHours() * 3600 + h.getMinutes() * 60 + h.getSeconds()) + 120; };   // hạn mức ngày của Google tính lại lúc nửa đêm giờ California
-async function writer(input, deadline) {
+const nap = ms => new Promise(ok => setTimeout(ok, ms));
+// Còn mô hình nào sắp hết giờ nghỉ không? Có thì chỉ là nghẽn tạm thời.
+const soon = () => Math.min(...WRITERS.map(m => resting.get(m) ?? 0)) - Date.now();
+async function writer(input, deadline, back) {
+  for (let i = 0; i < 6; i++) {
+    const got = await tryAll(input, deadline, back); if (got) return got;
+    const wait = Math.max(3000, back ? 9000 : soon()); if (wait > 40000 || Date.now() + wait > deadline - 12000) return null; await nap(wait);
+  }
+  return null;
+}
+async function tryAll(input, deadline, back) {
   const names = WRITERS.filter(m => !(resting.get(m) > Date.now())); if (!names.length) return null;
   const off = await redis(...names.map(m => ['GET', 'dich-nghi:' + m]));
   for (const [k, model] of names.entries()) {
     if (off[k]) { resting.set(model, Math.min(Number(off[k]), Date.now() + 6e5)); continue; }
     const left = deadline - Date.now(); if (left < 8000) return null;
+    if (back && !k && model === WRITERS[0] && (!await within('nen-phut:' + Math.floor(Date.now() / 6e4), BACK_MINUTE, 120) || !await within('nen-ngay:' + usDay(), BACK_DAY, 100000))) { return null; }
     const rest = async s => { resting.set(model, Date.now() + s * 1000); await redis(['SET', 'dich-nghi:' + model, Date.now() + s * 1000, 'EX', Math.ceil(s)]); };
     try {
       const r = await fetch(`${GEMINI_HOST}/v1beta/models/${model}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(Math.min(left, 100000)), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
+        method: 'POST', signal: AbortSignal.timeout(Math.min(left, model === WRITERS[0] ? 60000 : 40000)), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: TRANS }] }, contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 16000, responseMimeType: 'application/json', responseSchema: PAIRS, ...(/^gemini.*(?<!lite)$/.test(model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } })
       });
       if (!r.ok) {
@@ -479,7 +492,7 @@ async function writer(input, deadline) {
       let out; try { out = JSON.parse(s); } catch { out = [...s.matchAll(/\{\s*"i"\s*:\s*(\d+)\s*,\s*"t"\s*:\s*("(?:[^"\\]|\\.)*")\s*\}/g)].map(m => { try { return { i: +m[1], t: JSON.parse(m[2]) }; } catch { return {}; } }); }   // câu trả lời bị cắt giữa chừng thì vẫn lấy phần đã xong
       if (Array.isArray(out) && out.length) return { model, out };
       console.error('dich', model, 'trả lời hỏng', d.candidates?.[0]?.finishReason);
-    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(120); }
+    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(900); }
   }
   return null;
 }
@@ -503,13 +516,13 @@ async function makeDoc(repo, app, row, old) {
   return { ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), at: today(), d: d.u.map(s => had.get(s) ?? null), viet: isViet(all) ? 1 : 0, xong: isViet(all) || !want.some(Boolean) ? 1 : 0 };
 }
 // Dịch những đoạn còn thiếu. Trả về true nếu dịch được thêm.
-async function translate(d, deadline, wide, tick) {
+async function translate(d, deadline, wide, back) {
   const run = async (todo, width) => {
     const packs = []; let p = [], n = 0; for (const i of todo) { const l = d.u[i].length + 20; if (p.length && (n + l > BATCH || p.length >= 90)) { packs.push(p); p = []; n = 0; } p.push(i); n += l; } if (p.length) packs.push(p);
     let any = 0, out = false; await Promise.all(Array.from({ length: Math.min(width, packs.length) }, async () => { while (packs.length && !out) {
-      const mine = packs.shift(), got = await writer(mine.map((i, k) => ({ i: k, t: d.u[i] })), deadline); if (!got) { out = true; return; }
+      const mine = packs.shift(), got = await writer(mine.map((i, k) => ({ i: k, t: d.u[i] })), deadline, back); if (!got) { out = true; return; }
       for (const x of got.out) { const i = mine[x?.i]; if (i != null && valid(d.u[i], x.t)) { d.d[i] = x.t.normalize('NFC').replace(/\s+/g, ' ').trim(); any++; } }
-      (d.mo ??= {})[got.model] = (d.mo[got.model] ?? 0) + 1; await tick?.();
+      (d.mo ??= {})[got.model] = (d.mo[got.model] ?? 0) + 1;
     } }));
     return { any, out };
   };
@@ -542,7 +555,7 @@ async function askDoc(req, body) {
   const app = (await inKho().catch(() => null))?.get(repo.toLowerCase());
   if (!await within(`dich-ip:${today()}:${mark(ipOf(req))}`, 15, 90000) || (!app && !await within('dich-tong:' + today(), Number(E.DICH_NGAY) || 150, 90000))) return json({ khong: 'het' });
   const [free] = await redis(['SET', 'dich-khoa:' + repo.toLowerCase(), 1, 'NX', 'EX', 110]); if (free !== 'OK') return json({ cho: true });
-  try { const ok = await translate(d, Date.now() + 95000, 3); if (ok) await saveDoc(repo, d, app); return json(ok ? shown(d, true) : { khong: 'het' }); }
+  try { const ok = await translate(d, Date.now() + 95000, 3); if (ok) await saveDoc(repo, d, app); return json(ok ? shown(d, true) : { khong: soon() < 180000 ? 'ban' : 'het' }); }
   finally { await redis(['DEL', 'dich-khoa:' + repo.toLowerCase()]); }
 }
 // Dịch dần các app trong kho. GitHub gọi mỗi giờ; ai gọi cũng được, nhưng mỗi lúc chỉ một lượt chạy và chỉ làm đúng việc này.
@@ -556,13 +569,13 @@ async function behind() {
     let stop = false;
     await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length && !stop && Date.now() < end - 25000) {
       const a = todo.shift(); let d = await readDoc(a.repo) ?? await makeDoc(a.repo, a); if (!d) continue;
-      if (!d.xong) { if (!await translate(d, end, 2)) { stop = true; if (!d.d.some(Boolean)) return; } }
+      if (!d.xong) { if (!await translate(d, end, 2, 1)) { stop = true; if (!d.d.some(Boolean)) return; } }
       await saveDoc(a.repo, d, a); if (d.xong) { out.dich++; out.con--; }
     } }));
     // Dịch hết rồi thì xem lại vài trang cũ nhất, tác giả có sửa thì chỉ dịch đoạn mới.
     if (!todo.length && !stop) {
       const old = (await redis(...done.slice(0, 12).map(r => ['ZSCORE', 'goc-xong', r]))).map((s, i) => [done[i], Number(s)]).filter(([r, s]) => apps.has(r) && Date.now() - s > RECHECK_DAYS * 864e5);
-      for (const [r] of old) { if (Date.now() > end - 30000) break; const a = apps.get(r), d = await makeDoc(a.repo, a, null, await readDoc(r)); if (!d) continue; if (!d.xong && !await translate(d, end, 2)) break; d.xong = 1; await saveDoc(r, d, a); out.xem++; }
+      for (const [r] of old) { if (Date.now() > end - 30000) break; const a = apps.get(r), d = await makeDoc(a.repo, a, null, await readDoc(r)); if (!d) continue; if (!d.xong && !await translate(d, end, 2, 1)) break; d.xong = 1; await saveDoc(r, d, a); out.xem++; }
     }
     out.nghi = WRITERS.filter(m => resting.get(m) > Date.now()).length;
   } finally { await redis(['DEL', 'dichnen']); }
