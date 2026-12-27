@@ -341,7 +341,8 @@ Bài viết và mô tả được soạn với sự hỗ trợ của AI, dựa t
 Tải app có an toàn không => Are the downloads safe?
 Nút tải lấy file từ chính dự án, trang này không giữ bản sao nào. Trang không tự quét virus, nhưng nhiều trang app có link xem kết quả quét trên VirusTotal. Bạn vẫn nên xem trang GitHub của dự án trước khi cài. => Download buttons fetch files from the projects themselves. This site keeps no copies. It doesn't scan for viruses, but many app pages link to scan results on VirusTotal. It's still worth checking a project's GitHub page before you install.
 Quảng cáo và dữ liệu của bạn => Ads and your data
-Trang không có quảng cáo, không gắn link tiếp thị và không cần tài khoản. Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang => There are no ads, no affiliate links and no accounts. The site counts page views without knowing who viewed what. Read more under
+Trang không nhận quảng cáo, không gắn link tiếp thị của mình và không cần tài khoản. Phần giới thiệu dịch từ trang gốc có thể nhắc tới nhà tài trợ của dự án đó. Những mục ấy được thu gọn, Kho App Rust không nhận gì từ họ. => The site takes no ads, adds no affiliate links of its own and needs no account. Introductions taken from a project's own page may mention that project's sponsors. Those parts are folded, and Kho App Rust gets nothing from them.
+Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang => The site counts page views without knowing who viewed what. Read more under
 Nhắn cho mình => Send me a message
 Góp ý, hỏi về một app hay đề xuất app mới đều được. Tin tới thẳng Telegram của mình, không hiện lên web. => Feedback, a question about an app, or an app to suggest. It goes straight to my Telegram and is never shown on the site.
 Bạn muốn nói gì? => What would you like to say?

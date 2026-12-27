@@ -80,6 +80,10 @@ Please read the guide before sending changes.
 
 Use the formatter.
 
+## Cheap plans
+
+[Fast proxy](https://proxy.example/register?ref=abc) at 21 per month, 20% off with coupon ZED.
+
 ## License
 
 Released under the MIT license.

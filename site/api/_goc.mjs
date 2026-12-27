@@ -6,7 +6,7 @@ import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 import FIX from './_sua.mjs';
 
-export const VERSION = 10;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 11;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -55,6 +55,8 @@ const IMG_OK = /^https:\/\/(?:(?:raw|user-images|media|private-user-images|cloud
 const VIDEO = /^https:\/\/(?:github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\/[\w/-]+|(?:raw|user-images|media)\.githubusercontent\.com\/\S+\.(?:mp4|mov|webm))$/;
 // Mục dành cho người muốn tự build hay đóng góp: vẫn giữ đủ nhưng thu gọn, để người dùng thường đọc phần chính trước.
 const DEV = /^[^\p{L}\p{N}]*(?:(?:how to |raw steps to |steps to )?(?:build|compil)(?:e|ing)?(?: (?:it|the app|yourself|locally|manually|instructions?|requirements?|guide|steps|prerequisites|and .*|from .*|on (?:linux|windows|mac ?os|unix|\w*bsd|ubuntu|debian|arch|fedora|nixos).*|for (?:linux|windows|mac ?os|android|ios|web|release|develop).*|with (?:docker|nix|cargo|cmake).*|release.*))*|develop(?:ment|ing)?(?: (?:setup|guide|environment|status|locally.*|and .*|instructions?|workflow|requirements?|prerequisites))*|(?:how to )?contribut.*|hacking.*|(?:running |run )?(?:the )?tests?(?:ing)?|(?:dual[- ])?licen[sc].*|sponsor.*|backers.*|donat.*|support (?:us|the project|this project|me|my work|development)|fund(?:ing|ers).*|acknowledge?ments?.*|credits?(?: .*)?|(?:special )?thanks.*|(?:our )?contributors.*|star(?:gazers)?(?: history| growth| us)|stargazers.*|code of conduct|security polic(?:y|ies)|reporting security.*|citation|cit(?:e|ing) .*|legal.*|trademarks?.*|(?:project|file|repo(?:sitory)?|code|directory) (?:structure|layout)|dependencies|releasing|release process|versioning.*|msrv.*|minimum (?:supported )?rust.*|changelog|translations?|translating.*|(?:package )?maintainers?|构建.*|开发.*|编译.*|贡献.*|许可.*|赞助.*|致谢|感谢.*|ライセンス)[^\p{L}\p{N}]*$/iu;
+const SPONSOR = /sponsor|\bbackers?\b|promotion|advertis|paid partner|赞助|推广|广告|スポンサー/i, REFER = /[?&](?:aff|ref|referral|invite|inviter|via|promo|coupon|utm_[a-z]+)=|\/(?:aff|invite|referral|register)\b/i;
+const SELL = /referral|commission|coupon|promo(?:tional|tion)? code|discount|\d+% off|free credits?|top[- ]?up|exclusive (?:offer|deal|discount)|sign up (?:via|through|using)|per month|annual billing|优惠|折扣|返利|佣金|注册|充值/gi;
 const TOCNAME = /^[^\p{L}\p{N}]*(?:table of contents?|contents?|toc|on this page|目录|目次|index)$/iu;
 const INLINE = new Set('a strong b em i code del s sub sup kbd br img span u small mark q abbr var samp tt input font picture ins cite'.split(' '));
 const AS = { b: 'strong', i: 'em', del: 's', s: 's', strike: 's', tt: 'code', samp: 'code', var: 'code', strong: 'strong', em: 'em', sub: 'sub', sup: 'sup', kbd: 'kbd', mark: 'mark', u: 'u', small: 'small' };
@@ -204,12 +206,17 @@ export function parse(md, repo, file = 'README.md', name = '') {
   for (let old; old !== k;) { old = k; k = k.replace(/\u0003(\d)[ndt]\u0003<h\1[^>]*>\u0002\d+\u0002<\/h\1>(?=\u0003(\d)[ndt]\u0003|$)/g, (m, a, b) => (b && +b > +a ? m : '')); }
   // Chia theo tiêu đề ngoài cùng, mục dành cho lập trình viên thì gói vào khung bấm để mở.
   const parts = k.split(/(?=\u0003\d[ndt]\u0003)/).map(s => { const m = s.match(/^\u0003(\d)([ndt])\u0003(<h\d[^>]*>\u0002\d+\u0002<\/h\d>)([\s\S]*)$/); return m ? { lv: +m[1], dev: m[2] === 'd', h: m[3], b: m[4] } : { lv: 0, b: s }; });
-  const outer = !/\u0003/.test(k.replace(/\u0003(\d)[ndt]\u0003/g, '')) && balanced(parts); k = '';
+  // Mục mời mua, mã giảm giá, link hoa hồng: thu gọn và ghi rõ là của dự án, vì Kho App Rust không quảng cáo.
+  const deep = x => { let n = 0, low = 0; for (const m of x.matchAll(/<(\/?)(?:details|div|table|ul|ol|li|blockquote|tr|td|th|p|tbody|thead)\b[^>]*>/g)) { n += m[1] ? -1 : 1; if (n < low) low = n; } return [n, low]; };
+  const words = x => [...x.matchAll(/\u0002(\d+)\u0002/g)].map(m => u[+m[1]]).join(' \n '), links = x => [...x.matchAll(/\u0002(\d+)\u0002/g)].flatMap(m => t[+m[1]].map(z => z?.[0]?.match(/^<a href="([^"]+)"/)?.[1]).filter(Boolean));
+  const ad = p => { if (SPONSOR.test(words(p.h))) return true; const long = words(p.b).length; if (/ten-du-an/.test(p.h) || p.nth < 2 || long > 4000) return false; const w = new Set((words(p.b).match(SELL) ?? []).map(z => z.toLowerCase())).size; return w >= 3 || (w >= 1 && long < 1500 && links(p.b).some(z => REFER.test(z) && !/^https:\/\/github\.com/.test(z))); };
+  k = ''; let depth = 0;
   for (let i = 0; i < parts.length; i++) {
-    const p = parts[i]; if (!p.h) { k += p.b; continue; }
-    if (!p.dev || !outer) { k += p.h + p.b; continue; }
-    let b = p.b, j = i + 1; for (; j < parts.length && parts[j].lv > p.lv; j++) b += parts[j].h + parts[j].b; i = j - 1;
-    k += `<details class="phu"><summary>${p.h}</summary>${b}</details>`;
+    const p = parts[i]; if (!p.h) { k += p.b; depth += deep(p.b)[0]; continue; }
+    let b = p.b, j = i + 1; for (; j < parts.length && parts[j].lv > p.lv; j++) b += parts[j].h + parts[j].b;
+    const [end, low] = deep(b), whole = !depth && !end && !low, sell = whole && ad({ h: p.h, b, nth: parts.slice(0, i).filter(z => z.h && !/ten-du-an/.test(z.h)).length });
+    if (!whole || !(p.dev || sell)) { k += p.h + p.b; depth += deep(p.b)[0]; continue; }
+    k += `<details class="phu"><summary>${p.h}</summary>${sell ? '<p class="tai-tro">\u0004TAITRO\u0004</p>' : ''}${b}</details>`; i = j - 1;
   }
   // Từ hai ảnh lớn đứng liền nhau thì xếp thành lưới.
   const big = i => { const m = t[i], bare = u[i].replace(/<\/?\d+\/?>|\s/g, ''); if (bare) return 0; return m.filter(x => x?.length === 1 && /^<img/.test(x[0]) && !/ width="(?:\d|\d\d|1\d\d|2[0-4]\d)"|max-height:(?:\d|\d\d|1\d\d)px|width:[1-2]?\d(?:\.\d+)?%/.test(x[0]) && !/class="nen-dem"/.test(x[0])).length; };
@@ -220,9 +227,6 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const live = new Set([...k.matchAll(/\u0002(\d+)\u0002/g)].map(m => +m[1])), map = new Map([...live].map((x, i) => [x, i]));
   return { k: k.replace(/\u0002(\d+)\u0002/g, (m, i) => `\u0002${map.get(+i)}\u0002`), u: [...live].map(i => u[i]), t: [...live].map(i => t[i]), cut };
 }
-
-// Tiêu đề nằm trong bảng hay khung thì cắt ra sẽ hở thẻ, gặp vậy thì để nguyên cả bài.
-function balanced(parts) { for (const p of parts) { let n = 0; for (const m of p.b.matchAll(/<(\/?)(?:details|div|table|ul|ol|li|blockquote|tr|td|th|p|tbody|thead)\b[^>]*>/g)) { n += m[1] ? -1 : 1; if (n < 0) return false; } if (n) return false; } return true; }
 
 // ---- Dịch: kiểm tra và ghép lại ----
 const TAG = /<(\/?)(\d+)(\/?)>/g, VIET = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi;
@@ -268,7 +272,7 @@ export function careful(src, out, menu = true) {
 }
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
 const said = (d, i) => { let s = soft(d.d[i]); for (const [a, b] of FIX[d.repo] ?? []) s = s.replaceAll(a, b); return s; };
-export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'TAITRO' ? (vi ? 'Nhà tài trợ của dự án, không liên quan tới Kho App Rust.' : "The project's own sponsors, not affiliated with Kho App Rust.") : x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
 export async function fetchDoc(repo, name) {
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);
