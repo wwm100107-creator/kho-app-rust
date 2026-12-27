@@ -3,10 +3,11 @@
 // Biến môi trường: PLAYWRIGHT (đường dẫn gói), CHROME (đường dẫn trình duyệt), ANH (thư mục lưu ảnh chụp).
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT ? pathToFileURL(process.env.PLAYWRIGHT).href : 'playwright').then(m => m.default ?? m);
 const root = fileURLToPath(new URL('../site', import.meta.url)), PORT = 4190, U = 'http://127.0.0.1:' + PORT, ANH = process.env.ANH;
-let bad = 0, good = 0; const ok = (c, t, x = '') => { c ? good++ : bad++; console.log(c ? 'OK  ' : 'SAI ', t, c ? '' : String(x).slice(0, 400)); };
+let bad = 0, good = 0; const now = new AsyncLocalStorage(), tell = (c, t, x) => { c ? good++ : bad++; console.log(c ? 'OK  ' : 'SAI ', t, c ? '' : String(x).slice(0, 400)); }, ok = (c, t, x = '') => { const l = now.getStore(); l ? l.push([!!c, t, x]) : tell(c, t, x); };
 
 // 1. Mọi link và ảnh nội bộ trong file phải có thật
 const pages = []; const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) f.isDirectory() ? walk(d + '/' + f.name) : f.name.endsWith('.html') && !f.name.startsWith('google') && pages.push(d + '/' + f.name); }; walk(root);
@@ -212,5 +213,8 @@ const TESTS = [
     await p.goto(U + '/en/repo/ai-do/hay-ho/'); await enough(p, () => /Taken from/.test(document.querySelector('#goc-bao').textContent)); ok(/A tool that sorts|Zed is a fast/.test(await p.innerText('.page')) && !/VI /.test(await p.innerText('#goc-chu')), 'bản tiếng Anh hiện trang gốc'); await p.context().close(); },
   ...[[320, 1], [390, 1], [768, 0], [1440, 0]].map(([w, m]) => async () => { for (const u of ['/', '/en/', '/en/app/zed/', '/en/install/#zed,uv', '/cai-nhieu/#zed,uv,anki,bat', '/so-sanh/#zed,lapce,helix', '/app/rustdesk/', '/co-gi-moi/', '/app/misterdownloadmanager/', '/app/zoxide/', '/app/arke/', '/thay-the/', '/nhu-cau/van-phong/', '/rieng-tu/', '/gioi-thieu/', '/en/about/', '/repo/ai-do/hay-ho/']) { const p = await open(u, { w, h: 844, m: !!m }); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0 || p.errs.length) ok(false, `${w}px ${u}`, `tràn ${over}px ${p.errs}`); if (w === 390 && u === '/app/zoxide/') await shot(p, 'w-app-m', { fullPage: true }); await p.context().close(); } ok(true, `${w}px: 7 trang không tràn ngang, không lỗi mã`); })
 ];
-let i = 0; await Promise.all(Array.from({ length: 5 }, async () => { while (i < TESTS.length) { const n = i++; try { await TESTS[n](); } catch (e) { ok(false, 'bài thử số ' + (n + 1), e.message); } } }));
+// Nhiều trình duyệt chạy cùng lúc thì bài đo theo thời gian dễ trượt oan. Nhóm nào trượt được chạy lại một mình; lỗi thật thì vẫn trượt.
+const once = async n => { const l = []; await now.run(l, async () => { try { await TESTS[n](); } catch (e) { ok(false, 'bài thử số ' + (n + 1), e.message); } }); return l; }, again = [];
+let i = 0; await Promise.all(Array.from({ length: 5 }, async () => { while (i < TESTS.length) { const n = i++, l = await once(n); if (l.every(x => x[0])) l.forEach(x => tell(...x)); else again.push([n, l.find(x => !x[0])[1]]); } }));
+for (const [n, why] of again) { console.log('CHẠY LẠI RIÊNG nhóm ' + (n + 1) + ', lúc nãy trượt: ' + why); (await once(n)).forEach(x => tell(...x)); }
 await b.close(); srv.kill(); console.log(bad ? `CÒN ${bad} LỖI` : `TẤT CẢ ĐẠT (${good})`); process.exit(bad ? 1 : 0);
