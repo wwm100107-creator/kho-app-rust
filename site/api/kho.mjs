@@ -441,12 +441,13 @@ async function rate(req, body) {
 
 // ---- Đọc trang gốc (README) ngay trong web, dịch sang tiếng Việt ----
 // Dịch xong thì cất vào kho dữ liệu, người sau mở là có ngay. App trong kho được dịch dần trong nền (?v=dichnen), repo khác thì khi có người mở.
-// Mỗi mô hình có hạn mức miễn phí riêng, hết cái này thì sang cái khác. gemini-3.5-flash-lite để dành cho ô tìm kiếm.
-const WRITERS = (E.GEMINI_DICH || 'gemini-3.1-flash-lite gemini-4-hydrogen gemini-helium gemini-3.6-flash gemma-4-31b-it').split(' ');
+// Mỗi mô hình có hạn mức miễn phí riêng, hết cái này thì sang cái khác. gemini-3.5-flash-lite là của ô tìm kiếm, phần dịch chỉ mượn một nửa.
+const WRITERS = (E.GEMINI_DICH || 'gemini-3.1-flash-lite gemini-3.5-flash-lite gemini-4-hydrogen gemini-helium gemini-3.6-flash gemma-4-31b-it').split(' ');
 // Mô hình viết hay hơn nhưng mỗi ngày chỉ cho khoảng 20 lượt, để dịch lại dần các app, app quan trọng trước.
 const POETS = (E.GEMINI_HAY || 'gemini-4-hydrogen gemini-helium gemini-3.8-flash gemini-3.6-flash').split(' ');
 // Mô hình đầu là nhanh và ổn nhất, cho 15 lượt mỗi phút. Dịch nền chỉ được dùng một phần, chỗ còn lại dành cho khách đang mở trang.
-const BACK_MINUTE = 8, BACK_DAY = Number(E.DICH_NEN) || 400, usDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
+// Bản lite cho 15 lượt mỗi phút, 500 lượt mỗi ngày. nen: phần dịch nền được dùng; het: tổng phần dịch được dùng (chỉ đặt cho mô hình đi mượn).
+const LITE = { 'gemini-3.1-flash-lite': { phut: 8, nen: Number(E.DICH_NEN) || 400 }, 'gemini-3.5-flash-lite': { phut: 6, nen: 170, het: 250 } }, usDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
 const DOC_DAYS = 45, RECHECK_DAYS = 14, BATCH = 8000, BIG = 15000;
 const TRANS = `Bạn là biên tập viên một trang công nghệ Việt Nam. Bạn viết lại trang giới thiệu phần mềm sang tiếng Việt cho người dùng phổ thông đọc.
 Đầu vào là JSON: "phan_mem" cho biết phần mềm này là gì, "doan" là các đoạn theo đúng thứ tự trong trang. Trả về mảng JSON, mỗi đoạn một phần tử, giữ nguyên "i", "t" là bản tiếng Việt.
@@ -485,17 +486,21 @@ async function writer(input, deadline, { back, hay } = {}) {
   return null;
 }
 async function tryAll(input, deadline, back, hay) {
-  const names = (hay ? POETS : WRITERS).filter(m => !(resting.get(m) > Date.now())); if (!names.length) return null;
-  const off = await redis(...names.map(m => ['GET', 'dich-nghi:' + m]));
+  const names = (hay ? POETS : WRITERS).filter(m => !(resting.get(m) > Date.now())); if (!names.length) return back && soon(hay ? POETS : Object.keys(LITE)) > 3e5 ? 'het' : null;
+  const off = await redis(...names.map(m => ['GET', 'dich-nghi:' + m])); let full = 0;
   for (const [k, model] of names.entries()) {
     if (off[k]) { resting.set(model, Math.min(Number(off[k]), Date.now() + 6e5)); continue; }
     const left = deadline - Date.now(); if (left < (hay ? 45000 : 8000)) return null;
-    if (back && !hay && !k && model === WRITERS[0] && !(await within('nen-phut:' + Math.floor(Date.now() / 6e4), BACK_MINUTE, 120))) return null;
-    if (back && !hay && !k && model === WRITERS[0] && !await within('nen-ngay:' + usDay(), BACK_DAY, 100000)) return 'het';
+    const lite = hay ? null : LITE[model];
+    if (back && lite) {
+      if (!await within(`nen-phut:${model}:${Math.floor(Date.now() / 6e4)}`, lite.phut, 120)) { full = -9; continue; }   // phút này đủ rồi, thử mô hình kia hoặc chờ sang phút sau
+      if (!await within(`nen-ngay:${model}:${usDay()}`, lite.nen, 100000)) { full++; continue; }
+    } else if (back && !hay) return full > 0 || Object.keys(LITE).every(m => resting.get(m) - Date.now() > 3e5) ? 'het' : null;      // dịch nền không đụng tới mấy mô hình ít lượt
+    if (lite?.het && !await within(`muon:${model}:${usDay()}`, lite.het, 100000)) continue;
     const rest = async s => { resting.set(model, Date.now() + s * 1000); await redis(['SET', 'dich-nghi:' + model, Date.now() + s * 1000, 'EX', Math.ceil(s)]); };
     try {
       const r = await fetch(`${GEMINI_HOST}/v1beta/models/${model}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(Math.min(left, hay ? 170000 : model === WRITERS[0] ? 60000 : 40000)), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
+        method: 'POST', signal: AbortSignal.timeout(Math.min(left, hay ? 170000 : lite ? 60000 : 40000)), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
         body: JSON.stringify({ systemInstruction: { parts: [{ text: TRANS }] }, contents: [{ role: 'user', parts: [{ text: JSON.stringify(input) }] }], generationConfig: { temperature: 0.3, maxOutputTokens: 32000, responseMimeType: 'application/json', responseSchema: PAIRS, ...(/^gemini.*(?<!lite)$/.test(model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } })
       });
       if (!r.ok) {
@@ -503,14 +508,14 @@ async function tryAll(input, deadline, back, hay) {
         console.error('dich', model, r.status, String(e.message ?? '').replace(/AIza[\w-]+|AQ\.[\w-]+/g, '…').replace(/\s+/g, ' ').slice(0, 420));
         if (r.status === 429) await rest(/PerDay/i.test(q) || /limit: 0\b/.test(e.message) ? untilPacific() : Math.max(15, Math.min(90, parseFloat(q.match(/"retryDelay":"([\d.]+)s/)?.[1] ?? '30'))));
         else if (r.status === 404 || r.status === 400 || r.status === 403) await rest(86400);
-        else await rest(model === WRITERS[0] ? 20 : 240);
+        else await rest(lite ? 20 : 240);
         continue;
       }
       const d = await r.json(), s = (d.candidates?.[0]?.content?.parts ?? []).filter(p => !p.thought).map(p => p.text ?? '').join('');
       let out; try { out = JSON.parse(s); } catch { out = [...s.matchAll(/\{\s*"i"\s*:\s*(\d+)\s*,\s*"t"\s*:\s*("(?:[^"\\]|\\.)*")\s*\}/g)].map(m => { try { return { i: +m[1], t: JSON.parse(m[2]) }; } catch { return {}; } }); }   // câu trả lời bị cắt giữa chừng thì vẫn lấy phần đã xong
       if (Array.isArray(out) && out.length) return { model, out };
       console.error('dich', model, 'trả lời hỏng', d.candidates?.[0]?.finishReason);
-    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(model === WRITERS[0] ? 25 : 600); /* mô hình chính chỉ chậm nhất thời, cho nghỉ lâu là cả web đứng theo */ }
+    } catch (e) { console.error('dich', model, e.name, String(e.message).slice(0, 160)); if (e.name === 'TimeoutError') await rest(lite ? 25 : 600); /* mô hình chính chỉ chậm nhất thời, cho nghỉ lâu là cả web đứng theo */ }
   }
   return null;
 }
@@ -518,7 +523,7 @@ const pack = o => brotliCompressSync(Buffer.from(JSON.stringify(o))).toString('b
 const docKey = repo => 'goc:' + repo.toLowerCase(), okRepo = r => /^[\w.-]{1,60}\/[\w.-]{1,110}$/.test(r) && !/\/\.{1,2}$/.test(r);
 const readDoc = async repo => { const [s] = await redis(['GET', docKey(repo)]); if (!s) return null; const d = unpack(s); d.repo ??= repo.toLowerCase(); return d; };
 const DONE = 'goc-xong:' + VERSION, FINE = 'goc-hay:' + VERSION;
-const saveDoc = (repo, d, app) => redis(['SET', docKey(repo), pack(d), ...(app ? [] : ['EX', DOC_DAYS * 86400])], ...(app && d.xong ? [['ZADD', DONE, Date.now(), app.repo.toLowerCase()]] : []), ...(app && d.hay ? [['ZADD', FINE, Date.now(), app.repo.toLowerCase()]] : []));
+const saveDoc = (repo, d, app) => redis(['SET', docKey(repo), pack(d), ...(app ? [] : ['EX', DOC_DAYS * 86400])], ...(app && d.xong && !d.redo?.length ? [['ZADD', DONE, Date.now(), app.repo.toLowerCase()]] : []), ...(app && d.hay ? [['ZADD', FINE, Date.now(), app.repo.toLowerCase()]] : []));
 // Chỉ đọc repo có trong danh sách của web. Repo lạ hoặc đã bị ẩn vì có dấu hiệu giả mạo thì không mở.
 let lists, listsAt = 0;
 const inLists = () => { if (!lists || Date.now() - listsAt > 36e5) { listsAt = Date.now(); lists = (async () => {
@@ -531,27 +536,28 @@ async function makeDoc(repo, app, row, old) {
   const menu = !app?.viet, fine = s => old.v >= CHECKED || careful(s, had.get(s), menu);   // app có giao diện tiếng Việt thì tên menu được phép dịch
   if (old?.sha === d.sha && old.v === d.v) return { ...old, at: today() };
   if (!app && row?.[2] && needs(row[2])) { d.a = d.u.push(row[2]) - 1; d.t.push([]); }   // câu mô tả ngắn của repo, dịch kèm
-  const had = new Map(old?.v >= STYLE && old.u ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all), kept = d.u.map(s => (had.get(s) != null && fine(s) ? had.get(s) : null)), full = d.u.every((s, i) => kept[i] != null || !needs(s) || (had.has(s) && old.v >= CHECKED));   // đoạn bản cũ đã chịu thua thì không cố lại
-  return { ...(old?.hay && old.v >= STYLE ? { hay: 1 } : {}), repo: repo.toLowerCase(), ...(menu ? {} : { menu: 0 }), ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: kept, viet: viet ? 1 : 0, xong: viet || (full && (old?.xong || !d.u.some(needs))) ? 1 : 0 };
+  const had = new Map(old?.v >= STYLE && old.u ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all), kept = d.u.map(s => had.get(s) ?? null), redo = d.u.flatMap((s, i) => (kept[i] != null && !fine(s) ? [i] : [])), full = d.u.every((s, i) => kept[i] != null || !needs(s) || (had.has(s) && old.v >= CHECKED));   // đoạn bản cũ đã chịu thua thì không cố lại
+  return { ...(old?.hay && old.v >= STYLE ? { hay: 1 } : {}), ...(redo.length ? { redo } : {}),   // redo: câu cũ trượt phép kiểm, vẫn hiện tạm cho tới khi dịch lại
+    repo: repo.toLowerCase(), ...(menu ? {} : { menu: 0 }), ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: kept, viet: viet ? 1 : 0, xong: viet || (full && (old?.xong || !d.u.some(needs))) ? 1 : 0 };
 }
 // Dịch những đoạn còn thiếu. first: chỉ dịch phần đầu, để người đang chờ có cái đọc ngay. Trả về true nếu dịch được thêm.
 async function translate(d, deadline, wide, { back, hay, first } = {}) {
-  const store = hay ? (d.h ??= d.u.map(() => null)) : d.d, hold = new Map(), menu = d.menu !== 0;   // hold: câu dịch được nhưng thiếu ý, chờ dịch lại
+  const store = hay ? (d.h ??= d.u.map(() => null)) : d.d, redo = new Set(hay ? [] : d.redo), hold = new Map([...redo].map(i => [i, d.d[i]])), menu = d.menu !== 0;   // hold: câu dịch được nhưng thiếu ý, chờ dịch lại
   const run = async (todo, text, last) => {
     const size = first ? 4500 : hay ? BIG : BATCH, packs = []; let p = [], n = 0; for (const i of todo) { const l = text(i).length + 20; if (p.length && (n + l > size || p.length >= (hay ? 170 : 100))) { packs.push(p); p = []; n = 0; } p.push(i); n += l; } if (p.length) packs.push(p);
     if (first) packs.length = Math.min(1, packs.length);
     let any = 0, out = false; await Promise.all(Array.from({ length: Math.min(wide, packs.length) }, async () => { while (packs.length && !out) {
       const mine = packs.shift(), got = await writer({ phan_mem: d.ten ?? '', doan: mine.map((i, k) => ({ i: k, t: text(i), ...(hold.has(i) ? { nhac: 'Lần trước dịch thiếu. Dịch đủ mọi ý, mọi mục trong danh sách, mọi con số, giữ nguyên tên menu tiếng Anh.' } : {}) })) }, deadline, { back, hay }); if (!got) { out = true; return; }
-      for (const x of got.out) { const i = mine[x?.i]; if (i == null || !valid(text(i), x.t)) continue; any++; const t = soft(x.t); if (careful(text(i), t, menu)) store[i] = t; else if (!last) hold.set(i, t); else store[i] = (hold.get(i) ?? '').length > t.length ? hold.get(i) : t; }
+      for (const x of got.out) { const i = mine[x?.i]; if (i == null || !valid(text(i), x.t)) continue; any++; const t = soft(x.t); if (careful(text(i), t, menu)) { store[i] = t; redo.delete(i); } else { if ((hold.get(i) ?? '').length < t.length) hold.set(i, t); if (last) { store[i] = hold.get(i); redo.delete(i); } } }
       (d.mo ??= {})[got.model] = (d.mo[got.model] ?? 0) + 1;
     } }));
     return { any, out };
   };
-  const left = () => d.u.map((s, i) => i).filter(i => store[i] == null && needs(d.u[i]));
-  const a = await run(left(), i => d.u[i]); if (first || a.out) return a.any > 0;
+  const left = () => d.u.map((s, i) => i).filter(i => (store[i] == null || redo.has(i)) && needs(d.u[i])), note = () => { if (!hay) { if (redo.size) d.redo = [...redo]; else delete d.redo; } };
+  const a = await run(left(), i => d.u[i]); note(); if (first || a.out) return a.any > 0;
   // Đoạn nào mất thẻ thì thử lại, lần sau bỏ bớt thẻ chữ đậm và link cho dễ. Vẫn hỏng thì để bản gốc.
-  let again = left(); if (again.length) { const b = await run(again, i => d.u[i], true); if (b.out && again.length > d.u.length * .1) return true; }
-  for (const [i, t] of hold) store[i] ??= t;
+  let again = left(); if (again.length) { const b = await run(again, i => d.u[i], true); note(); if (b.out && again.length > d.u.length * .1) return true; }
+  for (const [i, t] of hold) store[i] ??= t; redo.clear(); note();
   again = left(); if (again.length) await run(again, i => plainer(d.u[i], d.t[i]), true);
   if (!hay) d.xong = 1; else { d.d = d.u.map((s, i) => d.h[i] ?? d.d[i]); delete d.h; d.hay = 1; d.xong = 1; }
   return true;
@@ -642,7 +648,7 @@ async function behind() {
   try {
     const apps = await inKho(), [done, fine] = await redis(['ZRANGE', DONE, 0, -1], ['ZRANGE', FINE, 0, -1], ['DEL', 'goc-xong']), has = new Set(done), nice = new Set(fine);
     const rank = [...apps.values()].sort((a, b) => (b.kind === 'gui') - (a.kind === 'gui') || b.pick - a.pick || b.stars - a.stars), todo = rank.filter(a => !has.has(a.repo.toLowerCase())), better = rank.filter(a => !nice.has(a.repo.toLowerCase())); out.con = todo.length;
-    let stop = false; const busy = new Set(), load = async a => { const d = await readDoc(a.repo); return d?.v === VERSION ? d : makeDoc(a.repo, a, null, d); };
+    let dry = false; const busy = new Set(), load = async a => { const d = await readDoc(a.repo); if (dry && !(d?.v >= STYLE)) return null; return d?.v === VERSION ? d : makeDoc(a.repo, a, null, d); };
     await Promise.all([
       tell(end).then(x => Object.assign(out, x), e => console.error('mota', e.message)),
       // Vài thợ viết hay làm từ trên xuống.
@@ -651,14 +657,15 @@ async function behind() {
         const ok = await translate(d, end, 1, { back: 1, hay: 1 }); if (ok || d.h?.some(Boolean)) await saveDoc(a.repo, d, a); if (d.hay) { out.hay++; if (!has.has(a.repo.toLowerCase())) out.con--; } busy.delete(a.repo); if (!ok) break;
       } }),
       // Thợ nhanh dịch phần còn lại.
-      ...Array.from({ length: 4 }, async () => { while (todo.length && !stop && Date.now() < end - 25000) {
+      ...Array.from({ length: 4 }, async () => { while (todo.length && Date.now() < end - 25000) {
         const a = todo.shift(); if (busy.has(a.repo)) continue; busy.add(a.repo); const d = await load(a); if (!d) continue;
-        if (!d.xong && !await translate(d, end, 2, { back: 1 })) { stop = true; if (!d.d.some(Boolean)) return; }
-        await saveDoc(a.repo, d, a); if (d.xong) { out.dich++; out.con--; } busy.delete(a.repo);
+        if (dry && (!d.xong || !d.d?.some(Boolean)) && !d.khong) continue;   // hết lượt thì chỉ còn việc đọc lại những trang đã có bản dịch
+        if ((!d.xong || d.redo?.length) && !dry && !await translate(d, end, 2, { back: 1 })) { dry = true; if (!d.d.some(Boolean)) continue; }
+        await saveDoc(a.repo, d, a); if (d.xong && !d.redo?.length) { out.dich++; out.con--; } busy.delete(a.repo);
       } })
     ]);
     // Dịch hết rồi thì xem lại vài trang cũ nhất, tác giả có sửa thì chỉ dịch đoạn mới.
-    if (!todo.length && !stop) {
+    if (!todo.length && !dry) {
       const old = (await redis(...done.slice(0, 12).map(r => ['ZSCORE', DONE, r]))).map((s, i) => [done[i], Number(s)]).filter(([r, s]) => apps.has(r) && Date.now() - s > RECHECK_DAYS * 864e5);
       for (const [r] of old) { if (Date.now() > end - 30000) break; const a = apps.get(r), d = await makeDoc(a.repo, a, null, await readDoc(r)); if (!d) continue; if (!d.xong && !await translate(d, end, 2, { back: 1 })) break; d.xong = 1; await saveDoc(r, d, a); out.xem++; }
     }
