@@ -562,10 +562,10 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
 .head .note + .lede { margin-top: 6px; } .head .alert, #canh-bao, #ngung { margin: 14px 0 0; font-size: var(--t2); } .head .acts { margin-top: 16px; }
 @media (max-width: 800px) { .goc-chu.thu { max-height: 460px; } .goc-chu.thu.cho { min-height: 460px; } }
 /* Khung lệnh có nút chép */
-.ma { position: relative; margin: 0 0 16px; } .goc-chu .ma pre { margin: 0; padding-right: 74px; } .chep { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 4px 11px; font: 500 var(--t1)/1.3 var(--f-body); color: var(--muted); background: var(--raise); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; } .chep:hover { color: var(--ink); border-color: var(--line-2); }
+.ma { position: relative; margin: 0 0 16px; } .goc-chu .ma pre { margin: 0; } .goc-chu .ma pre code { display: inline-block; padding-right: 76px; } .chep { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 4px 11px; font: 500 var(--t1)/1.3 var(--f-body); color: var(--muted); background: var(--raise); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; } .chep:hover { color: var(--ink); border-color: var(--line-2); }
 .goc-chu pre i { font-style: normal; } .goc-chu .cm { color: var(--muted); } .goc-chu .st { color: var(--up); }
 /* Ảnh, video, lưới ảnh */
-.goc-chu video { display: block; width: 100%; max-height: 520px; border-radius: var(--r); background: #000; } .goc-chu img.phong-to { cursor: zoom-in; }
+.goc-chu img:not(.xong) { background: var(--raise); min-height: 20px; } .goc-chu video { display: block; width: 100%; max-height: 520px; border-radius: var(--r); background: #000; } .goc-chu img.phong-to { cursor: zoom-in; }
 .luoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; align-items: start; } .luoi p { display: contents; } .luoi br { display: none; } .luoi img { width: 100%; max-height: none; }
 .goc-chu img.toi, .goc-chu img.sang { padding: 8px; } [data-mau="dem"] .goc-chu img.toi { background: #E6EAED; } :root:not([data-mau="dem"]) .goc-chu img.sang { background: #20272C; } :root:not([data-mau="dem"]) .goc-chu img.toi, [data-mau="dem"] .goc-chu img.sang { padding: 0; }
 .phong { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; background: rgb(8 10 12 / .92); cursor: zoom-out; } .phong[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; justify-items: center; } .phong img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; align-self: center; border-radius: 8px; } .phong::backdrop { background: none; }
@@ -579,4 +579,4 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
 #duong { margin: 2px 0 6px; } #hinh { object-fit: cover; background: var(--raise); } #hinh[hidden] { display: none; }
 @media (max-width: 900px) { .muc { display: none; } .muc-hep:not([hidden]) { display: block; margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 0 16px; } .muc-hep summary { padding-block: 12px; font-weight: 500; cursor: pointer; } .muc-hep a { display: block; padding: 8px 0; font-size: var(--t2); } .muc-hep ol { padding-bottom: 8px; } }
 @media (max-width: 700px) { .xep :is(table, tbody, thead, tr, th, td) { display: block; } .xep :is(th, td) { padding: 6px 0; border: 0; min-width: 0; } .xep tr { border-bottom: 1px solid var(--line); padding-block: 6px; } }
-@media (max-width: 480px) { .luoi { grid-template-columns: minmax(0, 1fr); } .goc-chu .ma pre { padding-right: 16px; padding-top: 48px; } }
+@media (max-width: 480px) { .luoi { grid-template-columns: minmax(0, 1fr); } }

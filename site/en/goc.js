@@ -13,7 +13,7 @@
   box.closest(".cols")?.querySelector("aside")?.append(side); body.before(top); let spy;
   const go = id => { grow(); const h = document.getElementById(id); if (!h) return; for (let d = h.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); h.tabIndex = -1; h.focus({ preventScroll: true }); };
   function contents() {
-    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li")), show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
+    const hs = [...body.querySelectorAll("h3")].filter(h => !h.closest("table, blockquote, li") && h.querySelectorAll("a").length < 3 && h.textContent.trim()); if (hs[0] && hs[0].textContent.toLowerCase().includes(repo.split("/")[1].toLowerCase()) && [...body.children].indexOf(hs[0]) < 3) hs.shift(); const show = hs.length >= 3; for (const m of [side, top]) m.hidden = !show; spy?.disconnect(); if (!show) return;
     const list = () => { const o = el("ol", ""); for (const h of hs) { const li = el("li", ""), a = el("a", h.textContent.trim(), { href: "#" + h.id }); li.append(a); o.append(li); } return o; };
     side.replaceChildren(el("h2", "In this introduction"), list()); top.replaceChildren(el("summary", `Contents, ${hs.length} parts`), list());
     const links = new Map([...side.querySelectorAll("a")].map((a, i) => [hs[i], a])), seen = new Set();
@@ -40,7 +40,7 @@
       if (!solid || solid > n * n * .55) return; if (dark > solid * .55) img.classList.add("toi"); else if (light > solid * .75) img.classList.add("sang");
     } catch {  }
   }
-  body.addEventListener("load", e => { if (e.target.tagName !== "IMG") return; plate(e.target); const a = e.target.closest("a"); if (canZoom(e.target) && (!a || pic.test(a.href))) { e.target.classList.add("phong-to"); if (!a) { e.target.tabIndex = 0; e.target.setAttribute("role", "button"); } } fit(); }, true);
+  body.addEventListener("load", e => { if (e.target.tagName !== "IMG") return; e.target.classList.add("xong"); plate(e.target); const a = e.target.closest("a"); if (canZoom(e.target) && (!a || pic.test(a.href))) { e.target.classList.add("phong-to"); if (!a) { e.target.tabIndex = 0; e.target.setAttribute("role", "button"); } } fit(); }, true);
   body.addEventListener("click", e => { const i = e.target.closest("img.phong-to"); if (!i) return; e.preventDefault(); grow(); zoom(i); });
   body.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("img.phong-to")) { e.preventDefault(); zoom(e.target); } });
   body.addEventListener("error", e => { if (/^(?:IMG|VIDEO)$/.test(e.target.tagName)) { const g = e.target.closest(".luoi, p"); e.target.remove(); if (g && !g.textContent.trim() && !g.querySelector("img, video")) g.remove(); } }, true);

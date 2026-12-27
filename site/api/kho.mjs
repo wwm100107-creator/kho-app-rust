@@ -6,7 +6,7 @@
 //   TELEGRAM_BOT_TOKEN                     bot báo và duyệt ý tưởng (thiếu: ý gửi về nằm chờ)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
-import { fetchDoc, isViet, needs, plainer, render, soft, valid, VERSION } from './_goc.mjs';
+import { fetchDoc, isViet, needs, plainer, render, soft, STYLE, valid, VERSION } from './_goc.mjs';
 
 const E = process.env;
 const REDIS = E.KV_REST_API_URL || E.UPSTASH_REDIS_REST_URL, RTOKEN = E.KV_REST_API_TOKEN || E.UPSTASH_REDIS_REST_TOKEN;
@@ -446,7 +446,7 @@ const WRITERS = (E.GEMINI_DICH || 'gemini-3.1-flash-lite gemini-4-hydrogen gemin
 // Mô hình viết hay hơn nhưng mỗi ngày chỉ cho khoảng 20 lượt, để dịch lại dần các app, app quan trọng trước.
 const POETS = (E.GEMINI_HAY || 'gemini-4-hydrogen gemini-helium gemini-3.8-flash gemini-3.6-flash').split(' ');
 // Mô hình đầu là nhanh và ổn nhất, cho 15 lượt mỗi phút. Dịch nền chỉ được dùng một phần, chỗ còn lại dành cho khách đang mở trang.
-const BACK_MINUTE = 8, BACK_DAY = Number(E.DICH_NEN) || 350, usDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
+const BACK_MINUTE = 8, BACK_DAY = Number(E.DICH_NEN) || 400, usDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Los_Angeles' });
 const DOC_DAYS = 45, RECHECK_DAYS = 14, BATCH = 8000, BIG = 15000;
 const TRANS = `Bạn là biên tập viên một trang công nghệ Việt Nam. Bạn viết lại trang giới thiệu phần mềm sang tiếng Việt cho người dùng phổ thông đọc.
 Đầu vào là JSON: "phan_mem" cho biết phần mềm này là gì, "doan" là các đoạn theo đúng thứ tự trong trang. Trả về mảng JSON, mỗi đoạn một phần tử, giữ nguyên "i", "t" là bản tiếng Việt.
@@ -476,9 +476,9 @@ const nap = ms => new Promise(ok => setTimeout(ok, ms));
 const soon = (list = WRITERS) => Math.min(...list.map(m => resting.get(m) ?? 0)) - Date.now();
 // back: dịch nền, phải nhường lượt cho khách. hay: dùng mô hình viết hay.
 async function writer(input, deadline, { back, hay } = {}) {
-  for (let i = 0; i < 6; i++) {
-    const got = await tryAll(input, deadline, back, hay); if (got) return got;
-    const wait = Math.max(3000, back && !hay ? 9000 : soon(hay ? POETS : WRITERS)); if (wait > 40000 || Date.now() + wait > deadline - 12000) return null; await nap(wait);
+  for (let i = 0; i < (back ? 60 : 6); i++) {
+    const got = await tryAll(input, deadline, back, hay); if (got === 'het') return null; if (got) return got;   // het: dịch nền đã dùng hết phần của hôm nay
+    const wait = Math.max(3000, back && !hay ? 5000 + Math.random() * 4000 : soon(hay ? POETS : WRITERS)); if (wait > 40000 || Date.now() + wait > deadline - 12000) return null; await nap(wait);
   }
   return null;
 }
@@ -488,7 +488,8 @@ async function tryAll(input, deadline, back, hay) {
   for (const [k, model] of names.entries()) {
     if (off[k]) { resting.set(model, Math.min(Number(off[k]), Date.now() + 6e5)); continue; }
     const left = deadline - Date.now(); if (left < (hay ? 45000 : 8000)) return null;
-    if (back && !hay && !k && model === WRITERS[0] && (!await within('nen-phut:' + Math.floor(Date.now() / 6e4), BACK_MINUTE, 120) || !await within('nen-ngay:' + usDay(), BACK_DAY, 100000))) return null;
+    if (back && !hay && !k && model === WRITERS[0] && !(await within('nen-phut:' + Math.floor(Date.now() / 6e4), BACK_MINUTE, 120))) return null;
+    if (back && !hay && !k && model === WRITERS[0] && !await within('nen-ngay:' + usDay(), BACK_DAY, 100000)) return 'het';
     const rest = async s => { resting.set(model, Date.now() + s * 1000); await redis(['SET', 'dich-nghi:' + model, Date.now() + s * 1000, 'EX', Math.ceil(s)]); };
     try {
       const r = await fetch(`${GEMINI_HOST}/v1beta/models/${model}:generateContent`, {
@@ -527,8 +528,8 @@ async function makeDoc(repo, app, row, old) {
   if (d.loi) return { v: VERSION, khong: d.loi, at: today(), xong: 1 };
   if (old?.sha === d.sha && old.v === d.v) return { ...old, at: today() };
   if (!app && row?.[2] && needs(row[2])) { d.a = d.u.push(row[2]) - 1; d.t.push([]); }   // câu mô tả ngắn của repo, dịch kèm
-  const had = new Map(old?.v === VERSION ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all);
-  return { ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: d.u.map(s => had.get(s) ?? null), viet: viet ? 1 : 0, xong: viet || !d.u.some(needs) ? 1 : 0 };
+  const had = new Map(old?.v >= STYLE && old.u ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all), kept = d.u.map(s => had.get(s) ?? null), full = d.u.every((s, i) => kept[i] != null || !needs(s) || had.has(s));   // đoạn bản cũ đã chịu thua thì không cố lại
+  return { ...(full && old?.hay ? { hay: 1 } : {}), ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: kept, viet: viet ? 1 : 0, xong: viet || (full && (old?.xong || !d.u.some(needs))) ? 1 : 0 };
 }
 // Dịch những đoạn còn thiếu. first: chỉ dịch phần đầu, để người đang chờ có cái đọc ngay. Trả về true nếu dịch được thêm.
 async function translate(d, deadline, wide, { back, hay, first } = {}) {
@@ -558,11 +559,11 @@ const shown = (d, vi) => { const some = vi && !d.viet && d.d?.some(Boolean); ret
 async function place(repo) { const app = (await inKho()).get(repo.toLowerCase()), row = app ? null : (await inLists()).get(repo.toLowerCase()); return { app, row }; }
 async function doc(req, u) {
   const repo = u.searchParams.get('r') ?? '', vi = u.searchParams.get('ng') !== 'goc'; if (!okRepo(repo)) return no('Thiếu tên dự án.');
-  let d = await readDoc(repo); if (d && d.v !== VERSION && (!d.app || d.khong)) d = null;   // cách dịch cũ: repo ngoài kho thì làm lại, app thì hiện tạm cho tới khi máy dịch xong bản mới
+  let d = await readDoc(repo); const old = d; if (d && d.v !== VERSION && (!d.app || d.khong)) d = null;   // cách dịch cũ: repo ngoài kho thì làm lại, app thì hiện tạm cho tới khi máy dịch xong bản mới
   if (!d) {
     if (!await within('goc-ip:' + mark(ipOf(req)), 300, 3600)) return no('Bạn mở nhanh quá, thử lại sau ít phút.', 429);
     const { app, row } = await place(repo); if (!app && !row) return json({ khong: 'ngoai' }, 200, 'public, max-age=0, s-maxage=600');
-    d = await makeDoc(app?.repo ?? row[0], app, row); if (!d) return no('Chưa lấy được trang gốc, thử lại sau.', 502);
+    d = await makeDoc(app?.repo ?? row[0], app, row, old); if (!d) return no('Chưa lấy được trang gốc, thử lại sau.', 502);
     await saveDoc(repo, d, app);
   }
   if (d.khong) return json({ khong: d.khong }, 200, 'public, max-age=300, s-maxage=43200, stale-while-revalidate=604800');
@@ -635,12 +636,12 @@ async function behind() {
   try {
     const apps = await inKho(), [done, fine] = await redis(['ZRANGE', DONE, 0, -1], ['ZRANGE', FINE, 0, -1], ['DEL', 'goc-xong']), has = new Set(done), nice = new Set(fine);
     const rank = [...apps.values()].sort((a, b) => (b.kind === 'gui') - (a.kind === 'gui') || b.pick - a.pick || b.stars - a.stars), todo = rank.filter(a => !has.has(a.repo.toLowerCase())), better = rank.filter(a => !nice.has(a.repo.toLowerCase())); out.con = todo.length;
-    let stop = false; const busy = new Set(), load = async a => { const d = await readDoc(a.repo); return d?.v === VERSION ? d : makeDoc(a.repo, a); };
+    let stop = false; const busy = new Set(), load = async a => { const d = await readDoc(a.repo); return d?.v === VERSION ? d : makeDoc(a.repo, a, null, d); };
     await Promise.all([
       tell(end).then(x => Object.assign(out, x), e => console.error('mota', e.message)),
       // Vài thợ viết hay làm từ trên xuống.
       ...Array.from({ length: 2 }, async () => { while (better.length && Date.now() < end - 60000 && soon(POETS) < 40000) {
-        const a = better.shift(); if (busy.has(a.repo)) continue; busy.add(a.repo); const d = await load(a); if (!d) continue; if (d.khong || d.viet) { d.hay = 1; await saveDoc(a.repo, d, a); continue; }
+        const a = better.shift(); if (busy.has(a.repo)) continue; busy.add(a.repo); const d = await load(a); if (!d) continue; if (d.khong || d.viet || d.hay) { d.hay = 1; await saveDoc(a.repo, d, a); continue; }
         const ok = await translate(d, end, 1, { back: 1, hay: 1 }); if (ok || d.h?.some(Boolean)) await saveDoc(a.repo, d, a); if (d.hay) { out.hay++; if (!has.has(a.repo.toLowerCase())) out.con--; } busy.delete(a.repo); if (!ok) break;
       } }),
       // Thợ nhanh dịch phần còn lại.

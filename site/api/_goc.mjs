@@ -3,8 +3,10 @@
 import { createHash } from 'node:crypto';
 import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
+import EMOJI from './_emoji.mjs';
 
-export const VERSION = 2;     // đổi cách đọc hoặc cách dịch thì tăng số này, máy sẽ làm lại dần
+export const VERSION = 4;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
 const NAMES = ['README.md', 'readme.md', 'Readme.md', 'README.MD', '.github/README.md', 'docs/README.md', 'README.markdown', 'ReadMe.md', 'README.rst', 'README.adoc', 'README.asciidoc', 'README', 'README.txt', 'readme.txt', 'readme.rst', 'README.mkd'];
@@ -63,7 +65,6 @@ const DROP = new Set('script style iframe object embed svg math form button sele
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const attr = (n, k) => n.attrs?.find(a => a.name === k)?.value;
 const textOf = n => n.nodeName === '#text' ? n.value : (n.childNodes ?? []).map(textOf).join('');
-const EMO = { warning: '⚠️', rocket: '🚀', star: '⭐', sparkles: '✨', zap: '⚡', fire: '🔥', bug: '🐛', bulb: '💡', book: '📖', books: '📚', memo: '📝', tada: '🎉', heart: '❤️', white_check_mark: '✅', heavy_check_mark: '✔️', x: '❌', construction: '🚧', package: '📦', gear: '⚙️', wrench: '🔧', hammer: '🔨', lock: '🔒', key: '🔑', computer: '💻', globe_with_meridians: '🌐', crab: '🦀', art: '🎨', information_source: 'ℹ️', question: '❓', point_right: '👉', thumbsup: '👍', '+1': '👍', mag: '🔍', link: '🔗', movie_camera: '🎥', camera: '📷', speech_balloon: '💬', handshake: '🤝', pray: '🙏', wave: '👋', eyes: '👀', shield: '🛡️', checkered_flag: '🏁', trophy: '🏆', octocat: '', wink: '😉', smile: '😄', smiley: '😃', grin: '😁', sunglasses: '😎', muscle: '💪', ok_hand: '👌', clap: '👏', penguin: '🐧', apple: '🍎', iphone: '📱', desktop_computer: '🖥️', floppy_disk: '💾', file_folder: '📁', open_file_folder: '📂', page_facing_up: '📄', clipboard: '📋', calendar: '📅', pushpin: '📌', email: '📧', envelope: '✉️', coffee: '☕', gift: '🎁', dart: '🎯', video_game: '🎮', musical_note: '🎵', headphones: '🎧', microphone: '🎤', loudspeaker: '📢', mega: '📣', boom: '💥', snowflake: '❄️', sunny: '☀️', cloud: '☁️', rainbow: '🌈', seedling: '🌱', whale: '🐳', test_tube: '🧪', brain: '🧠', robot: '🤖', keyboard: '⌨️', mag_right: '🔎', recycle: '♻️', stopwatch: '⏱️', electric_plug: '🔌', toolbox: '🧰', jigsaw: '🧩', world_map: '🗺️', no_entry: '⛔', heavy_plus_sign: '➕', arrow_right: '➡️', arrow_down: '⬇️', point_down: '👇', raised_hands: '🙌', heart_eyes: '😍', thinking: '🤔', blue_heart: '💙', green_heart: '💚', yellow_heart: '💛', purple_heart: '💜', hourglass: '⏳', bell: '🔔', chart_with_upwards_trend: '📈', triangular_flag_on_post: '🚩' };
 const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, '').replace(/\s/g, '-');
 const LANGLINK = /(?:readme|docs?)[^\s"]*[._/-](?:[a-z]{2}(?:[-_][a-z]{2,4})?)(?:\.md|\/|$)|readme[._-][\w-]+\.md/i;
 const ALERT = { NOTE: 'Ghi chú', TIP: 'Mẹo', IMPORTANT: 'Quan trọng', WARNING: 'Cảnh báo', CAUTION: 'Cẩn thận' };
@@ -76,7 +77,9 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const notes = [], dir = file.includes('/') ? file.replace(/[^/]*$/, '') : '', u = [], t = []; let size = 0, cut = false;
   md = md.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/^\ufeff/, '').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<!--[\s\S]*?(?:-->|$)/g, '')
     .replace(/^\[\^([\w-]+)\]:[ \t]*(.+(?:\n(?:[ \t]{2,}).+)*)/gm, (m, i, x) => { notes.push([i, x.replace(/\s+/g, ' ')]); return ''; })
-    .replace(/(^|[\s>(|])(:([a-z0-9_+]+):)(?=[\s<.,!|)]|$)/gm, (m, a, b, c) => (Object.hasOwn(EMO, c) ? a + EMO[c] : m));
+    .replace(/(^|[\s>(|])(:([a-z0-9_+-]+):)(?=[\s<.,!|)\]:]|$)/gm, (m, a, b, c) => (EMOJI.has(c) ? a + EMOJI.get(c) : c === 'octocat' ? a : m));
+  // HTML thụt lề sau dòng trống bị Markdown hiểu nhầm là đoạn mã: kéo sát lề lại. Chỉ làm ngoài khung mã và khi dòng trước cũng là HTML.
+  { let fence = '', last = ''; md = md.split('\n').map((l, i, all) => { const f = l.match(/^\s*(`{3,}|~{3,})/)?.[1]; if (f && (!fence || (f[0] === fence[0] && f.length >= fence.length))) fence = fence ? '' : f; let o = l; if (!fence && /^(?: {4,}|\t+)<\/?(?:table|thead|tbody|tr|td|th|a|img|p|div|br|h[1-6]|picture|source|b|strong|i|em|sub|sup|span|details|summary|center|kbd|ul|ol|li|video)\b/i.test(l) && !all[i - 1]?.trim() && /(?:^\s*<|>\s*$)/.test(last)) o = l.trimStart(); if (l.trim()) last = l; return o; }).join('\n'); }
   if (notes.length) { const no = i => notes.findIndex(n => n[0] === i) + 1; md = md.replace(/\[\^([\w-]+)\]/g, (m, i) => (no(i) ? `<sup>[${no(i)}]</sup>` : m)) + '\n\n---\n\n' + notes.map(([, x], i) => `${i + 1}. ${x}`).join('\n'); }
   const root = parseFragment(marked.parse(md, { gfm: true, async: false }));
   const url = (h, img) => {
@@ -102,9 +105,10 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const film = u => `<video src="${esc(u)}" controls preload="metadata" playsinline></video>`;
   const picture = n => {
     const img = (n.childNodes ?? []).find(c => c.tagName === 'img'); if (!img) return '';
-    const dark = (n.childNodes ?? []).find(c => c.tagName === 'source' && /dark/.test(attr(c, 'media') ?? '')), src = dark && (attr(dark, 'srcset') ?? '').split(/[\s,]/)[0];
-    if (!src || src === attr(img, 'src')) return image(img);
-    const b = image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: src }] }, 'dem'); return b ? image(img, 'ngay') + b : image(img);
+    // Có dự án để ảnh nền tối làm mặc định và khai báo riêng ảnh nền sáng, có dự án làm ngược lại.
+    const from = re => { const c = (n.childNodes ?? []).find(c => c.tagName === 'source' && re.test(attr(c, 'media') ?? '')); return c && (attr(c, 'srcset') ?? '').trim().split(/[\s,]/)[0]; }, own = attr(img, 'src'), night = from(/dark/) || own, noon = from(/light/) || own;
+    if (night === noon) return image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: noon }] });
+    const as = (src, cls) => image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: src }] }, cls), a = as(noon, 'ngay'), b = as(night, 'dem'); return a && b ? a + b : image(img);
   };
   // Một dãy chữ và thẻ nằm trong dòng thành một đoạn: <1>chữ đậm</1>, <2/> là thứ giữ nguyên như mã lệnh hay ảnh.
   const run = all => {
@@ -207,6 +211,9 @@ export function parse(md, repo, file = 'README.md', name = '') {
   // Từ hai ảnh lớn đứng liền nhau thì xếp thành lưới.
   const big = i => { const m = t[i], bare = u[i].replace(/<\/?\d+\/?>|\s/g, ''); if (bare) return 0; return m.filter(x => x?.length === 1 && /^<img/.test(x[0]) && !/ width="(?:\d|\d\d|1\d\d|2[0-4]\d)"|max-height:(?:\d|\d\d|1\d\d)px|width:[1-2]?\d(?:\.\d+)?%/.test(x[0]) && !/class="dem"/.test(x[0])).length; };
   k = k.replace(/(?:<p>\u0002\d+\u0002<\/p>)+/g, m => { const l = [...m.matchAll(/\u0002(\d+)\u0002/g)].map(x => +x[1]); let o = '', g = []; const end = () => { if (g.reduce((a, i) => a + big(i), 0) >= 2) o += `<div class="luoi">${g.map(i => `<p>\u0002${i}\u0002</p>`).join('')}</div>`; else o += g.map(i => `<p>\u0002${i}\u0002</p>`).join(''); g = []; }; for (const i of l) if (big(i)) g.push(i); else { end(); o += `<p>\u0002${i}\u0002</p>`; } end(); return o; });
+  // Link tới mục trong trang: tên mục viết hơi khác (emoji, dấu câu) thì dò gần đúng, không có mục đó thì bỏ link, giữ chữ.
+  { const have = [...k.matchAll(/ id="g-([^"]*)"/g)].map(m => m[1]), bare = x => x.replace(/[^\p{L}\p{N}]/gu, ''), find = x => { if (have.includes(x)) return x; const b = bare(x); return b.length > 2 ? have.find(h => bare(h) === b) ?? have.find(h => bare(h).length > 3 && (b.endsWith(bare(h)) || bare(h).endsWith(b))) : undefined; };
+    for (const list of t) for (const [n, x] of list.entries()) { const m = x?.[0]?.match(/^<a href="#g-([^"]*)">$/); if (!m) continue; const to = find(m[1]); list[n] = to == null ? ['', ''] : [`<a href="#g-${to}">`, '</a>']; } }
   const live = new Set([...k.matchAll(/\u0002(\d+)\u0002/g)].map(m => +m[1])), map = new Map([...live].map((x, i) => [x, i]));
   return { k: k.replace(/\u0002(\d+)\u0002/g, (m, i) => `\u0002${map.get(+i)}\u0002`), u: [...live].map(i => u[i]), t: [...live].map(i => t[i]), cut };
 }
