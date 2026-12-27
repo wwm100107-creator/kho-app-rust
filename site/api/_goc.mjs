@@ -5,7 +5,7 @@ import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 
-export const VERSION = 7;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 8;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -196,7 +196,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
     return kids(n, top);      // div, center, section… thì chỉ lấy ruột
   };
   const wrapP = h => (/^\u0002/.test(h) ? `<p>${h}</p>`.replace(/(\u0002\d+\u0002)(<(?:p|ul|ol|pre|div|blockquote))/, '$1</p>$2').replace(/<\/(ul|ol|pre|div|blockquote|p)><\/p>$/, '</$1>') : h);
-  const kidsImages = n => { let o = ''; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'img') o += image(c); else if (c.tagName === 'picture') o += picture(c); else f(c); } })(n); return o ? `<p>${o}</p>` : ''; };
+  const kidsImages = n => { let o = ''; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'img') o += image(c); else if (c.tagName === 'picture') o += picture(c); else { const h = c.tagName === 'a' ? attr(c, 'href') ?? '' : ''; if (h) mode = /#gh-dark-mode-only$/i.test(h) ? 'nen-dem' : /#gh-light-mode-only$/i.test(h) ? 'nen-ngay' : ''; f(c); if (h) mode = ''; } } })(n); return o ? `<p>${o}</p>` : ''; };
   let k = kids(root, true);
   // Tiêu đề không còn gì bên dưới (mục chỉ có huy hiệu, ảnh nhà tài trợ) thì bỏ, làm lại cho tới khi hết.
   k = k.replace(/<details><summary>(?:(?!<\/summary>).)*<\/summary>\s*<\/details>/g, '');

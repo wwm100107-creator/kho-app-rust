@@ -1,5 +1,5 @@
 <!-- ghi chú ẩn -->
-<h1 align="center"><img src="./docs/logo.png" width="96"><br>Zed</h1>
+<h1 align="center"><img src="./docs/logo.png" width="96"><a href="https://github.com/a/b#gh-dark-mode-only"><img src="docs/dau-trang.png"></a><br>Zed</h1>
 
 [![CI](https://github.com/a/b/actions/badge.svg)](https://github.com/a/b) ![Downloads](https://img.shields.io/x)
 
