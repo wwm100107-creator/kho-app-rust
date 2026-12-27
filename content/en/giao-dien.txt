@@ -377,15 +377,25 @@ trang gốc của dự án => the project's own page
 , theo giấy phép $ => , license: $
 Có thể có chỗ dịch chưa chuẩn. => Some of the translation may be off.
 Chưa lấy được trang gốc lúc này. Bạn xem tạm ở => The introduction couldn't be loaded right now. In the meantime, see
-Đang dịch sang tiếng Việt, thường mất chưa tới một phút. Bạn đọc tạm bản gốc nhé. => Translating into Vietnamese. Here is the original meanwhile.
 Hôm nay đã dùng hết lượt dịch miễn phí, mai bạn quay lại nhé. Dưới đây là bản gốc của => Today's translations are used up. Below is the original from
 Chưa dịch được lúc này, bạn thử lại sau ít phút. Dưới đây là bản gốc của => Translation isn't available right now. Below is the original from
-Máy dịch đang đông người, tự thử lại sau ít giây. Bạn đọc tạm bản gốc nhé. => The translator is busy and will retry shortly. Here is the original meanwhile.
 out("dự án") => out("the project")
 Chưa lấy được bản này, thử lại sau. => This version couldn't be loaded. Try again later.
 Không rõ repo nào => Unknown repo
 Địa chỉ này thiếu tên repo. Bạn mở lại từ bảng xếp hạng nhé. => This address has no repo name. Please open it from the rankings.
 location.replace(`/app/ => location.replace(`/en/app/
+"Trong phần giới thiệu" => "In this introduction"
+"Mục lục phần giới thiệu" => "Contents of the introduction"
+`Mục lục, ${hs.length} phần` => `Contents, ${hs.length} parts`
+"Chưa chép được" => "Copy failed"
+"Đóng" => "Close"
+Đang dịch nốt phần còn lại… => Translating the rest…
+Đang dịch sang tiếng Việt. Bạn đọc tạm bản gốc nhé. => Translating into Vietnamese. Here is the original meanwhile.
+Máy dịch đang đông người, tự thử lại sau ít giây. Bạn đọc tạm nhé. => The translator is busy and will retry shortly.
+Mới dịch được một phần, phần còn lại máy sẽ dịch tiếp sau. Nguồn: => Only part of this is translated so far. Source:
+"Bản mới nhất" => "Latest version"
+"Ra ngày" => "Released"
+  Goi.get("mota").then(d => d && use({ ...d, ...VI })).catch(() => {}); ==> 
 # nhan.js
 Ô nhắn đang tạm nghỉ, bạn quay lại sau nhé. => Messages are unavailable right now. Please come back later.
 Đã gửi, cảm ơn bạn. Cần trả lời thì mình sẽ liên hệ theo cách bạn để lại. => Sent, thank you. If it needs a reply, I'll use the contact you left.

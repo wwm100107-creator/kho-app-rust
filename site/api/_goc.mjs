@@ -2,11 +2,15 @@
 // Mọi thẻ và thuộc tính đều viết lại từ danh sách cho phép, nên mã lạ trong README không lọt vào trang.
 import { createHash } from 'node:crypto';
 import { marked, parseFragment } from './_thu-vien.mjs';
+import { fromAdoc, fromRst } from './_dinh-dang.mjs';
+
+export const VERSION = 2;     // đổi cách đọc hoặc cách dịch thì tăng số này, máy sẽ làm lại dần
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
-const NAMES = ['README.md', 'readme.md', 'Readme.md', 'README.MD', '.github/README.md', 'docs/README.md', 'README.markdown', 'ReadMe.md'];
+const NAMES = ['README.md', 'readme.md', 'Readme.md', 'README.MD', '.github/README.md', 'docs/README.md', 'README.markdown', 'ReadMe.md', 'README.rst', 'README.adoc', 'README.asciidoc', 'README', 'README.txt', 'readme.txt', 'readme.rst', 'README.mkd'];
+const IN_ENGLISH = ['README.en.md', 'README_EN.md', 'README_en.md', 'README-en.md', 'README-EN.md', 'docs/README_en.md', 'docs/README.en.md', 'README.en-US.md', 'README_en-US.md', 'docs/README_EN.md'];
 const LICENSES = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENSE-MIT', 'LICENSE-APACHE', 'COPYING', 'license', 'License', 'LICENCE', 'LICENSE_MIT', 'LICENSE.MIT', 'LICENSE-MIT.txt', 'LICENSE-APACHE-2.0', 'COPYING.md', 'LICENSES/MIT.txt', 'LICENSE.rst', 'LICENSE-GPL', 'LICENSE-AGPL', 'UNLICENSE', 'license.txt', 'License.txt', 'COPYRIGHT', 'LICENSE-CODE', 'LICENCE-MIT', 'license-mit', 'LICENSE-MIT.md', 'LICENSE-APACHE.md', 'LICENSES/Apache-2.0.txt', 'LICENSE_MIT_EVERYTHING_OUTSIDE_ANY_CARGO_APP_LIBRARY', 'LICENSE.TXT'];
-export const LIMIT = 45000;   // trang quá dài thì cắt, còn lại đọc ở trang gốc
+export const LIMIT = 90000;   // trang quá dài thì cắt, còn lại đọc ở trang gốc
 
 const get = async (repo, file) => { const r = await fetch(`${RAWGIT}/${repo}/HEAD/${file}`, { signal: AbortSignal.timeout(12000) }); if (r.status === 404) return null; if (!r.ok) throw new Error('GitHub ' + r.status); return r.text(); };
 const first = async (repo, list) => { for (let i = 0; i < list.length; i += 4) { const got = await Promise.all(list.slice(i, i + 4).map(f => get(repo, f))), k = got.findIndex(x => x?.trim()); if (k >= 0) return { file: list[i + k], text: got[k], all: got }; } return null; };
@@ -42,13 +46,20 @@ export function licenseOf(t) {
 }
 
 // ---- Lọc ----
-const NOISE = /shields\.io|badgen?\b|badge|codecov|contrib\.rocks|star-history|repobeats|trendshift|producthunt|opencollective|ko-fi|buymeacoffee|travis-ci|circleci|snyk\.io|coveralls|deps\.rs|isitmaintained|img\.crates|docs\.rs\/.*\.svg|komarev|visitor|hits\.|api\.netlify|discordapp\.com\/api|discord\.com\/api|weblate|gitpod|sonarcloud|tokei\.rs|repology|bestpractices|octicons|camo\.|avatars\d*\.githubusercontent|contributors-img|sponsors?\.(?:svg|png)|patreon/i;
-// Ảnh chỉ tải từ GitHub, để không lộ địa chỉ của người đọc cho trang lạ. Khớp với img-src trong vercel.json.
+const NOISE = /shields\.io|badgen?\b|badge|codecov|contrib\.rocks|star-history|repobeats|trendshift|producthunt|opencollective|ko-fi|buymeacoffee|travis-ci|circleci|snyk\.io|coveralls|deps\.rs|isitmaintained|img\.crates|docs\.rs\/.*\.svg|komarev|visitor|liberapay|donat|hits\.|api\.netlify|discordapp\.com\/api|discord\.com\/api|weblate|gitpod|sonarcloud|tokei\.rs|repology|bestpractices|octicons|camo\.|avatars\d*\.githubusercontent|contributors-img|sponsors?\.(?:svg|png)|patreon/i;
+// Ảnh ở GitHub thì tải thẳng (khớp với img-src trong vercel.json). Ảnh ở trang khác đi qua máy chủ của web (?v=anh), để trang lạ không biết ai đang đọc.
 const IMG_OK = /^https:\/\/(?:(?:raw|user-images|media|private-user-images|cloud)\.githubusercontent\.com|github\.com\/user-attachments\/assets|github\.com\/[\w.-]+\/[\w.-]+\/assets)\//;
+const VIDEO = /^https:\/\/(?:github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\/[\w/-]+|(?:raw|user-images|media)\.githubusercontent\.com\/\S+\.(?:mp4|mov|webm))$/;
+// Mục dành cho người muốn tự build hay đóng góp: vẫn giữ đủ nhưng thu gọn, để người dùng thường đọc phần chính trước.
+const DEV = /^[^\p{L}\p{N}]*(?:(?:how to |raw steps to |steps to )?(?:build|compil)(?:e|ing)?(?: (?:it|the app|yourself|locally|manually|instructions?|requirements?|guide|steps|prerequisites|and .*|from .*|on (?:linux|windows|mac ?os|unix|\w*bsd|ubuntu|debian|arch|fedora|nixos).*|for (?:linux|windows|mac ?os|android|ios|web|release|develop).*|with (?:docker|nix|cargo|cmake).*|release.*))*|develop(?:ment|ing)?(?: (?:setup|guide|environment|status|locally.*|and .*|instructions?|workflow|requirements?|prerequisites))*|(?:how to )?contribut.*|hacking.*|(?:running |run )?(?:the )?tests?(?:ing)?|(?:dual[- ])?licen[sc].*|sponsor.*|backers.*|donat.*|support (?:us|the project|this project|me|my work|development)|fund(?:ing|ers).*|acknowledge?ments?.*|credits?(?: .*)?|(?:special )?thanks.*|(?:our )?contributors.*|star(?:gazers)?(?: history| growth| us)|stargazers.*|code of conduct|security polic(?:y|ies)|reporting security.*|citation|cit(?:e|ing) .*|legal.*|trademarks?.*|(?:project|file|repo(?:sitory)?|code|directory) (?:structure|layout)|dependencies|releasing|release process|versioning.*|msrv.*|minimum (?:supported )?rust.*|changelog|translations?|translating.*|(?:package )?maintainers?|构建.*|开发.*|编译.*|贡献.*|许可.*|赞助.*|致谢|感谢.*|ライセンス)[^\p{L}\p{N}]*$/iu;
+const TOCNAME = /^[^\p{L}\p{N}]*(?:table of contents?|contents?|toc|on this page|目录|目次|index)$/iu;
 const INLINE = new Set('a strong b em i code del s sub sup kbd br img span u small mark q abbr var samp tt input font picture ins cite'.split(' '));
 const AS = { b: 'strong', i: 'em', del: 's', s: 's', strike: 's', tt: 'code', samp: 'code', var: 'code', strong: 'strong', em: 'em', sub: 'sub', sup: 'sup', kbd: 'kbd', mark: 'mark', u: 'u', small: 'small' };
+const COMMENT = { '#': /(^|\s)#.*$/, '//': /(^|[^:])\/\/.*$/ }, HASH = /^(?:sh|bash|zsh|shell|console|fish|powershell|ps1|pwsh|toml|ya?ml|ini|conf|py(?:thon)?|rb|ruby|dockerfile|makefile|nix|r|perl|elixir)$/i, SLASH = /^(?:js|jsx|ts|tsx|javascript|typescript|rs|rust|go|c|cpp|c\+\+|cs|csharp|java|kt|kotlin|swift|php|scss|dart|zig|jsonc|proto)$/i;
+// Tô mờ chú thích, tô màu chuỗi. Chỉ hai kiểu đó, làm nhiều dễ sai.
+const paint = (code, lang) => { const mark = HASH.test(lang) ? '#' : SLASH.test(lang) ? '//' : ''; if (!mark) return esc(code); return code.split('\n').map(l => { let at = l.length; const inside = l.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, m => '\u0011'.repeat(m.length)), c = inside.match(COMMENT[mark]); if (c) at = c.index + c[1].length; let o = '', k = 0; for (const m of l.slice(0, at).matchAll(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g)) { o += esc(l.slice(k, m.index)) + '<i class="st">' + esc(m[0]) + '</i>'; k = m.index + m[0].length; } return o + esc(l.slice(k, at)) + (at < l.length ? '<i class="cm">' + esc(l.slice(at)) + '</i>' : ''); }).join('\n'); };
 const BLOCK = new Set('p ul ol li blockquote table thead tbody tr th td details summary dl dt dd figure figcaption'.split(' '));
-const DROP = new Set('script style iframe object embed svg math form button select textarea video audio canvas template noscript link meta title base head map area'.split(' '));
+const DROP = new Set('script style iframe object embed svg math form button select textarea audio canvas template noscript link meta title base head map area'.split(' '));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const attr = (n, k) => n.attrs?.find(a => a.name === k)?.value;
 const textOf = n => n.nodeName === '#text' ? n.value : (n.childNodes ?? []).map(textOf).join('');
@@ -60,10 +71,13 @@ const LETTERS = /\p{L}{2,}/u;
 
 // Biến README thành { k: khung có chỗ trống, u: [đoạn chữ kèm thẻ số], t: [thẻ thật của từng đoạn] }.
 export function parse(md, repo, file = 'README.md', name = '') {
+  if (/\.(?:rst)$/i.test(file) || (/^readme$/i.test(file) && /\n[=\-~]{4,}\s*\n/.test(md) && /^\.\. |`_/m.test(md))) md = fromRst(md); else if (/\.(?:adoc|asciidoc)$/i.test(file)) md = fromAdoc(md); else if (/\.txt$|^readme$/i.test(file)) md = md.split(/\n{2,}/).map(x => (/^\s{2,}\S/.test(x) ? '```\n' + x + '\n```' : x)).join('\n\n');
   let named = false; const same = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  const dir = file.includes('/') ? file.replace(/[^/]*$/, '') : '', u = [], t = []; let size = 0, cut = false;
+  const notes = [], dir = file.includes('/') ? file.replace(/[^/]*$/, '') : '', u = [], t = []; let size = 0, cut = false;
   md = md.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/^\ufeff/, '').replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+    .replace(/^\[\^([\w-]+)\]:[ \t]*(.+(?:\n(?:[ \t]{2,}).+)*)/gm, (m, i, x) => { notes.push([i, x.replace(/\s+/g, ' ')]); return ''; })
     .replace(/(^|[\s>(|])(:([a-z0-9_+]+):)(?=[\s<.,!|)]|$)/gm, (m, a, b, c) => (Object.hasOwn(EMO, c) ? a + EMO[c] : m));
+  if (notes.length) { const no = i => notes.findIndex(n => n[0] === i) + 1; md = md.replace(/\[\^([\w-]+)\]/g, (m, i) => (no(i) ? `<sup>[${no(i)}]</sup>` : m)) + '\n\n---\n\n' + notes.map(([, x], i) => `${i + 1}. ${x}`).join('\n'); }
   const root = parseFragment(marked.parse(md, { gfm: true, async: false }));
   const url = (h, img) => {
     h = String(h ?? '').trim().replace(/[\u0000-\u0020]/g, ''); if (!h) return '';
@@ -79,13 +93,13 @@ export function parse(md, repo, file = 'README.md', name = '') {
   };
   const image = (n, cls = '') => {
     const src = url(attr(n, 'src'), true), alt = (attr(n, 'alt') ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
-    if (!src || NOISE.test(attr(n, 'src')) || !IMG_OK.test(src)) return '';
+    if (!src || NOISE.test(attr(n, 'src')) || !/^https:/.test(src)) return '';
+    const own = IMG_OK.test(src), cors = !own || /^https:\/\/raw\.githubusercontent\.com/.test(src) ? ' crossorigin="anonymous"' : '', pct = (attr(n, 'width') ?? '').match(/^(\d{1,3}(?:\.\d+)?)%$/)?.[1];
     if (/#gh-dark-mode-only$/i.test(src)) cls = 'dem'; if (/#gh-light-mode-only$/i.test(src)) cls = 'ngay';
-    const w = parseInt(attr(n, 'width') ?? '', 10), wide = !/%/.test(attr(n, 'width') ?? '') && w > 0 && w < 2000 ? ` width="${w}"` : '', h = parseInt(attr(n, 'height') ?? '', 10), tall = !wide && h > 0 && h < 1200 ? ` style="max-height:${h}px"` : '';
-    return `<img src="${esc(src)}" alt="${esc(alt)}"${wide}${tall}${cls ? ` class="${cls}"` : ''} loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+    const w = parseInt(attr(n, 'width') ?? '', 10), wide = pct && pct < 100 ? ` style="width:${pct}%"` : !/%/.test(attr(n, 'width') ?? '') && w > 0 && w < 2000 ? ` width="${w}"` : '', h = parseInt(attr(n, 'height') ?? '', 10), tall = !wide && h > 0 && h < 1200 ? ` style="max-height:${h}px"` : '';
+    return `<img src="${own ? esc(src) : `\u0005${Buffer.from(src).toString('base64url')}\u0005`}" alt="${esc(alt)}"${cors}${wide}${tall}${cls ? ` class="${cls}"` : ''} loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
   };
-  // Ảnh để ở trang ngoài GitHub thì không tải thẳng, chỉ đưa link để người đọc tự mở.
-  const outside = n => { const src = url(attr(n, 'src'), true); return src && !NOISE.test(src) && !IMG_OK.test(src) && /^https:/.test(src) && !(parseInt(attr(n, 'width') ?? attr(n, 'height') ?? '999', 10) < 60) ? `<a href="${esc(src)}" target="_blank" rel="noopener nofollow ugc">\u0004ANH\u0004</a>` : ''; };
+  const film = u => `<video src="${esc(u)}" controls preload="metadata" playsinline></video>`;
   const picture = n => {
     const img = (n.childNodes ?? []).find(c => c.tagName === 'img'); if (!img) return '';
     const dark = (n.childNodes ?? []).find(c => c.tagName === 'source' && /dark/.test(attr(c, 'media') ?? '')), src = dark && (attr(dark, 'srcset') ?? '').split(/[\s,]/)[0];
@@ -93,22 +107,25 @@ export function parse(md, repo, file = 'README.md', name = '') {
     const b = image({ ...img, attrs: [...img.attrs.filter(a => a.name !== 'src'), { name: 'src', value: src }] }, 'dem'); return b ? image(img, 'ngay') + b : image(img);
   };
   // Một dãy chữ và thẻ nằm trong dòng thành một đoạn: <1>chữ đậm</1>, <2/> là thứ giữ nguyên như mã lệnh hay ảnh.
-  const run = nodes => {
+  const run = all => {
+    // Dòng chỉ toàn link sang README tiếng khác, hoặc toàn link mục lục, thì bỏ riêng dòng đó.
+    const rows = [[]]; for (const n of all) { rows.at(-1).push(n); if (n.tagName === 'br') rows.push([]); }
+    const nodes = rows.length > 1 || all.length > 3 ? rows.filter(r => { const w = { childNodes: r }; return !langs(w) && !anchors(w); }).flat() : all;
     const tags = []; let s = '', real = '';
     const put = html => { tags.push([html]); return `<${tags.length}/>`; };
     const walk = (l, link) => { let o = ''; for (const n of l) {
       if (n.nodeName === '#text') { o += n.value.replace(/\s+/g, ' ').replace(/<(\/?\d+\/?)>/g, '‹$1›'); real += n.value; continue; }
       const g = n.tagName; if (!g || DROP.has(g)) continue;
       if (g === 'br') { o += put('<br>'); continue; }
-      if (g === 'img') { const h = image(n) || (link ? '' : outside(n)); if (h) o += put(h); continue; }
+      if (g === 'img') { const h = image(n); if (h) o += put(h); continue; }
       if (g === 'picture') { const h = picture(n); if (h) o += put(h); continue; }
       if (g === 'input') { o += attr(n, 'type') === 'checkbox' ? (attr(n, 'checked') != null ? '☑ ' : '☐ ') : ''; continue; }
       if (g === 'code' || g === 'tt' || g === 'samp' || g === 'kbd') { const x = textOf(n); if (x.trim()) { o += put(`<${AS[g] ?? g}>${esc(x)}</${AS[g] ?? g}>`); } continue; }
       if (g === 'a') {
         const h = attr(n, 'href') ?? '', to = h.startsWith('#') ? '#g-' + esc(slug(decode(h.slice(1)))) : esc(url(h)), x = textOf(n).trim();
-        if (/^https:\/\/github\.com\/(?:user-attachments\/assets|[\w.-]+\/[\w.-]+\/assets)\//.test(x)) { o += put(`<a href="${to}" target="_blank" rel="noopener nofollow ugc">▶ Video</a>`); continue; }
+        if (VIDEO.test(x) && VIDEO.test(url(h))) { o += put(film(url(h))); continue; }
         if (link || !to || to === '#g-') { o += walk(n.childNodes, link); continue; }
-        const k = tags.push(null), inner = walk(n.childNodes, true); if (!inner.trim()) { if (k === tags.length) tags.pop(); else tags[k - 1] = ['']; continue; }
+        const k = tags.push(null), inner = walk(n.childNodes, true).replace(/^(?:\s*(<\d+\/>)\s*)$/, '$1'); if (!inner.trim()) { if (k === tags.length) tags.pop(); else tags[k - 1] = ['']; continue; }
         if (/^https?:\/\/\S+$/.test(inner)) { tags[k - 1] = [`<a href="${to}" target="_blank" rel="noopener nofollow ugc">${esc(inner)}</a>`]; o += `<${k}/>`; continue; }
         tags[k - 1] = [h.startsWith('#') ? `<a href="${to}">` : `<a href="${to}" target="_blank" rel="noopener nofollow ugc">`, '</a>']; o += `<${k}>${inner}</${k}>`; continue;
       }
@@ -126,6 +143,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const decode = s => { try { return decodeURIComponent(s); } catch { return s; } };
   // Dòng chỉ toàn link sang README tiếng khác thì bỏ.
   const langs = n => { const a = []; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') a.push(c); f(c); } })(n); return a.length > 1 && a.filter(x => LANGLINK.test(attr(x, 'href') ?? '')).length >= a.length * .6 && textOf(n).length < 600; };
+  const anchors = n => { let a = 0, h = 0, t = 0; (function f(x, inA) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') { a++; const y = attr(c, 'href') ?? ''; if (y.startsWith('#')) h++; f(c, true); } else if (c.nodeName === '#text') { if (!inA) t += c.value.replace(/[\s|·•,\-–—/&\d.()]+/g, '').length; } else f(c, inA); } })(n); return h >= 3 && h >= a * .85 && t < 12 + h * 4; };
   const ids = new Map(), levels = []; (function f(n) { for (const c of n.childNodes ?? []) { if (/^h[1-6]$/.test(c.tagName ?? '')) levels.push(+c.tagName[1]); f(c); } })(root);
   const heads = [...new Set(levels)].sort(); if (levels.filter(x => x === heads[0]).length === 1 && heads.length > 1) heads.shift();
   const kids = (n, top) => {
@@ -147,18 +165,23 @@ export function parse(md, repo, file = 'README.md', name = '') {
     if (/^h[1-6]$/.test(g)) {
       const x = textOf(n).replace(/\s+/g, ' ').trim(), id = slug(x), k = ids.get(id) ?? 0; ids.set(id, k + 1);
       if (!named && /^h[12]$/.test(g)) { named = true; if (!x || [name, repo.split('/')[1]].some(y => same(y) === same(x))) return kidsImages(n); }   // tên dự án đã có ở đầu trang rồi
-      const h = run(n.childNodes); if (!h) return ''; const lv = Math.min(5, 3 + Math.max(0, heads.indexOf(+g[1])));
-      return `\u0003${lv}\u0003<h${lv} id="g-${esc(id + (k ? '-' + k : ''))}">${h}</h${lv}>`;
+      const h = run(n.childNodes); if (!h) return ''; const dev = DEV.test(x) ? 'd' : TOCNAME.test(x) ? 't' : 'n', lv = Math.min(5, 3 + Math.max(0, heads.indexOf(+g[1])));
+      return `\u0003${lv}${dev}\u0003<h${lv} id="g-${esc(id + (k ? '-' + k : ''))}">${h}</h${lv}>`;
     }
     if (g === 'hr') return '';
-    if (g === 'pre') { const x = textOf(n).replace(/\n+$/, ''); if (!x.trim()) return ''; size += x.length / 4; return `<pre><code>${esc(x.length > 6000 ? x.slice(0, 6000) + '\n…' : x)}</code></pre>`; }
+    if (g === 'pre') { const x = textOf(n).replace(/\n+$/, '').replace(/^\n+/, ''), lang = (attr((n.childNodes ?? []).find(c => c.tagName === 'code') ?? n, 'class') ?? '').match(/language-([\w+#-]+)/)?.[1] ?? ''; if (!x.trim()) return ''; size += x.length / 4; const code = `<pre><code>${paint(x.length > 9000 ? x.slice(0, 9000) + '\n…' : x, lang)}</code></pre>`; return lang === 'mermaid' ? `<details><summary>\u0004SODO\u0004</summary>${code}</details>` : code; }
+    if (g === 'video') { const s = url(attr(n, 'src') ?? attr((n.childNodes ?? []).find(c => c.tagName === 'source') ?? n, 'src'), true); return VIDEO.test(s) ? `<p>${film(s)}</p>` : ''; }
+    // Cả đoạn chỉ có một lệnh thì hiện như khung lệnh, để dễ chép và không bị ngắt dòng.
+    if (g === 'p') { const real = (n.childNodes ?? []).filter(c => c.nodeName !== '#text' || c.value.trim()); if (real.length === 1 && real[0].tagName === 'code' && /\s/.test(textOf(real[0]).trim())) { const x = textOf(real[0]).trim(); return `<pre><code>${esc(x)}</code></pre>`; } }
+    // Mục lục viết tay toàn link trong trang thì bỏ, web đã có mục lục riêng.
+    if ((g === 'ul' || g === 'ol' || g === 'p') && anchors(n)) return '';
     if ((g === 'p' || g === 'div' || g === 'center' || g === 'ul') && langs(n)) return '';
     if (g === 'blockquote') {
       const m = textOf(n).trim().match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i);
       if (m) { (function f(x) { for (const c of x.childNodes ?? []) { if (c.nodeName === '#text' && /\[!\w+\]/.test(c.value)) { c.value = c.value.replace(/\[!\w+\]\s*/, ''); return true; } if (f(c)) return true; } })(n); const h = kids(n); return h ? `<blockquote class="luu-y ${m[1].toLowerCase()}"><p><b>\u0004${m[1].toUpperCase()}\u0004</b></p>${wrapP(h)}</blockquote>` : ''; }
       const h = kids(n); return h ? `<blockquote>${wrapP(h)}</blockquote>` : '';
     }
-    if (g === 'table') { const h = kids(n); return h.replace(/<\/?\w+>/g, '').trim() ? `<div class="cuon" tabindex="0"><table>${h}</table></div>` : ''; }
+    if (g === 'table') { const h = kids(n); if (!h.replace(/<\/?\w+>/g, '').trim()) return ''; const lay = /<(?:h\d|ul|ol|p|pre|blockquote)\b/.test(h); return `<div class="cuon${lay ? ' xep' : ''}"${lay ? '' : ' tabindex="0"'}><table>${h}</table></div>`; }   // bảng dùng để dàn trang thì trên điện thoại xếp thành một cột
     if (g === 'td' || g === 'th') { const h = kids(n), s = Math.min(20, parseInt(attr(n, 'colspan') ?? '1', 10) || 1); return `<${g}${s > 1 ? ` colspan="${s}"` : ''}>${h}</${g}>`; }
     if (g === 'tr') { const h = kids(n); return h.replace(/<\/?t[dh][^>]*>/g, '').trim() ? `<tr>${h}</tr>` : ''; }
     if (g === 'details') { const h = kids(n); return h ? `<details>${/<summary>/.test(h) ? h : '<summary>…</summary>' + h}</details>` : ''; }
@@ -170,11 +193,26 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const kidsImages = n => { let o = ''; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'img') o += image(c); else if (c.tagName === 'picture') o += picture(c); else f(c); } })(n); return o ? `<p>${o}</p>` : ''; };
   let k = kids(root, true);
   // Tiêu đề không còn gì bên dưới (mục chỉ có huy hiệu, ảnh nhà tài trợ) thì bỏ, làm lại cho tới khi hết.
-  for (let old; old !== k;) { old = k; k = k.replace(/\u0003(\d)\u0003<h\1[^>]*>\u0002\d+\u0002<\/h\1>(?=\u0003(\d)\u0003|$)/g, (m, a, b) => (b && +b > +a ? m : '')); }
-  k = k.replace(/\u0003\d\u0003/g, '');
+  k = k.replace(/<details><summary>(?:(?!<\/summary>).)*<\/summary>\s*<\/details>/g, '');
+  for (let old; old !== k;) { old = k; k = k.replace(/\u0003(\d)[ndt]\u0003<h\1[^>]*>\u0002\d+\u0002<\/h\1>(?=\u0003(\d)[ndt]\u0003|$)/g, (m, a, b) => (b && +b > +a ? m : '')); }
+  // Chia theo tiêu đề ngoài cùng, mục dành cho lập trình viên thì gói vào khung bấm để mở.
+  const parts = k.split(/(?=\u0003\d[ndt]\u0003)/).map(s => { const m = s.match(/^\u0003(\d)([ndt])\u0003(<h\d[^>]*>\u0002\d+\u0002<\/h\d>)([\s\S]*)$/); return m ? { lv: +m[1], dev: m[2] === 'd', h: m[3], b: m[4] } : { lv: 0, b: s }; });
+  const outer = !/\u0003/.test(k.replace(/\u0003(\d)[ndt]\u0003/g, '')) && balanced(parts); k = '';
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i]; if (!p.h) { k += p.b; continue; }
+    if (!p.dev || !outer) { k += p.h + p.b; continue; }
+    let b = p.b, j = i + 1; for (; j < parts.length && parts[j].lv > p.lv; j++) b += parts[j].h + parts[j].b; i = j - 1;
+    k += `<details class="phu"><summary>${p.h}</summary>${b}</details>`;
+  }
+  // Từ hai ảnh lớn đứng liền nhau thì xếp thành lưới.
+  const big = i => { const m = t[i], bare = u[i].replace(/<\/?\d+\/?>|\s/g, ''); if (bare) return 0; return m.filter(x => x?.length === 1 && /^<img/.test(x[0]) && !/ width="(?:\d|\d\d|1\d\d|2[0-4]\d)"|max-height:(?:\d|\d\d|1\d\d)px|width:[1-2]?\d(?:\.\d+)?%/.test(x[0]) && !/class="dem"/.test(x[0])).length; };
+  k = k.replace(/(?:<p>\u0002\d+\u0002<\/p>)+/g, m => { const l = [...m.matchAll(/\u0002(\d+)\u0002/g)].map(x => +x[1]); let o = '', g = []; const end = () => { if (g.reduce((a, i) => a + big(i), 0) >= 2) o += `<div class="luoi">${g.map(i => `<p>\u0002${i}\u0002</p>`).join('')}</div>`; else o += g.map(i => `<p>\u0002${i}\u0002</p>`).join(''); g = []; }; for (const i of l) if (big(i)) g.push(i); else { end(); o += `<p>\u0002${i}\u0002</p>`; } end(); return o; });
   const live = new Set([...k.matchAll(/\u0002(\d+)\u0002/g)].map(m => +m[1])), map = new Map([...live].map((x, i) => [x, i]));
   return { k: k.replace(/\u0002(\d+)\u0002/g, (m, i) => `\u0002${map.get(+i)}\u0002`), u: [...live].map(i => u[i]), t: [...live].map(i => t[i]), cut };
 }
+
+// Tiêu đề nằm trong bảng hay khung thì cắt ra sẽ hở thẻ, gặp vậy thì để nguyên cả bài.
+function balanced(parts) { for (const p of parts) { let n = 0; for (const m of p.b.matchAll(/<(\/?)(?:details|div|table|ul|ol|li|blockquote|tr|td|th|p|tbody|thead)\b[^>]*>/g)) { n += m[1] ? -1 : 1; if (n < 0) return false; } if (n) return false; } return true; }
 
 // ---- Dịch: kiểm tra và ghép lại ----
 const TAG = /<(\/?)(\d+)(\/?)>/g, VIET = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi;
@@ -189,17 +227,24 @@ export function valid(src, out) {
   for (const [, c, n, s] of got) if (s) continue; else if (!c) open.push(n); else if (open.pop() !== n) return false;
   const a = bare(src).trim().length, b = bare(out).trim().length; return !open.length && (a < 25 ? b < 160 : b > a * .35 && b < a * 3.2);
 }
+// Bỏ thẻ chữ đậm, nghiêng, gạch: đoạn nhiều thẻ quá thì mô hình hay làm rơi thẻ.
+export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.test(tags[n - 1]?.[0] ?? '') ? m : ''));
+// Thống nhất từ ngữ với phần còn lại của web.
+const WORDS = [[/Điều kiện tiên quyết/g, 'Cần chuẩn bị'], [/điều kiện tiên quyết/g, 'thứ cần chuẩn bị'], [/Tải xuống/g, 'Tải về'], [/tải xuống/g, 'tải về'], [/(?<!\p{L})tệp(?: tin)?(?!\p{L})/gu, 'file'], [/(?<!\p{L})Tệp(?: tin)?(?!\p{L})/gu, 'File'], [/(?<!\p{L})kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'repo'], [/(?<!\p{L})Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'Repo'], [/(bức )?tường phí/g, 'khoản phí'], [/phiên bản sản xuất/g, 'bản chính thức'], [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'], [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy']];
+export const soft = s => WORDS.reduce((x, [a, b]) => x.replace(a, b), s.normalize('NFC').replace(/\s+/g, ' ').trim());
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
-export const render = (d, vi) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill((vi && d.d?.[i]) || d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'ANH' ? (vi ? 'Xem ảnh' : 'View image') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase()));
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill((vi && d.d?.[i]) || d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
 export async function fetchDoc(repo, name) {
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);
   if (!me) return { loi: 'khong-co' };
   // README là lối tắt: nội dung chỉ có đường dẫn tới tệp thật.
   if (/^[\w@./-]+\.(?:md|markdown)$/i.test(me.text.trim())) { const p = []; for (const x of (me.file.replace(/[^/]*$/, '') + me.text.trim()).split('/')) if (x === '..') p.pop(); else if (x && x !== '.') p.push(x); const t = await get(repo, p.join('/')); if (!t) return { loi: 'khong-co' }; me.text = t; me.file = p.join('/'); }
+  // Trang gốc viết bằng tiếng Trung, Nhật, Hàn mà có bản tiếng Anh thì đọc bản tiếng Anh, dịch sát hơn.
+  const plain = me.text.replace(/```[\s\S]*?```|\]\([^)]*\)|https?:\S+|<[^>]+>/g, ''); if ((plain.match(/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/g) ?? []).length > plain.length * .15) { const en = await first(repo, IN_ENGLISH).catch(() => null); if (en && en.text.length > me.text.length * .35) { me.text = en.text; me.file = en.file; } }
   let l = ''; for (const x of lic?.all ?? []) if (x && (l = licenseOf(x))) break;
   if (!l) for (const f of LICENSES) { if (l) break; if (lic && LICENSES.indexOf(f) <= LICENSES.indexOf(lic.file)) continue; const x = await get(repo, f).catch(() => null); if (x) l = licenseOf(x); }
   if (!l) return { loi: 'giay-phep' };
   const p = parse(me.text, repo, me.file, name ?? repo.split('/')[1]); if (!p.u.length) return { loi: 'khong-co' };
-  return { v: 1, sha: createHash('sha256').update(me.text).digest('hex').slice(0, 16), lic: l, file: me.file, ...p };
+  return { v: VERSION, sha: createHash('sha256').update(me.text).digest('hex').slice(0, 16), lic: l, file: me.file, ...p };
 }

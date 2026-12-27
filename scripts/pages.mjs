@@ -53,7 +53,7 @@ const NEED_EN = new Map((await text('en/nhu-cau.txt')).map(l => { const [vi, en,
 for (const n of NEEDS) { const e = NEED_EN.get(n.k); if (!e) throw new Error('en/nhu-cau.txt thiếu ' + n.k); if (EN) Object.assign(n, { name: e.name, intro: e.intro }); }
 // ---- Hai ngôn ngữ ----
 const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/repo/': '/en/repo/', '/404.html': '/en/' };
-const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/thay-the\/[a-z0-9-]+\/$/.test(p) ? p.replace('/thay-the/', '/en/alternatives/') : /^\/nhu-cau\/[a-z0-9-]+\/$/.test(p) ? `/en/needs/${NEED_EN.get(p.split('/')[2])?.en ?? (() => { throw new Error('Không có nhu cầu ' + p); })()}/` : null);
+const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/thay-the\/[a-z0-9-]+\/$/.test(p) ? p.replace('/thay-the/', '/en/alternatives/') : /^\/nhu-cau\/[a-z0-9-]+\/$/.test(p) ? `/en/needs/${NEED_EN.get(p.split('/')[2])?.en ?? (() => { throw new Error('Không có nhu cầu ' + p); })()}/` : /^\/repo\/.+\/$/.test(p) ? '/en' + p : null);
 const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan', 'goc', 'repo'];
 const DICT = (await enText('giao-dien.txt')).map(l => { const cut = l.includes(' ==> ') ? ' ==> ' : ' => ', i = l.indexOf(cut); if (i < 0) throw new Error('giao-dien.txt: ' + l); const a = l.slice(0, i), b = l.slice(i + cut.length), r = a.match(/^\/(.+)\/([gimsu]*)$/s); return r ? [new RegExp(r[1], r[2] + 'g'), b] : [a, b]; }).sort((a, b) => (b[0].source ?? b[0]).length - (a[0].source ?? a[0]).length);
 const USED = new Set(), LEFT = new Map(), VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
@@ -252,7 +252,7 @@ function review(a) {
       <p class="note">Nhận xét tổng hợp từ tài liệu của dự án và thông tin công khai, có AI hỗ trợ, không phải kết quả dùng thử.</p>`;
 }
 // ---- Trang gốc của dự án, tải và dịch lúc xem (goc.js). Không ghi sẵn vào trang, để Google không tính là nội dung chép lại ----
-const readme = (repo, inner, thu = '') => `<section class="goc" id="goc" data-repo="${esc(repo)}"><div class="goc-dau"><h2>${thu ? 'Giới thiệu đầy đủ' : 'Trang giới thiệu'}</h2><div class="seg" id="goc-ng" role="group" aria-label="Ngôn ngữ của phần giới thiệu" hidden><button type="button" data-ng="vi" aria-pressed="true">Tiếng Việt</button><button type="button" data-ng="goc" aria-pressed="false">Bản gốc</button></div></div>
+const readme = (repo, inner, thu = '', shot = '') => `<section class="goc" id="goc" data-repo="${esc(repo)}"${shot ? ` data-anh="${esc(shot)}"` : ''}><div class="goc-dau"><h2>${thu ? 'Giới thiệu đầy đủ' : 'Trang giới thiệu'}</h2><div class="seg" id="goc-ng" role="group" aria-label="Ngôn ngữ của phần giới thiệu" hidden><button type="button" data-ng="vi" aria-pressed="true">Tiếng Việt</button><button type="button" data-ng="goc" aria-pressed="false">Bản gốc</button></div></div>
         <p class="note" id="goc-bao" role="status">Đang lấy trang gốc của dự án…</p>
         <div class="goc-chu${thu}" id="goc-chu">${inner}</div>
         <button class="btn" id="goc-mo" type="button" aria-expanded="false" hidden>Đọc tiếp toàn bộ</button></section>`;
@@ -350,7 +350,7 @@ ${menu('kho')}
   <div class="cols">
     <main>
       ${review(a)}
-      ${onHub(a) ? readme(a.repo, quote(a), ' thu cho') : ''}
+      ${onHub(a) ? readme(a.repo, quote(a), ' thu cho', SHOTS[a.page]?.src?.split('/').pop()) : ''}
       <h2 id="cach-cai">Cách cài ${esc(a.name)}</h2>
       ${install(a)}
       ${starChart(a)}
@@ -475,9 +475,9 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
 // ---- Chi tiết một repo ngoài kho. Một trang dùng chung cho mọi repo nên không cho Google lập chỉ mục ----
 await put('/repo/', simple('Chi tiết repo', 'Đọc phần giới thiệu của một repo GitHub bằng tiếng Việt, ngay trong web.', '/repo/', 'Đang mở…', '', '', '<a href="/#xep-hang">Bảng xếp hạng</a> <span aria-hidden="true">›</span> <a href="/#tat-ca">Tất cả repo</a>', 'xep', '\n<script src="/repo.js" defer></script>\n<script src="/goc.js" defer></script>')
   .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
-  .replace(/<div class="head">[\s\S]*?<\/div>\n/, () => `<div class="head"><h1 id="ten">Đang mở…</h1><p class="note" id="duong"></p><p class="lede" id="mo-ta"></p>
+  .replace(/<div class="head">[\s\S]*?<\/div>\n/, () => `<div class="app-head"><img class="ic big" id="hinh" width="88" height="88" alt=""><div><h1 id="ten">Đang mở…</h1><p class="note" id="duong"></p><p class="lede" id="mo-ta"></p>
     <p class="alert" id="ngung" hidden>Dự án này đã ngừng phát triển.</p><p class="alert" id="canh-bao">Repo này lấy tự động từ GitHub, chưa ai trong Kho App Rust kiểm tra. Nội dung bên dưới là lời của tác giả, nên xem kỹ trước khi tải hay chạy lệnh.</p>
-    <div class="acts" id="nut"><a class="btn" id="hub" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" id="tai" href="https://github.com" target="_blank" rel="noopener">Các bản phát hành</a><a class="btn" id="nha" href="https://github.com" target="_blank" rel="noopener nofollow" hidden>Trang chủ</a></div></div>
+    <div class="acts" id="nut"><a class="btn" id="hub" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" id="tai" href="https://github.com" target="_blank" rel="noopener">Các bản phát hành</a><a class="btn" id="nha" href="https://github.com" target="_blank" rel="noopener nofollow" hidden>Trang chủ</a><button class="btn" type="button" id="chia-se">Chia sẻ</button></div></div></div>
   <div class="cols"><main>${readme('', '')}</main><aside><section class="side" id="ben-so" hidden><h2>Thông tin</h2><dl id="so-lieu"></dl></section></aside></div>\n`));
 // ---- Giới thiệu: ai làm, chọn app thế nào, liên hệ ra sao. Lý do làm web là lời của chủ web, đừng thêm bớt khi chưa hỏi ----
 await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kho App Rust, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web.', '/gioi-thieu/', 'Giới thiệu Kho App Rust', `${apps.length} app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm.`,

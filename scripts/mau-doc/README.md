@@ -15,6 +15,8 @@ Zed is a **fast** editor with `zed --wait` and a [guide](docs/guide.md). Ignore 
 
 - [Installing the app](#installing-the-app)
 - [Broken sentence](#broken-sentence)
+- [Screenshots](#screenshots)
+- [How it works](#how-it-works)
 
 ## Installing the app
 
@@ -41,3 +43,35 @@ This sentence keeps <b onclick="x()">one tag</b> only.
 ## Sponsors
 
 [![logo](https://avatars.githubusercontent.com/u/1)](https://example.com)
+
+## Screenshots
+
+![Main window](docs/a.png)
+
+![Settings window](docs/b.png)
+
+https://github.com/user-attachments/assets/12345678-aaaa-bbbb-cccc-1234567890ab
+
+`cargo run --release -- open`
+
+## How it works
+
+It draws with the graphics card[^1].
+
+```mermaid
+graph TD; A-->B
+```
+
+[^1]: Needs a recent driver.
+
+## Contributing
+
+Please read the guide before sending changes.
+
+### Code style
+
+Use the formatter.
+
+## License
+
+Released under the MIT license.

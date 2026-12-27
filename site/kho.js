@@ -323,6 +323,7 @@ let viAsked = false;
 function loadVi() {
   if (viAsked) return; viAsked = true;
   const use = d => { VI = { ...VI, ...d }; renderRank(); renderAll(); };
+  Goi.get("mota").then(d => d && use({ ...d, ...VI })).catch(() => {});
   load("/vi.json", use).catch(() => {}).then(() => load(REMOTE + "vi.json", use)).catch(() => {});
 }
 
@@ -330,7 +331,7 @@ function loadVi() {
 const whoHtml = (r, app, tags, cls = "sm") => {
   const name = r.repo.split("/")[1];
   return `${icon(app ?? { name, page: "" }, cls)}
-    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>` : `<a href="/repo/?r=${r.repo}">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>` : `<a href="/repo/${r.repo}/">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
 const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;

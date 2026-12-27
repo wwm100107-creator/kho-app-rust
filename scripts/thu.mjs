@@ -44,10 +44,10 @@ const gem = await listen((q, r, b) => {
   ai.calls++; const d = JSON.parse(b); ai.last = d.systemInstruction.parts[0].text.slice(0, 200); const text = d.contents[0].parts[0].text;
   if (ai.down) return send(r, { error: 'het luot' }, 429);
   // Dịch trang gốc: trả lại câu có gắn "VI", giữ nguyên thẻ. Câu "Broken" thì làm hỏng thẻ để thử phần kiểm tra.
-  if (/dịch trang giới thiệu/.test(d.systemInstruction.parts[0].text)) {
+  if (/viết lại trang giới thiệu/.test(d.systemInstruction.parts[0].text)) {
     ai.docs = (ai.docs ?? 0) + 1; const model = q.url.match(/models\/([^:]+)/)[1]; (ai.used ??= []).push(model);
     if (ai.dayOut?.includes(model)) return send(r, { error: { message: 'Quota exceeded, limit: 20', details: [{ violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier' }] }] } }, 429);
-    const out = JSON.parse(text).map(x => ({ i: x.i, t: /keeps/.test(x.t) ? 'VI mất thẻ <9>' : 'VI ' + x.t }));
+    const out = JSON.parse(text).doan.map(x => ({ i: x.i, t: /keeps/.test(x.t) ? 'VI mất thẻ <9>' : 'VI ' + x.t }));
     return setTimeout(() => send(r, { candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] }), ai.slow ?? 0);
   }
   if (q.url.includes('3.5')) return send(r, { error: 'khong co mo hinh' }, 404);
@@ -59,7 +59,8 @@ const gem = await listen((q, r, b) => {
 export const data = { age: 1 };
 const raw = await listen((q, r) => { const at = new Date(Date.now() - data.age * 36e5).toISOString(); const [, , file] = q.url.split('/');
   if (q.url === '/data/index.json') return send(r, { generated: at, rust: { files: ['rust-1.json'] }, all: { files: ['all-1.json'] } });
-  if (q.url === '/data/rust-1.json') return send(r, [['ai-do/hay-ho', 900, 'A tool that sorts photos by color', 'Rust', '2026-12-20', '2025-01-01', 0, ''], ['ai-do/khong-phep', 700, 'No license here', 'Rust', '2026-12-20', '2025-01-01', 0, '']]); if (q.url === '/data/all-1.json') return send(r, []);
+  if (q.url.endsWith('/ranking.json')) return send(r, { rust: { stars: [{ repo: 'ai-do/hay-ho', stars: 900, desc: 'A tool that sorts photos by color' }, { repo: 'zed-industries/zed', stars: 9, desc: 'Editor' }], day: [{ repo: 'ai-do/moi-ra', stars: 80, desc: 'Fresh tool for cleaning folders' }] }, all: { stars: [] } }); if (q.url.endsWith('/vi.json')) return send(r, {});
+  if (q.url === '/data/rust-1.json') return send(r, [['ai-do/hay-ho', 900, 'A tool that sorts photos by color', 'Rust', '2026-12-20', '2025-01-01', 0, ''], ['ai-do/dai', 800, 'A long one', 'Rust', '2026-12-20', '2025-01-01', 0, ''], ['ai-do/khong-phep', 700, 'No license here', 'Rust', '2026-12-20', '2025-01-01', 0, '']]); if (q.url === '/data/all-1.json') return send(r, []);
   if (q.url.endsWith('.md')) { r.writeHead(200); return r.end('| Repo | Sao | Mô tả gốc |\n|---|---|---|\n| [ai-do/app-moi](https://github.com/ai-do/app-moi) | 9100 | thử |\n'); } const gh = f => ({ url: 'https://github.com/a/b/releases/download/v1/' + f }); send(r, { generated: at, apps: [{ page: 'zed', name: 'Zed', repo: 'zed-industries/zed', kind: 'gui', pick: true, stars: 9, dl: gh('con.exe'), mac: gh('mat.dmg') }, 2, 3] }); });
 const github = await listen((q, r) => { r.writeHead(/mat/.test(q.url) ? 404 : 302); r.end(); });
 // Trang gốc của dự án. Bình thường trả về scripts/mau-doc/README.md; đặt README_THAT=<thư mục> để xem thử bằng trang gốc thật.
@@ -71,10 +72,11 @@ const docs = await listen((q, r) => {
   const real = process.env.README_THAT && fs.readdirSync(process.env.README_THAT).find(x => x === ten.toLowerCase() + '.md');
   give(real ? fs.readFileSync(process.env.README_THAT + '/' + real, 'utf8') : fs.readFileSync(new URL('./mau-doc/README.md', import.meta.url), 'utf8') + readme.extra);
 });
+const anhs = await listen((q, r) => { if (/chuyen/.test(q.url)) { r.writeHead(302, { location: 'https://127.0.0.1/x.png' }); return r.end(); } r.writeHead(200, { 'content-type': /trang/.test(q.url) ? 'text/html' : 'image/png' }); r.end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64')); });
 let pg; if (process.env.PGLITE) { const { PGlite } = await import(pathToFileURL(process.env.PGLITE).href); pg = new PGlite(); }
 const text = v => (v == null ? null : v instanceof Date ? v.toISOString() : String(v));
 const neon = pg && await listen(async (q, r, b) => { const results = []; for (const { query, params } of JSON.parse(b).queries) { const d = await pg.query(query, params); results.push({ rows: d.rows.map(o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, text(v)]))) }); } send(r, { results }); });
-Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url, TEST_RAW_HOST: raw.url, TEST_README_HOST: docs.url, TEST_GITHUB_HOST: github.url });
+Object.assign(process.env, pg ? { DATABASE_URL: 'postgres://thu:thu@ep-thu.khu-vuc.neon.tech/thu', TEST_PG_HOST: neon.url } : { KV_REST_API_URL: redis.url, KV_REST_API_TOKEN: 'thu' }, { GEMINI_API_KEY: 'thu', TELEGRAM_BOT_TOKEN: 'thu', TEST_GEMINI_HOST: gem.url, TEST_TELEGRAM_HOST: tele.url, TEST_RAW_HOST: raw.url, TEST_README_HOST: docs.url, TEST_ANH_HOST: anhs.url, TEST_GITHUB_HOST: github.url });
 
 const root = fileURLToPath(new URL('../site', import.meta.url));
 const { GET, POST } = await import('../site/api/kho.mjs');
@@ -82,9 +84,9 @@ const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(root + '/vercel.js
 const TYPE = { woff2: 'font/woff2', webmanifest: 'application/manifest+json', ico: 'image/x-icon', html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png' };
 const site = await listen(async (q, r, b) => {
   const [path] = q.url.split('?');
-  if (path.startsWith('/api/kho')) {
+  if (path.startsWith('/api/kho') || /^\/(?:en\/)?repo\/[^/]+\/[^/]+\/?$/.test(path)) {
     const res = await (q.method === 'POST' ? POST : GET)(new Request(`http://${q.headers.host}${q.url}`, { method: q.method, headers: q.headers, ...(q.method === 'POST' ? { body: b } : {}) }));
-    r.writeHead(res.status, Object.fromEntries(res.headers)); return r.end(await res.text());
+    r.writeHead(res.status, { ...(path.startsWith('/api') ? {} : HEADERS), ...Object.fromEntries(res.headers) }); return r.end(Buffer.from(await res.arrayBuffer()));
   }
   let p = decodeURIComponent(path); if (p.endsWith('/')) p += 'index.html';
   const file = root + p, there = fs.existsSync(file) && !p.includes('..');
@@ -179,18 +181,29 @@ if (process.argv[2]) console.log('Mở', url); else {
   // Trang gốc của dự án: lọc, dịch, cất
   const goc = (r, more = '', h = {}) => get('goc&r=' + encodeURIComponent(r) + more, h), dich = async (r, ip = '50.0.0.1', h = {}) => post('dich', { r, ...(await work()) }, { 'x-forwarded-for': ip, ...h });
   x = await goc('zed-industries/zed'); const H = x.html ?? ''; ok(x.can && !x.vi && x.app === 'zed' && x.lic === 'MIT' && /<strong>fast<\/strong>/.test(H), 'trang gốc: lấy được bản gốc trước khi dịch', x);
-  ok(!/<script|onerror|onclick|javascript:|<iframe|src="https:\/\/evil|alert\(/i.test(H) && /<a href="https:\/\/evil\.example\/track\.png"[^>]*>View image/.test(H), 'trang gốc: bỏ mã lạ, link lạ, ảnh theo dõi', H.match(/.{40}(?:<script|onerror|javascript:|evil).{40}/)?.[0]);
+  ok(!/<script|onerror|onclick|javascript:|<iframe|evil\.example|alert\(/i.test(H), 'trang gốc: bỏ mã lạ, link lạ, ảnh theo dõi', H.match(/.{40}(?:<script|onerror|javascript:|evil).{40}/)?.[0]);
   ok(!/shields\.io|badge\.svg|README\.zh|ghi chú ẩn|Sponsors|avatars/.test(H) && !/<h\d[^>]*>[^<]*Zed<\/h/.test(H), 'trang gốc: bỏ huy hiệu, dòng chọn ngôn ngữ, mục trống, tên app lặp lại', H.slice(0, 300));
   ok(H.includes('href="https://github.com/zed-industries/zed/blob/HEAD/docs/guide.md"') && H.includes('src="https://raw.githubusercontent.com/zed-industries/zed/HEAD/docs/logo.png"') && /class="ngay"[^>]*>.*dark\.png[^>]*class="dem"/.test(H), 'trang gốc: link và ảnh trỏ đúng chỗ, có ảnh cho nền tối', H.slice(0, 500));
-  ok(H.includes('href="#g-installing-the-app"') && H.includes('id="g-installing-the-app"') && H.includes('# &lt;b&gt;do not translate&lt;/b&gt;') && /class="luu-y warning"/.test(H), 'trang gốc: mục lục, đoạn mã, khung cảnh báo', H.slice(-900));
+  ok(H.includes('id="g-installing-the-app"') && H.includes('<i class="cm"># &lt;b&gt;do not translate&lt;/b&gt;</i>') && /class="luu-y warning"/.test(H), 'trang gốc: mục lục, đoạn mã, khung cảnh báo', H.slice(-900));
   x = await goc('ai-do/khong-phep'); ok(x.khong === 'giay-phep' && !x.html, 'không rõ giấy phép thì không đăng lại', x); x = await goc('la-hoac/khong-co'); ok(x.khong === 'ngoai', 'repo ngoài danh sách thì không mở', x); x = await goc('../../etc'); ok(x.s === 400, 'tên repo lạ bị từ chối', x);
   x = await dich('zed-industries/zed', '50.0.0.1', { 'x-vercel-ip-country': 'DE' }); ok(x.khong === 'vung', 'khách ở Đức không gọi dịch bằng bản miễn phí', x); x = await post('dich', { r: 'zed-industries/zed', ve: 'gia.mao.1' }); ok(x.s === 409, 'dịch cần vé hợp lệ', x);
   ai.dayOut = ['gemini-3.1-flash-lite']; x = await dich('zed-industries/zed'); ok(x.vi && x.may && !x.can && /VI Zed is a <strong>fast<\/strong> editor with <code>zed --wait<\/code>/.test(x.html) && ai.used.includes('gemini-4-hydrogen'), 'dịch xong, giữ thẻ; mô hình hết lượt ngày thì sang mô hình khác', x.html?.slice(0, 400));
-  ok(/This sentence keeps <strong>one tag<\/strong> only/.test(x.html) && !x.html.includes('mất thẻ'), 'câu dịch hỏng thẻ thì giữ bản gốc'); ok(/<b>Cảnh báo<\/b>/.test(x.html) && /cargo install zed   #/.test(x.html), 'nhãn cảnh báo tiếng Việt, lệnh giữ nguyên');
+  ok(!/Contents</.test(x.html) && !/Installing the app<\/a><\/li>/.test(x.html) && /<div class="cuon"/.test(x.html), 'trang gốc: bỏ mục lục viết tay, giữ bảng');
+  ok(/This sentence keeps <strong>one tag<\/strong> only/.test(x.html) && !x.html.includes('mất thẻ'), 'câu dịch hỏng thẻ thì giữ bản gốc'); ok(/<b>Cảnh báo<\/b>/.test(x.html) && /cargo install zed   <i class="cm">#/.test(x.html), 'nhãn cảnh báo tiếng Việt, lệnh giữ nguyên');
   { const n = ai.docs, u = ai.used.length; x = await goc('zed-industries/zed'); ok(x.vi && !x.can && ai.docs === n, 'người sau mở là có bản dịch, không tốn lượt', x.vi); x = await goc('zed-industries/zed', '&ng=goc'); ok(!x.vi && /Zed is a <strong>fast/.test(x.html) && !/VI /.test(x.html), 'xem lại bản gốc được');
     x = await goc('ai-do/hay-ho'); ok(x.ta === 'A tool that sorts photos by color' && !x.app, 'repo ngoài kho: có câu mô tả', x.ta); ai.slow = 400; const [a, b] = await Promise.all([dich('ai-do/hay-ho', '50.0.0.2'), dich('ai-do/hay-ho', '50.0.0.3')]); ai.slow = 0; ok([a, b].some(z => z.cho) && [a, b].some(z => z.ta === 'VI A tool that sorts photos by color'), 'hai người mở cùng lúc thì chỉ dịch một lần', [a.cho, b.cho]); ok(!ai.used.slice(u).includes('gemini-3.1-flash-lite'), 'mô hình đã hết lượt thì không gọi lại'); }
-  x = await get('dichnen'); ok(x.con === 0 && x.dich === 0, 'dịch nền: app đã dịch thì bỏ qua', x);
-  if (pg) { await pg.query("update kho set s = 1 where k = 'goc-xong'"); readme.extra = '\n## New part\n\nA brand new paragraph here.\n'; const n = ai.docs; x = await get('dichnen'); ok(x.xem === 1 && ai.docs - n <= 2, 'trang gốc sửa thì chỉ dịch thêm phần mới', [x, ai.docs - n]); x = await goc('zed-industries/zed'); ok(/VI A brand new paragraph here/.test(x.html) && /VI Zed is a/.test(x.html), 'bản dịch cũ vẫn giữ'); readme.extra = ''; }
+  { const h = (await goc('zed-industries/zed')).html; ok(/<div class="luoi"><p><img[^>]*a\.png[^>]*><\/p><p><img[^>]*b\.png/.test(h) && /<video src="https:\/\/github\.com\/user-attachments\/assets\/12345678[^>]*controls/.test(h), 'trang gốc: ảnh liền nhau thành lưới, video xem tại chỗ', h.slice(-1500, -800));
+    ok(/<pre><code>cargo run --release -- open<\/code><\/pre>/.test(h) && /card<sup>\[1\]<\/sup>/.test(h) && /<summary>Sơ đồ, dạng mã<\/summary>/.test(h), 'trang gốc: lệnh đứng riêng, chú thích cuối trang, sơ đồ', h.slice(-1200));
+    ok(/<details class="phu"><summary><h3 id="g-contributing">VI Contributing<\/h3><\/summary><p>VI Please read[^]*VI Use the formatter\.<\/p><\/details><details class="phu"><summary><h3 id="g-license">/.test(h), 'trang gốc: phần đóng góp, giấy phép thu gọn', h.slice(-700));
+    const src = h.match(/src="(\/api\/kho\/\?v=anh[^"]+)"/)?.[1]?.replace(/&amp;/g, '&'), r = await fetch(url + src); ok(r.status === 200 && r.headers.get('content-type') === 'image/png' && /sandbox/.test(r.headers.get('content-security-policy')), 'ảnh ở trang ngoài đi qua máy chủ của web', [src, r.status]); ok((await fetch(url + src.replace(/k=.{4}/, 'k=0000'))).status === 403, 'ảnh sai chữ ký thì không tải hộ'); }
+  readme.extra = '\n![x](https://chuyen.example/a.png)\n\n![y](https://trang.example/b.png)\n\n' + 'A long paragraph that keeps going so the page is big enough to split. '.repeat(3) + '\n\n' + Array.from({ length: 60 }, (_, i) => `Paragraph number ${i} explains one more part of the program in a few words, enough to be long, really.`).join('\n\n');
+  { x = await goc('ai-do/dai'); const l = [...x.html.matchAll(/src="(\/api\/kho\/\?v=anh[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')).slice(-2), s = await Promise.all(l.map(u => fetch(url + u).then(r => r.status))); ok(s.join() === '404,404', 'không theo ảnh chuyển hướng vào máy nội bộ, không trả về thứ không phải ảnh', s);
+    x = await dich('ai-do/dai', '50.0.0.5'); ok(x.may && x.can && /VI Zed is/.test(x.html) && /<p>Paragraph number 59/.test(x.html), 'bài dài: dịch phần đầu trước cho người đang chờ', [x.may, x.can]); x = await post('dich', { r: 'ai-do/dai', tiep: true, ...(await work()) }, { 'x-forwarded-for': '50.0.0.5' }); ok(x.may && !x.can && /VI Paragraph number 59/.test(x.html), 'gọi tiếp thì dịch nốt', [x.may, x.can]); readme.extra = ''; }
+  x = await get('mota'); ok(!Object.keys(x).filter(k => k !== 's').length, 'mô tả bảng xếp hạng: chưa dịch thì trống', x);
+  x = await get('dichnen'); ok(x.con === 0 && x.dich === 0 && x.hay === 1 && x.mota === 4, 'dịch nền: app đã dịch thì cho mô hình hay dịch lại, kèm mô tả bảng xếp hạng', x); x = await get('dichnen'); ok(x.hay === 0 && x.mota === 0, 'lượt sau không làm lại việc đã xong', x);
+  x = await get('mota'); ok(x['ai-do/moi-ra'] === 'VI Fresh tool for cleaning folders' && !x['zed-industries/zed'], 'mô tả bảng xếp hạng bằng tiếng Việt', x);
+  { const r = await fetch(url + '/repo/ai-do/hay-ho/'), t = await r.text(); ok(r.status === 200 && t.includes('<title>hay-ho | Kho App Rust</title>') && t.includes('og:description" content="VI A tool that sorts photos by color"') && t.includes('opengraph.githubassets.com/1/ai-do/hay-ho') && t.includes('noindex'), 'trang repo: chia sẻ có tên, mô tả, ảnh riêng', t.slice(0, 900)); const z = await fetch(url + '/repo/zed-industries/zed/', { redirect: 'manual' }); ok(z.status === 308 && z.headers.get('location') === '/app/zed/', 'repo đã có trong kho thì chuyển sang trang app', z.status); }
+  if (pg) { await pg.query("update kho set s = 1 where k = 'goc-xong:2'"); readme.extra = '\n## New part\n\nA brand new paragraph here.\n'; const n = ai.docs; x = await get('dichnen'); ok(x.xem === 1 && ai.docs - n <= 3, 'trang gốc sửa thì chỉ dịch thêm phần mới', [x, ai.docs - n]); x = await goc('zed-industries/zed'); ok(/VI A brand new paragraph here/.test(x.html) && /VI Zed is a/.test(x.html), 'bản dịch cũ vẫn giữ'); readme.extra = ''; }
   ok(!(await dump()).includes('50.0.0.'), 'đọc trang gốc không lưu địa chỉ mạng');
   // Đếm lượt xem
   const xem = (b, ip = '20.0.0.1', ua = 'Mozilla/5.0 Chrome/143') => post('xem', b, { 'x-forwarded-for': ip, 'user-agent': ua }), ngay = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), dem = async (f, k = 'xem:') => { const v = await peek(k + ngay, f); return Number(v?.s ?? v?.v ?? 0); };

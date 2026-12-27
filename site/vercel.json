@@ -33,7 +33,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://user-images.githubusercontent.com https://media.githubusercontent.com https://private-user-images.githubusercontent.com https://cloud.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com https://user-images.githubusercontent.com https://media.githubusercontent.com https://private-user-images.githubusercontent.com https://cloud.githubusercontent.com https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com https://avatars.githubusercontent.com; media-src https://github.com https://raw.githubusercontent.com https://user-images.githubusercontent.com https://media.githubusercontent.com https://github-production-user-asset-6210df.s3.amazonaws.com; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Frame-Options",
@@ -63,5 +63,15 @@
     "api/kho.mjs": {
       "maxDuration": 300
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/repo/:o/:n/",
+      "destination": "/api/kho"
+    },
+    {
+      "source": "/en/repo/:o/:n/",
+      "destination": "/api/kho"
+    }
+  ]
 }

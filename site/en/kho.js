@@ -299,11 +299,12 @@ function loadVi() {
   if (viAsked) return; viAsked = true;
   const use = d => { VI = { ...VI, ...d }; renderRank(); renderAll(); };
 
+
 }
 const whoHtml = (r, app, tags, cls = "sm") => {
   const name = r.repo.split("/")[1];
   return `${icon(app ?? { name, page: "" }, cls)}
-    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="opens GitHub">↗</span></a>` : `<a href="/en/repo/?r=${r.repo}">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
+    <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="opens GitHub">↗</span></a>` : `<a href="/en/repo/${r.repo}/">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
 const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
