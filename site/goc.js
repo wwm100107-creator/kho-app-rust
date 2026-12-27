@@ -51,12 +51,20 @@
   body.addEventListener("load", e => { if (e.target.tagName !== "IMG") return; e.target.classList.add("da-tai"); plate(e.target); const a = e.target.closest("a"); if (canZoom(e.target) && (!a || pic.test(a.href))) { e.target.classList.add("phong-to"); if (!a) { e.target.tabIndex = 0; e.target.setAttribute("role", "button"); } } fit(); }, true);
   body.addEventListener("click", e => { const i = e.target.closest("img.phong-to"); if (!i) return; e.preventDefault(); grow(); zoom(i); });
   body.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("img.phong-to")) { e.preventDefault(); zoom(e.target); } });
-  body.addEventListener("error", e => { if (/^(?:IMG|VIDEO)$/.test(e.target.tagName)) { const g = e.target.closest(".luoi-anh, p"); e.target.remove(); if (g && !g.textContent.trim() && !g.querySelector("img, video")) g.remove(); } }, true);
+  body.addEventListener("error", e => { if (/^(?:IMG|VIDEO)$/.test(e.target.tagName)) { prune(e.target); contents(); } }, true);
 
+  // Gỡ một ảnh, kéo theo khung và tiêu đề trống mà nó để lại.
+  function prune(x) {
+    let p = x.parentElement; x.remove();
+    while (p && p !== body && !/^T[DH]$/.test(p.tagName) && !p.textContent.trim() && !p.querySelector("img, video")) {
+      const up = p.parentElement, h = p.previousElementSibling, n = p.nextElementSibling; p.remove();
+      if (/^H\d$/.test(h?.tagName) && (!n || (/^H\d$/.test(n.tagName) && n.tagName <= h.tagName) || n.matches(".phu"))) h.remove(); p = up;
+    }
+  }
   function draw(d, extra) {
     body.classList.remove("cho"); body.innerHTML = d.html; body.lang = d.vi ? "vi" : "";
     // Ảnh đã có ở đầu trang app thì khỏi hiện lại.
-    const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { const p = i.closest("p"); i.remove(); if (p && !p.textContent.trim() && !p.querySelector("img, video")) { const h = p.previousElementSibling, n = p.nextElementSibling; p.remove(); if (/^H\d$/.test(h?.tagName) && (!n || (/^H\d$/.test(n.tagName) && n.tagName <= h.tagName) || n.matches(".phu"))) h.remove(); } break; }
+    const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { prune(i); break; }
     if (d.cut) { const p = el("p", "Trang gốc còn dài. ", { className: "note" }); p.append(out("Đọc tiếp trên GitHub")); body.append(p); }
     copies(); contents();
     const src = [d.may ? "Bản dịch máy từ " : "Lấy nguyên từ ", out("trang gốc của dự án"), `, theo giấy phép ${d.lic}.`, d.may ? " Có thể có chỗ dịch chưa chuẩn." : ""];

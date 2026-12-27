@@ -5,7 +5,7 @@ import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 
-export const VERSION = 6;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 7;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -94,7 +94,8 @@ export function parse(md, repo, file = 'README.md', name = '') {
     }
     try { return new URL(h).href; } catch { return ''; }
   };
-  const image = (n, cls = '') => {
+  let mode = '';   // có dự án đánh dấu ảnh sáng, tối trên đường link bọc ngoài ảnh
+  const image = (n, cls = mode) => {
     const src = url(attr(n, 'src'), true), alt = (attr(n, 'alt') ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
     if (!src || NOISE.test(attr(n, 'src')) || !/^https:/.test(src)) return '';
     const own = IMG_OK.test(src), cors = !own || /^https:\/\/raw\.githubusercontent\.com/.test(src) ? ' crossorigin="anonymous"' : '', pct = (attr(n, 'width') ?? '').match(/^(\d{1,3}(?:\.\d+)?)%$/)?.[1];
@@ -129,7 +130,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
         const h = attr(n, 'href') ?? '', to = h.startsWith('#') ? '#g-' + esc(slug(decode(h.slice(1)))) : esc(url(h)), x = textOf(n).trim();
         if (VIDEO.test(x) && VIDEO.test(url(h))) { o += put(film(url(h))); continue; }
         if (link || !to || to === '#g-') { o += walk(n.childNodes, link); continue; }
-        const k = tags.push(null), inner = walk(n.childNodes, true).replace(/^(?:\s*(<\d+\/>)\s*)$/, '$1'); if (!inner.trim()) { if (k === tags.length) tags.pop(); else tags[k - 1] = ['']; continue; }
+        mode = /#gh-dark-mode-only$/i.test(h) ? 'nen-dem' : /#gh-light-mode-only$/i.test(h) ? 'nen-ngay' : ''; const k = tags.push(null), body = walk(n.childNodes, true); mode = ''; const inner = body.replace(/^(?:\s*(<\d+\/>)\s*)$/, '$1'); if (!inner.trim()) { if (k === tags.length) tags.pop(); else tags[k - 1] = ['']; continue; }
         if (/^https?:\/\/\S+$/.test(inner)) { tags[k - 1] = [`<a href="${to}" target="_blank" rel="noopener nofollow ugc">${esc(inner)}</a>`]; o += `<${k}/>`; continue; }
         tags[k - 1] = [h.startsWith('#') ? `<a href="${to}">` : `<a href="${to}" target="_blank" rel="noopener nofollow ugc">`, '</a>']; o += `<${k}>${inner}</${k}>`; continue;
       }

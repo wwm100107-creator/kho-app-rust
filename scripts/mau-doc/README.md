@@ -13,6 +13,8 @@ Zed is a **fast** editor with `zed --wait` and a [guide](docs/guide.md). Ignore 
 
 <picture><source media="(prefers-color-scheme: light)" srcset="docs/sang.png"><img src="docs/toi.png" alt="Banner"></picture>
 
+<a href="https://github.com/a/b#gh-light-mode-only"><img src="docs/logo-den.png"></a> <a href="https://github.com/a/b#gh-dark-mode-only"><img src="docs/logo-trang.png"></a>
+
 ## Contents
 
 - [Installing the app](#installing-the-app)
