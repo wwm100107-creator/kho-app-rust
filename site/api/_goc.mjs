@@ -6,7 +6,7 @@ import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 import FIX from './_sua.mjs';
 
-export const VERSION = 9;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 10;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -153,13 +153,13 @@ export function parse(md, repo, file = 'README.md', name = '') {
   const anchors = n => { let a = 0, h = 0, t = 0; (function f(x, inA) { for (const c of x.childNodes ?? []) { if (c.tagName === 'a') { a++; const y = attr(c, 'href') ?? ''; if (y.startsWith('#')) h++; f(c, true); } else if (c.nodeName === '#text') { if (!inA) t += c.value.replace(/[\s|·•,\-–—/&\d.()]+/g, '').length; } else f(c, inA); } })(n); return h >= 3 && h >= a * .85 && t < 12 + h * 4; };
   const ids = new Map(), levels = []; (function f(n) { for (const c of n.childNodes ?? []) { if (/^h[1-6]$/.test(c.tagName ?? '')) levels.push(+c.tagName[1]); f(c); } })(root);
   const heads = [...new Set(levels)].sort(); if (levels.filter(x => x === heads[0]).length === 1 && heads.length > 1) heads.shift();
-  const kids = (n, top) => {
-    let out = '', line = []; const flush = () => { if (line.length) { const h = run(line); if (h) out += top ? `<p>${h}</p>` : h; line = []; } };
+  const kids = (n, top, para = top) => {   // para: bọc chữ rời thành đoạn, để hai khung div liền nhau không bị dính chữ
+    let out = '', line = []; const flush = () => { if (line.length) { const h = run(line); if (h) out += para ? `<p>${h}</p>` : h; line = []; } };
     for (const c of n.childNodes ?? []) {
       if (top && size > LIMIT) { cut = true; break; }
       if (c.nodeName === '#text' || INLINE.has(c.tagName)) {
         // Trình đọc HTML có thể bọc cả khối trong thẻ a hay span; gặp vậy thì đọc như khối.
-        if (c.tagName && !/^(?:code|kbd|img|br|picture|input)$/.test(c.tagName) && hasBlock(c)) { flush(); out += kids(c, top); } else line.push(c); continue;
+        if (c.tagName && !/^(?:code|kbd|img|br|picture|input)$/.test(c.tagName) && hasBlock(c)) { flush(); out += kids(c, top, true); } else line.push(c); continue;
       }
       if (c.nodeName === '#comment' || DROP.has(c.tagName) || !c.tagName) continue;
       flush(); out += block(c, top);
@@ -194,7 +194,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
     if (g === 'details') { const h = kids(n); return h ? `<details>${/<summary>/.test(h) ? h : '<summary>…</summary>' + h}</details>` : ''; }
     if (g === 'ol') { const h = kids(n), s = parseInt(attr(n, 'start') ?? '1', 10); return h ? `<ol${s > 1 && s < 1e4 ? ` start="${s}"` : ''}>${h}</ol>` : ''; }
     if (BLOCK.has(g)) { const h = kids(n); return h ? `<${g}>${h}</${g}>` : ''; }
-    return kids(n, top);      // div, center, section… thì chỉ lấy ruột
+    return kids(n, top, true);      // div, center, section… thì chỉ lấy ruột
   };
   const wrapP = h => (/^\u0002/.test(h) ? `<p>${h}</p>`.replace(/(\u0002\d+\u0002)(<(?:p|ul|ol|pre|div|blockquote))/, '$1</p>$2').replace(/<\/(ul|ol|pre|div|blockquote|p)><\/p>$/, '</$1>') : h);
   const kidsImages = n => { let o = ''; (function f(x) { for (const c of x.childNodes ?? []) { if (c.tagName === 'img') o += image(c); else if (c.tagName === 'picture') o += picture(c); else { const h = c.tagName === 'a' ? attr(c, 'href') ?? '' : ''; if (h) mode = /#gh-dark-mode-only$/i.test(h) ? 'nen-dem' : /#gh-light-mode-only$/i.test(h) ? 'nen-ngay' : ''; f(c); if (h) mode = ''; } } })(n); return o ? `<p>${o}</p>` : ''; };
@@ -243,7 +243,7 @@ export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.
 const NB = '(?<![\\p{L}\\p{N}_-])', NA = '(?![\\p{L}\\p{N}_-])', w = (a, b, f = 'gu') => [new RegExp(NB + '(?:' + a + ')' + NA, f), b];
 const WORDS = [w('Điều kiện tiên quyết', 'Cần chuẩn bị'), w('điều kiện tiên quyết', 'thứ cần chuẩn bị'), w('Tải xuống', 'Tải về'), w('tải xuống', 'tải về'), w('tệp(?: tin)?', 'file'), w('Tệp(?: tin)?', 'File'), w('kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'repo'), w('Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'Repo'), [/(bức )?tường phí/g, 'khoản phí'], w('phiên bản sản xuất', 'bản chính thức'), [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'],
   [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản|trực quan|tương tác|chính xác|linh hoạt|thông minh|rõ ràng|liền mạch|mượt mà|độc lập|trực tiếp|hoàn hảo|đáng tin cậy)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy'],
-  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), w('tác nhân AI', 'AI agent'),
+  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), [/(^|[.!] )Nếu bạn (thích|muốn|cần) ([^.,?!]{3,45})\?/g, '$1Bạn $2 $3?'], [/được cấp phép theo (?:giấy phép )?/g, 'dùng giấy phép '], [/ và nhiều hơn (?:thế )?nữa/g, ' và nhiều thứ khác'], w('tác nhân AI', 'AI agent'),
   w('(?<!Chạy |chạy )mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1chạy trên máy'), w('mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1ngay trên máy'), w('chạy (?:hoàn toàn )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'chạy ngay trên máy'), w('lưu(?: trữ)? cục bộ(?! trên (?:máy|thiết bị))', 'lưu trên máy'), w('(dữ liệu|file|ảnh|thư viện nhạc|file nhạc) (?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', '$1 trên máy')];
 const DEVICE = /điện thoại|máy ảnh|camera|phần cứng|laptop|card đồ họa|GPU|bàn phím|chuột|tai nghe|receiver/i, MODEL = new RegExp(NB + 'models?' + NA, 'gu');   // model máy móc thì để nguyên, model AI thì là mô hình
 // "được viết bởi X" là văn dịch, người Việt nói "được X viết". Chỉ đổi khi X gọn và thẻ trong X còn đủ cặp.

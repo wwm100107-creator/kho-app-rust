@@ -70,6 +70,8 @@ graph TD; A-->B
 
 [^1]: Needs a recent driver.
 
+<table><tr><td><div><b>First sponsor line.</b></div><div>Available on every system.</div></td></tr></table>
+
 ## Contributing
 
 Please read the guide before sending changes.
