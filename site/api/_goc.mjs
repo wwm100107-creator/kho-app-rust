@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto';
 import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
+import FIX from './_sua.mjs';
 
-export const VERSION = 8;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 9;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -239,10 +240,35 @@ export function valid(src, out) {
 // Bỏ thẻ chữ đậm, nghiêng, gạch: đoạn nhiều thẻ quá thì mô hình hay làm rơi thẻ.
 export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.test(tags[n - 1]?.[0] ?? '') ? m : ''));
 // Thống nhất từ ngữ với phần còn lại của web.
-const WORDS = [[/Điều kiện tiên quyết/g, 'Cần chuẩn bị'], [/điều kiện tiên quyết/g, 'thứ cần chuẩn bị'], [/Tải xuống/g, 'Tải về'], [/tải xuống/g, 'tải về'], [/(?<!\p{L})tệp(?: tin)?(?!\p{L})/gu, 'file'], [/(?<!\p{L})Tệp(?: tin)?(?!\p{L})/gu, 'File'], [/(?<!\p{L})kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'repo'], [/(?<!\p{L})Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))/gu, 'Repo'], [/(bức )?tường phí/g, 'khoản phí'], [/phiên bản sản xuất/g, 'bản chính thức'], [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'], [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy']];
-export const soft = s => WORDS.reduce((x, [a, b]) => x.replace(a, b), s.normalize('NFC').replace(/\s+/g, ' ').trim());
+const NB = '(?<![\\p{L}\\p{N}_-])', NA = '(?![\\p{L}\\p{N}_-])', w = (a, b, f = 'gu') => [new RegExp(NB + '(?:' + a + ')' + NA, f), b];
+const WORDS = [w('Điều kiện tiên quyết', 'Cần chuẩn bị'), w('điều kiện tiên quyết', 'thứ cần chuẩn bị'), w('Tải xuống', 'Tải về'), w('tải xuống', 'tải về'), w('tệp(?: tin)?', 'file'), w('Tệp(?: tin)?', 'File'), w('kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'repo'), w('Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'Repo'), [/(bức )?tường phí/g, 'khoản phí'], w('phiên bản sản xuất', 'bản chính thức'), [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'],
+  [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản|trực quan|tương tác|chính xác|linh hoạt|thông minh|rõ ràng|liền mạch|mượt mà|độc lập|trực tiếp|hoàn hảo|đáng tin cậy)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy'],
+  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), w('tác nhân AI', 'AI agent'),
+  w('(?<!Chạy |chạy )mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1chạy trên máy'), w('mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1ngay trên máy'), w('chạy (?:hoàn toàn )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'chạy ngay trên máy'), w('lưu(?: trữ)? cục bộ(?! trên (?:máy|thiết bị))', 'lưu trên máy'), w('(dữ liệu|file|ảnh|thư viện nhạc|file nhạc) (?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', '$1 trên máy')];
+const DEVICE = /điện thoại|máy ảnh|camera|phần cứng|laptop|card đồ họa|GPU|bàn phím|chuột|tai nghe|receiver/i, MODEL = new RegExp(NB + 'models?' + NA, 'gu');   // model máy móc thì để nguyên, model AI thì là mô hình
+// "được viết bởi X" là văn dịch, người Việt nói "được X viết". Chỉ đổi khi X gọn và thẻ trong X còn đủ cặp.
+const BY = /(?<!\p{L})(được) ((?:<\d+>)?(?:tạo ra|tạo|viết|xây dựng|phát triển|duy trì|thiết kế|tài trợ|hỗ trợ|làm|build|quản lý|vận hành|kiểm tra|xác nhận|cung cấp|dùng|sử dụng|tin dùng|truyền cảm hứng)(?:<\/\d+>)?) bởi ((?:<\/?\d+\/?>|[^.,;:()<>!?\n—–]){2,60}?)(?=\s*(?:\.(?:\s|$)|[;:()!?—–]|$)| (?:bằng|để|từ|trong|trên|nhằm|khi|nên|vì) )/giu;
+const active = s => s.replace(BY, (m, d, v, x) => { const open = [], ok = [...(v + x).matchAll(TAG)].every(([, c, n, z]) => z || (!c ? open.push(n) : open.pop() === n)); if (!ok || open.length) return m; return /^Đ/.test(d) ? 'Do ' + x.trim() + ' ' + v : d + ' ' + x.trim() + ' ' + v; });
+export const soft = s => { s = s.normalize('NFC').replace(/\s+/g, ' ').trim(); return s.search(VIET) < 0 ? s : active(WORDS.reduce((x, [a, b]) => x.replace(a, b), DEVICE.test(s) ? s : s.replace(MODEL, 'mô hình'))); };
+// Dịch đủ chưa: không rút gọn đoạn dài, không cắt danh sách, còn đủ con số, giữ nguyên tên mục trong menu. Trượt thì cho dịch lại một lần.
+const clear = s => s.replace(TAG, ' ').replace(/\x60[^\x60]*\x60/g, ' ').replace(/https?:\S+/g, ' ').replace(/\s+/g, ' ').trim();
+const SEP = /\s*[›▸➔→»]\s*|\s+>\s+/, HEAD = /^(?:[A-Z][\w'’&/+-]*\s?)+/, TAIL = /(?:[A-Z][\w'’&/+-]*\s?)+$/, DO = /^(?:Add|Toggle|Click|Select|Open|Choose|Press|Go|Run|Enter|Set|Save|Download|Install|Use|Turn|Enable|Drag|Type|Pick|Create|Start|Copy|Then|The|A|In|On|If|This)$/;
+export const menus = s => {
+  const p = clear(s).split(SEP).map(x => x.trim()), o = []; if (p.length < 2) return o; const put = t => { t = (t ?? '').trim(); if (t.length > 2 && !DO.test(t.split(' ')[0])) o.push(t); };
+  for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; if (!a || !b) continue; const x = a.match(TAIL)?.[0], y = b.match(HEAD)?.[0]; if (x && y) { put(x); put(y); } }
+  return [...new Set(o)];
+};
+const figures = s => (clear(s).match(/\d+(?:[.,]\d+)*/g) ?? []).map(x => x.replace(/[.,]/g, '')).filter(x => x.length > 1);
+export const CHECKED = 9;      // bản dịch cất trước số này chưa qua phép kiểm dưới đây
+export function careful(src, out, menu = true) {
+  const a = clear(src), b = clear(out), low = b.toLowerCase(), cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(a), many = (a.match(/,/g) ?? []).length;
+  if (!cjk && a.length > 90 && b.length < a.length * .66) return false; if (many >= 6 && (b.match(/[,;]| và /g) ?? []).length < many * .55) return false;
+  const got = new Set(figures(out)); if (figures(src).some(x => !got.has(x) && !got.has(x.replace(/^0+/, '')))) return false;
+  if (/(?:^|[\s(·])\+\d+ [a-z]/.test(a) && !/\+\d|thêm|nhiều hơn|hơn/.test(b)) return false; return !menu || menus(src).every(x => low.includes(x.toLowerCase()));
+}
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
-export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill((vi && d.d?.[i]) || d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
+const said = (d, i) => { let s = soft(d.d[i]); for (const [a, b] of FIX[d.repo] ?? []) s = s.replaceAll(a, b); return s; };
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
 export async function fetchDoc(repo, name) {
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);

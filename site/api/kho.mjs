@@ -6,7 +6,7 @@
 //   TELEGRAM_BOT_TOKEN                     bot báo và duyệt ý tưởng (thiếu: ý gửi về nằm chờ)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
-import { fetchDoc, isViet, needs, plainer, render, soft, STYLE, valid, VERSION } from './_goc.mjs';
+import { careful, CHECKED, fetchDoc, isViet, needs, plainer, render, soft, STYLE, valid, VERSION } from './_goc.mjs';
 
 const E = process.env;
 const REDIS = E.KV_REST_API_URL || E.UPSTASH_REDIS_REST_URL, RTOKEN = E.KV_REST_API_TOKEN || E.UPSTASH_REDIS_REST_TOKEN;
@@ -452,13 +452,15 @@ const TRANS = `Bạn là biên tập viên một trang công nghệ Việt Nam. 
 Đầu vào là JSON: "phan_mem" cho biết phần mềm này là gì, "doan" là các đoạn theo đúng thứ tự trong trang. Trả về mảng JSON, mỗi đoạn một phần tử, giữ nguyên "i", "t" là bản tiếng Việt.
 
 Cách viết:
-- Đọc hiểu ý rồi nói lại như người Việt viết, không dịch từng chữ. Câu ngắn, rõ, tự nhiên. Đủ ý, không thêm, không bớt.
+- Đọc hiểu ý rồi nói lại như người Việt viết, không dịch từng chữ. Câu ngắn, rõ, tự nhiên.
+- Dịch ĐỦ: không tóm tắt, không gộp ý. Danh sách có bao nhiêu mục thì giữ đủ từng ấy mục. Giữ mọi con số, số phiên bản, điều kiện trong ngoặc và ý phủ định. "+47 languages" nghĩa là nhiều hơn 47 ngôn ngữ.
+- Tên mục trong menu, nút bấm và đường dẫn kiểu Settings › Advanced giữ nguyên tiếng Anh, vì người dùng phải tìm đúng chữ đó trong app.
 - Gọi người đọc là "bạn". Tác giả tự xưng "I" thì là "mình", "we" thì là "chúng tôi" hoặc bỏ hẳn chủ ngữ.
-- Tránh văn dịch: "một cách", "sự", "việc", "của nó", "được … bởi", "vui lòng", "thông qua", "cung cấp khả năng", "cho phép bạn" khi có thể nói gọn hơn.
+- Tránh văn dịch: "một cách", "sự", "việc", "của nó", "được … bởi", "vui lòng", "thông qua", "cung cấp khả năng", "cho phép bạn" khi có thể nói gọn hơn. Không mở đầu nhiều câu liền nhau bằng "Hãy".
 - Tiêu đề ngắn gọn, chỉ viết hoa chữ đầu câu và tên riêng.
 - Giữ nguyên tiếng Anh: tên sản phẩm, công ty, người, file, lệnh, phím, tên mô hình, tên mục trong giao diện, và các từ người Việt vẫn quen dùng: app, file, plugin, server, terminal, API, build, repo, commit, CPU, GPU, RAM, desktop, framework, theme, token, agent, prompt.
 
-Từ nên dùng: download → tải về; prerequisites, requirements → cần chuẩn bị; dependencies → gói phụ thuộc; build from source → tự build từ mã nguồn; getting started → bắt đầu; usage → cách dùng; features → tính năng; local, on-device → chạy ngay trên máy; offline → không cần mạng; self-hosted → tự cài trên máy chủ của bạn; cross-platform → chạy được trên nhiều hệ điều hành; out of the box → dùng được ngay; blazing fast → rất nhanh; paywall → phải trả tiền mới dùng được; production build → bản chính thức; nightly → bản nightly (bản thử mỗi ngày); roadmap → kế hoạch sắp tới; lightweight → gọn nhẹ; privacy-first → ưu tiên riêng tư; repository → repo; contributing → đóng góp; acknowledgements → lời cảm ơn.
+Từ nên dùng: download → tải về; prerequisites, requirements → cần chuẩn bị; dependencies → gói phụ thuộc; build from source → tự build từ mã nguồn; getting started → bắt đầu; usage → cách dùng; features → tính năng; local, on-device → chạy ngay trên máy; offline → không cần mạng; self-hosted → tự cài trên máy chủ của bạn; cross-platform → chạy được trên nhiều hệ điều hành; out of the box → dùng được ngay; blazing fast → rất nhanh; paywall → phải trả tiền mới dùng được; production build → bản chính thức; nightly → bản nightly (bản thử mỗi ngày); roadmap → kế hoạch sắp tới; lightweight → gọn nhẹ; privacy-first → ưu tiên riêng tư; repository → repo; AI model → mô hình; client → app (hoặc giữ client khi nói với server); wrapper → lớp bọc; line wrap → tự xuống dòng; fuzzy search → tìm gần đúng; trigger (danh từ) → điều kiện kích hoạt; recipe, template → mẫu có sẵn; driver, pipe, shell, binding, sandbox, fork giữ nguyên; contributing → đóng góp; acknowledgements → lời cảm ơn.
 
 Ví dụ:
 "Accessibility tooling belongs in everyone's hands, not behind a paywall" → "Công cụ hỗ trợ người khuyết tật là để ai cũng dùng được, không phải trả tiền mới có"
@@ -514,7 +516,7 @@ async function tryAll(input, deadline, back, hay) {
 }
 const pack = o => brotliCompressSync(Buffer.from(JSON.stringify(o))).toString('base64'), unpack = s => JSON.parse(brotliDecompressSync(Buffer.from(s, 'base64')).toString());
 const docKey = repo => 'goc:' + repo.toLowerCase(), okRepo = r => /^[\w.-]{1,60}\/[\w.-]{1,110}$/.test(r) && !/\/\.{1,2}$/.test(r);
-const readDoc = async repo => { const [s] = await redis(['GET', docKey(repo)]); return s ? unpack(s) : null; };
+const readDoc = async repo => { const [s] = await redis(['GET', docKey(repo)]); if (!s) return null; const d = unpack(s); d.repo ??= repo.toLowerCase(); return d; };
 const DONE = 'goc-xong:' + VERSION, FINE = 'goc-hay:' + VERSION;
 const saveDoc = (repo, d, app) => redis(['SET', docKey(repo), pack(d), ...(app ? [] : ['EX', DOC_DAYS * 86400])], ...(app && d.xong ? [['ZADD', DONE, Date.now(), app.repo.toLowerCase()]] : []), ...(app && d.hay ? [['ZADD', FINE, Date.now(), app.repo.toLowerCase()]] : []));
 // Chỉ đọc repo có trong danh sách của web. Repo lạ hoặc đã bị ẩn vì có dấu hiệu giả mạo thì không mở.
@@ -526,20 +528,21 @@ const inKho = () => { if (!kho || Date.now() - khoAt > 36e5) { khoAt = Date.now(
 async function makeDoc(repo, app, row, old) {
   let d; try { d = await fetchDoc(repo, app?.name); } catch (e) { console.error('goc', repo, e.message); return null; }
   if (d.loi) return { v: VERSION, khong: d.loi, at: today(), xong: 1 };
+  const menu = !app?.viet, fine = s => old.v >= CHECKED || careful(s, had.get(s), menu);   // app có giao diện tiếng Việt thì tên menu được phép dịch
   if (old?.sha === d.sha && old.v === d.v) return { ...old, at: today() };
   if (!app && row?.[2] && needs(row[2])) { d.a = d.u.push(row[2]) - 1; d.t.push([]); }   // câu mô tả ngắn của repo, dịch kèm
-  const had = new Map(old?.v >= STYLE && old.u ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all), kept = d.u.map(s => had.get(s) ?? null), full = d.u.every((s, i) => kept[i] != null || !needs(s) || had.has(s));   // đoạn bản cũ đã chịu thua thì không cố lại
-  return { ...(full && old?.hay ? { hay: 1 } : {}), ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: kept, viet: viet ? 1 : 0, xong: viet || (full && (old?.xong || !d.u.some(needs))) ? 1 : 0 };
+  const had = new Map(old?.v >= STYLE && old.u ? old.u.map((s, i) => [s, old.d?.[i]]) : []), all = d.u.join(' '), viet = isViet(all), kept = d.u.map(s => (had.get(s) != null && fine(s) ? had.get(s) : null)), full = d.u.every((s, i) => kept[i] != null || !needs(s) || (had.has(s) && old.v >= CHECKED));   // đoạn bản cũ đã chịu thua thì không cố lại
+  return { ...(old?.hay && old.v >= STYLE ? { hay: 1 } : {}), repo: repo.toLowerCase(), ...(menu ? {} : { menu: 0 }), ...d, lic: app?.license || d.lic, ...(app?.page ? { app: app.page } : {}), ...(row ? { so: { stars: row[1], lang: row[3], pushed: row[4], created: row[5], dead: !!row[6] } } : {}), ten: clean(app ? app.name + ': ' + app.desc : repo.split('/')[1] + (row?.[2] ? ': ' + row[2] : ''), 220), at: today(), d: kept, viet: viet ? 1 : 0, xong: viet || (full && (old?.xong || !d.u.some(needs))) ? 1 : 0 };
 }
 // Dịch những đoạn còn thiếu. first: chỉ dịch phần đầu, để người đang chờ có cái đọc ngay. Trả về true nếu dịch được thêm.
 async function translate(d, deadline, wide, { back, hay, first } = {}) {
-  const store = hay ? (d.h ??= d.u.map(() => null)) : d.d;
-  const run = async (todo, text) => {
+  const store = hay ? (d.h ??= d.u.map(() => null)) : d.d, hold = new Map(), menu = d.menu !== 0;   // hold: câu dịch được nhưng thiếu ý, chờ dịch lại
+  const run = async (todo, text, last) => {
     const size = first ? 4500 : hay ? BIG : BATCH, packs = []; let p = [], n = 0; for (const i of todo) { const l = text(i).length + 20; if (p.length && (n + l > size || p.length >= (hay ? 170 : 100))) { packs.push(p); p = []; n = 0; } p.push(i); n += l; } if (p.length) packs.push(p);
     if (first) packs.length = Math.min(1, packs.length);
     let any = 0, out = false; await Promise.all(Array.from({ length: Math.min(wide, packs.length) }, async () => { while (packs.length && !out) {
-      const mine = packs.shift(), got = await writer({ phan_mem: d.ten ?? '', doan: mine.map((i, k) => ({ i: k, t: text(i) })) }, deadline, { back, hay }); if (!got) { out = true; return; }
-      for (const x of got.out) { const i = mine[x?.i]; if (i != null && valid(text(i), x.t)) { store[i] = soft(x.t); any++; } }
+      const mine = packs.shift(), got = await writer({ phan_mem: d.ten ?? '', doan: mine.map((i, k) => ({ i: k, t: text(i), ...(hold.has(i) ? { nhac: 'Lần trước dịch thiếu. Dịch đủ mọi ý, mọi mục trong danh sách, mọi con số, giữ nguyên tên menu tiếng Anh.' } : {}) })) }, deadline, { back, hay }); if (!got) { out = true; return; }
+      for (const x of got.out) { const i = mine[x?.i]; if (i == null || !valid(text(i), x.t)) continue; any++; const t = soft(x.t); if (careful(text(i), t, menu)) store[i] = t; else if (!last) hold.set(i, t); else store[i] = (hold.get(i) ?? '').length > t.length ? hold.get(i) : t; }
       (d.mo ??= {})[got.model] = (d.mo[got.model] ?? 0) + 1;
     } }));
     return { any, out };
@@ -547,15 +550,16 @@ async function translate(d, deadline, wide, { back, hay, first } = {}) {
   const left = () => d.u.map((s, i) => i).filter(i => store[i] == null && needs(d.u[i]));
   const a = await run(left(), i => d.u[i]); if (first || a.out) return a.any > 0;
   // Đoạn nào mất thẻ thì thử lại, lần sau bỏ bớt thẻ chữ đậm và link cho dễ. Vẫn hỏng thì để bản gốc.
-  let again = left(); if (again.length) { const b = await run(again, i => d.u[i]); if (b.out && again.length > d.u.length * .1) return true; }
-  again = left(); if (again.length) await run(again, i => plainer(d.u[i], d.t[i]));
+  let again = left(); if (again.length) { const b = await run(again, i => d.u[i], true); if (b.out && again.length > d.u.length * .1) return true; }
+  for (const [i, t] of hold) store[i] ??= t;
+  again = left(); if (again.length) await run(again, i => plainer(d.u[i], d.t[i]), true);
   if (!hay) d.xong = 1; else { d.d = d.u.map((s, i) => d.h[i] ?? d.d[i]); delete d.h; d.hay = 1; d.xong = 1; }
   return true;
 }
 const CREDIT = d => ({ ...(d.app ? { app: d.app } : {}), ...(d.so ? { so: d.so } : {}), lic: d.lic, file: d.file, cut: !!d.cut, luc: d.at });
 // Ảnh ở trang ngoài GitHub đi qua ?v=anh, có chữ ký để không ai mượn máy chủ này tải thứ khác.
 const viaUs = u => '/api/kho/?v=anh&u=' + Buffer.from(u).toString('base64url') + '&k=' + sign('anh|' + u);
-const shown = (d, vi) => { const some = vi && !d.viet && d.d?.some(Boolean); return { html: render(d, some || d.viet, viaUs), vi: !!(some || d.viet), may: !!some, can: vi && !d.xong, ...(d.a != null ? { ta: (vi && d.d[d.a]) || d.u[d.a] } : {}), ...CREDIT(d) }; };
+const shown = (d, vi) => { const some = vi && !d.viet && d.d?.some(Boolean); return { html: render(d, some || d.viet, viaUs), vi: !!(some || d.viet), may: !!some, can: vi && !d.xong, ...(d.a != null ? { ta: vi && d.d[d.a] ? soft(d.d[d.a]) : d.u[d.a] } : {}), ...CREDIT(d) }; };
 async function place(repo) { const app = (await inKho()).get(repo.toLowerCase()), row = app ? null : (await inLists()).get(repo.toLowerCase()); return { app, row }; }
 async function doc(req, u) {
   const repo = u.searchParams.get('r') ?? '', vi = u.searchParams.get('ng') !== 'goc'; if (!okRepo(repo)) return no('Thiếu tên dự án.');
@@ -603,7 +607,7 @@ async function tell(deadline) {
   return { mota: n, motaCon: todo.length - n };
 }
 async function told() {
-  const [want, [flat]] = await Promise.all([rowsToTell(), redis(['HGETALL', 'mota'])]), have = pairs(flat), out = {}; for (const k of want.keys()) if (have[k]) out[k] = have[k].slice(6); return json(out, 200, 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
+  const [want, [flat]] = await Promise.all([rowsToTell(), redis(['HGETALL', 'mota'])]), have = pairs(flat), out = {}; for (const k of want.keys()) if (have[k]) out[k] = soft(have[k].slice(6)); return json(out, 200, 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
 }
 // ---- Ảnh ở trang ngoài GitHub: tải hộ để trang đó không biết ai đang đọc ----
 async function picture(u) {

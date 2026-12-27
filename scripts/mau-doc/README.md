@@ -35,6 +35,8 @@ cargo install zed   # <b>do not translate</b>
 |---|---|
 | Windows | Works very well |
 
+This list shortens itself unless reminded: red, orange, yellow, green, blue, indigo, violet and 1234 more colors are supported here.
+
 1. Open the settings window
 2. Choose the theme you like
 
