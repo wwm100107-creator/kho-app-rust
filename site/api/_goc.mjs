@@ -6,7 +6,7 @@ import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 import FIX from './_sua.mjs';
 
-export const VERSION = 11;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 12;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -247,7 +247,7 @@ export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.
 const NB = '(?<![\\p{L}\\p{N}_-])', NA = '(?![\\p{L}\\p{N}_-])', w = (a, b, f = 'gu') => [new RegExp(NB + '(?:' + a + ')' + NA, f), b];
 const WORDS = [w('Điều kiện tiên quyết', 'Cần chuẩn bị'), w('điều kiện tiên quyết', 'thứ cần chuẩn bị'), w('Tải xuống', 'Tải về'), w('tải xuống', 'tải về'), w('tệp(?: tin)?', 'file'), w('Tệp(?: tin)?', 'File'), w('kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'repo'), w('Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'Repo'), [/(bức )?tường phí/g, 'khoản phí'], w('phiên bản sản xuất', 'bản chính thức'), [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'],
   [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản|trực quan|tương tác|chính xác|linh hoạt|thông minh|rõ ràng|liền mạch|mượt mà|độc lập|trực tiếp|hoàn hảo|đáng tin cậy)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy'],
-  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), [/(^|[.!] )Nếu bạn (thích|muốn|cần) ([^.,?!]{3,45})\?/g, '$1Bạn $2 $3?'], [/được cấp phép theo (?:giấy phép )?/g, 'dùng giấy phép '], [/ và nhiều hơn (?:thế )?nữa/g, ' và nhiều thứ khác'], w('tác nhân AI', 'AI agent'),
+  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), [/(^|[.!] )Nếu bạn (thích|muốn|cần) ([^.,?!]{3,45})\?/g, '$1Bạn $2 $3?'], [/được cấp phép theo (?:giấy phép )?/g, 'dùng giấy phép '], [/ và nhiều hơn (?:thế )?nữa/g, ' và nhiều thứ khác'], w('tác nhân AI', 'AI agent'), [/Bồ Đa(?:-la|\s?la)?(?!\p{L}| Nha|o)/gu, 'Bồ Đào Nha'],
   w('(?<!Chạy |chạy )mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1chạy trên máy'), w('mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1ngay trên máy'), w('chạy (?:hoàn toàn )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'chạy ngay trên máy'), w('lưu(?: trữ)? cục bộ(?! trên (?:máy|thiết bị))', 'lưu trên máy'), w('(dữ liệu|file|ảnh|thư viện nhạc|file nhạc) (?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', '$1 trên máy')];
 const DEVICE = /điện thoại|máy ảnh|camera|phần cứng|laptop|card đồ họa|GPU|bàn phím|chuột|tai nghe|receiver/i, MODEL = new RegExp(NB + 'models?' + NA, 'gu');   // model máy móc thì để nguyên, model AI thì là mô hình
 // "được viết bởi X" là văn dịch, người Việt nói "được X viết". Chỉ đổi khi X gọn và thẻ trong X còn đủ cặp.
@@ -262,12 +262,15 @@ export const menus = s => {
   for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; if (!a || !b) continue; const x = a.match(TAIL)?.[0], y = b.match(HEAD)?.[0]; if (x && y) { put(x); put(y); } }
   return [...new Set(o)];
 };
+// Tên ngôn ngữ là chỗ dịch nhầm mà đọc lướt không thấy (từng bị: Chinese → tiếng Nhật).
+const TONGUES = Object.entries({ Chinese: 'trung|phồn thể|giản thể|hoa', Japanese: 'nhật', Korean: 'hàn', Vietnamese: 'việt', Portuguese: 'bồ đào nha', Spanish: 'tây ban nha', German: 'đức', French: 'pháp', Italian: '(?<!\\p{L})ý(?!\\p{L})', Russian: 'nga', Turkish: 'thổ nhĩ kỳ', Polish: 'ba lan', Dutch: 'hà lan', Greek: 'hy lạp', Arabic: 'ả rập', Czech: 'séc', Ukrainian: 'ukrain', Swedish: 'thụy điển', Hungarian: 'hung', Finnish: 'phần lan', Danish: 'đan mạch', Norwegian: 'na uy' }).map(([k, v]) => [new RegExp('\\b' + k + '\\b'), new RegExp(v + '|' + k, 'iu')]);
 const figures = s => (clear(s).match(/\d+(?:[.,]\d+)*/g) ?? []).map(x => x.replace(/[.,]/g, '')).filter(x => x.length > 1);
-export const CHECKED = 9;      // bản dịch cất trước số này chưa qua phép kiểm dưới đây
+export const CHECKED = 12;     // bản dịch cất trước số này chưa qua phép kiểm dưới đây
 export function careful(src, out, menu = true) {
   const a = clear(src), b = clear(out), low = b.toLowerCase(), cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(a), many = (a.match(/,/g) ?? []).length;
   if (!cjk && a.length > 90 && b.length < a.length * .66) return false; if (many >= 6 && (b.match(/[,;]| và /g) ?? []).length < many * .55) return false;
   const got = new Set(figures(out)); if (figures(src).some(x => !got.has(x) && !got.has(x.replace(/^0+/, '')))) return false;
+  if (TONGUES.some(([k, v]) => k.test(a) && !v.test(b))) return false;
   if (/(?:^|[\s(·])\+\d+ [a-z]/.test(a) && !/\+\d|thêm|nhiều hơn|hơn/.test(b)) return false; return !menu || menus(src).every(x => low.includes(x.toLowerCase()));
 }
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
