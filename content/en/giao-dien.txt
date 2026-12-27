@@ -321,6 +321,37 @@ Khi bạn xem web => When you browse
 Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì. => The site counts page views itself to see which apps people care about. When you leave, your browser sends: the pages you opened, whether this is your first visit today, whether you've been here before, and where you came from (only a category such as Google, Facebook or direct). The server only adds to totals. It stores no device code or network address, so it can't tell who viewed what. In European time zones your browser doesn't store or send the first-visit details.
 Trên máy bạn => On your device
 Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất. => Your saved apps and the versions you've seen, the set you're installing, the date of your last visit, your day or night choice, the browser code and the ideas you clicked all stay in this browser. Clearing site data removes them.
+Khi bạn nhắn cho người làm web => When you message the site's maker
+Tin nhắn và cách liên hệ bạn ghi được chuyển tới Telegram của người làm web. Máy chủ giữ thêm một bản, xóa khi tin được đánh dấu đã đọc hoặc sau 90 ngày. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt. => Your message and any contact details you add are passed on to the maker's Telegram. The server keeps a copy, deleted once the message is marked as read or after 90 days. Your network address is hashed and used only to stop bulk sending.
+# ---- giới thiệu ----
+Giới thiệu và liên hệ => About and contact
+Ai làm Kho App Rust, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web. => Who makes Kho App Rust, how apps are chosen, where the numbers come from and how to get in touch.
+Giới thiệu Kho App Rust => About Kho App Rust
+/(\d+) app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm\./ => $1 open-source apps written in Rust, with guides in Vietnamese and English. Made by Uy Pham.
+Vì sao có trang này => Why this site exists
+Mình là Uy Pham. Ban đầu mình tìm app viết bằng Rust để tự dùng, thấy danh sách gom được có ích nên chia sẻ. => I'm Uy Pham. I started out looking for Rust apps for my own use, found the list useful and decided to share it.
+Nhiều app hay chỉ có tài liệu tiếng Anh. Trang này gom chúng về một chỗ, kèm hướng dẫn tiếng Việt, để người Việt dễ tìm hơn. Đây là dự án cá nhân, không thuộc Rust Foundation hay dự án nào trong danh sách. => Many good apps are only documented in English, so the site began in Vietnamese to make them easier for Vietnamese people to find. The English version came later. This is a personal project, not affiliated with the Rust Foundation or any project listed here.
+App được chọn thế nào => How apps are chosen
+App lấy từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng, nên đây không phải là toàn bộ. Dự án có dấu hiệu bơm sao bị ẩn khỏi bảng xếp hạng. => Apps come from projects with many stars on GitHub, leaving out small libraries, learning material and abandoned projects, so this is not a complete list. Projects that show signs of bought stars are hidden from the rankings.
+Trên trang chủ, app nên thử đứng trước, rồi tới số sao. Dự án chưa tới 6 tháng có nhãn => On the home page, recommended apps come first, then apps with the most stars. Projects less than 6 months old are labeled
+và xếp sau. Không có chỗ trả tiền để lên đầu. => and placed last. There are no paid spots.
+Số liệu và bài viết từ đâu ra => Where the numbers and articles come from
+Số sao, phiên bản và link tải lấy tự động từ GitHub và GitLab, khoảng một giờ một lần. => Stars, versions and download links are collected automatically from GitHub and GitLab, about once an hour.
+Bài viết và mô tả được soạn với sự hỗ trợ của AI, dựa trên trang của từng dự án. Không phải app nào cũng đã được cài thử, nên có thể có chỗ sai. Gặp chỗ sai, bấm “Thấy chỗ nào sai?” ở trang của app đó. => Articles and descriptions are written with the help of AI, based on each project's own page. Not every app has been installed and tested, so there may be mistakes. If you find one, use the report link on that app's page.
+Tải app có an toàn không => Are the downloads safe?
+Nút tải lấy file từ chính dự án, trang này không giữ bản sao nào. Trang không tự quét virus, nhưng nhiều trang app có link xem kết quả quét trên VirusTotal. Bạn vẫn nên xem trang GitHub của dự án trước khi cài. => Download buttons fetch files from the projects themselves. This site keeps no copies. It doesn't scan for viruses, but many app pages link to scan results on VirusTotal. It's still worth checking a project's GitHub page before you install.
+Quảng cáo và dữ liệu của bạn => Ads and your data
+Trang không có quảng cáo, không gắn link tiếp thị và không cần tài khoản. Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang => There are no ads, no affiliate links and no accounts. The site counts page views without knowing who viewed what. Read more under
+Nhắn cho mình => Send me a message
+Góp ý, hỏi về một app hay đề xuất app mới đều được. Tin tới thẳng Telegram của mình, không hiện lên web. => Feedback, a question about an app, or an app to suggest. It goes straight to my Telegram and is never shown on the site.
+Bạn muốn nói gì? => What would you like to say?
+Cách liên hệ lại (không bắt buộc) => How to reach you (optional)
+Gửi tin nhắn => Send message
+Muốn được trả lời thì ghi cách liên hệ. => To get a reply, add a way to reach you.
+# nhan.js
+Ô nhắn đang tạm nghỉ, bạn quay lại sau nhé. => Messages are unavailable right now. Please come back later.
+Đã gửi, cảm ơn bạn. Cần trả lời thì mình sẽ liên hệ theo cách bạn để lại. => Sent, thank you. If it needs a reply, I'll use the contact you left.
+Đã gửi, cảm ơn bạn. => Sent, thank you.
 # ==== trong mã JavaScript ====
 "vi-VN" => "en-GB"
 toLocaleString("vi-VN") => toLocaleString("en-US")

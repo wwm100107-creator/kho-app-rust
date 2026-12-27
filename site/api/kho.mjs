@@ -81,6 +81,7 @@ const SAY = {
   'Mô tả điều bạn cần dài hơn một chút, ít nhất 10 chữ cái.': 'Describe what you need in a little more detail, at least 10 letters.', 'Cho biết app hiện có còn thiếu gì, hoặc ghi "chưa dùng app nào".': 'Say what existing apps lack, or write "haven\'t tried any".',
   'Phiên gửi đã hết hạn, bấm gửi lại nhé.': 'This form expired. Please send it again.', 'Phiên đã hết hạn, bấm lại nhé.': 'This expired. Please click again.', 'Hôm nay bạn đã gửi 3 ý rồi, mai gửi tiếp nhé.': "You've sent 3 ideas today. Come back tomorrow.", 'Hôm nay đã nhận đủ ý tưởng, mai bạn gửi lại giúp mình.': "We've received enough ideas today. Please try tomorrow.",
   'Chọn giúp mình sai ở chỗ nào.': 'Please choose what is wrong.', 'Ghi ngắn gọn giúp mình sai ở chỗ nào.': 'Please describe briefly what is wrong.', 'Hôm nay đã nhận đủ báo sai, mai bạn gửi lại giúp mình.': "We've received enough reports today. Please try tomorrow.",
+  'Viết dài hơn một chút giúp mình nhé.': 'Please write a little more.', 'Hôm nay bạn đã gửi 3 tin rồi, mai gửi tiếp nhé.': "You've sent 3 messages today. Come back tomorrow.", 'Hôm nay đã nhận đủ tin, mai bạn gửi lại giúp mình.': "We've received enough messages today. Please try tomorrow.",
   'Thiếu thông tin.': 'Something is missing.', 'Ý này không còn trên bảng.': 'This idea is no longer on the board.', 'Mạng của bạn đã bấm quá nhiều lần, thử lại sau.': 'Too many clicks from your network. Try again later.', 'Mạng của bạn đã đánh giá nhiều quá, thử lại sau.': 'Too many ratings from your network. Try again later.',
   'Phần này chưa bật.': "This isn't available right now.", 'Máy chủ đang bận, thử lại sau.': 'The server is busy. Try again later.'
 };
@@ -275,7 +276,25 @@ async function wrong(req, body) {
   return json({ xong: true });
 }
 
-const HELP = '/luotxem: bao nhiêu người vào web, họ xem gì\n/baosai: những chỗ người xem báo sai\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
+// ---- Tin nhắn cho người làm web, gửi từ trang giới thiệu ----
+// Giữ một bản trên máy chủ phòng khi Telegram lỗi. Xóa khi đã đọc, hoặc sau 90 ngày.
+const NOTE_DAYS = 90, noteKeys = id => ({ inline_keyboard: [[{ text: '✅ Đã đọc, xóa khỏi máy chủ', callback_data: 'dx:' + id }]] });
+const noteText = w => `✉️ Tin nhắn từ web${w.en ? ' (trang tiếng Anh)' : ''}${w.nghi ? '\n⚠️ Có thể là quảng cáo' : ''}\n\n${w.tin}\n\n${w.lh ? 'Trả lời qua: ' + w.lh : 'Người gửi không để lại cách liên hệ.'}\n\nĐây là tin của người lạ, xem kỹ trước khi bấm link.`;
+const sendNote = (to, id, w) => tele('sendMessage', { chat_id: to, text: noteText(w), reply_markup: noteKeys(id), link_preview_options: { is_disabled: true } });
+async function note(req, body) {
+  if (body.web) return json({ xong: true });
+  const tin = String(body.tin ?? '').slice(0, 4000).split(/\r?\n/).map(x => clean(x, 1000)).join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1000), lh = clean(body.lh, 120);
+  if (tin.length < 5) return no('Viết dài hơn một chút giúp mình nhé.');
+  if (!await checkTicket(body)) return no('Phiên gửi đã hết hạn, bấm gửi lại nhé.', 409);
+  if (!await within(`nhan-ip:${today()}:${mark(ipOf(req))}`, 3, 90000)) return no('Hôm nay bạn đã gửi 3 tin rồi, mai gửi tiếp nhé.', 429);
+  if (!await within('nhan-tong:' + today(), 100, 90000)) return no('Hôm nay đã nhận đủ tin, mai bạn gửi lại giúp mình.', 429);
+  const id = 't' + randomBytes(6).toString('hex'), w = { tin, lh, en: new URL(req.url, SITE).searchParams.get('l') === 'en', nghi: spread(tin + ' . ' + lh).some(t => BAD.test(t)) };
+  await redis(['SET', 'n:' + id, JSON.stringify(w), 'EX', NOTE_DAYS * 86400], ['ZADD', 'nhan:cho', Date.now(), id]);
+  if (BOT) { const [boss] = await redis(['GET', 'chu']); if (boss) await sendNote(boss, id, w); }
+  return json({ xong: true });
+}
+
+const HELP = '/luotxem: bao nhiêu người vào web, họ xem gì\n/tinnhan: tin nhắn chưa đánh dấu đã đọc\n/baosai: những chỗ người xem báo sai\n/cho: xem các ý đang chờ\n/daduyet: xem ý đã duyệt, đề cử hoặc gỡ\n/baocao: tình trạng web, nhu cầu chưa có app, app mới chờ thêm\n/saoluu: gửi file sao lưu\n/tatbao, /batbao: tắt hoặc bật báo cáo sáng thứ Hai';
 async function telegram(req, body) {
   if (!BOT || !STORE || !same(req.headers.get('x-telegram-bot-api-secret-token') ?? '', teleSecret())) return no('Không được phép.', 403);
   const m = body.message, c = body.callback_query, from = String((m ?? c)?.from?.id ?? ''); if (!from) return json({});
@@ -295,6 +314,10 @@ async function telegram(req, body) {
   } else if (m?.text === '/baosai') {
     const [ids] = await redis(['ZRANGE', 'sai:cho', 0, 9]); if (!ids.length) await say('Không có chỗ nào đang bị báo sai.');
     for (const id of ids) { const [w, n] = await redis(['HGETALL', 's:' + id], ['GET', 'sai-so:' + id]), o = pairs(w); if (WRONG[o.loai]) await tele('sendMessage', { chat_id: from, text: wrongText(o, o.ten, Number(n)), reply_markup: wrongKeys(id), link_preview_options: { is_disabled: true } }); }
+  } else if (m?.text === '/tinnhan') {
+    const [ids] = await redis(['ZRANGE', 'nhan:cho', 0, 9]); let n = 0;
+    for (const id of ids) { const [v] = await redis(['GET', 'n:' + id]); if (v) { n++; await sendNote(from, id, JSON.parse(v)); } else await redis(['ZREM', 'nhan:cho', id]); }   // quá 90 ngày thì tin đã tự xóa
+    if (!n) await say('Không có tin nhắn nào chưa đọc.');
   } else if (m?.text === '/luotxem') await say(await visits(await raw('/main/site/data.json').catch(() => null), true));
   else if (m?.text === '/baocao') await say(await report());
   else if (m?.text === '/saoluu') { if (!await backup(from)) await say('Chưa sao lưu được, thử lại sau.'); }
@@ -303,6 +326,7 @@ async function telegram(req, body) {
   else if (c) {
     const [act, id, into] = String(c.data).split(':'); let done = 'Không rõ thao tác.';
     if (act === 'sx' && /^[a-z0-9-]{1,60}$/.test(id ?? '') && Object.hasOwn(WRONG, into ?? '')) { const k = id + ':' + into; await redis(['ZREM', 'sai:cho', k], ['DEL', 's:' + k], ['DEL', 'sai-so:' + k]); done = '✅ Đã xử lý'; }
+    if (act === 'dx' && /^t[0-9a-f]{12}$/.test(id ?? '')) { await redis(['ZREM', 'nhan:cho', id], ['DEL', 'n:' + id]); done = '✅ Đã đọc, đã xóa khỏi máy chủ'; }
     if (/^\d+$/.test(id ?? '')) {
       const w = pairs((await redis(['HGETALL', 'y:' + id]))[0]);
       if (!w.can) done = 'Ý này không còn.';
@@ -339,11 +363,12 @@ async function health() {
 }
 async function report(h) {
   const { bad, apps } = h ?? await health(), M = month();
-  const [wrongs, wait, ok, need, count] = await redis(['ZRANGE', 'sai:cho', 0, -1], ['ZRANGE', 'y:cho', 0, -1], ['ZRANGE', 'y:duyet', 0, -1], ['ZREVRANGE', 'can:' + M, 0, 4], ['ZREVRANGE', 'dem:' + M, 0, 9]);
+  const [notes, wrongs, wait, ok, need, count] = await redis(['ZRANGE', 'nhan:cho', 0, -1], ['ZRANGE', 'sai:cho', 0, -1], ['ZRANGE', 'y:cho', 0, -1], ['ZRANGE', 'y:duyet', 0, -1], ['ZREVRANGE', 'can:' + M, 0, 4], ['ZREVRANGE', 'dem:' + M, 0, 9]);
   const n = pairs(count), lack = Object.entries(pairs(need));
   const fresh = await raw('/main/candidates.md', 'text').then(t => [...t.matchAll(/^\| \[([\w.-]+\/[\w.-]+)\]\([^)]*\) \| (\d+) \|/gm)].slice(0, 5).map(x => `• github.com/${x[1]} (${Number(x[2]).toLocaleString('vi-VN')} sao)`)).catch(() => []);
   return [bad.length ? '⚠️ Cần xem:\n' + bad.map(x => '• ' + x).join('\n') : `✅ Web chạy bình thường. ${apps?.apps?.length ?? ''} app, số liệu cập nhật ${Math.max(0, hours(apps.generated))} giờ trước.`,
     await visits(apps),
+    notes.length ? `✉️ Tin nhắn: ${notes.length} tin chưa đánh dấu đã đọc (gõ /tinnhan).` : '',
     wrongs.length ? `🛠 Báo sai: ${wrongs.length} chỗ đang chờ xử lý (gõ /baosai).` : '',
     `💡 Ý tưởng: ${wait.length} đang chờ duyệt${wait.length ? ' (gõ /cho)' : ''}, ${ok.length}/${OPEN_AT} đã duyệt.`,
     `🔎 Tháng này Gemini đọc ${Number(n.tim ?? 0)} câu tìm mới${n['tim-hong'] ? `, ${n['tim-hong']} câu không đọc được` : ''}.`,
@@ -440,6 +465,7 @@ async function onPost(req) {
     if (v === 'danhgia') return await rate(req, body);
     if (v === 'thieu') return await lacking(req, body);
     if (v === 'baosai') return await wrong(req, body);
+    if (v === 'nhan') return await note(req, body);
     if (v === 'xem') return await viewed(req, body);
     return no('Không có mục này.', 404);
   } catch (e) { console.error(v, e.message); return no('Máy chủ đang bận, thử lại sau.', 502); }

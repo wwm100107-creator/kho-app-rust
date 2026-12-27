@@ -52,9 +52,9 @@ for (const b of BO) for (const a of b.list) if (!LENH[a.page]?.w || REVIEW.get(a
 const NEED_EN = new Map((await text('en/nhu-cau.txt')).map(l => { const [vi, en, name, intro] = l.slice(1).split('|').map(s => s.trim()); return [vi, { en, name, intro }]; }));
 for (const n of NEEDS) { const e = NEED_EN.get(n.k); if (!e) throw new Error('en/nhu-cau.txt thiếu ' + n.k); if (EN) Object.assign(n, { name: e.name, intro: e.intro }); }
 // ---- Hai ngôn ngữ ----
-const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/404.html': '/en/' };
+const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/404.html': '/en/' };
 const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/thay-the\/[a-z0-9-]+\/$/.test(p) ? p.replace('/thay-the/', '/en/alternatives/') : /^\/nhu-cau\/[a-z0-9-]+\/$/.test(p) ? `/en/needs/${NEED_EN.get(p.split('/')[2])?.en ?? (() => { throw new Error('Không có nhu cầu ' + p); })()}/` : null);
-const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh'];
+const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan'];
 const DICT = (await enText('giao-dien.txt')).map(l => { const cut = l.includes(' ==> ') ? ' ==> ' : ' => ', i = l.indexOf(cut); if (i < 0) throw new Error('giao-dien.txt: ' + l); const a = l.slice(0, i), b = l.slice(i + cut.length), r = a.match(/^\/(.+)\/([gimsu]*)$/s); return r ? [new RegExp(r[1], r[2] + 'g'), b] : [a, b]; }).sort((a, b) => (b[0].source ?? b[0]).length - (a[0].source ?? a[0]).length);
 const USED = new Set(), LEFT = new Map(), VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 const enLinks = s => s.replace(/((?:href|content)="|"url":")(https:\/\/kho-app-rust\.vercel\.app)?(\/[^"#?]*)([#?][^"]*)?"/g, (m, pre, site = '', p, rest = '') => { if (pre.startsWith('content') && !site) return m; const to = enPath(p); return to ? `${pre}${site}${to}${rest}"` : m; }).replace(/src="\/([a-z-]+)\.js"/g, (m, k) => EN_JS.includes(k) ? `src="/en/${k}.js"` : m).replace(/<script src="\/en\/(kho|co-gi-moi|so-sanh)\.js" defer>/, m => '<script src="/en/desc.js" defer></script>\n' + m);
@@ -222,9 +222,10 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
       <p>Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không tự quét virus các file đó. Trang từng app có link tra file trên VirusTotal.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>` : ''}
+    <ul><li><a href="/gioi-thieu/">Giới thiệu và liên hệ</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul>
   </div>
   <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
-  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul></div>
+  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
 </div></div></footer>`;
 const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ') + viet(a);
 const viet = a => a.viet && !EN ? `<br>Có tiếng Việt${a.viet === 1 ? ' (một phần)' : ''}` : '';
@@ -394,7 +395,7 @@ ${script(null, conf)}${more}
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + (EN ? enPath(path) : path), pub); await fs.mkdir(d, { recursive: true }); await save(new URL('index.html', d), html); };
-if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
+if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'gioi-thieu/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
 const needCard = (n, H) => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4), H), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, `${n.intro} Gồm ${n.list.slice(0, 4).map(a => a.name).join(', ')}.`, `/nhu-cau/${n.k}/`, n.name, n.intro,
@@ -458,10 +459,24 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
   `<div class="cols"><main>
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
+  <h2>Khi bạn nhắn cho người làm web</h2><p>Tin nhắn và cách liên hệ bạn ghi được chuyển tới Telegram của người làm web. Máy chủ giữ thêm một bản, xóa khi tin được đánh dấu đã đọc hoặc sau 90 ngày. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt.</p>
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
-const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
+// ---- Giới thiệu: ai làm, chọn app thế nào, liên hệ ra sao. Lý do làm web là lời của chủ web, đừng thêm bớt khi chưa hỏi ----
+await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kho App Rust, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web.', '/gioi-thieu/', 'Giới thiệu Kho App Rust', `${apps.length} app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm.`,
+  `<div class="cols"><main>
+  <h2>Vì sao có trang này</h2><p>Mình là Uy Pham. Ban đầu mình tìm app viết bằng Rust để tự dùng, thấy danh sách gom được có ích nên chia sẻ.</p><p>Nhiều app hay chỉ có tài liệu tiếng Anh. Trang này gom chúng về một chỗ, kèm hướng dẫn tiếng Việt, để người Việt dễ tìm hơn. Đây là dự án cá nhân, không thuộc Rust Foundation hay dự án nào trong danh sách.</p>
+  <h2>App được chọn thế nào</h2><p>App lấy từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng, nên đây không phải là toàn bộ. Dự án có dấu hiệu bơm sao bị ẩn khỏi bảng xếp hạng.</p><p>Trên trang chủ, app nên thử đứng trước, rồi tới số sao. Dự án chưa tới 6 tháng có nhãn <b>Mới ra</b> và xếp sau. Không có chỗ trả tiền để lên đầu.</p>
+  <h2>Số liệu và bài viết từ đâu ra</h2><p>Số sao, phiên bản và link tải lấy tự động từ GitHub và GitLab, khoảng một giờ một lần.</p><p>Bài viết và mô tả được soạn với sự hỗ trợ của AI, dựa trên trang của từng dự án. Không phải app nào cũng đã được cài thử, nên có thể có chỗ sai. Gặp chỗ sai, bấm “Thấy chỗ nào sai?” ở trang của app đó.</p>
+  <h2>Tải app có an toàn không</h2><p>Nút tải lấy file từ chính dự án, trang này không giữ bản sao nào. Trang không tự quét virus, nhưng nhiều trang app có link xem kết quả quét trên VirusTotal. Bạn vẫn nên xem trang GitHub của dự án trước khi cài.</p>
+  <h2>Quảng cáo và dữ liệu của bạn</h2><p>Trang không có quảng cáo, không gắn link tiếp thị và không cần tài khoản. Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang <a href="/rieng-tu/">Quyền riêng tư</a>.</p>
+  </main><aside><form class="wish nhan" id="nhan"><h2>Nhắn cho mình</h2><p class="note huong-dan">Góp ý, hỏi về một app hay đề xuất app mới đều được. Tin tới thẳng Telegram của mình, không hiện lên web.</p>
+    <label>Bạn muốn nói gì?<textarea name="tin" rows="5" minlength="5" maxlength="1000" required></textarea></label>
+    <label>Cách liên hệ lại (không bắt buộc)<input name="lh" maxlength="120" autocomplete="off" placeholder="Email, Telegram, Facebook"></label>
+    <input name="web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="acts"><button class="btn dark" type="submit">Gửi tin nhắn</button><span class="note" id="nhan-bao" role="status">Muốn được trả lời thì ghi cách liên hệ.</span></div></form></aside></div>`, '', '', '\n<script src="/nhan.js" defer></script>'));
+const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/gioi-thieu/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 if (!EN) await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), ...['/', '/app/', ...extra].flatMap(p => [p, enPath(p)])]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
 // ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
 const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
