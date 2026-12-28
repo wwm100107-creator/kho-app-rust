@@ -93,7 +93,7 @@
 "rustdesk-server":{"dl":["rustdesk-server-windows-x86_64-unsigned.zip","b865a3a62fc8755b45480c508f1c4871c3338590408dda8c58c7e9c373b7adb0"]},
 "opendisplay":{"dl":["od-sender-x86_64-pc-windows-msvc.zip","71a7c35706401cdd6160309ac71ec6d5a693ad5482aa89e54355e2bc47c546fa"],"mac":["OpenDisplay.dmg","4c057bc0669d6d27d3c27fc13fe289279b8d4f5730b478c5d26545585bbd3b31"]},
 "lan-mouse":{"dl":["lan-mouse-setup-x86_64.exe","b6fedb18741a0b795fa5d085b93c2676b0581417873321b776ea9048b4b71df6"],"mac":["lan-mouse-macos-arm64.zip","648f819c822daf5f6622d54830dd3cbb1f42cd8d7f281d982b5d852ce6fff531"],"linux":["lan-mouse_0.12.0_x86_64.AppImage","3344a2f4e6a489562b32da94899d2f0e7249e1a7c7185262743ab110f4f7ca43"]},
-"tai":{"dl":["Tai_2.9.0_x64-setup.exe","9b9ec69b4dd916892e0075a4b355a2fc51b093bf5d790950c4dcbfb36bb50571"]},
+"tai":{"dl":["Tai_2.10.0_x64-setup.exe","3e52d7f4628eda676f356b2b350d4c8ac1a64f40632c95d22e4124cea3114588"]},
 "windows-cleaner":{"dl":["WindowsCleaner-v6.6.4-x64-portable.exe","47f0659be28b5907a773e18dc9728f671ddb265e6cb0284ce2000ca8fa79811c"]},
 "lightc":{"dl":["LightC_2.20.2_x64-setup.exe","649aca8ead3419add12ecc3ebc6ddd2d59c369514f88cb59042a6de4715393ca"]},
 "lact":{"linux":["lact-0.10.2-0.amd64.debian-13.deb","899efdf0d0259119cc1f39e99c8427facd8888f8a99af57a1fd600b0d1e2c5a0"]},
