@@ -529,5 +529,16 @@
 {"name":"Aptos","repo":"aptos-labs/aptos-core","cat":"chain","kind":"server","win":false,"pick":false,"desc":"Blockchain Aptos."},
 {"name":"VnKey","repo":"marixdev/vnkey","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Bộ gõ tiếng Việt cho Windows, macOS, Linux, có Telex, VNI và VIQR.","viet":2,"assetLinux":"^vnkey-ibus_.*amd64\\.deb$"},
 {"name":"Gõ Nhanh","nameEn":"Go Nhanh","repo":"khaphanspace/gonhanh.org","cat":"desktop","kind":"gui","win":false,"pick":false,"desc":"Bộ gõ tiếng Việt cho macOS, tự trả lại chữ tiếng Anh bị bỏ dấu nhầm.","viet":2},
-{"name":"Gõkey","nameEn":"GoKey","repo":"huytd/goxkey","cat":"desktop","kind":"gui","win":false,"pick":false,"desc":"Bộ gõ tiếng Việt tối giản cho macOS, chỉ có Telex và VNI.","viet":2}
+{"name":"Gõkey","nameEn":"GoKey","repo":"huytd/goxkey","cat":"desktop","kind":"gui","win":false,"pick":false,"desc":"Bộ gõ tiếng Việt tối giản cho macOS, chỉ có Telex và VNI.","viet":2},
+{"name":"OpenWorker","repo":"andrewyng/openworker","cat":"ai","kind":"gui","win":true,"pick":false,"desc":"Trợ lý AI làm việc nhiều bước trên máy: viết báo cáo, sắp xếp thư mục, nối với Slack, GitHub, email."},
+{"name":"HatchZip","repo":"xevrion/hatchzip","cat":"file","kind":"gui","win":true,"pick":false,"desc":"Giải nén ZIP, 7z, RAR khi ổ đĩa sắp đầy, không cần chỗ trống gấp đôi."},
+{"name":"Quiet","repo":"s1dashu/quiet-md","cat":"office","kind":"gui","win":true,"pick":false,"desc":"Ghi chú nằm trên máy bạn, có bảng trắng và bảng dữ liệu, nhập được từ Obsidian."},
+{"name":"Oink","repo":"oinkvm/oink","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Dùng chung chuột, bàn phím, clipboard và loa giữa các máy Windows và Mac."},
+{"name":"Clipy","repo":"clipy-recorder/clipy","cat":"media","kind":"gui","win":true,"pick":false,"desc":"Quay màn hình kèm lời nói để gửi cho đồng nghiệp hoặc cho AI xem."},
+{"name":"SoundCraft","repo":"storytold/soundcraft","cat":"media","kind":"gui","win":true,"pick":false,"desc":"Thu âm, hòa âm nhiều track và làm nhạc. Bản rất sớm."},
+{"name":"RustGIS","repo":"opengeos/RustGIS","cat":"media","kind":"gui","win":true,"pick":false,"desc":"Làm bản đồ và phân tích dữ liệu địa lý, dùng được cả trên trình duyệt.","viet":2},
+{"name":"KuroCat","repo":"qianyiai/KuroCat","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Mèo 3D trên màn hình, gõ phím theo bạn."},
+{"name":"Netcatty","repo":"binaricat/Netcatty","cat":"term","kind":"gui","win":true,"pick":false,"desc":"Quản lý nhiều máy chủ qua SSH và SFTP, có trợ lý AI."},
+{"name":"Winc","repo":"DEEIX-AI/Winc","cat":"dev","kind":"gui","win":true,"pick":false,"desc":"Trình soạn code và văn bản mở rất nhanh, chịu được file vài GB."},
+{"name":"DBDelve","repo":"ShayanAbbas1/dbdelve","cat":"db","kind":"gui","win":true,"pick":false,"desc":"App xem và truy vấn nhiều loại database, cuộn bảng triệu dòng vẫn mượt."}
 ]

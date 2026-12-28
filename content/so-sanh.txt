@@ -4,6 +4,9 @@ GlazeWM, Komorebi, Seelen UI
 Windhawk, WinRust, Seelen UI
 Handy, Hex
 VnKey, Gõ Nhanh, Gõkey
+BongoCat, KuroCat
+Goose, OpenWorker
+AppFlowy, Quiet, Lockbook
 Arke, RustyFiles, Spacedrive
 RapidRAW, LightCraft
 Spotifast, Psst, ytm-rs, Sonora
@@ -16,8 +19,8 @@ Codex CLI, OpenCode, Grok Build, ForgeCode
 Agent of Empires, workmux, herdr
 ccusage, tokscale
 CC Switch, CC Switch CLI
-Zed, Lapce, RSCode
-DBX, Tabularis
+Zed, Lapce, RSCode, Winc
+DBX, Tabularis, DBDelve
 Ladybird, BrowserOS, Ardia
 Clash Verge Rev, Clash Nyanpasu
 Sniffnet, RustNet, bandwhich, NetWatch

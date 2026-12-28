@@ -71,6 +71,26 @@ Flying Carpet: Gửi trực tiếp giữa Android, iPhone, Windows, Mac, Linux.
 DashBeam: Gửi file cả khi hai máy ở xa nhau.
 NekoDrop: Nhận và gửi AirDrop ngay trên Windows. Dự án rất mới.
 NectarLink: Nối điện thoại Android với máy tính.
+@winrar | WinRAR, 7-Zip | giải nén file
+HatchZip: Giải nén ZIP, 7z, RAR khi ổ đĩa gần đầy. Dự án rất mới.
+! HatchZip mặc định bỏ file nén khi giải nén xong. Ổ đĩa còn rộng thì 7-Zip vẫn là lựa chọn chắc chắn, dù không viết bằng Rust.
+@mouse-without-borders | Mouse Without Borders, Synergy | dùng chung chuột, bàn phím
+Oink: Nối máy Windows với Mac, dùng chung cả clipboard và loa. Dự án rất mới.
+Lan Mouse: Chạy thêm được trên Linux, cài thủ công hơn.
+! Các máy phải ở cùng mạng nội bộ.
+@putty-termius | PuTTY, Termius | nối máy chủ qua SSH
+Netcatty: Lưu danh sách máy, chia màn hình, chuyển file bằng kéo thả.
+! Bản 2.0 viết bằng Rust mới ra cuối tháng 12/2026. Nên thử với một máy chủ không quan trọng trước.
+@dbeaver | DBeaver, TablePlus | quản lý database
+DBX: Nối hơn 100 loại database, có trợ lý AI.
+Tabularis: Gọn, hợp với MySQL, PostgreSQL, SQLite.
+DBDelve: Cuộn bảng rất dài vẫn mượt, mở được cả file CSV, Excel.
+@arcgis | ArcGIS | làm bản đồ
+RustGIS: Có tiếng Việt, mở được ngay trên trình duyệt. Dự án rất mới.
+! QGIS cũng miễn phí và lâu đời hơn, dù không viết bằng Rust.
+@pro-tools | Pro Tools | thu âm, hòa âm
+SoundCraft: Có bàn trộn, MIDI và dùng được plugin. Bản rất sớm, để thử là chính.
+! Chưa mở được dự án của Pro Tools. Đừng dùng cho bản thu quan trọng.
 @postman | Postman | thử API
 Yaak: App có giao diện, gọn, không bắt đăng nhập.
 Hurl: Viết kiểm thử API bằng file văn bản.
@@ -79,6 +99,7 @@ xh: Gửi request nhanh từ dòng lệnh.
 Zed: Rất nhanh, có AI và làm việc nhóm.
 Lapce: Nhẹ, có giao diện đồ họa.
 Helix: Chạy trong terminal, có sẵn gợi ý code.
+Winc: Mở nhanh, chịu được file vài GB. Dự án rất mới.
 RSCode: Bản viết lại VS Code bằng Rust. Dự án rất mới.
 ! Kiểm tra trước các tiện ích mở rộng bạn không thể thiếu, vì mỗi trình soạn code có kho riêng.
 @chatgpt | ChatGPT | chat AI
@@ -87,6 +108,7 @@ AIChat: Chat với nhiều mô hình trong terminal.
 ! Mô hình chạy trên máy cá nhân thường kém hơn dịch vụ trả phí, đổi lại là riêng tư.
 @loom | Loom | quay màn hình
 Cap: Quay, chỉnh sơ và chia sẻ bằng link.
+Clipy: Quay kèm lời nói, hợp để gửi lỗi cho đồng nghiệp hoặc cho AI xem. Dự án rất mới.
 @otter-ai | Otter.ai | ghi chú cuộc họp
 Meetily: Ghi âm, chép lời, tóm tắt cuộc họp trên máy.
 Anarlog: Ghi chú cuộc họp riêng tư, dữ liệu lưu trên máy.

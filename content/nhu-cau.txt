@@ -4,7 +4,7 @@ MangoDisk, Czkawka, LightC, Windows Cleaner, dust, dua
 @chinh-anh | Chỉnh sửa ảnh | Từ chỉnh màu ảnh chụp tới nén ảnh cho web.
 RapidRAW, PhotoCraft, LightCraft, Graphite, VTracer, oxipng, gifski
 @lam-video | Quay và dựng video | Quay màn hình, chống rung, dựng và làm hiệu ứng.
-Cap, Gyroflow, Concat, FilmCraft, EffectCraft, Vibe
+Cap, Clipy, Gyroflow, Concat, FilmCraft, EffectCraft, Vibe
 @gui-file | Gửi file giữa các máy | Chuyển ảnh, video, tài liệu giữa điện thoại và máy tính mà không cần dây.
 Flying Carpet, DashBeam, NekoDrop, NectarLink, dufs, miniserve
 @tai-file | Tải file, tải video | Tải nhanh hơn trình duyệt và tiếp tục được khi mất mạng. Chỉ tải nội dung bạn có quyền tải.
@@ -12,7 +12,7 @@ Prism Download Manager, FluxDown, misterdownloadmanager, Open Video Downloader
 @hoc-tap | Học tập | Ghi nhớ lâu, viết tay trên máy, tập trung và làm báo cáo.
 Anki, Rnote, Pomotroid, Typst, Vibe, Harper
 @ghi-chu | Ghi chú và quản lý việc | Chọn theo cách bạn ghi: gõ phím, viết tay hay ghi cuộc họp.
-AppFlowy, Lockbook, Rnote, Floral Notepaper, Meetily, Anarlog
+AppFlowy, Lockbook, Quiet, Rnote, Floral Notepaper, Meetily, Anarlog
 @van-phong | Làm việc văn phòng | Soạn văn bản, bảng tính, slide, PDF, email. Bộ Craft còn rất mới, nên thử trước khi dùng cho việc quan trọng.
 WordCraft, GridCraft, DeckCraft, PdfCraft, Flectar Mail, Espanso
 @go-tieng-viet | Gõ tiếng Việt | Bộ gõ Telex, VNI mã nguồn mở. Bộ gõ đọc được mọi phím bạn gõ, nên chỉ tải từ nguồn chính thức.
@@ -20,9 +20,9 @@ VnKey, Gõ Nhanh, Gõkey
 @giong-noi | Gõ và chép lời bằng giọng nói | Nói để gõ, hoặc biến ghi âm thành văn bản ngay trên máy.
 Handy, Hex, Vibe, Meetily, Anarlog
 @dieu-khien-tu-xa | Điều khiển máy từ xa | Hỗ trợ người thân, dùng máy ở nhà từ nơi khác, dùng chung chuột bàn phím.
-RustDesk, RustDesk Server, Lan Mouse, OpenDisplay, Weylus
+RustDesk, RustDesk Server, Oink, Lan Mouse, OpenDisplay, Weylus
 @tuy-bien-windows | Tùy biến Windows | Đổi taskbar, xếp cửa sổ, đổi phím, thêm thú cưng.
-Windhawk, Seelen UI, GlazeWM, Komorebi, WinRust, Kanata, BongoCat
+Windhawk, Seelen UI, GlazeWM, Komorebi, WinRust, Kanata, BongoCat, KuroCat
 @theo-doi-may | Theo dõi máy và mạng | Xem app nào ngốn máy, máy đang kết nối tới đâu, bạn dùng máy bao lâu.
 Sniffnet, Argus, Tai, bottom, RustNet, gping, Trippy
 @choi-game | Chơi game và giả lập | Mở lại game cũ, giữ file save, tạo thế giới Minecraft.

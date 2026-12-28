@@ -3460,3 +3460,115 @@ h: Mac users who only need Telex or VNI and nothing else.
 - Downloads are for macOS only. The Linux version is still being tested and must be built by hand.
 - You must allow the Accessibility permission before opening it, or it will not run. That permission lets the app read every key you press.
 s: Go Nhanh does more, such as putting English words back. GoKey suits people who like things simple.
+@openworker
+d: An AI helper that handles multi-step work on your computer: reports, folders, Slack, GitHub and email.
+h: People who want to hand AI multi-step jobs, like turning meeting notes into a report, tidying folders or drafting spreadsheets.
++ Pick your own AI model: use a key from a provider, or run one on your computer with Ollama.
++ Connects to GitHub, Slack, email and calendars. Repeating jobs can run on a schedule.
++ Asks before it acts by default, and keeps a record of everything it did.
+- You need your own AI key and pay the provider for usage, unless you run the model locally.
+- Still in open beta. The Windows version is not signed yet, so Windows shows a warning when you install it.
+- The AI works on your real files. Read each request before you allow it, and try it on an unimportant folder first.
+- The app shell is written in Rust, but the part that runs the AI is written in Python.
+s: Goose is also an AI helper with its own window, but leans more toward coding. If you only want to chat, Jan is simpler.
+@hatchzip
+d: Extract ZIP, 7z and RAR files when your drive is nearly full, without needing double the space.
+h: Anyone who has to extract a huge file, like a game of many gigabytes, with little free space left.
++ The archive shrinks as files come out, so you don't need room for both.
++ Checks first whether everything will fit. If the computer shuts down halfway, it picks up where it stopped.
++ Reads ZIP, 7z, RAR, tar, ISO and archives split into parts.
+- The archive is gone once it finishes. To keep it, choose “Extract here (keep archive)” or turn off “Remove the archive during extraction” in the settings.
+- 7z files made with 7-Zip's default settings are often one solid block. Those still need extra space, and the app tells you beforehand.
+- The Windows version is not signed yet, so you may see a warning when you install it.
+- The project only started in October 2026.
+! According to the project, hatchzip.com is not theirs. The real site is hatchzip.dev, along with the project's GitHub.
+s: With plenty of free space, 7-Zip is still the older and safer choice, though not written in Rust. HatchZip earns its place when the drive is almost full.
+@quiet
+d: Notes that stay on your computer, with whiteboards, databases and import from Obsidian.
+h: People who take a lot of notes and like Notion or Obsidian, but want the notes on their own computer.
++ Write, draw on a whiteboard, build databases and type formulas in one app.
++ Imports notes from Obsidian, Logseq and Typora without touching the originals.
++ No account needed. Sync is optional and can run on your own server.
+- Still in beta and changing quickly, so back up your notes often.
+- Formatted notes are stored in its own format, not plain Markdown like Obsidian.
+- The app sends anonymous usage counts and crash reports. You can turn both off in Settings › Network & Privacy.
+- No phone version yet.
+s: AppFlowy is closer to Notion and has phone apps. Lockbook is simpler and end-to-end encrypted.
+@oink
+d: Share one mouse, keyboard, clipboard and speaker between Windows and Mac.
+h: People who sit in front of both a Windows PC and a Mac and are tired of switching keyboards.
++ The mouse and keyboard of any computer can control the others. There is no main computer to choose.
++ Shares the clipboard, lets you drag files between computers and plays sound from several computers on one speaker.
++ Finds computers on your local network by itself and encrypts what it sends.
+- There is no Linux version. According to the project, the Intel Mac version has not been tested.
+- Windows may warn about an unknown publisher when you install it.
+- The project started in October 2026 and is mostly the work of one person.
+s: Lan Mouse also runs on Linux but takes more manual setup. Oink is easier if you only have Windows and Mac.
+@clipy
+d: Record your screen and voice to show a colleague, or an AI, what you mean.
+h: People who record their screen to report bugs, explain things to colleagues, or show an AI like Claude how they work.
++ Records your screen and voice, and notes where you click.
++ Works without an account: choose “Use without an account” and videos stay on your computer.
++ Apps for Windows, macOS, iPhone and Android, plus a Chrome extension.
+- Share links and the team library belong to the version with an account, which has a 7-day trial.
+- When you are signed in, your recorded audio goes to Clipy's servers by default to be turned into text.
+- On Linux you have to install it from the command line. The project started in November 2026.
+s: Cap is simpler if you only want to record and send a link. OBS is better for live streams and long recordings.
+@soundcraft
+d: Record, mix and make music with many tracks. A very early version.
+h: People learning to record and mix many tracks who want to try a free, studio-style app.
++ Has a track editor, a mixer, MIDI and volume automation.
++ Works with CLAP, VST3 and Audio Units plugins.
++ Runs on Windows, macOS and Linux, and opens right in the browser.
+- The project calls this a very early version, about 40% of the way to replacing studio software for real work.
+- Choosing an audio interface and recording MIDI from a keyboard are not finished. It cannot open Pro Tools sessions yet.
+s: For simple cutting and recording, Audacity is enough. For serious music work, Reaper and Ardour are more mature, though not written in Rust.
+@rustgis
+d: Make maps and analyze geographic data, on your computer or online.
+h: Students, engineers and people in planning, farming or the environment who need to turn data into maps.
++ Opens Shapefile, GeoPackage, GeoJSON, KML, GeoTIFF, Excel and many other formats.
++ Try it right in the browser at web.rustgis.app, with nothing to install.
++ Your data stays on your computer unless you use the AI assistant.
+- The project says most of its code was written by AI, with people guiding and reviewing it. Check the results before relying on them.
+- The project only started in October 2026.
+s: QGIS has been around much longer, with more add-ons and guides, though it is not written in Rust. RustGIS is lighter and works in the browser.
+@kurocat
+d: A 3D cat on your screen that types along with you.
+! The project warns that kurocat.net is a fake site with malware. The real one is kurocat.org, along with the project's GitHub.
+h: People who like a pet on their screen while working or streaming.
++ The cat follows your keyboard and mouse, and covers its eyes when you type a password.
++ Has several characters and outfits to switch between.
++ Goes straight into OBS with a transparent background.
+- The app has to read the keys you press to move the cat. The project says it does not store or send them, but only download it from the official source.
+- Most of the code is TypeScript. Rust handles the part that runs on your computer.
+s: BongoCat is simpler and came first. KuroCat adds a 3D cat and shows the progress of AI assistants.
+@netcatty
+d: Manage many servers over SSH and SFTP, with an AI assistant.
+h: People who look after many servers and want them all in one app with a real interface.
++ Keeps your list of servers, finds them quickly and splits the screen so you can work on several at once.
++ Move files over SFTP by dragging them, and edit files right on the server.
++ Besides SSH, it handles Telnet, Mosh and serial ports.
+- Version 2.0, rewritten in Rust, only came out on 27 December 2026. Back up your server list before upgrading from 1.x.
+- The Windows version is not signed, so Smart App Control may block it.
+- The built-in AI assistant runs real commands on your servers. Read each command before you allow it.
+- The project page carries ads from several AI resellers. Those services are not part of the project.
+s: PuTTY is lighter and has been around longer, though it is not written in Rust. Netcatty suits people with many servers who like a modern interface.
+@winc
+d: A code and text editor that opens very fast and copes with files of several gigabytes.
+h: People who open very large files, or want a light editor that is ready the moment it opens.
++ According to the project, a 3.9 GB file opens in under 0.2 seconds.
++ Has code suggestions, Git, a terminal, and works over SSH and WSL.
++ Previews Markdown, PDF, Word files and spreadsheets inside the app.
+- The project says it is built and tested mainly on macOS, so the Windows version may have more bugs.
+- In December 2026 someone reported Windows Defender blocking an older version. If yours does too, don't turn Defender off. Wait for the next version.
+- The interface is only in English and Chinese.
+s: Zed has more users and lets several people edit together. Winc suits people who often open very large logs and data files.
+@dbdelve
+d: Browse and query many kinds of database, with smooth scrolling through a million rows.
+h: People who work with databases and often look through very long tables.
++ Connects to PostgreSQL, MySQL, SQLite, SQL Server, Oracle, MongoDB, Redis and many others.
++ Opens CSV, Excel, JSON and Parquet files too.
++ Light, with no Electron or Java. According to the project, it collects no usage data.
+- Not at version 1.0 yet, so expect changes.
+- The Mac version is not approved by Apple yet, so the first launch is blocked.
+s: DBX connects to more kinds of database. DBeaver is more complete and older, but heavy and not written in Rust.

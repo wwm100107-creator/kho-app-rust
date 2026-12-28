@@ -2932,3 +2932,104 @@ h: Người dùng Mac chỉ cần gõ Telex hoặc VNI, không muốn thêm tín
 - Chỉ có file tải cho macOS. Bản Linux còn đang thử, phải tự dựng.
 - Phải cho phép quyền Accessibility (Trợ năng) trước khi mở, thiếu bước này app không chạy được. Quyền này cho app đọc mọi phím bạn gõ.
 s: Gõ Nhanh nhiều tính năng hơn, như tự trả lại từ tiếng Anh. Gõkey hợp với người thích đơn giản.
+@openworker
+h: Người muốn giao cho AI những việc nhiều bước, như đọc ghi chú họp rồi viết báo cáo, sắp xếp thư mục, soạn bảng tính.
++ Tự chọn mô hình AI: dùng khóa của nhà cung cấp, hoặc chạy ngay trên máy qua Ollama.
++ Nối được với GitHub, Slack, email và lịch. Hẹn giờ được cho việc lặp lại mỗi ngày.
++ Mặc định hỏi bạn trước khi làm, và ghi lại từng việc đã làm để xem lại.
+- Phải có khóa AI riêng và tự trả tiền gọi mô hình cho nhà cung cấp, trừ khi chạy AI trên máy.
+- Đang ở bản thử rộng rãi. Bản Windows chưa ký số nên Windows sẽ hiện cảnh báo lúc cài.
+- AI thao tác thật trên file của bạn. Đọc kỹ trước khi bấm cho phép, và thử với thư mục không quan trọng trước.
+- Vỏ app viết bằng Rust, còn phần điều khiển AI viết bằng Python.
+s: Goose cũng là trợ lý AI có cửa sổ riêng nhưng thiên về lập trình hơn. Nếu chỉ cần chat, Jan đơn giản hơn.
+@hatchzip
+h: Người cần giải nén file rất lớn, như game vài chục GB, mà ổ đĩa sắp hết chỗ.
++ Giải nén tới đâu, file nén được cắt bớt tới đó, nên không cần chỗ trống cho cả hai.
++ Kiểm tra trước xem có đủ chỗ không. Máy tắt giữa chừng thì mở lại làm tiếp.
++ Đọc được ZIP, 7z, RAR, tar, ISO và file chia nhiều phần.
+- Giải nén xong thì file nén không còn. Muốn giữ lại, chọn “Extract here (keep archive)” hoặc tắt “Remove the archive during extraction” trong phần cài đặt.
+- File 7z nén theo mặc định của 7-Zip thường là một khối liền, app vẫn cần thêm chỗ trống và sẽ báo trước.
+- Bản Windows chưa ký số nên có thể hiện cảnh báo lúc cài.
+- Dự án mới từ tháng 10/2026, giao diện chưa có tiếng Việt.
+! Theo dự án, hatchzip.com không phải trang của họ. Trang đúng là hatchzip.dev và GitHub của dự án.
+s: Ổ đĩa còn rộng thì 7-Zip vẫn là lựa chọn lâu năm và chắc chắn hơn, dù không viết bằng Rust. HatchZip đáng dùng khi ổ gần đầy.
+@quiet
+h: Người ghi chú nhiều, thích kiểu Notion hoặc Obsidian nhưng muốn giữ ghi chú trên máy mình.
++ Viết chữ, vẽ bảng trắng, lập bảng dữ liệu và gõ công thức trong cùng một app.
++ Nhập ghi chú từ Obsidian, Logseq, Typora mà không đụng tới bản gốc.
++ Không cần tài khoản. Đồng bộ là tùy chọn, dùng máy chủ riêng cũng được.
+- Đang ở bản thử và thay đổi nhanh, nên sao lưu ghi chú thường xuyên.
+- Ghi chú có định dạng được lưu theo kiểu riêng, không phải Markdown thuần như Obsidian.
+- App có gửi số liệu sử dụng ẩn danh và báo cáo lỗi. Tắt được trong Settings › Network & Privacy.
+- Chưa có tiếng Việt và chưa có bản cho điện thoại.
+s: AppFlowy gần với Notion hơn và có app điện thoại. Lockbook gọn hơn, có mã hóa đầu cuối.
+@oink
+h: Người ngồi trước cả máy Windows lẫn máy Mac và chán đổi chuột, bàn phím.
++ Chuột, bàn phím của máy nào cũng điều khiển được các máy còn lại, không phải chọn máy chính.
++ Dùng chung clipboard, kéo thả file giữa các máy, phát tiếng của nhiều máy ra một loa.
++ Tự tìm máy trong mạng nội bộ, dữ liệu gửi đi được mã hóa.
+- Không có bản Linux. Theo dự án, bản cho Mac chip Intel chưa được chạy thử.
+- Lúc cài trên Windows có thể hiện cảnh báo không rõ nhà phát hành.
+- Dự án mới từ tháng 10/2026 và gần như do một người làm.
+s: Lan Mouse chạy được cả trên Linux nhưng cài thủ công hơn. Oink tiện hơn khi bạn chỉ có Windows và Mac.
+@clipy
+h: Người hay quay màn hình để báo lỗi, hướng dẫn đồng nghiệp, hoặc cho AI như Claude xem mình thao tác.
++ Quay màn hình kèm giọng nói và ghi lại cả những chỗ bạn bấm.
++ Dùng được không cần tài khoản: chọn “Use without an account” thì video chỉ nằm trên máy bạn.
++ Có app cho Windows, macOS, iPhone, Android và tiện ích cho Chrome.
+- Link chia sẻ và thư viện cho nhóm thuộc bản có tài khoản, dùng thử 7 ngày.
+- Khi đăng nhập, mặc định tiếng thu được gửi lên máy chủ của Clipy để chép thành chữ.
+- Trên Linux phải cài bằng dòng lệnh. Dự án mới từ tháng 11/2026.
+s: Cap gọn hơn nếu bạn chỉ cần quay rồi gửi link. OBS hợp hơn khi livestream hoặc quay dài.
+@soundcraft
+h: Người tập thu âm, hòa âm nhiều track và muốn thử một app miễn phí theo kiểu phòng thu.
++ Có cửa sổ sắp xếp track, bàn trộn âm, MIDI và tự động hóa âm lượng.
++ Dùng được plugin CLAP, VST3 và Audio Units.
++ Chạy trên Windows, macOS, Linux và mở được ngay trên trình duyệt.
+- Dự án tự ghi là bản rất sớm, mới đi được khoảng 40% đường tới chỗ thay phần mềm phòng thu cho việc thật.
+- Phần chọn card âm thanh và thu MIDI từ đàn chưa hoàn thiện. Chưa mở được dự án của Pro Tools.
+s: Chỉ cần cắt ghép, thu tiếng đơn giản thì Audacity là đủ. Muốn làm nhạc nghiêm túc, Reaper hoặc Ardour chín hơn, dù không viết bằng Rust.
+@rustgis
+h: Sinh viên, kỹ sư, người làm quy hoạch, nông nghiệp, môi trường cần làm bản đồ từ dữ liệu.
++ Mở được Shapefile, GeoPackage, GeoJSON, KML, GeoTIFF, Excel và nhiều loại khác.
++ Dùng thử ngay trên trình duyệt ở web.rustgis.app, không cần cài.
++ Giao diện có tiếng Việt. Dữ liệu nằm trên máy bạn, trừ khi bạn dùng phần trợ lý AI.
+- Dự án ghi rõ phần lớn mã do AI viết, có người hướng dẫn và xem lại. Hãy kiểm tra kết quả trước khi dùng cho việc quan trọng.
+- Dự án mới từ tháng 10/2026.
+s: QGIS lâu đời hơn, có nhiều tiện ích và tài liệu hơn, dù không viết bằng Rust. RustGIS gọn hơn và mở được trên trình duyệt.
+@kurocat
+! Dự án cảnh báo kurocat.net là trang giả chứa mã độc. Trang đúng là kurocat.org và GitHub của dự án.
+h: Người thích có thú cưng trên màn hình khi làm việc hoặc livestream.
++ Mèo gõ theo phím và chuột của bạn, tự che mắt khi bạn nhập mật khẩu.
++ Có nhiều nhân vật và trang phục để đổi.
++ Đưa thẳng vào OBS với nền trong suốt.
+- App phải đọc phím bạn bấm để mèo cử động. Dự án nói không lưu và không gửi đi, nhưng bạn chỉ nên tải từ nguồn chính thức.
+- Phần lớn mã là TypeScript, Rust lo phần chạy trên máy. Giao diện chưa có tiếng Việt.
+s: BongoCat đơn giản hơn và có từ trước. KuroCat có thêm mèo 3D và báo tiến độ của trợ lý AI.
+@netcatty
+h: Người quản lý nhiều máy chủ và muốn gom hết vào một app có giao diện.
++ Lưu danh sách máy, tìm nhanh, chia màn hình để làm với nhiều máy cùng lúc.
++ Chuyển file qua SFTP bằng kéo thả, sửa file ngay trên máy chủ.
++ Ngoài SSH còn có Telnet, Mosh và cổng Serial.
+- Bản 2.0 viết lại bằng Rust, vừa ra ngày 27/12/2026. Nâng từ bản 1.x thì sao lưu danh sách máy trước.
+- Bản Windows chưa ký số, máy bật Smart App Control có thể chặn.
+- Trợ lý AI trong app chạy lệnh thật trên máy chủ. Đọc kỹ lệnh trước khi cho phép.
+- Trang dự án có quảng cáo của nhiều bên bán lại dịch vụ AI. Các dịch vụ đó không phải của dự án.
+s: PuTTY nhẹ và lâu đời hơn, dù không viết bằng Rust. Netcatty hợp khi bạn có nhiều máy chủ và thích giao diện hiện đại.
+@winc
+h: Người cần mở file rất lớn, hoặc muốn một trình soạn code nhẹ, mở lên là gõ được.
++ Theo dự án, mở file 3,9 GB mất chưa tới 0,2 giây.
++ Có gợi ý code, Git, terminal, làm việc qua SSH và WSL.
++ Xem trước Markdown, PDF, Word và bảng tính ngay trong app.
+- Dự án ghi là làm và thử chủ yếu trên macOS, nên bản Windows có thể còn lỗi.
+- Tháng 12/2026 có người báo Windows Defender chặn một bản cũ. Nếu máy bạn cũng báo, đừng tắt Defender, hãy chờ bản sau.
+- Giao diện chỉ có tiếng Anh và tiếng Trung.
+s: Zed đông người dùng hơn và có tính năng nhiều người cùng sửa. Winc hợp khi bạn hay mở file log, file dữ liệu rất lớn.
+@dbdelve
+h: Người làm việc với database và hay phải xem bảng rất nhiều dòng.
++ Nối được PostgreSQL, MySQL, SQLite, SQL Server, Oracle, MongoDB, Redis và nhiều loại khác.
++ Mở luôn file CSV, Excel, JSON, Parquet.
++ Nhẹ, không dùng Electron hay Java. Theo dự án, app không thu thập số liệu.
+- Chưa tới bản 1.0 nên còn thay đổi nhiều.
+- Bản Mac chưa được Apple xác nhận, lần đầu mở sẽ bị chặn.
+s: DBX nối được nhiều loại database hơn. DBeaver đầy đủ và lâu đời hơn nhưng nặng, và không viết bằng Rust.

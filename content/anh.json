@@ -1042,5 +1042,35 @@
   "h": 765,
   "src": "https://github.com/cjpais/Handy/blob/HEAD/public/release-notes/0.10.0/model-picker.png",
   "license": "MIT"
+ },
+ "soundcraft": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/storytold/soundcraft/blob/HEAD/docs/images/edit.png",
+  "license": "Apache-2.0"
+ },
+ "netcatty": {
+  "w": 1120,
+  "h": 662,
+  "src": "https://github.com/binaricat/Netcatty/blob/HEAD/docs/assets/readme/overview.webp",
+  "license": "GPL-3.0"
+ },
+ "dbdelve": {
+  "w": 1120,
+  "h": 698,
+  "src": "https://github.com/ShayanAbbas1/dbdelve/blob/HEAD/assets/screenshots/query-dark.png",
+  "license": "GPL-3.0"
+ },
+ "quiet": {
+  "w": 1120,
+  "h": 700,
+  "src": "https://github.com/s1dashu/quiet-md/blob/HEAD/docs/images/readme-home.webp",
+  "license": "MIT"
+ },
+ "openworker": {
+  "w": 1120,
+  "h": 725,
+  "src": "https://github.com/andrewyng/openworker/blob/HEAD/coworker/personas/builtin/security/media/security-coworker-screenshot-1.jpg",
+  "license": "MIT"
  }
 }

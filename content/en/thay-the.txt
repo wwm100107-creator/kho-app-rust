@@ -71,6 +71,26 @@ Flying Carpet: Sends directly between Android, iPhone, Windows, Mac and Linux.
 DashBeam: Sends files even when the computers are far apart.
 NekoDrop: Receives and sends AirDrop on Windows. Very new project.
 NectarLink: Links an Android phone with your computer.
+@winrar | WinRAR, 7-Zip | extracting files
+HatchZip: Extracts ZIP, 7z and RAR when your drive is nearly full. Very new.
+! HatchZip removes the archive when it finishes unless you tell it not to. With plenty of space, 7-Zip is still the safe choice, though not written in Rust.
+@mouse-without-borders | Mouse Without Borders, Synergy | sharing a mouse and keyboard
+Oink: Connects Windows and Mac, and shares the clipboard and speaker too. Very new.
+Lan Mouse: Also runs on Linux, with more manual setup.
+! The computers have to be on the same local network.
+@putty-termius | PuTTY, Termius | connecting to servers over SSH
+Netcatty: Keeps your list of servers, splits the screen and moves files by dragging.
+! Version 2.0, written in Rust, only came out in late December 2026. Try it on an unimportant server first.
+@dbeaver | DBeaver, TablePlus | managing databases
+DBX: Connects to over 100 kinds of database, with an AI assistant.
+Tabularis: Compact, good for MySQL, PostgreSQL and SQLite.
+DBDelve: Scrolls smoothly through very long tables, and opens CSV and Excel files.
+@arcgis | ArcGIS | making maps
+RustGIS: Works right in the browser. Very new.
+! QGIS is also free and has been around longer, though it is not written in Rust.
+@pro-tools | Pro Tools | recording and mixing
+SoundCraft: Has a mixer and MIDI, and works with plugins. A very early version, mainly for trying out.
+! It cannot open Pro Tools sessions yet. Don't use it for recordings that matter.
 @postman | Postman | testing APIs
 Yaak: A compact app with an interface and no forced login.
 Hurl: API tests as text files.
@@ -79,6 +99,7 @@ xh: Quick requests from the command line.
 Zed: Very fast, with AI and team features.
 Lapce: Light, with a graphical interface.
 Helix: Runs in the terminal with code suggestions built in.
+Winc: Opens fast and copes with files of several gigabytes. Very new.
 RSCode: VS Code rewritten in Rust. Very new project.
 ! Check the extensions you can't live without first; each editor has its own store.
 @chatgpt | ChatGPT | AI chat
@@ -87,6 +108,7 @@ AIChat: Chat with many models in the terminal.
 ! Models on a personal computer are usually weaker than paid services, but they're private.
 @loom | Loom | screen recording
 Cap: Record, trim and share by link.
+Clipy: Records your voice too, good for showing a bug to a colleague or an AI. Very new.
 @otter-ai | Otter.ai | meeting notes
 Meetily: Records, transcribes and summarizes meetings on your computer.
 Anarlog: Private meeting notes stored on your computer.

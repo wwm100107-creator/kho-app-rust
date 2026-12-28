@@ -34,10 +34,10 @@ const CAI = JSON.parse(await fs.readFile(new URL('../content/cai.json', import.m
 const TAI = JSON.parse(await fs.readFile(new URL('../content/tai-ve.json', import.meta.url), 'utf8'));   // trang tải chính thức, cho app không để file trên GitHub
 for (const k of [...REVIEW.keys(), ...Object.keys(CAI), ...Object.keys(TAI)]) if (!apps.some(a => a.page === k)) throw new Error('Không có trang app ' + k);
 const SWAP_GROUPS = [
-  ['Máy tính hằng ngày', 'teamviewer ccleaner idm airdrop file-explorer task-manager logitech-options duet-display bitwarden discord-slack flash-player'],
+  ['Máy tính hằng ngày', 'teamviewer ccleaner idm winrar airdrop file-explorer task-manager logitech-options mouse-without-borders duet-display bitwarden discord-slack flash-player'],
   ['Văn phòng và học tập', 'notion word excel powerpoint acrobat latex chatgpt grammarly otter-ai quizlet textexpander'],
-  ['Ảnh, video và thiết kế', 'photoshop lightroom illustrator figma premiere-capcut after-effects indesign autocad-solidworks loom'],
-  ['Lập trình', 'vs-code postman pip-pyenv nodejs-npm electron tmux ngrok elasticsearch amazon-s3 firebase']
+  ['Ảnh, video và thiết kế', 'photoshop lightroom illustrator figma premiere-capcut after-effects indesign autocad-solidworks arcgis loom pro-tools'],
+  ['Lập trình', 'vs-code putty-termius dbeaver postman pip-pyenv nodejs-npm electron tmux ngrok elasticsearch amazon-s3 firebase']
 ];
 const SWAPS = []; for (const l of await text('thay-the.txt')) { if (l[0] === '@') { const [k, name, what] = l.slice(1).split('|').map(x => x.trim()); SWAPS.push({ k, name, what, list: [], extra: [], all: [], group: SWAP_GROUPS.find(g => g[1].split(' ').includes(k))?.[0] ?? (() => { throw new Error('Chưa xếp nhóm cho ' + k); })() }); } else if (l[0] === '!') SWAPS.at(-1).note = l.slice(2); else { const plus = l.startsWith('+ '), t = plus ? l.slice(2) : l, i = t.indexOf(': '), x = SWAPS.at(-1), y = { a: app(t.slice(0, i)), why: t.slice(i + 2) }; x.all.push(y); (plus ? x.extra : x.list).push(y); } }
 { let x, i; for (const l of await enText('thay-the.txt')) { if (l[0] === '@') { const [k, name, what] = l.slice(1).split('|').map(s => s.trim()); x = SWAPS.find(y => y.k === k); if (!x) throw new Error('en/thay-the.txt: ' + k); Object.assign(x, { name, what }); i = 0; } else if (l[0] === '!') x.note = l.slice(2); else { const [n, why] = l.replace(/^\+ /, '').split(/: (.*)/s); if (x.all[i]?.a !== app(n) || l.startsWith('+ ') !== x.extra.includes(x.all[i])) throw new Error(`en/thay-the.txt, ${x.k}: ${n}`); x.all[i++].why = why; } } }

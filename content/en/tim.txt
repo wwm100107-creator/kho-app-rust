@@ -44,7 +44,8 @@ text to speech|text to speech,read aloud,read out loud
 meetings|meeting,meetings,meeting notes,minutes
 text recognition|ocr,text from image,text from images,scan documents
 QR codes|qr code,qr,barcode
-remote control|remote control,remote desktop,teamviewer,anydesk,remote access,*control my computer,*control another computer,*from another computer,*my home computer,*my mom's computer,*help my parents
+remote control|remote control,remote desktop,teamviewer,anydesk,remote access,*control my computer,*control another computer,*from another computer,*my home computer,*my mom's computer,*help my parents,*mom s computer,*dad s computer,*from far away
+connecting over ssh|ssh,sftp,*putty,*termius,*manage servers
 sending files|send files,send file,file transfer,transfer files,share files,file sharing,airdrop,*send photos,*move photos,*photos from my phone,*to my phone
 downloading files|download files,download manager,downloader,download faster,idm
 downloading videos|download videos,download video,video downloader,download youtube,save videos
@@ -85,6 +86,7 @@ clipboard history|clipboard,clipboard history,copy history
 text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies
 Vietnamese typing|type vietnamese,typing vietnamese,vietnamese typing,vietnamese keyboard,write vietnamese,telex,*unikey
 other input methods|input method,typing chinese,type chinese,type japanese,type korean,pinyin
+sharing a mouse and keyboard|share mouse,share keyboard,*share mouse and keyboard,*share a mouse,*share one keyboard,*mouse without borders,*synergy,*one mouse for two computers
 remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap
 mouse settings|mouse,logitech
 second screen|second screen,second monitor,extra monitor,extend my screen,external display
@@ -111,7 +113,7 @@ selling|invoice,invoices,inventory,shop,point of sale
 health|health,fitness,workout,workouts,lose weight,calories,gym
 drinking water|drink water,water reminder,hydration
 cooking|recipe,recipes,cooking,meals
-maps|map,maps,navigation,directions
+maps|map,maps,navigation,directions,*make a map,*gis,*arcgis,*qgis
 weather|weather
 calculator|calculator,calculate
 VR games|vr,vr headset,virtual reality

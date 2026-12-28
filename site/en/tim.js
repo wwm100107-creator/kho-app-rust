@@ -45,7 +45,8 @@ text to speech|text to speech,read aloud,read out loud|text to speech,tts
 meetings|meeting,meetings,meeting notes,minutes|meeting
 text recognition|ocr,text from image,text from images,scan documents|ocr,text recognition,document scanner
 QR codes|qr code,qr,barcode|qr code,qrcode,barcode
-remote control|remote control,remote desktop,teamviewer,anydesk,remote access,*control my computer,*control another computer,*from another computer,*my home computer,*my mom's computer,*help my parents|remote desktop,remote control,remote access
+remote control|remote control,remote desktop,teamviewer,anydesk,remote access,*control my computer,*control another computer,*from another computer,*my home computer,*my mom's computer,*help my parents,*mom s computer,*dad s computer,*from far away|remote desktop,remote control,remote access
+connecting over ssh|ssh,sftp,*putty,*termius,*manage servers|ssh client,sftp client,sftp,terminal manager,ssh manager
 sending files|send files,send file,file transfer,transfer files,share files,file sharing,airdrop,*send photos,*move photos,*photos from my phone,*to my phone|file transfer,file sharing,send file,airdrop,share file,transfer file
 downloading files|download files,download manager,downloader,download faster,idm|download manager,downloader,download accelerator
 downloading videos|download videos,download video,video downloader,download youtube,save videos|video downloader,youtube dl,yt dlp,youtube downloader
@@ -82,11 +83,12 @@ customizing Windows|customize windows,taskbar,start menu,*make windows look,*pre
 wallpaper|wallpaper,desktop background|wallpaper
 widgets|widget,status bar|widget,status bar
 app launcher|launcher,open apps quickly,app launcher|app launcher,application launcher
-clipboard history|clipboard,clipboard history,copy history|clipboard manager,clipboard history,clipboard
+clipboard history|clipboard,clipboard history,copy history|clipboard manager,clipboard history,clipboard|clipboard sync,keyboard sharing
 text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies|text expander,text expansion
 Vietnamese typing|type vietnamese,typing vietnamese,vietnamese typing,vietnamese keyboard,write vietnamese,telex,*unikey|vietnamese input,vietnamese ime,vietnamese language
 other input methods|input method,typing chinese,type chinese,type japanese,type korean,pinyin|input method,pinyin,ime
-remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap|key remapping,keyboard remapper,hotkey daemon,keyboard customization
+sharing a mouse and keyboard|share mouse,share keyboard,*share mouse and keyboard,*share a mouse,*share one keyboard,*mouse without borders,*synergy,*one mouse for two computers|keyboard sharing,mouse sharing,software kvm,kvm switch
+remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap|key remapping,keyboard remapper,hotkey daemon,keyboard customization|keyboard sharing,mouse sharing,share keyboard
 mouse settings|mouse,logitech|mouse
 second screen|second screen,second monitor,extra monitor,extend my screen,external display|second monitor,second display,secondary display,extra display,extend display
 email|email,mail,gmail|email client,mail client,imap
@@ -112,7 +114,7 @@ selling|invoice,invoices,inventory,shop,point of sale|invoice,invoicing,point of
 health|health,fitness,workout,workouts,lose weight,calories,gym|health tracker,fitness,workout,calorie
 drinking water|drink water,water reminder,hydration|hydration,water reminder,drink water
 cooking|recipe,recipes,cooking,meals|recipe,cooking recipes,meal planner
-maps|map,maps,navigation,directions|map viewer,offline map,navigation
+maps|map,maps,navigation,directions,*make a map,*gis,*arcgis,*qgis|map viewer,offline map,navigation,gis
 weather|weather|weather
 calculator|calculator,calculate|calculator
 VR games|vr,vr headset,virtual reality|vr,virtual reality
@@ -253,7 +255,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
   function rank(ideas, items, { own, mine } = {}) {
     const need = mains(ideas);
     return items.map(x => ({ ...x, m: score(ideas, x.doc, x.facts) })).filter(x => x.m.n && (!need || x.m.main))
-      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 })).sort(byFit);
+      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 })).sort(byFit);
   }
   const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
   function rankRepos(ideas, rows, { own } = {}) {

@@ -49,6 +49,7 @@ cuộc họp|cuộc họp,họp online,biên bản họp,họp,*google meet,*zoo
 nhận dạng chữ|nhận dạng chữ,lấy chữ từ ảnh,ocr,quét tài liệu,scan tài liệu|ocr,text recognition,document scanner
 mã qr|mã qr,quét qr,tạo qr,mã vạch|qr code,qrcode,barcode
 điều khiển máy từ xa|điều khiển máy từ xa,điều khiển từ xa,điều khiển máy,teamviewer,anydesk,truy cập từ xa,*máy ở nhà,*remote,*vô máy công ty,*vào máy công ty,*ultraviewer,*ultraview,*remote desktop,*điều khiển máy khác,*sửa máy từ xa|remote desktop,remote control,remote access
+kết nối ssh|ssh,sftp,*putty,*termius,*mobaxterm,*quản lý máy chủ,*quản lý server|ssh client,sftp client,sftp,terminal manager,ssh manager
 gửi file|gửi file,gửi ảnh,gửi video,chuyển file giữa,*chuyển file,chia sẻ file,airdrop,truyền file,*chuyển ảnh,*chuyển hình,*chép ảnh,*chép hình,*lấy ảnh từ,*chép file,*gửi hình,*shareit,*localsend,*airdroid,*zapya|file transfer,file sharing,send file,airdrop,share file,transfer file
 tải file|tải file,tải xuống,tăng tốc tải,idm,download,*internet download manager,*tải nhanh|download manager,downloader,download accelerator
 tải video|tải video,tải youtube,tải phim,tải tiktok|video downloader,youtube dl,yt dlp,youtube downloader
@@ -85,11 +86,12 @@ tùy biến windows|tùy biến,tuỳ biến,đổi giao diện,taskbar,*làm đ
 hình nền|hình nền,wallpaper|wallpaper
 widget|widget|widget,status bar
 mở app nhanh|mở app nhanh,khởi chạy nhanh,launcher|app launcher,application launcher
-lịch sử sao chép|clipboard,lịch sử copy,lịch sử sao chép,copy nhiều lần|clipboard manager,clipboard history,clipboard
+lịch sử sao chép|clipboard,lịch sử copy,lịch sử sao chép,copy nhiều lần|clipboard manager,clipboard history,clipboard|clipboard sync,keyboard sharing
 gõ tắt|gõ tắt,bung chữ,mẫu câu,*gõ ít chữ,*ra cả câu,*câu mẫu,*trả lời nhanh|text expander,text expansion
 gõ tiếng Việt|gõ tiếng việt,*bộ gõ,*unikey,*evkey,*gõ dấu,*gõ có dấu,telex,vni,*gõ chữ tiếng việt,*đánh chữ tiếng việt,*gõ tiếng việt có dấu|vietnamese input,vietnamese ime,vietnamese language
 bộ gõ tiếng nước khác|bộ gõ tiếng trung,bộ gõ tiếng nhật,bộ gõ tiếng hàn,*gõ tiếng trung,*gõ tiếng nhật,*gõ tiếng hàn,*pinyin|input method,pinyin,ime
-đổi phím|đổi phím,gán phím,phím tắt,bàn phím,*autohotkey,*đổi nút bàn phím|key remapping,keyboard remapper,hotkey daemon,keyboard customization
+dùng chung chuột phím|dùng chung chuột,dùng chung bàn phím,dùng chung phím chuột,*dùng chung chuột bàn phím,*dùng chung bàn phím chuột,*mouse without borders,*synergy,*chuột cho hai máy,*bàn phím cho hai máy|keyboard sharing,mouse sharing,software kvm,kvm switch
+đổi phím|đổi phím,gán phím,phím tắt,bàn phím,*autohotkey,*đổi nút bàn phím|key remapping,keyboard remapper,hotkey daemon,keyboard customization|keyboard sharing,mouse sharing,share keyboard
 chỉnh chuột|chỉnh chuột,chuột logitech,chuột|mouse
 màn hình phụ|màn hình phụ,màn hình thứ hai,màn hình thứ 2,*spacedesk,*duet display|second monitor,second display,secondary display,extra display,extend display
 email|email,gmail,mail,thư điện tử|email client,mail client,imap
@@ -115,7 +117,7 @@ bán hàng|bán hàng,*hóa đơn,*hoá đơn,kho hàng,cửa hàng|invoice,invo
 sức khỏe|sức khỏe,sức khoẻ,tập gym,tập thể dục,chạy bộ,giảm cân,calo|health tracker,fitness,workout,calorie
 uống nước|uống nước|hydration,water reminder,drink water
 nấu ăn|nấu ăn,công thức món,món ăn|recipe,cooking recipes,meal planner
-bản đồ|bản đồ,chỉ đường|map viewer,offline map,navigation
+bản đồ|bản đồ,chỉ đường,*vẽ bản đồ,*gis,*arcgis,*qgis|map viewer,offline map,navigation,gis
 thời tiết|thời tiết|weather
 tính toán|máy tính bỏ túi,tính toán,giải toán|calculator
 chơi game vr|game vr,kính vr,thực tế ảo,vr|vr,virtual reality
@@ -277,7 +279,7 @@ karaoke|karaoke|karaoke|karaoke lyrics
   function rank(ideas, items, { own, mine } = {}) {
     const need = mains(ideas);
     return items.map(x => ({ ...x, m: score(ideas, x.doc, x.facts) })).filter(x => x.m.n && (!need || x.m.main))
-      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .25 })).sort(byFit);
+      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 })).sort(byFit);
   }
   // Repo chưa ai duyệt: ưu tiên repo nói đúng việc cần làm ngay đầu câu giới thiệu, nhiều sao và còn cập nhật.
   const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
