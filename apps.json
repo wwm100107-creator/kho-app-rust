@@ -540,5 +540,10 @@
 {"name":"KuroCat","repo":"qianyiai/KuroCat","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Mèo 3D trên màn hình, gõ phím theo bạn."},
 {"name":"Netcatty","repo":"binaricat/Netcatty","cat":"term","kind":"gui","win":true,"pick":false,"desc":"Quản lý nhiều máy chủ qua SSH và SFTP, có trợ lý AI."},
 {"name":"Winc","repo":"DEEIX-AI/Winc","cat":"dev","kind":"gui","win":true,"pick":false,"desc":"Trình soạn code và văn bản mở rất nhanh, chịu được file vài GB."},
-{"name":"DBDelve","repo":"ShayanAbbas1/dbdelve","cat":"db","kind":"gui","win":true,"pick":false,"desc":"App xem và truy vấn nhiều loại database, cuộn bảng triệu dòng vẫn mượt."}
+{"name":"DBDelve","repo":"ShayanAbbas1/dbdelve","cat":"db","kind":"gui","win":true,"pick":false,"desc":"App xem và truy vấn nhiều loại database, cuộn bảng triệu dòng vẫn mượt."},
+{"name":"Smooth","repo":"fursonek/smooth","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Thay thanh taskbar, menu Start và Alt+Tab của Windows 11 bằng giao diện nổi.","viet":2},
+{"name":"disktree","repo":"tobi/disktree","cat":"file","kind":"gui","win":true,"pick":false,"desc":"Xem thứ gì chiếm ổ đĩa bằng bản đồ ô màu, đánh dấu rồi xóa."},
+{"name":"LastWave","repo":"Clash-Projects/LastWave-Desktop","cat":"media","kind":"gui","win":true,"pick":false,"desc":"App YouTube Music không chính thức, có lời bài hát và bộ chỉnh âm."},
+{"name":"Stream Tube","repo":"Avaneesh-Inamdar/Stream-Tube-Desktop","cat":"media","kind":"gui","win":true,"pick":false,"desc":"App xem YouTube không chính thức cho Windows, Linux và Android.","viet":2},
+{"name":"DeskDive","repo":"lymvista/DeskDive","cat":"ai","kind":"cli","win":true,"pick":false,"desc":"Cho AI nhìn màn hình và điều khiển chuột, bàn phím trên máy bạn."}
 ]

@@ -1,7 +1,7 @@
 # App đem ra so sánh với nhau. Mỗi dòng là một nhóm app làm cùng một việc, app đáng thử đứng trước.
 # Các nhóm trong thay-the.txt được tính sẵn, ở đây chỉ ghi thêm. App không có trong nhóm nào thì trang app không hiện phần so sánh.
 GlazeWM, Komorebi, Seelen UI
-Windhawk, WinRust, Seelen UI
+Windhawk, WinRust, Seelen UI, Smooth
 Handy, Hex
 VnKey, Gõ Nhanh, Gõkey
 BongoCat, KuroCat
@@ -9,7 +9,8 @@ Goose, OpenWorker
 AppFlowy, Quiet, Lockbook
 Arke, RustyFiles, Spacedrive
 RapidRAW, LightCraft
-Spotifast, Psst, ytm-rs, Sonora
+Spotifast, Psst, ytm-rs, Sonora, LastWave
+Cua, agent-desktop, DeskDive
 spotify-player, ncspot
 termusic, rmpc
 WezTerm, Alacritty, Rio, Kaku, Warp
@@ -28,6 +29,7 @@ Trippy, gping
 eza, LSD
 yazi, broot, xplr, Joshuto
 dust, dua
+MangoDisk, disktree
 television, skim, fff
 uutils coreutils, Coreutils for Windows
 delta, Difftastic

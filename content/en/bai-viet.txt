@@ -3572,3 +3572,58 @@ h: People who work with databases and often look through very long tables.
 - Not at version 1.0 yet, so expect changes.
 - The Mac version is not approved by Apple yet, so the first launch is blocked.
 s: DBX connects to more kinds of database. DBeaver is more complete and older, but heavy and not written in Rust.
+@smooth
+d: Replaces the Windows 11 taskbar, Start menu and Alt+Tab with a floating interface.
+! In December 2026 more than 20 people reported that Windows Defender flags this file as a trojan. The author says it is a false alarm, and this site has not been able to verify that. Scan the file before you open it, and don't turn off your antivirus to install it.
+h: Windows 11 users who like to restyle their computer and accept a very new app.
++ Puts the app bar, Start menu, clipboard list, timer and music player into one floating interface.
++ No account needed.
++ Has a trial mode: run smooth --try and it sits next to the normal taskbar without replacing anything.
++ According to the project, the old taskbar comes back when the app quits or crashes.
+- The project only appeared on 24 December 2026 and says itself to expect rough edges.
+- Runs only on 64-bit Windows 11, and has been tested on just one build of it.
+- The file is not signed, so Windows also shows a SmartScreen warning.
+s: Seelen UI does something similar and has been around longer. To change just a few taskbar details, Windhawk is lighter.
+@disktree
+d: See what fills your drive as a map of colored blocks, mark it and delete it.
+! In October 2026 people reported that Windows Defender and Kaspersky flag the Windows version as a trojan. The author has not replied, and this site has not been able to verify it. Scan the file before you open it, and don't turn off your antivirus to install it.
+h: People who want to see at a glance which folders take up space.
++ Draws your drive as blocks sized by how much space they use. Click a block to look inside.
++ Mark several items, review the list, and only then delete.
++ With administrator rights it scans the whole C drive very quickly.
+- Permanent deletion can't be undone. Don't delete system files you don't recognize.
+- The Windows version is a zip file: extract it and open disktree.exe. The app is made first of all for Omarchy Linux.
+s: MangoDisk also clears junk and finds duplicates. dust and dua are quick if you are used to the command line.
+@lastwave
+d: An unofficial YouTube Music app with lyrics and an equalizer.
+h: People who listen to YouTube Music a lot and want a separate app with fine sound control.
++ Lyrics that follow the song, a 15-band equalizer and smooth transitions.
++ Themes and plugins made by the community.
++ Runs on Windows, macOS and Linux.
+- It is unofficial, so it can break when YouTube changes something.
+- Signing in to Google inside a third-party app puts your account at some risk. Use a spare account or don't sign in.
+- Downloading music may go against YouTube's terms. Only download what you have the right to.
+- In December 2026 someone reported an antivirus blocking version 3.1.0. The team replied that it was a false alarm.
+s: ytm-rs is another unofficial YouTube Music app. To be safe, use the official YouTube Music site.
+@stream-tube
+d: An unofficial YouTube app for Windows, Linux and Android.
+h: People who watch a lot of YouTube and want a separate app instead of a browser tab.
++ Works without an account, with your history and subscriptions stored on your computer.
++ Skips the sponsor segments inside videos, and plays Shorts and live streams.
++ There is an Android app too.
+- It is unofficial and does not show YouTube's ads, which may go against YouTube's terms.
+- Signing in to Google inside a third-party app puts your account at some risk. Use a spare account or don't sign in.
+- No official macOS version yet. According to the project, the Linux version is tested less.
+- The project started in November 2026 and can break when YouTube changes something.
+s: If you only need to download videos, Open Video Downloader is simpler. For music only, see LastWave or ytm-rs.
+@deskdive
+d: Lets AI see your screen and control the mouse and keyboard on your computer.
+! According to the project, deskdive.org is not theirs. The real site is deskdive.dev, along with the project's GitHub.
+h: People who already use AI to write code and want it to click around in the apps on their computer.
++ Works with Claude Code, Codex, Cursor, or a model running on your computer with Ollama.
++ Stops to ask you before risky steps by default, and has an instant stop button.
++ One file under 25 MB for Windows, macOS and Linux.
+- Letting AI control your real computer is very risky. Close banking and email apps first, and don't turn on the mode that runs without asking.
+- With an online AI, pictures of your screen are sent to that AI provider.
+- The project started on 15 December 2026, and is installed and run from the command line.
+s: Cua uses a virtual machine to keep things separate, which is safer. agent-desktop reads the structure of windows instead of taking pictures of the screen.

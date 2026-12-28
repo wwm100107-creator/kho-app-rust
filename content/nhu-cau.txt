@@ -28,7 +28,7 @@ Sniffnet, Argus, Tai, bottom, RustNet, gping, Trippy
 @choi-game | Chơi game và giả lập | Mở lại game cũ, giữ file save, tạo thế giới Minecraft.
 Ruffle, Ludusavi, Arnis, Veloren, OpenSC2K, ALVR, gopher64, touchHLE
 @nghe-nhac | Nghe nhạc | App nhẹ thay cho bản chính thức. App Spotify ở đây không chính thức và thường cần tài khoản trả phí.
-Spotifast, Psst, spotify-player, ncspot, ytm-rs, Polaris
+Spotifast, Psst, spotify-player, ncspot, ytm-rs, LastWave, Polaris
 @chat-ai | Dùng AI trên máy | Chạy AI không cần mạng và giữ nội dung riêng tư.
 Jan, llmfit, AIChat, Magnitude, Shimmy
 @code-voi-ai | Lập trình cùng AI | Agent viết code, theo dõi chi phí và quản lý nhiều phiên.

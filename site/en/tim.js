@@ -87,7 +87,7 @@ clipboard history|clipboard,clipboard history,copy history|clipboard manager,cli
 text shortcuts|text expander,text expansion,text shortcuts,snippets,*type the same thing,*typing the same,canned replies|text expander,text expansion
 Vietnamese typing|type vietnamese,typing vietnamese,vietnamese typing,vietnamese keyboard,write vietnamese,telex,*unikey|vietnamese input,vietnamese ime,vietnamese language
 other input methods|input method,typing chinese,type chinese,type japanese,type korean,pinyin|input method,pinyin,ime
-sharing a mouse and keyboard|share mouse,share keyboard,*share mouse and keyboard,*share a mouse,*share one keyboard,*mouse without borders,*synergy,*one mouse for two computers|keyboard sharing,mouse sharing,software kvm,kvm switch
+sharing a mouse and keyboard|share mouse,share keyboard,*share mouse and keyboard,*share a mouse,*share one keyboard,*share one mouse,*one mouse between two computers,*mouse without borders,*synergy,*one mouse for two computers|keyboard sharing,mouse sharing,software kvm,kvm switch
 remapping keys|remap keys,key remapping,keyboard shortcuts,keyboard layout,remap|key remapping,keyboard remapper,hotkey daemon,keyboard customization|keyboard sharing,mouse sharing,share keyboard
 mouse settings|mouse,logitech|mouse
 second screen|second screen,second monitor,extra monitor,extend my screen,external display|second monitor,second display,secondary display,extra display,extend display

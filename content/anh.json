@@ -1072,5 +1072,23 @@
   "h": 725,
   "src": "https://github.com/andrewyng/openworker/blob/HEAD/coworker/personas/builtin/security/media/security-coworker-screenshot-1.jpg",
   "license": "MIT"
+ },
+ "smooth": {
+  "w": 1120,
+  "h": 607,
+  "src": "https://github.com/fursonek/smooth/blob/HEAD/docs/images/dark.jpg",
+  "license": "GPL-3.0"
+ },
+ "disktree": {
+  "w": 1120,
+  "h": 866,
+  "src": "https://github.com/tobi/disktree/blob/HEAD/assets/screenshot.png",
+  "license": "MIT"
+ },
+ "lastwave": {
+  "w": 1120,
+  "h": 630,
+  "src": "https://github.com/Clash-Projects/LastWave-Desktop/blob/HEAD/LastWave_Desktop_v7_1440p.png",
+  "license": "GPL-3.0"
  }
 }

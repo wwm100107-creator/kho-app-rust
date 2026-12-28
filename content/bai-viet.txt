@@ -3033,3 +3033,53 @@ h: Người làm việc với database và hay phải xem bảng rất nhiều d
 - Chưa tới bản 1.0 nên còn thay đổi nhiều.
 - Bản Mac chưa được Apple xác nhận, lần đầu mở sẽ bị chặn.
 s: DBX nối được nhiều loại database hơn. DBeaver đầy đủ và lâu đời hơn nhưng nặng, và không viết bằng Rust.
+@smooth
+! Tháng 12/2026 có hơn 20 người báo Windows Defender nhận file này là trojan. Tác giả nói là báo nhầm, trang này chưa kiểm chứng được. Hãy tra virus trước khi mở, và đừng tắt phần mềm diệt virus để cài.
+h: Người dùng Windows 11 thích làm đẹp máy và chấp nhận một app còn rất mới.
++ Gom thanh app, menu Start, danh sách đã chép, hẹn giờ và trình phát nhạc vào một giao diện nổi.
++ Giao diện có tiếng Việt, không cần tài khoản.
++ Có chế độ thử: chạy lệnh smooth --try thì app nằm cạnh taskbar cũ, chưa thay gì.
++ Theo dự án, tắt app hoặc app bị lỗi thì taskbar cũ tự trở lại.
+- Dự án mới ra ngày 24/12/2026, dự án cũng ghi là còn nhiều chỗ chưa mượt.
+- Chỉ chạy trên Windows 11 64-bit, và mới được thử trên một bản Windows.
+- File chưa ký số nên Windows còn hiện thêm cảnh báo SmartScreen.
+s: Seelen UI làm việc tương tự và có từ trước. Chỉ muốn sửa vài chi tiết của taskbar thì Windhawk nhẹ hơn.
+@disktree
+! Tháng 10/2026 có người báo Windows Defender và Kaspersky nhận bản Windows là trojan. Tác giả chưa trả lời, trang này chưa kiểm chứng được. Hãy tra virus trước khi mở, và đừng tắt phần mềm diệt virus để cài.
+h: Người muốn nhìn một cái là biết thư mục nào đang chiếm chỗ.
++ Vẽ ổ đĩa thành các ô to nhỏ theo dung lượng, bấm vào ô để xem sâu hơn.
++ Đánh dấu nhiều mục, xem lại danh sách rồi mới xóa.
++ Chạy với quyền quản trị thì quét cả ổ C rất nhanh.
+- Xóa hẳn thì không lấy lại được. Đừng xóa file hệ thống mà bạn không biết là gì.
+- Bản Windows là file nén: giải nén rồi mở disktree.exe. App được làm trước hết cho Linux Omarchy.
+s: MangoDisk có thêm phần dọn rác và tìm file trùng. dust và dua nhanh gọn nếu bạn quen dòng lệnh.
+@lastwave
+h: Người nghe YouTube Music nhiều và muốn có app riêng, chỉnh âm kỹ.
++ Có lời bài hát chạy theo nhạc, bộ chỉnh âm 15 dải và chuyển bài mượt.
++ Thêm được giao diện và tiện ích do cộng đồng làm.
++ Chạy trên Windows, macOS và Linux.
+- App không chính thức nên có lúc hỏng khi YouTube thay đổi.
+- Đăng nhập Google trong app ngoài có rủi ro cho tài khoản. Nên dùng tài khoản phụ hoặc không đăng nhập.
+- Tải nhạc về có thể trái điều khoản của YouTube. Chỉ tải nội dung bạn có quyền.
+- Tháng 12/2026 có người báo phần mềm diệt virus chặn bản 3.1.0. Nhóm làm app trả lời là báo nhầm.
+s: ytm-rs cũng là app YouTube Music không chính thức và có tiếng Việt. Muốn chắc chắn thì dùng trang YouTube Music chính thức.
+@stream-tube
+h: Người hay xem YouTube và muốn một app riêng thay cho mở trình duyệt.
++ Dùng được không cần tài khoản, lịch sử và kênh đăng ký lưu trên máy bạn.
++ Tự bỏ qua đoạn quảng cáo người làm video chèn vào, xem được cả Shorts và phát trực tiếp.
++ Giao diện có tiếng Việt, có thêm app cho Android.
+- App không chính thức và không hiện quảng cáo của YouTube, điều này có thể trái điều khoản của YouTube.
+- Đăng nhập Google trong app ngoài có rủi ro cho tài khoản. Nên dùng tài khoản phụ hoặc không đăng nhập.
+- Chưa có bản macOS chính thức. Theo dự án, bản Linux ít được thử hơn.
+- Dự án mới từ tháng 11/2026, có lúc hỏng khi YouTube thay đổi.
+s: Chỉ cần tải video thì Open Video Downloader gọn hơn. Chỉ nghe nhạc thì xem LastWave hoặc ytm-rs.
+@deskdive
+! Theo dự án, deskdive.org không phải trang của họ. Trang đúng là deskdive.dev và GitHub của dự án.
+h: Người đã quen dùng AI viết code và muốn AI bấm được trong các app trên máy.
++ Dùng với Claude Code, Codex, Cursor, hoặc mô hình chạy trên máy qua Ollama.
++ Mặc định dừng lại hỏi bạn trước bước rủi ro, và có nút dừng ngay.
++ Một file dưới 25 MB, chạy trên Windows, macOS và Linux.
+- Để AI điều khiển máy thật rất rủi ro. Hãy đóng app ngân hàng, email trước khi chạy, và đừng bật chế độ chạy không hỏi.
+- Dùng AI trên mạng thì ảnh chụp màn hình của bạn được gửi tới nhà cung cấp AI đó.
+- Dự án mới từ ngày 15/12/2026, phải cài và chạy bằng dòng lệnh.
+s: Cua có máy ảo để cách ly nên an toàn hơn. agent-desktop đọc cấu trúc cửa sổ thay vì chụp màn hình.
