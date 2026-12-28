@@ -84,7 +84,7 @@
 "handy":{"dl":["Handy_0.10.3_x64-setup.exe","aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a"],"mac":["Handy_0.10.3_aarch64.dmg","b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83"],"linux":["Handy_0.10.3_amd64.AppImage","4ae28542186adc8e8c2a2cbbc48db6b0b25fce61391a24e44d80a0dac85a7891"]},
 "hex":{"dl":["hex-setup-3.9.1-windows-x64.exe","3c32fbaf076421272056e8e99f5c5b9d7a02e34b38e813858f7b66b408ce95ad"],"mac":["hex-3.9.1-macos-arm64.dmg","f5b8b9ea991d14a2d23e3df613ea1f73983e5f59642463fa598a1a4c4f8010e5"],"linux":["hex-3.9.1-linux-x64.deb","5efbdb767a7fab0c07316f09d6379ee8f064ff2b62a8f57d1e6fdda9e1f73b09"]},
 "openlogi":{"dl":["OpenLogi-v0.9.0-windows-x86_64.msi","f6ac399e7ab2935866f09dab16258a4a519ca32678d8e1b48ab8a259d6e366e8"],"mac":["OpenLogi-v0.9.0-macos-arm64.dmg","308b676d94be48c8a55f4953cd81699945d0d8740da06881d986a9f289837012"],"linux":["openlogi-v0.9.0-linux-amd64.deb","a53d485ba25db1dc71c3d49f82eee0ce9ba8b449f05a50f110895b310ef2cefb"]},
-"argus":{"dl":["Argus_0.9.2_x64-setup.exe","4a8300aa0024393802b7b45d343e3532ed9e901860906a0e5ab1279aa2fbbb38"]},
+"argus":{"dl":["Argus_0.10.0_x64-setup.exe","872e909567c4fe0d533a418aaf01860f4d293fd4fda1b6b18d30473e6765a82d"]},
 "bongocat":{"dl":["BongoCat_2.4.1_x64.exe","5c70890939c404fa3bfa4399a216ebebb6b96f5f5752f3ae0f9d73473813739b"],"mac":["BongoCat-2.4.1-aarch64.dmg","4cfa1e959e6ec0827d53872987561e0b3c0daf38465d350374fd774ab0dd59a4"]},
 "seelen-ui":{"dl":["Seelen.UI_2.9.0_x64-setup.exe","64a190d7be44426a95b900c524a15d71044957160a245300c9ee98e2ad2be906"]},
 "windhawk":{"dl":["windhawk_setup.exe","5116cc1703384aac88b8d7a3b57f172aea5da32b6df7355fb2f8247d23813c8f"]},
