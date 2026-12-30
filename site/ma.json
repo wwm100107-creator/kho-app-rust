@@ -140,7 +140,7 @@
 "mcfly":{"dl":["mcfly-v0.9.4-x86_64-pc-windows-msvc.zip","a390a094a8dfc324f4e474f8d8eb4eed956386170242adba3eadbe3a298f8193"],"mac":["mcfly-v0.9.4-x86_64-apple-darwin.tar.gz","5ab584300dc6405a4730feb08f44ac4a7cd4a3308a1f9dc28813aa2d36782c7f"],"linux":["mcfly-v0.9.4-x86_64-unknown-linux-musl.tar.gz","72d2c6fdaa111ac96c2cf725fc40e313e2856643482be58608911a09440313f1"]},
 "pueue":{"dl":["pueue-x86_64-pc-windows-msvc.exe","398cc179b732724bb901791b6ecc2938ac36be8fd408291299e832b7d43c80ee"]},
 "television":{"dl":["tv-0.15.9-x86_64-pc-windows-msvc.zip","abfbb2a9989cc633f4467dd9026ef84e63969acaa87c69541073226533236ecb"],"mac":["tv-0.15.9-aarch64-apple-darwin.tar.gz","94ae7177d499f74e7544243ffe9c82371183ca11a6363f198a4b3d0e29f82732"],"linux":["tv-0.15.9-x86_64-unknown-linux-musl.deb","9a78a6408efa339e94a70e153471b0bae18e7486786c04be8d0c30e696e64701"]},
-"skim":{"dl":["skim-x86_64-pc-windows-msvc.msi","64c9910f9b632ca4e6fb5074fbcabf932200eb9f04e54359e1f31abde54c2429"],"linux":["skim_5.9.0-1_amd64.deb","a76de4ab4dcd5fd0f43f4431135a7855048b87db97ad1b94a3308b8db25fa801"]},
+"skim":{"dl":["skim-x86_64-pc-windows-msvc.msi","e588f8e66243b9323c6ad7d20efb4411d9be8ebb0660d4ef5563d045a35471d7"],"linux":["skim_6.0.0-1_amd64.deb","a0191b87d86675851d0281103db54d48dc246d6363a4df0ce4bbd1a5e7087cd7"]},
 "genact":{"dl":["genact-1.6.0-x86_64-pc-windows-msvc.exe","3cb0c7059786e8110d837675f0ec9a2178609c56f3b1aa1d2b773f8cb9bcfb61"]},
 "weathr":{"dl":["weathr-windows-amd64.exe","f9000404fdb875f5f1cc67d8f08a851ca2dd0bf8ac6826be41ddab01b354a531"]},
 "terminal-browser":{"mac":["electron-v45.8.3-darwin-arm64.zip","c4ddb732bb6a96089840adb0af212ac27e0eb665030b58f96917266706696c82"]},
