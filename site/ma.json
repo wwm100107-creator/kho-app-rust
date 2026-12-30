@@ -143,7 +143,6 @@
 "skim":{"dl":["skim-x86_64-pc-windows-msvc.msi","e588f8e66243b9323c6ad7d20efb4411d9be8ebb0660d4ef5563d045a35471d7"],"linux":["skim_6.0.0-1_amd64.deb","a0191b87d86675851d0281103db54d48dc246d6363a4df0ce4bbd1a5e7087cd7"]},
 "genact":{"dl":["genact-1.6.0-x86_64-pc-windows-msvc.exe","3cb0c7059786e8110d837675f0ec9a2178609c56f3b1aa1d2b773f8cb9bcfb61"]},
 "weathr":{"dl":["weathr-windows-amd64.exe","f9000404fdb875f5f1cc67d8f08a851ca2dd0bf8ac6826be41ddab01b354a531"]},
-"terminal-browser":{"mac":["electron-v45.8.3-darwin-arm64.zip","c4ddb732bb6a96089840adb0af212ac27e0eb665030b58f96917266706696c82"]},
 "coreutils-for-windows":{"dl":["coreutils-2026.9.3-x64.exe","5600caf3ea219274feb3e8f8b626a80263eb5c41d531e36a0acbc72cc670a229"]},
 "lsd":{"dl":["lsd-v1.2.0-x86_64-pc-windows-msvc.zip","a65b9f457153934a7ce1f7e0fe1c4922a95bb2822222126e4fbaa6ee9c0d78e5"],"mac":["lsd-v1.2.0-aarch64-apple-darwin.tar.gz","9e34a5d392ff913302098aad0543dafa1883c531eaf229b82f086c3fca675e3e"],"linux":["lsd-musl_1.2.0_amd64.deb","ae5eccbc889c274224deffe70668bc6e6282ce8debc6760da2cad22ca738964f"]},
 "ripgrep-all":{"mac":["ripgrep_all-v0.10.10-aarch64-apple-darwin.tar.gz","9deeaa927779078568832b5b69ae57986ca917f24974bb4976c062f632846856"],"linux":["ripgrep_all-v0.10.10-x86_64-unknown-linux-musl.tar.gz","a969c25b182ac84aa672518313b5f741091decf7d93d03a020bcfe517b9ff4e8"]},
