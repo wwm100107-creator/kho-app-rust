@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-const root = fileURLToPath(new URL('..', import.meta.url)), SITE = 'https://kho-app-rust.vercel.app', t0 = Date.now();
+const root = fileURLToPath(new URL('..', import.meta.url)), SITE = 'https://kientha.vercel.app', t0 = Date.now();
 const run = (cmd, args, { cwd = root, env = {}, shell = false } = {}) => new Promise(ok => { let out = ''; const p = spawn(cmd, args, { cwd, env: { ...process.env, ...env }, shell, stdio: ['ignore', 'pipe', 'pipe'] }); p.stdout.on('data', d => out += d); p.stderr.on('data', d => out += d); p.on('close', code => ok({ code, out })); p.on('error', e => ok({ code: 1, out: e.message })); });
 const node = (args, env) => run(process.execPath, args, { env }), stop = (why, out = '') => { console.error('DỪNG: ' + why + '\n' + out.split('\n').filter(l => /^SAI|CÒN|Error|error/.test(l)).slice(0, 15).join('\n')); process.exit(1); };
 const say = s => console.log(`${((Date.now() - t0) / 1000).toFixed(0)}s ${s}`);

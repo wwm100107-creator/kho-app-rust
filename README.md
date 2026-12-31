@@ -1,8 +1,8 @@
 # Kiến Tha
 
-Tên cũ là Kho App Rust, đổi ngày 31/12/2026. Tên repo và địa chỉ web vẫn giữ `kho-app-rust`. Bản tiếng Anh viết "Kien Tha".
+Tên cũ là Kho App Rust, đổi ngày 31/12/2026. Tên repo vẫn giữ `kho-app-rust`. Địa chỉ cũ `kho-app-rust.vercel.app` tự chuyển sang địa chỉ mới (mục `redirects` trong `site/vercel.json`), trừ `/api/` và file xác minh của Google. Bản tiếng Anh viết "Kien Tha".
 
-Trang: https://kho-app-rust.vercel.app
+Trang: https://kientha.vercel.app
 
 - `apps.json`: danh sách app do người chọn (`win`: có bản Windows, `pick`: nên thử; `asset`: mẫu tên file tải nếu script chọn sai, hoặc `false` để ẩn nút tải; `assetLinux`: như vậy cho Linux; `nameEn`: tên không dấu cho bản tiếng Anh; `viet`: có giao diện tiếng Việt, 2 là dịch từ 80% trở lên, 1 là một phần, tính bằng cách so file dịch với file tiếng Anh trong mã nguồn, soát 27/12/2026).
 - `scripts/update.mjs`: lấy số sao, ngày cập nhật, phiên bản, ghi ra `site/data.json`.

@@ -14,7 +14,7 @@ const PG = E.DATABASE_URL || E.POSTGRES_URL, STORE = !!((REDIS && RTOKEN) || PG)
 const GEMINI = E.GEMINI_API_KEY, BOT = E.TELEGRAM_BOT_TOKEN;
 const GEMINI_HOST = E.TEST_GEMINI_HOST || 'https://generativelanguage.googleapis.com', TELE_HOST = E.TEST_TELEGRAM_HOST || 'https://api.telegram.org';
 const MODELS = [E.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].filter(Boolean);
-const SITE = 'https://' + (E.VERCEL_PROJECT_PRODUCTION_URL || 'kho-app-rust.vercel.app');
+const SITE = 'https://kientha.vercel.app';   // ghi thẳng, vì dự án còn giữ địa chỉ cũ kho-app-rust.vercel.app (tự chuyển sang đây, xem vercel.json)
 const AI_PER_DAY = Number(E.AI_PER_DAY) || 400, OPEN_AT = 10, WORK_BITS = 14;
 // Điều khoản Gemini: bản miễn phí không được phục vụ khách ở các nước này.
 const NO_FREE_AI = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO CH GB'.split(' '));

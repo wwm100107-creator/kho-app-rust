@@ -68,7 +68,7 @@ jobs:
       - name: Nhờ web dịch tiếp trang giới thiệu của các app
         if: ${{ always() }}
         continue-on-error: true
-        run: curl -sS -m 290 "https://kho-app-rust.vercel.app/api/kho/?v=dichnen" || true
+        run: curl -sS -m 290 "https://kientha.vercel.app/api/kho/?v=dichnen" || true
       - name: Khởi động lại bộ hẹn giờ dự phòng nếu nó đã dừng
         if: ${{ always() }}
         continue-on-error: true

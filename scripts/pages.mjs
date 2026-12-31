@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-const SITE = 'https://kho-app-rust.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
+const SITE = 'https://kientha.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
 const EN = process.env.NGON === 'en', LOC = EN ? 'en-US' : 'vi-VN';
 const pub = new URL('../site/', import.meta.url), root = EN ? new URL('en/', pub) : pub, dir = new URL('app/', root);
 if (EN) { await fs.rm(root, { recursive: true, force: true }); await fs.mkdir(root, { recursive: true }); }
@@ -57,7 +57,7 @@ const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/
 const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan', 'goc', 'repo'];
 const DICT = (await enText('giao-dien.txt')).map(l => { const cut = l.includes(' ==> ') ? ' ==> ' : ' => ', i = l.indexOf(cut); if (i < 0) throw new Error('giao-dien.txt: ' + l); const a = l.slice(0, i), b = l.slice(i + cut.length), r = a.match(/^\/(.+)\/([gimsu]*)$/s); return r ? [new RegExp(r[1], r[2] + 'g'), b] : [a, b]; }).sort((a, b) => (b[0].source ?? b[0]).length - (a[0].source ?? a[0]).length);
 const USED = new Set(), LEFT = new Map(), VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
-const enLinks = s => s.replace(/((?:href|content)="|"url":")(https:\/\/kho-app-rust\.vercel\.app)?(\/[^"#?]*)([#?][^"]*)?"/g, (m, pre, site = '', p, rest = '') => { if (pre.startsWith('content') && !site) return m; const to = enPath(p); return to ? `${pre}${site}${to}${rest}"` : m; }).replace(/src="\/([a-z-]+)\.js"/g, (m, k) => EN_JS.includes(k) ? `src="/en/${k}.js"` : m).replace(/<script src="\/en\/(kho|co-gi-moi|so-sanh)\.js" defer>/, m => '<script src="/en/desc.js" defer></script>\n' + m);
+const enLinks = s => s.replace(/((?:href|content)="|"url":")(https:\/\/kientha\.vercel\.app)?(\/[^"#?]*)([#?][^"]*)?"/g, (m, pre, site = '', p, rest = '') => { if (pre.startsWith('content') && !site) return m; const to = enPath(p); return to ? `${pre}${site}${to}${rest}"` : m; }).replace(/src="\/([a-z-]+)\.js"/g, (m, k) => EN_JS.includes(k) ? `src="/en/${k}.js"` : m).replace(/<script src="\/en\/(kho|co-gi-moi|so-sanh)\.js" defer>/, m => '<script src="/en/desc.js" defer></script>\n' + m);
 function english(s, where) {
   const keep = []; s = s.replace(/\r\n/g, '\n'); s = s.replace(/<!--giu-->[\s\S]*?<!--\/giu-->/g, m => `\u0001${keep.push(m) - 1}\u0001`); s = enLinks(s);
   for (const [a, b] of DICT) { const t = typeof a === 'string' ? s.split(a).join(b) : s.replace(a, b); if (t !== s) USED.add(a); s = t; }
@@ -156,7 +156,7 @@ function manual(a) {
 // Ảnh hiện ra khi chia sẻ link, do scripts/anh-chia-se.mjs vẽ. Trang chưa có ảnh riêng thì dùng ảnh chung.
 const cardKey = path => path.slice(1, -1).replace(/^app\/(?=.)/, '').replaceAll('/', '-'), CARDS = new Set((await fs.readdir(new URL(EN ? 'the/en/' : 'the/', pub)).catch(() => [])).map(f => f.replace('.jpg', '')));
 const DRAWN = JSON.parse(await fs.readFile(new URL('../content/the-da-ve.json', import.meta.url), 'utf8').catch(() => '{}'));
-const og = path => { const k = cardKey(path), d = DRAWN[(EN ? 'en/' : '') + k]; return CARDS.has(k) && d ? `/the/${EN ? 'en/' : ''}${k}.jpg?v=${d.slice(0, 6)}` : '/og.png?v=5'; };
+const og = path => { const k = cardKey(path), d = DRAWN[(EN ? 'en/' : '') + k]; return CARDS.has(k) && d ? `/the/${EN ? 'en/' : ''}${k}.jpg?v=${d.slice(0, 6)}` : '/og.png?v=6'; };
 const head = (title, desc, path) => `${here = path, ''}<!doctype html>
 <html lang="vi">
 <head>

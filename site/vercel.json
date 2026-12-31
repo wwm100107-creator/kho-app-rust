@@ -1,6 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path((?!api/|api$|google93637e445c443937\\.html).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kho-app-rust.vercel.app"
+        }
+      ],
+      "destination": "https://kientha.vercel.app/:path",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/chu/(.*)",
