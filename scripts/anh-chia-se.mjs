@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const load = async (env, name) => { const m = await import(process.env[env] ? pathToFileURL(process.env[env]).href : name); return m.default ?? m; };
 const { chromium } = await load('PLAYWRIGHT', 'playwright'), sharp = await load('SHARP', 'sharp');
 const at = p => fileURLToPath(new URL('../' + p, import.meta.url)), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
-const DESIGN = 1;   // đổi kiểu vẽ thì tăng số này để vẽ lại tất cả
+const DESIGN = 2;   // đổi kiểu vẽ thì tăng số này để vẽ lại tất cả
 const list = f => JSON.parse(fs.readFileSync(at(f), 'utf8')), cards = { ...list('content/the-chia-se.json'), ...Object.fromEntries(Object.entries(list('content/en/the-chia-se.json')).map(([k, c]) => ['en/' + k, c])) }, book = at('content/the-da-ve.json');
 const done = fs.existsSync(book) ? JSON.parse(fs.readFileSync(book, 'utf8')) : {}, only = arg('--thu')?.split(','), out = arg('--ra') ?? at('site/the');
 fs.mkdirSync(out + '/en', { recursive: true });
@@ -26,11 +26,11 @@ const STYLE = `${font}
 h1{font:800 88px/1.08 "Bricolage Grotesque";letter-spacing:-.025em;margin-bottom:16px;text-wrap:balance}
 p{color:#B4CDBE;max-width:690px;text-wrap:pretty}
 .b{margin-top:auto;display:flex;align-items:center;gap:16px;font:600 26px/1 "Be Vietnam Pro";color:#F3F7EF}.b svg{width:44px;height:44px;border-radius:22.5%;display:block;box-shadow:0 0 0 1.5px #ffffff30}.b span{color:#8FB09E;font-weight:400}`;
-// Chữ K trong logo, phóng lớn và cắt ở mép phải: hai mảng xanh và mảng vàng chanh, phần còn lại là nền.
-const K = '<svg class="k" viewBox="0 0 1200 630"><path fill="#4C8A5C" d="M880 0v240L1120 0zM880 630V390l240 240z"/><path fill="#CDF23A" d="M1200 150v330l-165-165z"/></svg>';
+// Con kiến trong logo, phóng lớn ở bên phải.
+const K = '<svg class="k" viewBox="0 0 1200 630"><g transform="translate(786 112) scale(.8)"><g fill="none" stroke="#F1F6E8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M236 348l-44 34-14 52M264 354l-4 80M290 346l40 36 12 52M372 246c4-40 24-62 58-66M392 262c18-28 40-38 66-32"/></g><g fill="#F1F6E8"><ellipse cx="142" cy="326" rx="88" ry="64" transform="rotate(-14 142 326)"/><circle cx="264" cy="322" r="44"/><circle cx="360" cy="296" r="60"/></g><circle cx="380" cy="286" r="12" fill="#0F2B21"/><g transform="rotate(-9 226 176)"><rect x="146" y="96" width="160" height="160" rx="22" fill="#CDF23A"/><path fill="#4C8A5C" d="M210 96h32v62h-32z"/></g></g></svg>';
 const LOGO = fs.readFileSync(at('site/icon.svg'), 'utf8');
 const mark = i => i.img ? `<img src="${i.big}">` : `<span class="l${i.cli ? ' m1' : ''}" style="--h:${i.hue}">${esc(i.text)}</span>`;
-const page = c => `<!doctype html><meta charset="utf-8"><style>${STYLE}</style>${K}<div class="m"><div class="i${c.icons.length > 1 ? ' n' : ''}">${c.icons.map(mark).join('')}</div><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p><div class="b">${LOGO}Kho App Rust<span>kho-app-rust.vercel.app</span></div></div>`;
+const page = (c, en) => `<!doctype html><meta charset="utf-8"><style>${STYLE}</style>${K}<div class="m"><div class="i${c.icons.length > 1 ? ' n' : ''}">${c.icons.map(mark).join('')}</div><h1>${esc(c.title)}</h1><p>${esc(c.text)}</p><div class="b">${LOGO}${en ? 'Kien Tha' : 'Kiến Tha'}<span>kho-app-rust.vercel.app</span></div></div>`;
 
 const hash = c => createHash('sha256').update(DESIGN + JSON.stringify(c) + c.icons.map(i => i.img ? createHash('sha256').update(fs.readFileSync(at('site' + i.img))).digest('hex') : '').join()).digest('hex').slice(0, 12);
 const todo = Object.entries(cards).filter(([k, c]) => only ? only.includes(k) : done[k] !== hash(c) || !fs.existsSync(`${out}/${k}.jpg`));
@@ -39,7 +39,7 @@ await Promise.all(Array.from({ length: Math.min(5, todo.length) }, async () => {
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   while (n < todo.length) {
     const [k, c] = todo[n++], full = { ...c, icons: await Promise.all(c.icons.map(async i => i.img ? { ...i, big: 'data:image/png;base64,' + (await sharp(at('site' + i.img)).resize(264, 264, { kernel: 'lanczos3' }).sharpen({ sigma: .8 }).png().toBuffer()).toString('base64') } : i)) };
-    await p.setContent(page(full)); await p.evaluate(async () => { await document.fonts.ready; const h = document.querySelector('h1'); let s = 88; while (s > 44 && (h.scrollWidth > h.clientWidth || h.offsetHeight > s * 2.3 || document.querySelector('p').getBoundingClientRect().bottom > 492)) h.style.fontSize = (s -= 4) + 'px'; });
+    await p.setContent(page(full, k.startsWith('en/'))); await p.evaluate(async () => { await document.fonts.ready; const h = document.querySelector('h1'); let s = 88; while (s > 44 && (h.scrollWidth > h.clientWidth || h.offsetHeight > s * 2.3 || document.querySelector('p').getBoundingClientRect().bottom > 492)) h.style.fontSize = (s -= 4) + 'px'; });
     const jpg = await sharp(await p.screenshot()).jpeg({ quality: 76, mozjpeg: true, chromaSubsampling: '4:4:4' }).toBuffer(); size += jpg.length; fs.writeFileSync(`${out}/${k}.jpg`, jpg); if (!only) done[k] = hash(c);
   }
 }));

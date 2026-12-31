@@ -1,4 +1,6 @@
-# Kho App Rust
+# Kiến Tha
+
+Tên cũ là Kho App Rust, đổi ngày 31/12/2026. Tên repo và địa chỉ web vẫn giữ `kho-app-rust`. Bản tiếng Anh viết "Kien Tha".
 
 Trang: https://kho-app-rust.vercel.app
 

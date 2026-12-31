@@ -1,4 +1,4 @@
-// Máy chủ nhỏ của Kho App Rust, chạy trên Vercel. Mọi việc đi qua /api/kho/?v=...
+// Máy chủ nhỏ của Kiến Tha, chạy trên Vercel. Mọi việc đi qua /api/kho/?v=...
 // Cần 3 thứ đặt trong Vercel (Settings > Environment Variables), thiếu cái nào thì phần đó tự tắt:
 //   GEMINI_API_KEY                         hiểu câu mô tả (thiếu: trang dùng bộ từ có sẵn trong tim.js)
 //   DATABASE_URL                           kho dữ liệu Neon Postgres (thiếu: tắt wishlist, phiếu, đánh giá)
@@ -304,7 +304,7 @@ async function telegram(req, body) {
   const say = text => tele('sendMessage', { chat_id: from, text });
   if (m?.text?.startsWith('/start')) {
     await redis(['SET', 'chu', from, 'NX']); const [boss] = await redis(['GET', 'chu']);
-    await say(boss === from ? 'Xong! Bạn là người duyệt ý tưởng của Kho App Rust. Có ý mới mình sẽ báo ở đây.\n\n' + HELP : 'Bot này đã có người duyệt.');
+    await say(boss === from ? 'Xong! Bạn là người duyệt ý tưởng của Kiến Tha. Có ý mới mình sẽ báo ở đây.\n\n' + HELP : 'Bot này đã có người duyệt.');
     return json({});
   }
   const [boss] = await redis(['GET', 'chu']); if (boss !== from) return json({});
@@ -384,7 +384,7 @@ async function backup(to) {
   if (!PG || REDIS) return false;
   await redis(['GET', 'chu']);   // chắc chắn bảng đã có
   const [rows] = await neon([["select k, f, v, s from kho where k ~ '^(y:|phieu:[0-9]+$|dg:|can:|dem:|xem:)' order by k, f"]]);
-  const f = new FormData(); f.set('chat_id', to); f.set('caption', `Sao lưu Kho App Rust: ${rows.length} dòng. Giữ file này phòng khi kho dữ liệu hỏng.`);
+  const f = new FormData(); f.set('chat_id', to); f.set('caption', `Sao lưu Kiến Tha: ${rows.length} dòng. Giữ file này phòng khi kho dữ liệu hỏng.`);
   f.set('document', new Blob([JSON.stringify({ luc: new Date().toISOString(), rows })], { type: 'application/json' }), `kho-app-rust-${today()}.json`);
   const r = await fetch(`${TELE_HOST}/bot${BOT}/sendDocument`, { method: 'POST', body: f, signal: AbortSignal.timeout(20000) }).then(r => r.json()).catch(() => null);
   return !!r?.ok;
@@ -636,7 +636,7 @@ async function repoPage(req, repo, en) {
   const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), name = repo.split('/')[1], d = STORE ? await readDoc(repo).catch(() => null) : null;
   if (d?.app) return new Response(null, { status: 308, headers: { location: `${en ? '/en' : ''}/app/${d.app}/`, 'cache-control': 'public, max-age=3600' } });
   const text = (d?.a != null && ((!en && d.d?.[d.a]) || d.u[d.a])) || (en ? 'Read about this GitHub project right here.' : 'Đọc phần giới thiệu của dự án này bằng tiếng Việt.'), url = `${SITE}${en ? '/en' : ''}/repo/${repo}/`;
-  const out = html.replace(/<title>[^<]*<\/title>/, () => `<title>${safe(name)} | Kho App Rust</title>`).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, (m, a) => a + safe(text)).replace(/(<meta property="og:title" content=")[^"]*/, (m, a) => a + safe(name) + ' | Kho App Rust').replace(/(<meta property="og:url" content=")[^"]*/, (m, a) => a + url).replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => a + 'https://opengraph.githubassets.com/1/' + repo).replace(/(<meta property="og:image:height" content=")[^"]*/, '$1600').replace(/<link rel="(?:canonical|alternate)"[^>]*>\n?/g, '')
+  const out = html.replace(/<title>[^<]*<\/title>/, () => `<title>${safe(name)} | ${en ? 'Kien Tha' : 'Kiến Tha'}</title>`).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, (m, a) => a + safe(text)).replace(/(<meta property="og:title" content=")[^"]*/, (m, a) => a + safe(name) + (en ? ' | Kien Tha' : ' | Kiến Tha')).replace(/(<meta property="og:url" content=")[^"]*/, (m, a) => a + url).replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => a + 'https://opengraph.githubassets.com/1/' + repo).replace(/(<meta property="og:image:height" content=")[^"]*/, '$1600').replace(/<link rel="(?:canonical|alternate)"[^>]*>\n?/g, '')
     .replace('<h1 id="ten">' + (html.match(/<h1 id="ten">([^<]*)/)?.[1] ?? ''), () => '<h1 id="ten">' + safe(name)).replace('<p class="lede" id="mo-ta"></p>', () => `<p class="lede" id="mo-ta">${d?.a != null ? safe(text) : ''}</p>`);
   return new Response(out, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' } });
 }
@@ -700,7 +700,7 @@ async function onPost(req) {
     let body; try { body = JSON.parse(raw); } catch { return no('Dữ liệu không hợp lệ.'); }
     if (v === 'telegram') return await telegram(req, body);
     const from = req.headers.get('origin'), host = req.headers.get('host');
-    if (!from || new URL(from).host !== host) return no('Chỉ nhận từ trang Kho App Rust.', 403);
+    if (!from || new URL(from).host !== host) return no('Chỉ nhận từ trang Kiến Tha.', 403);
     if (v === 'hieu') return await understand(req, body);
     if (!STORE) return no('Phần này chưa bật.', 503);
     if (v === 'uoc') return await wish(req, body);

@@ -206,7 +206,7 @@ export function parse(md, repo, file = 'README.md', name = '') {
   for (let old; old !== k;) { old = k; k = k.replace(/\u0003(\d)[ndt]\u0003<h\1[^>]*>\u0002\d+\u0002<\/h\1>(?=\u0003(\d)[ndt]\u0003|$)/g, (m, a, b) => (b && +b > +a ? m : '')); }
   // Chia theo tiêu đề ngoài cùng, mục dành cho lập trình viên thì gói vào khung bấm để mở.
   const parts = k.split(/(?=\u0003\d[ndt]\u0003)/).map(s => { const m = s.match(/^\u0003(\d)([ndt])\u0003(<h\d[^>]*>\u0002\d+\u0002<\/h\d>)([\s\S]*)$/); return m ? { lv: +m[1], dev: m[2] === 'd', h: m[3], b: m[4] } : { lv: 0, b: s }; });
-  // Mục mời mua, mã giảm giá, link hoa hồng: thu gọn và ghi rõ là của dự án, vì Kho App Rust không quảng cáo.
+  // Mục mời mua, mã giảm giá, link hoa hồng: thu gọn và ghi rõ là của dự án, vì Kiến Tha không quảng cáo.
   const deep = x => { let n = 0, low = 0; for (const m of x.matchAll(/<(\/?)(?:details|div|table|ul|ol|li|blockquote|tr|td|th|p|tbody|thead)\b[^>]*>/g)) { n += m[1] ? -1 : 1; if (n < low) low = n; } return [n, low]; };
   const words = x => [...x.matchAll(/\u0002(\d+)\u0002/g)].map(m => u[+m[1]]).join(' \n '), links = x => [...x.matchAll(/\u0002(\d+)\u0002/g)].flatMap(m => t[+m[1]].map(z => z?.[0]?.match(/^<a href="([^"]+)"/)?.[1]).filter(Boolean));
   const ad = p => { if (SPONSOR.test(words(p.h))) return true; const long = words(p.b).length; if (/ten-du-an/.test(p.h) || p.nth < 2 || long > 4000) return false; const w = new Set((words(p.b).match(SELL) ?? []).map(z => z.toLowerCase())).size; return w >= 3 || (w >= 1 && long < 1500 && links(p.b).some(z => REFER.test(z) && !/^https:\/\/github\.com/.test(z))); };
@@ -275,7 +275,7 @@ export function careful(src, out, menu = true) {
 }
 const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
 const said = (d, i) => { let s = soft(d.d[i]); for (const [a, b] of FIX[d.repo] ?? []) s = s.replaceAll(a, b); return s; };
-export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'TAITRO' ? (vi ? 'Nhà tài trợ của dự án, không liên quan tới Kho App Rust.' : "The project's own sponsors, not affiliated with Kho App Rust.") : x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'TAITRO' ? (vi ? 'Nhà tài trợ của dự án, không liên quan tới Kiến Tha.' : "The project's own sponsors, not affiliated with Kien Tha.") : x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
 export async function fetchDoc(repo, name) {
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);

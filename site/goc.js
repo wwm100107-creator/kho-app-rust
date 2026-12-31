@@ -9,7 +9,7 @@
   const ask = goc => Goi.get("goc&r=" + encodeURIComponent(repo) + (goc ? "&ng=goc" : ""));
   const fit = () => { if (!short) return; const tall = body.scrollHeight > 620; body.classList.toggle("thu", tall && !open); more.hidden = !tall; more.textContent = open ? "Thu gọn" : "Đọc tiếp toàn bộ"; more.setAttribute("aria-expanded", open); };
   const grow = () => { if (short && !open) { open = true; fit(); } };
-  const NO = { "giay-phep": "Dự án này không ghi rõ giấy phép cho đăng lại, nên mời bạn đọc ở ", "khong-co": "Chưa đọc được trang giới thiệu của dự án này. Bạn xem thử ở ", ngoai: "Repo này không có trong danh sách của Kho App Rust nên không mở ở đây. Bạn xem ở " };
+  const NO = { "giay-phep": "Dự án này không ghi rõ giấy phép cho đăng lại, nên mời bạn đọc ở ", "khong-co": "Chưa đọc được trang giới thiệu của dự án này. Bạn xem thử ở ", ngoai: "Repo này không có trong danh sách của Kiến Tha nên không mở ở đây. Bạn xem ở " };
   function stop(why) { body.innerHTML = first; body.classList.remove("thu", "cho"); more.hidden = true; for (const m of [side, top]) m.hidden = true; say.replaceChildren(why ?? NO["khong-co"], out("trang GitHub của dự án"), "."); document.dispatchEvent(new CustomEvent("goc", { detail: null })); }
 
   // ---- Mục lục: cột bên trên màn hình rộng, khung bấm mở trên điện thoại ----

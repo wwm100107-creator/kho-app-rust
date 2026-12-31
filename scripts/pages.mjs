@@ -156,7 +156,7 @@ function manual(a) {
 // Ảnh hiện ra khi chia sẻ link, do scripts/anh-chia-se.mjs vẽ. Trang chưa có ảnh riêng thì dùng ảnh chung.
 const cardKey = path => path.slice(1, -1).replace(/^app\/(?=.)/, '').replaceAll('/', '-'), CARDS = new Set((await fs.readdir(new URL(EN ? 'the/en/' : 'the/', pub)).catch(() => [])).map(f => f.replace('.jpg', '')));
 const DRAWN = JSON.parse(await fs.readFile(new URL('../content/the-da-ve.json', import.meta.url), 'utf8').catch(() => '{}'));
-const og = path => { const k = cardKey(path), d = DRAWN[(EN ? 'en/' : '') + k]; return CARDS.has(k) && d ? `/the/${EN ? 'en/' : ''}${k}.jpg?v=${d.slice(0, 6)}` : '/og.png?v=4'; };
+const og = path => { const k = cardKey(path), d = DRAWN[(EN ? 'en/' : '') + k]; return CARDS.has(k) && d ? `/the/${EN ? 'en/' : ''}${k}.jpg?v=${d.slice(0, 6)}` : '/og.png?v=5'; };
 const head = (title, desc, path) => `${here = path, ''}<!doctype html>
 <html lang="vi">
 <head>
@@ -167,7 +167,7 @@ const head = (title, desc, path) => `${here = path, ''}<!doctype html>
 <link rel="canonical" href="${SITE}${path}">
 ${path === '/404.html' ? '' : pair(path)}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Kho App Rust">
+<meta property="og:site_name" content="Kiến Tha">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}">
@@ -175,10 +175,10 @@ ${path === '/404.html' ? '' : pair(path)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
-<link rel="icon" href="/icon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
+<link rel="icon" href="/icon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<link rel="manifest" href="/manifest.webmanifest?v=4">
 <link rel="preload" href="/chu/be-400-la.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/chu/be-400-vi.woff2" as="font" type="font/woff2" crossorigin>
 <style>@view-transition { navigation: auto; }</style>
@@ -207,13 +207,13 @@ const DOWN = code.match(/const DOWN = '(.*?)';/)[1];
 const badge = a => isNew(a) ? ' <span class="new">Mới ra</span>' : '';
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const menu = on => `<header class="site"><div class="wrap">
-  <a class="brand" href="/"><img src="/icon.svg?v=3" width="32" height="32" alt="">Kho App Rust</a>
+  <a class="brand" href="/"><img src="/icon.svg?v=4" width="32" height="32" alt="">Kiến Tha</a>
   <nav class="menu" aria-label="Menu chính">${[['/#kho', 'Kho app', 'kho'], ['/nhu-cau/', '<span class="w">Theo nhu cầu</span><span class="s">Nhu cầu</span>', 'nhu-cau'], ['/thay-the/', '<span class="w">Thay thế phần mềm</span><span class="s">Thay thế</span>', 'thay-the'], ['/cai-nhieu/', '<span class="w">Cài nhiều app</span><span class="s">Cài nhiều</span>', 'cai'], ['/co-gi-moi/', '<span class="w">Có gì mới</span><span class="s">Mới</span>', 'moi'], ['/#xep-hang', '<span class="w">Bảng xếp hạng</span><span class="s">Xếp hạng</span>', 'rank']].map(([h, t, k]) => `<a href="${on === 'home' ? h.replace(/^\/#/, '#') : h}"${on === 'home' && h.startsWith('/#') ? ` id="v-${k}"` : ''}${k === 'cai' ? ' class="may-tinh"' : ''}${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <!--giu-->${EN ? `<a class="ngon" href="${here === '/404.html' ? '/' : here}" hreflang="vi" lang="vi" aria-label="Xem bản tiếng Việt">VI</a>` : `<a class="ngon" href="${enPath(here)}" hreflang="en" lang="en" aria-label="View in English">EN</a>`}<!--/giu-->
   <button class="mau" type="button" aria-label="Đổi ngày đêm"><svg class="troi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="trang" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
 </div></header>`;
 const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
-  <div><h2>Về Kho App Rust</h2>
+  <div><h2>Về Kiến Tha</h2>
     <p>${extra || 'Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub. Nên xem trang GitHub của từng app trước khi cài.'}</p>${home ? `
     <p id="meta"></p>
     <details><summary>Cách chọn app và lấy số liệu</summary>
@@ -361,7 +361,7 @@ ${menu('kho')}
   ${links(a)}
   ${side ? '' : `<section class="block"><h2>${likeName(a)}</h2><ul class="like">${similar(a).map(entry).join('')}</ul></section>`}
 </div>
-${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kho App Rust không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
+${foot(`Số liệu lấy tự động từ GitHub, bản lưu ngày ${day(generated.slice(0, 10))}. Kiến Tha không phải trang chính thức của ${esc(a.name)}. Biểu tượng thuộc về dự án.`)}
 ${script({ repo: a.repo, page: a.page, generated, sao: starData(a), dl: files(a).map(x => ({ k: x.k, name: x.name, url: x.d.url, size: x.d.size, h: sum(a, x) })) })}${onHub(a) ? '\n<script src="/goc.js" defer></script>' : ''}
 </body>
 </html>
@@ -417,7 +417,7 @@ for (const x of SWAPS) { const names = x.list.map(y => y.a.name), more = around(
     `<section><ul class="tiles">${x.list.map(y => tile(y.a, y.why)).join('')}</ul>${x.note ? `<p class="tip"><b>Lưu ý:</b> ${esc(x.note)}</p>` : ''}${x.list.length > 1 ? `<p class="so"><a class="btn" href="/so-sanh/#${x.list.slice(0, 3).map(y => y.a.page).join(',')}">So sánh ${x.list.length > 3 ? '3 app đầu' : x.list.length + ' app này'}</a></p>` : ''}</section>${x.extra.length ? `
   <section class="block"><h2>Công cụ bổ trợ</h2><p class="note">Không thay được ${esc(x.name)}, nhưng làm tốt một việc đi kèm.</p><ul class="tiles">${x.extra.map(y => tile(y.a, y.why, 'h3')).join('')}</ul></section>` : ''}
   <section class="block"><h2>Thay thế phần mềm khác</h2><ul class="swaps">${more.map(swapCard).join('')}</ul><p><a href="/thay-the/">Xem cả ${SWAPS.length} phần mềm</a></p></section>
-  <p class="note block">Tên các phần mềm thuộc về chủ sở hữu của chúng. Kho App Rust không liên kết với các công ty này.</p>`, '<a href="/thay-the/"><span aria-hidden="true">‹</span> Thay thế phần mềm</a>', 'thay-the')); }
+  <p class="note block">Tên các phần mềm thuộc về chủ sở hữu của chúng. Kiến Tha không liên kết với các công ty này.</p>`, '<a href="/thay-the/"><span aria-hidden="true">‹</span> Thay thế phần mềm</a>', 'thay-the')); }
 await put('/thay-the/', simple('Thay thế phần mềm quen thuộc bằng app Rust', `Tìm app thay cho ${SWAPS.slice(0, 5).map(x => x.name).join(', ')} và ${SWAPS.length - 5} phần mềm khác.`, '/thay-the/', 'Thay thế phần mềm quen thuộc', 'Chọn phần mềm bạn đang dùng để xem app Rust có thể thay thế.',
   SWAP_GROUPS.map(([g], i) => `<section${i ? ' class="block"' : ''}><h2>${g}</h2><ul class="swaps">${SWAPS.filter(x => x.group === g).map(swapCard).join('')}</ul></section>`).join('\n  '), '', 'thay-the'));
 // ---- Cài nhiều app một lượt ----
@@ -436,7 +436,7 @@ await put('/cai-nhieu/', simple('Cài nhiều app một lượt trên Windows, m
     ${steps('win', ['Bấm phím <b>Windows</b> trên bàn phím, gõ <b>terminal</b> rồi bấm Enter. Máy Windows 10 không có thì gõ <b>powershell</b>.', 'Bấm <b>Ctrl+V</b> để dán lệnh, rồi bấm <b>Enter</b>.', 'Chờ từng app tải và cài. Windows có thể hỏi quyền vài lần, bấm <b>Yes</b> khi đúng tên app bạn đã chọn.'])}
     ${steps('mac', ['Cài <a href="https://brew.sh" rel="noopener">Homebrew</a> trước nếu máy chưa có.', 'Mở app <b>Terminal</b>, bấm <b>Cmd+V</b> để dán lệnh, rồi bấm <b>Enter</b>.', 'Chờ từng app tải và cài.'])}
     ${steps('linux', ['Cài <a href="https://brew.sh" rel="noopener">Homebrew</a> trước nếu máy chưa có.', 'Mở terminal, dán lệnh rồi bấm <b>Enter</b>.', 'Chờ từng app tải và cài.'])}
-    <h3>Lệnh này có an toàn không?</h3><p>Lệnh chỉ gọi <code>winget</code> (công cụ cài app của Microsoft, có sẵn trong Windows 10 và 11) hoặc <code>brew</code> kèm tên app, bạn đọc được hết trên thanh dưới cùng trước khi chép. Hai công cụ này tải file từ chính dự án và kiểm tra file có bị sửa hay không. Kho App Rust không giữ file nào.</p>
+    <h3>Lệnh này có an toàn không?</h3><p>Lệnh chỉ gọi <code>winget</code> (công cụ cài app của Microsoft, có sẵn trong Windows 10 và 11) hoặc <code>brew</code> kèm tên app, bạn đọc được hết trên thanh dưới cùng trước khi chép. Hai công cụ này tải file từ chính dự án và kiểm tra file có bị sửa hay không. Kiến Tha không giữ file nào.</p>
     <p>Đừng dán vào Terminal lệnh từ trang lạ, hoặc lệnh bạn không đọc được. Đó là một kiểu lừa đảo hay gặp.</p></main></section>`, '', 'cai', '\n<script src="/cai-nhieu.js" defer></script>',
   `<div class="gio" id="gio" role="region" aria-label="App đã chọn" hidden><div class="wrap">
   <div class="gio-tren"><b id="gio-so" aria-live="polite"></b><span class="icons" id="gio-anh" aria-hidden="true"></span><button class="linkbtn" id="gio-bo" type="button">Bỏ chọn hết</button><span class="gio-nut"><button class="btn" id="gio-link" type="button">Chép link bộ này</button><button class="btn main" id="gio-lenh" type="button">Chép lệnh cài</button></span></div>
@@ -463,7 +463,7 @@ await put('/y-tuong/', simple('Ý tưởng app đang chờ người làm', 'Nh�
   `<section id="bang" aria-live="polite"><div class="empty"><p>Đang tải bảng ý tưởng…</p></div></section>
   <section class="block"><h2>Muốn làm mà chưa biết bắt đầu từ đâu?</h2><p>Chọn một ý, đọc kỹ phần “còn thiếu”, rồi làm bản nhỏ nhất giải quyết đúng chỗ đó. Ba thứ dưới đây đủ để bắt đầu với Rust.</p><ul class="like">${START.map(entry).join('')}</ul></section>
   <p class="note block">Số người cần là số thật, mỗi trình duyệt tính một lượt. Ý có nhãn “Chủ web đề cử” do chủ web chọn đưa lên đầu, không phải vì nhiều người bấm.</p>`, '', '', '\n<script src="/y-tuong.js" defer></script>'));
-await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những gì và gửi gì đi đâu.', '/rieng-tu/', 'Quyền riêng tư', 'Trang này không có tài khoản, không gắn quảng cáo hay công cụ theo dõi của bên khác.',
+await put('/rieng-tu/', simple('Quyền riêng tư', 'Kiến Tha giữ những gì và gửi gì đi đâu.', '/rieng-tu/', 'Quyền riêng tư', 'Trang này không có tài khoản, không gắn quảng cáo hay công cụ theo dõi của bên khác.',
   `<div class="cols"><main>
   <h2>Khi bạn tìm kiếm</h2><p>Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub.</p>
   <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
@@ -476,17 +476,17 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Kho App Rust giữ những
 await put('/repo/', simple('Chi tiết repo', 'Đọc phần giới thiệu của một repo GitHub bằng tiếng Việt, ngay trong web.', '/repo/', 'Đang mở…', '', '', '<a href="/#xep-hang">Bảng xếp hạng</a> <span aria-hidden="true">›</span> <a href="/#tat-ca">Tất cả repo</a>', 'xep', '\n<script src="/repo.js" defer></script>\n<script src="/goc.js" defer></script>')
   .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
   .replace(/<div class="head">[\s\S]*?<\/div>\n/, () => `<div class="app-head"><img class="ic big" id="hinh" width="88" height="88" alt=""><div><h1 id="ten">Đang mở…</h1><p class="note" id="duong"></p><p class="lede" id="mo-ta"></p>
-    <p class="alert" id="ngung" hidden>Dự án này đã ngừng phát triển.</p><p class="alert" id="canh-bao">Repo này lấy tự động từ GitHub, chưa ai trong Kho App Rust kiểm tra. Nội dung bên dưới là lời của tác giả, nên xem kỹ trước khi tải hay chạy lệnh.</p>
+    <p class="alert" id="ngung" hidden>Dự án này đã ngừng phát triển.</p><p class="alert" id="canh-bao">Repo này lấy tự động từ GitHub, chưa ai trong Kiến Tha kiểm tra. Nội dung bên dưới là lời của tác giả, nên xem kỹ trước khi tải hay chạy lệnh.</p>
     <div class="acts" id="nut"><a class="btn" id="hub" href="https://github.com" target="_blank" rel="noopener">GitHub</a><a class="btn" id="tai" href="https://github.com" target="_blank" rel="noopener">Các bản phát hành</a><a class="btn" id="nha" href="https://github.com" target="_blank" rel="noopener nofollow" hidden>Trang chủ</a><button class="btn" type="button" id="chia-se">Chia sẻ</button></div></div></div>
   <div class="cols"><main>${readme('', '')}</main><aside><section class="side" id="ben-so" hidden><h2>Thông tin</h2><dl id="so-lieu"></dl></section></aside></div>\n`));
 // ---- Giới thiệu: ai làm, chọn app thế nào, liên hệ ra sao. Lý do làm web là lời của chủ web, đừng thêm bớt khi chưa hỏi ----
-await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kho App Rust, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web.', '/gioi-thieu/', 'Giới thiệu Kho App Rust', `${apps.length} app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm.`,
+await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kiến Tha, app được chọn thế nào, số liệu lấy từ đâu và cách nhắn cho người làm web.', '/gioi-thieu/', 'Giới thiệu Kiến Tha', `${apps.length} app mã nguồn mở viết bằng Rust, kèm hướng dẫn tiếng Việt, do Uy Pham làm.`,
   `<div class="cols"><main>
   <h2>Vì sao có trang này</h2><p>Mình là Uy Pham. Ban đầu mình tìm app viết bằng Rust để tự dùng, thấy danh sách gom được có ích nên chia sẻ.</p><p>Nhiều app hay chỉ có tài liệu tiếng Anh. Trang này gom chúng về một chỗ, kèm hướng dẫn tiếng Việt, để người Việt dễ tìm hơn. Đây là dự án cá nhân, không thuộc Rust Foundation hay dự án nào trong danh sách.</p>
   <h2>App được chọn thế nào</h2><p>App lấy từ những dự án nhiều sao trên GitHub, bỏ bớt thư viện nhỏ, tài liệu học và dự án đã dừng, nên đây không phải là toàn bộ. Dự án có dấu hiệu bơm sao bị ẩn khỏi bảng xếp hạng.</p><p>Trên trang chủ, app nên thử đứng trước, rồi tới số sao. Dự án chưa tới 6 tháng có nhãn <b>Mới ra</b> và xếp sau. Không có chỗ trả tiền để lên đầu.</p>
   <h2>Số liệu và bài viết từ đâu ra</h2><p>Số sao, phiên bản và link tải lấy tự động từ GitHub và GitLab, khoảng một giờ một lần.</p><p>Bài viết và mô tả được soạn với sự hỗ trợ của AI, dựa trên trang của từng dự án. Không phải app nào cũng đã được cài thử, nên có thể có chỗ sai. Gặp chỗ sai, bấm “Thấy chỗ nào sai?” ở trang của app đó.</p>
   <h2>Tải app có an toàn không</h2><p>Nút tải lấy file từ chính dự án, trang này không giữ bản sao nào. Trang không tự quét virus, nhưng nhiều trang app có link xem kết quả quét trên VirusTotal. Bạn vẫn nên xem trang GitHub của dự án trước khi cài.</p>
-  <h2>Quảng cáo và dữ liệu của bạn</h2><p>Trang không nhận quảng cáo, không gắn link tiếp thị của mình và không cần tài khoản. Phần giới thiệu dịch từ trang gốc có thể nhắc tới nhà tài trợ của dự án đó. Những mục ấy được thu gọn, Kho App Rust không nhận gì từ họ.</p><p>Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang <a href="/rieng-tu/">Quyền riêng tư</a>.</p>
+  <h2>Quảng cáo và dữ liệu của bạn</h2><p>Trang không nhận quảng cáo, không gắn link tiếp thị của mình và không cần tài khoản. Phần giới thiệu dịch từ trang gốc có thể nhắc tới nhà tài trợ của dự án đó. Những mục ấy được thu gọn, Kiến Tha không nhận gì từ họ.</p><p>Trang tự đếm lượt xem mà không biết ai đã xem gì. Chi tiết ở trang <a href="/rieng-tu/">Quyền riêng tư</a>.</p>
   </main><aside><form class="wish nhan" id="nhan"><h2>Nhắn cho mình</h2><p class="note huong-dan">Góp ý, hỏi về một app hay đề xuất app mới đều được. Tin tới thẳng Telegram của mình, không hiện lên web.</p>
     <label>Bạn muốn nói gì?<textarea name="tin" rows="5" minlength="5" maxlength="1000" required></textarea></label>
     <label>Cách liên hệ lại (không bắt buộc)<input name="lh" maxlength="120" autocomplete="off" placeholder="Email, Telegram, Facebook"></label>
@@ -536,7 +536,7 @@ const home = `<section class="wrap home" id="home">
 // Danh sách app dựng sẵn bằng đúng đoạn mã của kho.js, coi như người xem dùng Windows. JavaScript tải xong thì vẽ lại theo máy thật.
 const homeList = new Function('CATS', 'esc', 'icon', 'favs', 'hot', 'MY_OS', code.match(/\/\*THE\*\/([\s\S]*?)\/\*END-THE\*\//)[1].replace(EN ? '.replace(".", ",")' : '', '') + '; return list => homeHtml(grouped(list, l => l.sort(byPick)), "win");')(new Function('return ' + code.match(/const CATS = (\[[\s\S]*?\n\]);/)[1])(), esc, icon, new Set(), new Set(), 'dl')(apps.map(a => ({ ...a, win: a.win || a.winFile })));
 // Menu và danh sách biểu tượng trong trang chính
-await save(new URL('index.html', root), html.replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
+await save(new URL('index.html', root), html.replace(/đã có \d+ app mã nguồn mở/, `đã có ${apps.length} app mã nguồn mở`).replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
   .replace(/<!--KHO-->[\s\S]*?<!--\/KHO-->/, () => `<!--KHO-->${homeList}<!--/KHO-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));

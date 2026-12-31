@@ -7,7 +7,7 @@
   const ask = goc => Goi.get("goc&r=" + encodeURIComponent(repo) + (goc ? "&ng=goc" : ""));
   const fit = () => { if (!short) return; const tall = body.scrollHeight > 620; body.classList.toggle("thu", tall && !open); more.hidden = !tall; more.textContent = open ? "Show less" : "Read the rest"; more.setAttribute("aria-expanded", open); };
   const grow = () => { if (short && !open) { open = true; fit(); } };
-  const NO = { "giay-phep": "This project doesn’t state a license that allows republishing, so please read it on ", "khong-co": "This project’s introduction couldn’t be read here. Try ", ngoai: "This repo isn’t on Kho App Rust’s list, so it doesn’t open here. See " };
+  const NO = { "giay-phep": "This project doesn’t state a license that allows republishing, so please read it on ", "khong-co": "This project’s introduction couldn’t be read here. Try ", ngoai: "This repo isn’t on Kien Tha’s list, so it doesn’t open here. See " };
   function stop(why) { body.innerHTML = first; body.classList.remove("thu", "cho"); more.hidden = true; for (const m of [side, top]) m.hidden = true; say.replaceChildren(why ?? NO["khong-co"], out("the project’s GitHub page"), "."); document.dispatchEvent(new CustomEvent("goc", { detail: null })); }
   const side = el("nav", "", { className: "side muc", hidden: true }), top = el("details", "", { className: "muc-hep", hidden: true }); side.setAttribute("aria-label", "Contents of the introduction");
   box.closest(".cols")?.querySelector("aside")?.append(side); body.before(top); let spy;

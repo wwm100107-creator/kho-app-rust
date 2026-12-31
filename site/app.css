@@ -1,4 +1,4 @@
-/* Kho App Rust: một bộ kiểu cho mọi trang.
+/* Kiến Tha: một bộ kiểu cho mọi trang.
    Quy ước: cam chỉ dành cho nút tải và mục đang chọn. Chữ máy chỉ dùng cho tên file, lệnh và ô tên công cụ dòng lệnh.
    Chỉ dùng 6 cỡ chữ (--t1..--t6), 2 chiều cao nút (--tall, --mid) và 2 kiểu bo góc (--r, --R). */
 /*FONT*/ /* Ba phông chữ mã nguồn mở (giấy phép OFL) lấy từ Google Fonts, đặt trong /chu/ để khỏi gọi thêm máy chủ ngoài.
