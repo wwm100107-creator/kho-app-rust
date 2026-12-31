@@ -380,6 +380,9 @@ button.need { width: 100%; font-family: inherit; color: inherit; text-align: lef
 .pick input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pt { min-width: 0; } .pt b { display: block; font-weight: 600; overflow-wrap: anywhere; } .pt span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted); font-size: var(--t2); line-height: 1.45; }
 .picks a { padding: 10px 0 10px 12px; font-size: var(--t2); color: var(--muted); } .picks a:hover { color: var(--ink); }
+/* Danh sách dựng sẵn cho Windows. Máy Mac, Linux: mau.js ghi data-he trước lần vẽ đầu, nên app của máy đó (data-o) hiện ngay, trang không nhảy. cai-nhieu.js xóa dấu này khi tự vẽ. */
+[data-he="mac"] :is(.need[data-bo], .picks li, .nhom, .nhom .more):not([data-o*="m"]), [data-he="linux"] :is(.need[data-bo], .picks li, .nhom, .nhom .more):not([data-o*="l"]) { display: none !important; }
+:is([data-he="mac"] .picks [data-o*="m"], [data-he="linux"] .picks [data-o*="l"]) { display: grid !important; } :is([data-he="mac"] .nhom .more[data-o*="m"], [data-he="linux"] .nhom .more[data-o*="l"]) { display: inline-block !important; } :is([data-he="mac"] .nhom[data-o*="m"], [data-he="linux"] .nhom[data-o*="l"]) { display: block !important; }
 .gio { position: sticky; bottom: 0; z-index: 6; margin-top: 28px; background: var(--surface); border-top: 1px solid var(--line-2); box-shadow: 0 -10px 30px color-mix(in srgb, var(--bg) 80%, transparent); }
 .gio .wrap { display: grid; gap: 10px; padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
 .gio-tren { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .gio-tren b { font-variant-numeric: tabular-nums; } .gio-nut { display: flex; gap: 8px; margin-left: auto; }
@@ -515,6 +518,7 @@ footer summary { cursor: pointer; padding-block: 6px; font-weight: 500; color: v
   .ranks .pos { padding-top: 9px; } .who .path, .val .w { display: none; }
   .app-head { gap: 14px 16px; flex-wrap: wrap; padding-bottom: 26px; } .app-head > div { flex: 1 1 100%; } .app-head .ic.big { width: 64px; height: 64px; } .app-head .ic.l.big { font-size: 28px; } .app-head h1 { margin-top: 0; }
   #nut { display: grid; grid-template-columns: 1fr 1fr; } #hub:has(+ #tai[hidden]), #nha[hidden] + #chia-se { grid-column: 1 / -1; }   /* luôn đúng hai hàng, có thêm nút Trang chủ cũng không đẩy phần dưới */
+  .acts .main + #get { flex-basis: 100%; }   /* app dòng lệnh: nút tải một hàng riêng, ba nút nhỏ hàng dưới, giống trang app khác và không đổi hàng khi phông chữ về tới */
   .ss thead th { display: flex; flex-direction: column; align-items: flex-start; } .ss thead .acts { margin-top: auto; padding-top: 14px; } .ss .acts .linkbtn { margin-inline: -10px; }
   .acts .btn.main { width: 100%; } .acts .btn:not(.main) { flex: 1; padding-inline: 8px; } .acts .size { display: none; } .btn.main .in { display: inline; }
   .tiles li { grid-template-columns: 48px minmax(0, 1fr); gap: 12px 14px; padding: 16px; align-items: start; } .tiles .ic { width: 48px; height: 48px; } .tiles .ic.l { font-size: 20px; } .tiles .ic.l.n3 { font-size: 17px; } .tiles .ic.l.n4 { font-size: 14px; }

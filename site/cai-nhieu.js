@@ -1,11 +1,11 @@
 // Cài nhiều app một lượt: chọn app, ghép thành một lệnh winget hoặc brew. Mọi thứ chạy trên máy người xem.
 (() => {
-  const $ = id => document.getElementById(id), { cai } = JSON.parse($("cau-hinh").textContent), KEY = "kho-cai", UA = navigator.userAgent;
-  const phone = /Android|iPhone|iPad/.test(UA), OS = { win: "Windows", mac: "macOS", linux: "Linux" };
+  const $ = id => document.getElementById(id), { cai } = JSON.parse($("cau-hinh").textContent), KEY = "kho-cai", dau = document.documentElement.dataset;
+  const phone = /Android|iPhone|iPad/.test(navigator.userAgent), OS = { win: "Windows", mac: "macOS", linux: "Linux" };
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
   const rows = [...document.querySelectorAll(".picks li")].map(li => ({ li, box: li.querySelector("input"), k: li.querySelector("input").value, text: norm(li.querySelector("label").textContent) }));
   const name = Object.fromEntries(rows.map(r => [r.k, r.li.querySelector("b").textContent])), icons = Object.fromEntries(rows.map(r => [r.k, r.li.querySelector(".ic")]));
-  let os = phone ? "win" : /Mac OS X/.test(UA) ? "mac" : /Linux|X11/.test(UA) ? "linux" : "win", query = ""; const open = new Set();
+  let os = dau.he || "win", query = ""; const open = new Set();   // mau.js đã nhận ra máy Mac, Linux
   const has = k => os === "win" ? cai[k]?.w : os === "mac" ? cai[k]?.c || cai[k]?.b : cai[k]?.b;
 
   const store = v => { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); const l = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(l) ? l : []; } catch { return v ?? []; } };
@@ -21,7 +21,7 @@
     return [cask.length && "brew install --cask " + cask.map(k => cai[k].c).join(" "), brew.length && "brew install " + brew.map(k => cai[k].b).join(" ")].filter(Boolean).join(" && ");
   }
   function paint() {
-    store([...chosen]); history.replaceState(null, "", chosen.size ? "#" + [...chosen].join(",") : location.pathname);
+    delete dau.he; store([...chosen]); history.replaceState(null, "", chosen.size ? "#" + [...chosen].join(",") : location.pathname);
     document.querySelectorAll("#may button").forEach(b => b.setAttribute("aria-pressed", b.dataset.may === os));
     for (const b of document.querySelectorAll("[data-bo]")) { const l = b.dataset.bo.split(" ").filter(has); b.hidden = l.length < 2; b.setAttribute("aria-pressed", l.length > 0 && l.every(k => chosen.has(k))); }
     let any = 0;

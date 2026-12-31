@@ -44,6 +44,7 @@
   });
   if (location.hash.length > 1) root.dataset.neo = location.hash.slice(1);
   try { const n = JSON.parse(localStorage.getItem("kho-fav")).length; if (n) { root.dataset.luu = n; root.style.setProperty("--luu", Math.min(12, n)); } } catch {  }
+  const ua = navigator.userAgent, he = /Android|iPhone|iPad/.test(ua) ? "" : /Mac OS X/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : ""; if (he) root.dataset.he = he;
 
   sync();
   document.addEventListener("DOMContentLoaded", sync);
