@@ -16,20 +16,20 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
 | [hardbeat920/monocode](https://github.com/hardbeat920/monocode) | 4609 | A GUI for your coding agents |
-| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4490 | herdr desktop app |
-| [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4461 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
-| [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | 4225 | A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust. |
-| [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | 4178 | A fast, native Microsoft Teams chat client. |
+| [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | 4492 | herdr desktop app |
+| [jamesondh/chimera-vocal-synth](https://github.com/jamesondh/chimera-vocal-synth) | 4462 | the ultimate vocal synthesizer - sing, speak, beatbox, and more |
+| [Kuddev/pebrel](https://github.com/Kuddev/pebrel) | 4227 | A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust. |
+| [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams) | 4180 | A fast, native Microsoft Teams chat client. |
 | [zeronsh/zeron](https://github.com/zeronsh/zeron) | 4032 | A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents. |
-| [zhinea/tinydroid](https://github.com/zhinea/tinydroid) | 3980 | An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. |
+| [zhinea/tinydroid](https://github.com/zhinea/tinydroid) | 4007 | An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser. |
 | [dsh-tauri/deepseek-harness-desktop](https://github.com/dsh-tauri/deepseek-harness-desktop) | 3776 | DSH Tauri 桌面版   Better DSH desktop, zero environment setup, preset plugins, Windows / macOS / Linux. |
 | [yhan-sun/p2wlan](https://github.com/yhan-sun/p2wlan) | 3704 | 跨平台 P2P 虚拟局域网(VirtualLAN)工具，让异地设备像在同一局域网中互联。支持 NAT 穿透、IPv6 直连、房间组网与 Relay 回退，覆盖 Windows / macOS / Linux / Android。 |
 | [stencil-hq/tern](https://github.com/stencil-hq/tern) | 3623 | ⌥ Terminal with the workspace wired in. Built by Stencil Labs. |
 | [t4t5/owly](https://github.com/t4t5/owly) | 3557 | airdrop for non-apple devices |
-| [Rover1218/PixelPerch](https://github.com/Rover1218/PixelPerch) | 3175 | A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One sm |
-| [DEEIX-AI/cpui](https://github.com/DEEIX-AI/cpui) | 3174 | Native desktop apps in Rust, rendered on the CPU. |
+| [Rover1218/PixelPerch](https://github.com/Rover1218/PixelPerch) | 3177 | A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One sm |
+| [DEEIX-AI/cpui](https://github.com/DEEIX-AI/cpui) | 3175 | Native desktop apps in Rust, rendered on the CPU. |
 | [beautifulrem/tdl-next](https://github.com/beautifulrem/tdl-next) | 3118 | A fast, resumable Telegram downloader, uploader and exporter, written in Rust. Command-line tool and full-screen TUI. |
-| [Renly1994/xiaotang-daozai](https://github.com/Renly1994/xiaotang-daozai) | 3027 | 岛仔 Daozai｜免费开源的 Windows 桌面灵动岛。看歌词、收消息、复制邮件验证码，把文件拖到岛上暂存。工作台整合日程和待办，还能常驻显示设备电量、系统性能和 AI 额度。支持任务栏停靠、动态皮肤和插件集市。 |
+| [Renly1994/xiaotang-daozai](https://github.com/Renly1994/xiaotang-daozai) | 3031 | 岛仔 Daozai｜免费开源的 Windows 桌面灵动岛。看歌词、收消息、复制邮件验证码，把文件拖到岛上暂存。工作台整合日程和待办，还能常驻显示设备电量、系统性能和 AI 额度。支持任务栏停靠、动态皮肤和插件集市。 |
 | [ooolabdev/ooosplat](https://github.com/ooolabdev/ooosplat) | 3017 | A local desktop app that turns videos and images into 3D Gaussian Splats in one click. |
 
 ## Có trong awesome-rust, từ 3000 sao
@@ -37,5 +37,5 @@ Muốn đưa lên trang: thêm vào `apps.json`. Không muốn thấy nữa: th�
 | Repo | Sao | Mô tả gốc |
 |---|---|---|
 | [babysor/UniversalThroat](https://github.com/babysor/UniversalThroat) | 36845 | A voice you can play — real-time 3D physical vocal tract in Rust & WASM. |
-| [Rover1218/PixelPerch](https://github.com/Rover1218/PixelPerch) | 3175 | A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One sm |
-| [leepokai/Codync](https://github.com/leepokai/Codync) | 3052 | Open source Grok Bot alternative, Bring your own agent and subscription: message Claude Code, Codex, Gemini CLI, Cursor, Copilot and 40+ AI agents as bots on yo |
+| [Rover1218/PixelPerch](https://github.com/Rover1218/PixelPerch) | 3177 | A Dynamic Island and a glass dock (taskbar replacement) for Windows 11 and Windows 10, on x64 and ARM64: music, calendar, file shelf, clipboard and more. One sm |
+| [leepokai/Codync](https://github.com/leepokai/Codync) | 3056 | Open source Grok Bot alternative, Bring your own agent and subscription: message Claude Code, Codex, Gemini CLI, Cursor, Copilot and 40+ AI agents as bots on yo |
