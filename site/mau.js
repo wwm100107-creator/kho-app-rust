@@ -50,6 +50,11 @@
     hold(act?.navigationType === "traverse" && APP.test(from) ? linkTo(from) : APP.test(location.pathname) ? seen(head()) : null, e.viewTransition);
   });
 
+  // Trang mở thẳng một mục bằng link có dấu #, hoặc người xem đã lưu app: ghi dấu để app.css chừa đúng chỗ ngay lần vẽ đầu, khỏi lóe mục khác rồi nhảy.
+  // Script của trang xóa dấu khi đã tự vẽ xong.
+  if (location.hash.length > 1) root.dataset.neo = location.hash.slice(1);
+  try { const n = JSON.parse(localStorage.getItem("kho-fav")).length; if (n) { root.dataset.luu = n; root.style.setProperty("--luu", Math.min(12, n)); } } catch { /* chưa lưu app nào */ }
+
   sync();
   document.addEventListener("DOMContentLoaded", sync);
   document.addEventListener("click", e => { const b = e.target.closest?.(".mau"); if (b) flip(b); });

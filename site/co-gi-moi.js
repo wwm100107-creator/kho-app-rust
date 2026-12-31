@@ -11,56 +11,66 @@ const icon = (a, cls = "") => {
   return `<span class="ic l n${t.length} ${a.kind === "cli" ? "m " : ""}${cls}" style="--h:${HUES[h % 6]}" aria-hidden="true">${esc(t)}</span>`;
 };
 /*END-TILE*/
-  const $ = id => document.getElementById(id), { raw } = JSON.parse($("cau-hinh").textContent), DAY = 864e5;
+  const $ = id => document.getElementById(id), { raw } = JSON.parse($("cau-hinh").textContent);
   const read = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const now = Date.now(); let apps = [], list = [], at = "", hot = new Set();
-  const KIND = { gui: "", cli: "Dòng lệnh", server: "Máy chủ", lib: "Thư viện", os: "Hệ điều hành" };
-  const midnight = t => new Date(t).setHours(0, 0, 0, 0), ago = t => Math.round((midnight(now) - midnight(t)) / DAY);
-  const dm = t => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
-  const dayName = t => { const n = ago(t); return n <= 0 ? "Hôm nay" : n === 1 ? "Hôm qua" : `${new Date(t).toLocaleDateString("vi-VN", { weekday: "long" })}, ${dm(t)}`; };
-  const clock = t => { const h = Math.floor((now - t) / 36e5); return h < 1 ? "Vừa xong" : h < 24 ? `${h} giờ trước` : new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }); };
+
+  /*DUNG*/
+  // Đoạn này scripts/pages.mjs cũng chạy, để dựng sẵn danh sách vào trang: Google đọc được, và trang không nhảy khi số liệu về.
+  // Có múi giờ (gio) nghĩa là đang dựng sẵn: chỉ ghi ngày giờ, vì "hôm nay" hay "3 giờ trước" sẽ sai ngay khi trang cũ đi.
+  const lam = (now, gio) => {
+  const DAY = 864e5, midnight = t => new Date(t).setHours(0, 0, 0, 0), ago = t => gio ? 9 : Math.round((midnight(now) - midnight(t)) / DAY);
+  const dm = t => new Date(t).toLocaleDateString("vi-VN", { ...gio, day: "2-digit", month: "2-digit" }).replace("-", "/");
+  const dayName = t => { const n = ago(t); return n <= 0 ? "Hôm nay" : n === 1 ? "Hôm qua" : `${new Date(t).toLocaleDateString("vi-VN", { ...gio, weekday: "long" })}, ${dm(t)}`; };
+  const clock = t => { const h = gio ? 99 : Math.floor((now - t) / 36e5); return h < 1 ? "Vừa xong" : h < 24 ? `${h} giờ trước` : new Date(t).toLocaleTimeString("vi-VN", { ...gio, hour: "2-digit", minute: "2-digit" }); };
   const cut = v => v.length > 26 ? v.slice(0, 25) + "…" : v, tag = a => `${a.url}/releases/tag/${encodeURIComponent(a.version)}`;
   const ver = a => `<span class="ver">${a.prev && a.prev !== a.version ? `<span>${esc(cut(a.prev))} →</span> ` : ""}<b>${esc(cut(a.version))}</b></span>`;
   const row = (a, when, hot) => `<li class="line ra">${icon(a, "sm")}<div><a class="t" href="/app/${a.page}/">${esc(a.name)}</a>${ver(a)}${hot ? '<span class="new hot">Chưa xem</span>' : ""}<p>${esc(a.desc)}</p></div><div class="luc"><span>${when}</span>${a.url.includes("//github.com/") ? `<a href="${esc(tag(a))}" target="_blank" rel="noopener" aria-label="Xem thay đổi của ${esc(a.name)} trên GitHub">Thay đổi gì?</a>` : ""}</div></li>`;
+  // Bản mới, xếp theo ngày
+  const newest = apps => apps.filter(a => a.released && a.version && now - Date.parse(a.released) < 30 * DAY).sort((x, y) => y.released.localeCompare(x.released));
+  const byDay = (fit, show) => {
+    const days = new Map(); for (const a of fit.slice(0, show)) { const t = Date.parse(a.released), k = dayName(t); days.set(k, [...(days.get(k) ?? []), row(a, clock(t))]); }
+    return fit.length ? [...days].map(([k, l]) => `<section class="ngay"><h2>${esc(k)}</h2><ul class="ranks ds">${l.join("")}</ul></section>`).join("") + (fit.length > show ? `<button class="btn" type="button" id="them">Xem thêm ${Math.min(40, fit.length - show)} app</button>` : "")
+      : '<div class="empty"><p>Chưa có bản mới nào trong 30 ngày qua.</p></div>';
+  };
+  // Cột phải: app mới vào kho, dự án vừa ra đời
+  const small = (a, t) => `<li class="line">${icon(a, "sm")}<div><a class="t" href="/app/${a.page}/">${esc(a.name)}</a><p>${esc(a.desc)}</p><span class="size">${t}</span></div></li>`, vn = s => s.split("-").reverse().join("/");
+  const side = apps => {
+    const come = apps.filter(a => a.added && now - Date.parse(a.added) < 60 * DAY).sort((x, y) => y.added.localeCompare(x.added)), born = apps.filter(a => a.created && now - Date.parse(a.created) < 180 * DAY).sort((x, y) => y.created.localeCompare(x.created));
+    return (come.length ? `<section class="side"><h2>Mới vào kho</h2><ul class="plain">${come.slice(0, 8).map(a => small(a, "Thêm ngày " + vn(a.added))).join("")}</ul></section>` : "")
+      + (born.length ? `<section class="side"><h2>Dự án vừa ra đời</h2><p class="note">Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọng.</p><ul class="plain">${born.slice(0, 7).map(a => small(a, "Bắt đầu từ " + vn(a.created))).join("")}</ul></section>` : "");
+  };
+  const stamp = t => `Số liệu lúc ${new Date(t).toLocaleString("vi-VN", { ...gio, hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}, tự làm mới khoảng mỗi giờ.`;
+  const tip = '<p class="tip">Lưu app bằng biểu tượng dấu trang trên thẻ app. Lần sau app đó ra bản mới, bạn sẽ thấy ngay ở đây và ở nút “Đã lưu” ngoài trang chủ.</p>';
+  return { ago, dayName, row, newest, byDay, side, stamp, tip };
+  };
+  /*END-DUNG*/
 
-  // App đã lưu
+  const now = Date.now(), { ago, dayName, row, newest, byDay, side, stamp, tip } = lam(now); let apps = [], list = [], at = "", hot = new Set();
+  // App đã lưu. Lúc đang tải, app.css chừa sẵn chỗ theo số app đã lưu (data-luu do mau.js ghi), vẽ xong thì bỏ.
+  const held = document.documentElement.dataset;
   function drawMine() {
+  delete held.luu;
   const favs = Goi.favs(), mine = apps.filter(a => favs.has(a.repo) && a.version).sort((x, y) => hot.has(y.repo) - hot.has(x.repo) || (y.released ?? "").localeCompare(x.released ?? ""));
-  $("cua-toi").innerHTML = mine.length ? `<h2>App bạn đã lưu${hot.size ? `: ${hot.size} app có bản mới` : ""}</h2><ul class="ranks ds">${mine.slice(0, 12).map(a => row(a, a.released ? (ago(Date.parse(a.released)) < 2 ? dayName(Date.parse(a.released)) : new Date(a.released).toLocaleDateString("vi-VN")) : "", hot.has(a.repo))).join("")}</ul>`
-    : `<p class="tip">Lưu app bằng biểu tượng dấu trang trên thẻ app. Lần sau app đó ra bản mới, bạn sẽ thấy ngay ở đây và ở nút “Đã lưu” ngoài trang chủ.</p>`;
+  $("cua-toi").innerHTML = mine.length ? `<h2>App bạn đã lưu${hot.size ? `: ${hot.size} app có bản mới` : ""}</h2><ul class="ranks ds">${mine.slice(0, 12).map(a => row(a, a.released ? (ago(Date.parse(a.released)) < 2 ? dayName(Date.parse(a.released)) : new Date(a.released).toLocaleDateString("vi-VN")) : "", hot.has(a.repo))).join("")}</ul>` : tip;
   }
 
-  // Bản mới, xếp theo ngày
-  const newest = () => apps.filter(a => a.released && a.version && now - Date.parse(a.released) < 30 * DAY).sort((x, y) => y.released.localeCompare(x.released));
   let kind = "gui", show = 40;
   const KINDS = { all: () => true, gui: a => a.kind === "gui", cli: a => a.kind === "cli" };
   function draw() {
     document.querySelectorAll("#loc button").forEach(b => b.setAttribute("aria-pressed", b.dataset.loc === kind));
-    const fit = list.filter(KINDS[kind]), days = new Map();
-    for (const a of fit.slice(0, show)) { const t = Date.parse(a.released), k = dayName(t); days.set(k, [...(days.get(k) ?? []), row(a, clock(t))]); }
-    $("ban-moi").innerHTML = fit.length ? [...days].map(([k, l]) => `<section class="ngay"><h2>${esc(k)}</h2><ul class="ranks ds">${l.join("")}</ul></section>`).join("") + (fit.length > show ? `<button class="btn" type="button" id="them">Xem thêm ${Math.min(40, fit.length - show)} app</button>` : "")
-      : '<div class="empty"><p>Chưa có bản mới nào trong 30 ngày qua.</p></div>';
+    if (at) $("ban-moi").innerHTML = byDay(list.filter(KINDS[kind]), show);   // số liệu chưa về thì giữ danh sách dựng sẵn
   }
   $("loc").addEventListener("click", e => { const b = e.target.closest("[data-loc]"); if (b) { kind = b.dataset.loc; show = 40; draw(); } });
   $("ban-moi").addEventListener("click", e => { if (e.target.id !== "them") return; const n = show; show += 40; draw(); $("ban-moi").querySelectorAll("a.t")[n]?.focus({ preventScroll: true }); });
 
-  // Cột phải: app mới vào kho, dự án vừa ra đời
-  const small = (a, t) => `<li class="line">${icon(a, "sm")}<div><a class="t" href="/app/${a.page}/">${esc(a.name)}</a><p>${esc(a.desc)}</p><span class="size">${t}</span></div></li>`, vn = s => s.split("-").reverse().join("/");
-  function drawSide() {
-  const come = apps.filter(a => a.added && now - Date.parse(a.added) < 60 * DAY).sort((x, y) => y.added.localeCompare(x.added)), born = apps.filter(a => a.created && now - Date.parse(a.created) < 180 * DAY).sort((x, y) => y.created.localeCompare(x.created));
-  $("ben").innerHTML = (come.length ? `<section class="side"><h2>Mới vào kho</h2><ul class="plain">${come.slice(0, 8).map(a => small(a, "Thêm ngày " + vn(a.added))).join("")}</ul></section>` : "")
-    + (born.length ? `<section class="side"><h2>Dự án vừa ra đời</h2><p class="note">Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọng.</p><ul class="plain">${born.slice(0, 7).map(a => small(a, "Bắt đầu từ " + vn(a.created))).join("")}</ul></section>` : "");
-  }
-
-  // Hiện ngay bằng số liệu đi kèm web, rồi thay bằng bản mới hơn trên GitHub khi tải xong.
+  // Danh sách dựng sẵn hiện ngay. Số liệu đi kèm web về thì đổi sang "hôm nay", "3 giờ trước", rồi thay bằng bản mới hơn trên GitHub khi tải xong.
   // Chỉ bản GitHub mới dùng để biết app đã lưu có gì chưa xem, vì bản đi kèm có thể cũ vài ngày.
   function use(d, live) {
     if (!Array.isArray(d.apps)) return;
     if (live) hot = new Set(Goi.fresh(d, true).map(a => a.repo));
     if (!(d.generated > at)) { if (hot.size) drawMine(); return; }
-    at = d.generated; apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived).map(a => ({ ...a, name: window.DESC && a.nameEn || a.name, desc: window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc })); list = newest(); drawMine(); draw(); drawSide();
-    $("luc").textContent = `Số liệu lúc ${new Date(d.generated).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" })}, tự làm mới khoảng mỗi giờ.`;
+    at = d.generated; apps = d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page) && !a.archived).map(a => ({ ...a, name: window.DESC && a.nameEn || a.name, desc: window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc })); list = newest(apps); drawMine(); draw(); $("ben").innerHTML = side(apps); $("luc").textContent = stamp(d.generated);
   }
   await Promise.allSettled([read("/data.json").then(d => use(d)), read(raw).then(d => use(d, true))]);
-  if (!at) $("ban-moi").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>';
+  if (!at) { delete held.luu; $("loc").hidden = true; $("ban-moi").insertAdjacentHTML("afterbegin", '<p class="tip">Không tải được số liệu mới, dưới đây là danh sách lưu sẵn. Kiểm tra mạng rồi tải lại trang nhé.</p>'); }
 })();

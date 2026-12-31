@@ -307,9 +307,7 @@ const whoHtml = (r, app, tags, cls = "sm") => {
     <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="opens GitHub">↗</span></a>` : `<a href="/en/repo/${r.repo}/">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
-const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
-const SCOPES = [["rust", "Rust repos"], ["all", "All of GitHub"]];
-const BOARDS = [["stars", "Most stars"], ["day", "Today"], ["week", "This week"], ["fresh", "Rising"]];
+const press = (id, key, v) => { for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === v); };
 const rank = { scope: "rust", board: "stars", data: null, asked: false, failed: false };
 const full = n => n.toLocaleString("en-US");
 const two = n => String(n).padStart(2, "0");
@@ -317,15 +315,12 @@ const when = t => { const d = new Date(t); return `${two(d.getHours())}:${two(d.
 
 function renderRank() {
   if ($("rank").hidden) return;
-  for (const [id, list, key] of [["r-scope", SCOPES, "scope"], ["r-board", BOARDS, "board"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, key)).join("");
-    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === rank[key]);
-  }
+  press("r-scope", "scope", rank.scope); press("r-board", "board", rank.board);
   const where = rank.scope === "rust" ? "Rust repos" : "GitHub repos";
   $("r-title").textContent = { stars: `Top 100 ${where} by stars`, day: `Fastest-growing ${where} today`, week: `Fastest-growing ${where} this week`, fresh: rank.scope === "rust" ? "Rising Rust repos" : "Rising repos on GitHub" }[rank.board];
   const d = rank.data, note = t => { $("r-note").textContent = t; };
-  const empty = t => { $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
-  if (!d) { note(""); return empty(rank.failed ? "Couldn’t load the ranking. Check your connection and reload." : "Loading the ranking…"); }
+  const empty = (t, cho) => { $("r-list").className = cho ? "cho" : ""; $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  if (!d) { note(""); return empty(rank.failed ? "Couldn’t load the ranking. Check your connection and reload." : "Loading the ranking…", !rank.failed); }
   const since = d.since[rank.board], upd = `Updated at ${when(d.generated)}.`;
   note({ stars: `${upd}${d.since.day ? ` Changes since ${when(d.since.day)}.` : ""}`, day: `${upd}${since ? ` Compared with ${when(since)}.` : ""}`, week: `${upd}${since ? ` Compared with ${when(since)}.` : ""}`, fresh: `${upd} Projects created in the last 30 days, by stars.` }[rank.board]);
   const rows = d[rank.scope][rank.board];
@@ -341,7 +336,7 @@ function renderRank() {
       <span class="val">${rising ? `<span class="${tone}">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small class="${tone}">${plus}</small>` : ""}`}</span></li>`;
   };
   const good = rows.filter(r => /^[\w.-]+\/[\w.-]+$/.test(r.repo)), top = good.length > 5 ? 3 : 0;
-  $("r-list").innerHTML = `${top ? `<ol class="podium">${good.slice(0, 3).map(row).join("")}</ol>` : ""}<ol class="ranks"${top ? ' start="4"' : ""}>${good.slice(top).map((r, i) => row(r, i + top)).join("")}</ol>`;
+  $("r-list").className = ""; $("r-list").innerHTML = `${top ? `<ol class="podium">${good.slice(0, 3).map(row).join("")}</ol>` : ""}<ol class="ranks"${top ? ' start="4"' : ""}>${good.slice(top).map((r, i) => row(r, i + top)).join("")}</ol>`;
 }
 const ALL = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/data/";
 const CDN = "https://cdn.jsdelivr.net/gh/wwm100107-creator/kho-app-rust@data/";
@@ -351,7 +346,6 @@ function grab(file) {
   const backup = new Promise((ok, no) => { let begun = false; const go = () => { if (begun) return; begun = true; one(CDN).then(ok, no); }; const t = setTimeout(go, 4000); first.then(() => clearTimeout(t), go); });
   return Promise.any([first, backup]);
 }
-const A_SORTS = [["stars", "Most stars"], ["pushed", "Recently updated"], ["created", "Newest"]];
 const every = { lang: "", scope: "rust", sort: "stars", q: "", show: 50, meta: null, asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
 const toRow = ([repo, stars, desc, lang, pushed, created, dead, topics = ""], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, topics, pos: i + 1 });
 
@@ -380,21 +374,18 @@ function fillLangs() {
 let turn = 0;
 async function renderAll() {
   if ($("all").hidden) return;
-  for (const [id, list, key] of [["a-scope", SCOPES, "scope"], ["a-sort", A_SORTS, "sort"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, "a" + key)).join("");
-    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset["a" + key] === every[key]);
-  }
+  press("a-scope", "ascope", every.scope); press("a-sort", "asort", every.sort);
   const lang = every.scope === "all" ? every.lang : "";
   $("a-lang").hidden = every.scope !== "all";
-  const what = every.scope === "rust" ? "Rust repos" : lang ? `repo ${lang}` : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  const what = every.scope === "rust" ? "Rust repos" : lang ? `repo ${lang}` : "repo GitHub", box = (t, cho) => { $("a-list").className = cho ? "cho" : ""; $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   const m = every.meta;
-  if (!m) { $("a-title").textContent = `All ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Couldn’t load the list. You can still search GitHub directly." : "Loading…"); }
+  if (!m) { $("a-title").textContent = `All ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Couldn’t load the list. You can still search GitHub directly." : "Loading…", !every.failed); }
   const set = m[every.scope], q = norm(every.q.trim()), my = ++turn;
   if (every.scope === "all") fillLangs();
   const parts = q || lang || (every.scope === "all" && !set.langs) || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
   $("a-title").textContent = `${full(set.count)} ${what} with ${full(set.min)}+ stars`;
   $("a-note").textContent = `Scanned at ${when(m.generated)}. GitHub has about ${full(m.totals[every.scope])} public ${every.scope === "rust" ? "Rust repos" : "repos"}; use the direct search for those under ${full(set.min)} stars.${set.hidden ? ` ${full(set.hidden)} repos with signs of fake stars are hidden.` : ""}`;
-  if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Loading…");
+  if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Loading…", true);
   try { await need(every.scope, parts); } catch { if (my === turn) box("Connection problem, the list is incomplete. Click a filter to try again."); return; }
   if (my !== turn) return;
   let rows = every.rows[every.scope];
@@ -409,7 +400,7 @@ async function renderAll() {
   if (q) $("a-title").textContent = `${full(rows.length)} ${what} matching “${every.q.trim()}”`;
   if (!rows.length) return box("No matching repos in the scanned list. Try searching GitHub directly.");
   const mine = myApps(), more = (q || lang || every.sort !== "stars" ? rows.length : set.count) - every.show;
-  $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Show 100 more repos</button>` : ""}`;
+  $("a-list").className = ""; $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Show 100 more repos</button>` : ""}`;
 }
 async function liveSearch(page) {
   const text = every.q.trim(), out = $("a-live"), btn = document.querySelector(".find .btn");
@@ -456,8 +447,9 @@ function useRank(d) {
   if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
   rank.data = d; renderRank(); checkStale();
 }
+let asked = false;
 function checkStale() {
-  const [t, limit, pace] = !$("rank").hidden ? [rank.data?.generated, 24, "every 6 hours"] : !$("all").hidden ? [every.meta?.generated, 24, "every 6 hours"] : [loadedAt, 8, "about every hour"];
+  const [t, limit, pace] = !$("rank").hidden ? [rank.done && rank.data?.generated, 24, "every 6 hours"] : !$("all").hidden ? [every.meta?.generated, 24, "every 6 hours"] : [asked && loadedAt, 8, "about every hour"];
   const h = t ? (Date.now() - Date.parse(t)) / 36e5 : 0;
   $("stale").hidden = !(h > limit);
   if (h > limit) $("stale").textContent = `These figures are old: the last update was at ${when(t)}, ${h < 48 ? Math.floor(h) + " hours" : Math.floor(h / 24) + " days"} ago. Normally this updates ${pace}.`;
@@ -466,11 +458,11 @@ setInterval(checkStale, 6e5);
 function showView() {
   const on = location.hash === "#ranking", onAll = location.hash === "#all";
   for (const el of [$("hero"), document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
-  $("rank").hidden = !on; $("all").hidden = !onAll;
+  $("rank").hidden = !on; $("all").hidden = !onAll; delete document.documentElement.dataset.neo;
   $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-rank").toggleAttribute("aria-current", on || onAll);
   if (on && !rank.asked) {
     rank.asked = true;
-    Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
+    Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { rank.done = true; if (!rank.data) { rank.failed = true; renderRank(); } checkStale(); });
   }
   const now = document.querySelector(".menu [aria-current]"); now.parentNode.scrollLeft = now.offsetLeft - 60;
   syncHome();
@@ -489,5 +481,6 @@ Promise.allSettled([load("/data.json", useData), load(REMOTE + "data.json", d =>
   for (const a of Goi.fresh(latest = d)) hot.add(a.repo);
   useData(d); if (hot.size) { renderChips(); render(); }
 })]).then(() => {
+  asked = true; checkStale();
   if (!APPS.length) { $("stale").hidden = false; $("stale").textContent = "Fresh data didn’t load, so search and filters aren’t available. Check your connection and reload the page."; }
 });

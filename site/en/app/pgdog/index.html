@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PgDog: Load balancing and sharding for PostgreSQL</title>
-<meta name="description" content="Load balancing and sharding for PostgreSQL. Details and similar apps.">
+<meta name="description" content="Load balancing and sharding for PostgreSQL. Good for: Teams whose Postgres has too many connections or must be split across machines.">
 <link rel="canonical" href="https://kientha.vercel.app/en/app/pgdog/">
 <link rel="alternate" hreflang="vi" href="https://kientha.vercel.app/app/pgdog/">
 <link rel="alternate" hreflang="en" href="https://kientha.vercel.app/en/app/pgdog/">
@@ -12,11 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kien Tha">
 <meta property="og:title" content="PgDog: Load balancing and sharding for PostgreSQL">
-<meta property="og:description" content="Load balancing and sharding for PostgreSQL. Details and similar apps.">
+<meta property="og:description" content="Load balancing and sharding for PostgreSQL. Good for: Teams whose Postgres has too many connections or must be split across machines.">
 <meta property="og:url" content="https://kientha.vercel.app/en/app/pgdog/">
 <meta property="og:image" content="https://kientha.vercel.app/the/en/pgdog.jpg?v=a65373">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PgDog: Load balancing and sharding for PostgreSQL">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico?v=4" sizes="32x32">
 <link rel="icon" href="/icon.svg?v=4" type="image/svg+xml">
@@ -27,7 +30,8 @@
 <style>@view-transition { navigation: auto; }</style>
 <script src="/en/mau.js"></script>
 <link rel="stylesheet" href="/app.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PgDog","description":"Load balancing and sharding for PostgreSQL.","url":"https://kientha.vercel.app/en/app/pgdog/","inLanguage":"en","applicationCategory":"Databases","operatingSystem":"macOS, Linux","softwareVersion":"v0.1.69"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PgDog","description":"Load balancing and sharding for PostgreSQL.","url":"https://kientha.vercel.app/en/app/pgdog/","inLanguage":"en","image":"https://kientha.vercel.app/the/en/pgdog.jpg?v=a65373","sameAs":"https://github.com/pgdogdev/pgdog","applicationCategory":"Databases","operatingSystem":"macOS, Linux","softwareVersion":"v0.1.69"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All apps","item":"https://kientha.vercel.app/en/app/"},{"@type":"ListItem","position":2,"name":"Databases","item":"https://kientha.vercel.app/en/app/#db"},{"@type":"ListItem","position":3,"name":"PgDog","item":"https://kientha.vercel.app/en/app/pgdog/"}]}</script>
 </head>
 <body class="sac" style="--sac:#5E89E1">
 <header class="site"><div class="wrap">
@@ -70,11 +74,11 @@
       <h2>Stars over time</h2>
       <p>5,730 stars today.</p>
       <figure class="bd"><div class="bd-khung" id="bd" tabindex="0" role="img" aria-label="Star chart for PgDog. 5,730 stars today. The numbers are in the table below.">
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 666.7H1000M0 333.3H1000M0 0H1000"/><path class="nen" d="M0 1000L46.2 931.3L91 827.3L137.2 730.3L182 702.5L228.2 691.5L274.5 681.5L319.2 675.2V1000H0Z"/><path class="duong" d="M0 1000L46.2 931.3L91 827.3L137.2 730.3L182 702.5L228.2 691.5L274.5 681.5L319.2 675.2"/><path class="duong dut" d="M319.2 675.2L992 46.2"/><path class="duong" d="M992 46.2L1000 45"/></svg>
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="luoi" d="M0 1000H1000M0 666.7H1000M0 333.3H1000M0 0H1000"/><path class="nen" d="M0 1000L46.2 931.3L90.9 827.3L137.1 730.3L181.8 702.5L228 691.5L274.2 681.5L319 675.2V1000H0Z"/><path class="duong" d="M0 1000L46.2 931.3L90.9 827.3L137.1 730.3L181.8 702.5L228 691.5L274.2 681.5L319 675.2"/><path class="duong dut" d="M319 675.2L991.2 46.2"/><path class="duong" d="M991.2 46.2L1000 45"/></svg>
         <span class="bd-y" style="top:66.67%">2k</span><span class="bd-y" style="top:33.33%">4k</span><span class="bd-y" style="top:0%">6k</span>
         <span class="bd-cham" style="left:100%;top:4.5%"></span><b class="bd-cuoi" style="top:4.5%">5,730</b>
         <span class="bd-ke" hidden></span><span class="bd-cham bd-xem" hidden></span><span class="bd-chu" hidden><b></b><span></span></span>
-      </div><div class="bd-x" aria-hidden="true"><span style="left:45.65%">2026</span></div>
+      </div><div class="bd-x" aria-hidden="true"><span style="left:45.61%">2026</span></div>
       <figcaption>Dashed line: there are no monthly figures from October 2025 to December 2026, so it just joins the two ends. Earlier figures are estimates from <a href="https://www.gharchive.org/" rel="noopener">GH Archive</a>.</figcaption>
       <details><summary>Show the numbers</summary><table class="bang"><thead><tr><th scope="col">When</th><th scope="col">Stars</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">End of Sep 2025</th><td>1,949</td><td></td></tr><tr><th scope="row">31 Dec 2026</th><td>5,730</td><td>+3,781</td></tr></tbody></table></details></figure>
       
@@ -95,7 +99,7 @@
   <div><h2>Explore</h2><ul><li><a href="/en/">Apps</a></li><li><a href="/en/install/">Install many apps at once</a></li><li><a href="/en/new/">What’s new</a></li><li><a href="/en/compare/">Compare apps</a></li><li><a href="/en/needs/">Choose by need</a></li><li><a href="/en/alternatives/">Alternatives</a></li><li><a href="/en/#ranking">Rankings</a></li><li><a href="/en/#all">All repos</a></li><li><a href="/en/app/">All 547 apps</a></li></ul></div>
   <div><h2>Other sources</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
 </div></div></footer>
-<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"pgdogdev/pgdog","page":"pgdog","generated":"2026-12-31T08:20:30.426Z","sao":[[20148,0],[20179,412],[20209,1036],[20240,1618],[20270,1785],[20301,1851],[20332,1911],[20362,1949],[20813,5723],[20818,5730]],"dl":[]}}</script>
+<script type="application/json" id="cau-hinh">{"raw":"https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json","app":{"repo":"pgdogdev/pgdog","page":"pgdog","generated":"2026-12-31T22:15:46.035Z","sao":[[20148,0],[20179,412],[20209,1036],[20240,1618],[20270,1785],[20301,1851],[20332,1911],[20362,1949],[20813,5723],[20819,5730]],"dl":[]}}</script>
 <script src="/en/goi.js" defer></script>
 <script src="/en/app.js" defer></script>
 <script src="/en/goc.js" defer></script>

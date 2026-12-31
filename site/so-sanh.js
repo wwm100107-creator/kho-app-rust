@@ -38,8 +38,9 @@ const icon = (a, cls = "") => {
   }
   const chip = (a, act) => `<button class="pill" type="button" data-${act}="${a.page}">${icon(a, "xs")}${esc(a.name)}</button>`;
   function draw() {
+    if (!at) return;   // số liệu chưa về thì giữ nguyên trang, về tới nơi sẽ vẽ
     const l = chosen.map(k => by.get(k)).filter(Boolean), q = norm($("ss-tim").value.trim()), full3 = l.length >= MAX;
-    history.replaceState(null, "", l.length ? "#" + l.map(a => a.page).join(",") : location.pathname);
+    history.replaceState(null, "", l.length ? "#" + l.map(a => a.page).join(",") : location.pathname); delete document.documentElement.dataset.neo;
     $("ss-mau").hidden = l.length > 0; $("ss-tim").disabled = full3; $("ss-tim").placeholder = full3 ? "Đủ 3 app, bỏ bớt một app để đổi" : l.length ? "Thêm app để so sánh" : "Gõ tên app, ví dụ Zed";
     const hit = q && !full3 ? [...by.values()].filter(a => !chosen.includes(a.page)).map(a => { const n = norm(a.name); return { a, s: n === q ? 4 : n.startsWith(q) ? 3 : n.includes(q) ? 2 : norm(a.desc).includes(q) ? 1 : 0 }; }).filter(x => x.s).sort((x, y) => y.s - x.s || (y.a.stars ?? 0) - (x.a.stars ?? 0)).slice(0, 6).map(x => x.a) : [];
     const near = !q && l.length && !full3 ? [...new Set(l.flatMap(a => bai[a.page]?.s ?? []))].filter(k => !chosen.includes(k) && by.has(k)).slice(0, 5).map(k => by.get(k)) : [];
@@ -60,6 +61,7 @@ const icon = (a, cls = "") => {
   // Hiện ngay bằng số liệu đi kèm web, rồi thay bằng bản mới hơn trên GitHub.
   const use = d => { if (Array.isArray(d.apps) && d.generated > at) { at = d.generated; by = new Map(d.apps.filter(a => /^https:\/\//.test(a.url) && /^[a-z0-9-]+$/.test(a.page)).map(a => [a.page, { ...a, name: window.DESC && a.nameEn || a.name, desc: window.DESC ? DESC[a.page] ?? a.about ?? "" : a.desc }])); draw(); } };
   chosen = hash();
-  await Promise.allSettled([read("/bai.json").then(d => { bai = d; if (at) draw(); }), read("/data.json").then(use), read(raw).then(use)]);
-  if (!at) $("ss-bang").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>';
+  const kem = read("/bai.json").then(d => { bai = d; }).catch(() => { /* thiếu bài viết kỹ thì vẫn so được số liệu */ }), ve = d => kem.then(() => use(d));   // chờ bài viết kỹ rồi vẽ một lần, khỏi chèn thêm hàng sau
+  await Promise.allSettled([read("/data.json").then(ve), read(raw).then(ve)]);
+  if (!at) delete document.documentElement.dataset.neo, $("ss-bang").innerHTML = '<div class="empty"><p>Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé.</p></div>';
 })();

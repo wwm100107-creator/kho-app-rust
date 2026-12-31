@@ -9,12 +9,14 @@
 />App thay thế ([^<]+)</ => >$1 alternatives<
 />Thay (?!thế|đổi)([^<]+)</ => >Instead of $1<
 / Link tải cho ([^"<]+?), cách cài và các app tương tự\./ =>  Downloads for $1, how to install, and similar apps.
-/ Thông tin và các app tương tự\./ =>  Details and similar apps.
+/ Cách cài và các app tương tự\./ =>  How to install it, and similar apps.
+Hợp với: => Good for:
 /So sánh (\d) app đầu/ => Compare the first $1 apps
 /So sánh (\d) app này/ => Compare these $1 apps
 />So sánh (?!app|\d)([^<]+)</ => >Compare $1<
 /Xem cả (\d+) phần mềm/ => See all $1
 /Xem cả (\d+) nhu cầu/ => See all $1 needs
+/>Xem thêm (\d+) app</ => >Show $1 more<
 />Xem cả (\d+)</ => >See all $1<
 /Có nên dùng ([^<]+)\?/ => Should you use $1?
 />Cách cài ([^<]+)</ => >How to install $1<
@@ -33,14 +35,16 @@
 /(\d+) app nên thử</ => $1 apps worth trying<
 / Gồm ([^"<]+)\./ =>  Includes $1.
 />Tất cả (\d+) app</ => >All $1 apps<
-/(\d+) ứng dụng và công cụ viết bằng Rust, xếp theo nhóm, có mô tả tiếng Việt\./ => $1 apps and tools written in Rust, sorted by category.
+/(\d+) ứng dụng và công cụ viết bằng Rust, xếp theo nhóm, có mô tả tiếng Việt\./ => $1 apps and tools written in Rust, sorted by category, each explained in plain words.
 /(\d+) ứng dụng và công cụ viết bằng Rust, xếp theo nhóm\./ => $1 apps and tools written in Rust, sorted by category.
 /Tìm app thay cho ([^"]+) và (\d+) phần mềm khác\./ => Find Rust apps to replace $1 and $2 more.
-/Chọn trong (\d+) app Windows, chép một lệnh winget rồi dán vào Terminal, máy tự tải và cài hết\. Có bộ chọn sẵn cho máy mới, văn phòng, học tập, lập trình\./ => Choose from $1 Windows apps, copy one winget command, paste it into Terminal and everything installs itself. Ready-made sets for a new computer, office work, study and coding.
+/Chọn trong (\d+) app Windows, chép một lệnh winget rồi dán vào Terminal, máy tự tải và cài hết\. Có bộ chọn sẵn cho máy mới, văn phòng, học tập, lập trình\./ => Choose from $1 Windows apps, copy one winget command and paste it into Terminal. Ready-made sets for a new computer, office work, study and coding.
 /Xem trang ([^"]+)"/ => Open the $1 page"
 /aria-label="Chép lệnh cho ([^"]+)"/ => aria-label="Copy the command for $1"
 # ---- khung chung ----
 lang="vi" => lang="en"
+og:locale" content="vi_VN" => og:locale" content="en_US"
+og:locale:alternate" content="en_US" => og:locale:alternate" content="vi_VN"
 "inLanguage":"vi" => "inLanguage":"en"
 Menu chính => Main menu
 Kho app</a> => Apps</a>
@@ -293,7 +297,6 @@ App vừa ra bản mới hôm nay, app mới vào kho. => Today's new releases a
 "Loại app" => "Type of app"
 Có giao diện => Graphical
 Dòng lệnh => Command line
-Đang tải danh sách bản mới… => Loading new releases…
 So sánh app: đặt 2, 3 app cạnh nhau => Compare apps: put 2 or 3 side by side
 So sánh app viết bằng Rust: điểm tốt, điểm cần lưu ý, dung lượng, hệ máy, giấy phép, số sao và lần cập nhật gần nhất. => Compare apps written in Rust: strengths, drawbacks, size, systems, license, stars and last update.
 Đặt 2, 3 app cạnh nhau: điểm tốt, dung lượng, hệ máy, số sao. => Put 2 or 3 apps side by side: strengths, size, systems, stars.
@@ -311,7 +314,7 @@ Muốn làm mà chưa biết bắt đầu từ đâu? => Want to build one but d
 Chọn một ý, đọc kỹ phần “còn thiếu”, rồi làm bản nhỏ nhất giải quyết đúng chỗ đó. Ba thứ dưới đây đủ để bắt đầu với Rust. => Pick an idea, read what's missing, and build the smallest version that fixes exactly that. These three are enough to start with Rust.
 Số người cần là số thật, mỗi trình duyệt tính một lượt. Ý có nhãn “Chủ web đề cử” do chủ web chọn đưa lên đầu, không phải vì nhiều người bấm. => The counts are real, one per browser. Ideas labeled “Site owner's pick” are placed first by the owner, not because of clicks. Most ideas are written in Vietnamese.
 # ---- quyền riêng tư ----
-Kiến Tha giữ những gì và gửi gì đi đâu. => What Kien Tha keeps and what it sends where.
+Web không cần tài khoản, không quảng cáo, không gắn công cụ theo dõi của bên khác. Trang này ghi rõ Kiến Tha giữ những gì và gửi gì đi đâu. => No account, no ads and no third-party trackers. This page spells out what Kien Tha keeps and what it sends where.
 Trang này không có tài khoản, không gắn quảng cáo hay công cụ theo dõi của bên khác. => This site has no accounts, no ads and no third-party trackers.
 Khi bạn tìm kiếm => When you search
 Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub. => What you type in the search box is handled on your own computer. When you click “Search deeper” or press Enter on a whole sentence, it may be sent to Google Gemini to understand it. Google may read and use it to improve its services, so don't include anything private. Nothing is sent for visitors in Europe and the UK. The site's server keeps the topics Gemini extracts for 30 days to avoid asking again, and counts needs no app covers yet, storing only the topic, such as “pill reminder”, never your sentence or anything about you. Under “All repos”, keywords you search directly are sent to GitHub.
@@ -498,11 +501,8 @@ Mạng bị gián đoạn, chưa tìm được trong các repo khác. Bấm lạ
 Đang gửi… => Sending…
 Chưa có mô tả. => No description.
 mở GitHub => opens GitHub
-Repo Rust" => Rust repos"
 Toàn bộ GitHub => All of GitHub
 "Hôm nay" => "Today"
-"Tuần này" => "This week"
-"Mới nổi" => "Rising"
 /\$\{two\(d\.getHours\(\)\)\}:\$\{two\(d\.getMinutes\(\)\)\} ngày \$\{two\(d\.getDate\(\)\)\}\/\$\{two\(d\.getMonth\(\) \+ 1\)\}/ => ${two(d.getHours())}:${two(d.getMinutes())} on ${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
 repo trên GitHub => GitHub repos
 `100 ${where} nhiều sao nhất` => `Top 100 ${where} by stars`
@@ -513,6 +513,16 @@ Repo mới nổi trên GitHub => Rising repos on GitHub
 repo Rust" => Rust repos"
 Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang. => Couldn't load the ranking. Check your connection and reload.
 Đang tải bảng xếp hạng… => Loading the ranking…
+100 repo Rust nhiều sao nhất => Top 100 Rust repos by stars
+Tất cả repo Rust => All Rust repos
+>Repo Rust</button> => >Rust repos</button>
+>Nhiều sao</button> => >Most stars</button>
+>Hôm nay</button> => >Today</button>
+>Tuần này</button> => >This week</button>
+>Mới nổi</button> => >Rising</button>
+>Mới cập nhật</button> => >Recently updated</button>
+>Mới tạo</button> => >Newest</button>
+Đang tải bảng so sánh… => Loading the comparison…
 `Cập nhật lúc ${when(d.generated)}.` => `Updated at ${when(d.generated)}.`
 Số tăng giảm so với lúc => Changes since
 So với lúc => Compared with
@@ -522,7 +532,6 @@ Chưa đủ số liệu để tính. Bảng này cần khoảng 2 ngày để b�
 Không có repo nào tăng sao trong khoảng này. => No repos gained stars in this period.
 "${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng" => "${r.move > 0 ? "Up" : "Down"} ${Math.abs(r.move)} places"
 `Tạo ngày ${day(r.created)}` => `Created ${day(r.created)}`
-"Mới tạo" => "Newest"
 `Tất cả ${what}` => `All ${what}`
 Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được. => Couldn't load the list. You can still search GitHub directly.
 ${full(set.count)} ${what} từ ${full(set.min)} sao => ${full(set.count)} ${what} with ${full(set.min)}+ stars
@@ -605,12 +614,10 @@ Bộ app cài một lượt => A set of apps to install at once
 Đã chép link. Mở link này trên máy khác là hiện đúng bộ app vừa chọn. => Link copied. Open it on another computer to see the same set.
 Gửi sang máy tính => Send to computer
 # co-gi-moi.js
-"Máy chủ" => "Server"
-"Thư viện" => "Library"
 "Hôm qua" => "Yesterday"
 "Vừa xong" => "Just now"
 `${h} giờ trước` => `${h} ${h === 1 ? "hour" : "hours"} ago`
-{ day: "2-digit", month: "2-digit" } => { day: "numeric", month: "short" }
+day: "2-digit", month: "2-digit" }).replace("-", "/") => day: "numeric", month: "short" })
 day: "2-digit", month: "2-digit", year: "numeric" => day: "numeric", month: "short", year: "numeric"
 >Chưa xem< => >Unseen<
 Xem thay đổi của ${esc(a.name)} trên GitHub => See what changed in ${esc(a.name)} on GitHub
@@ -626,8 +633,9 @@ Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọn
 "Bắt đầu từ " => "Started "
 Số liệu lúc ${ => Figures from ${
 , tự làm mới khoảng mỗi giờ. => , refreshed about every hour.
-Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé. => Couldn't load the data. Check your connection and reload.
+Không tải được số liệu mới, dưới đây là danh sách lưu sẵn. Kiểm tra mạng rồi tải lại trang nhé. => Couldn't load the latest data, so this is the saved list. Check your connection and reload.
 # so-sanh.js
+Không tải được số liệu. Kiểm tra mạng rồi tải lại trang nhé. => Couldn't load the data. Check your connection and reload.
 "Điểm tốt" => "Strengths"
 "Cần lưu ý" => "Keep in mind"
 "Hợp với" => "Good for"

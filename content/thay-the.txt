@@ -25,7 +25,7 @@ Concat: Dựng video mã nguồn mở, làm theo hướng của CapCut.
 FilmCraft: Dựng phim nhiều lớp. Dự án rất mới.
 + Gyroflow: Chống rung cho video trước khi đưa vào dựng.
 ! Các app dựng phim ở đây còn trẻ. Hãy xuất thử một đoạn ngắn trước khi làm dự án thật.
-@after-effects | Adobe After Effects | hiệu ứng chuyển động
+@after-effects | Adobe After Effects | làm hiệu ứng chuyển động
 EffectCraft: Làm hiệu ứng và đồ họa chuyển động. Dự án rất mới.
 fframes: Tạo video bằng code, dành cho lập trình viên.
 @indesign | Adobe InDesign | dàn trang
@@ -47,7 +47,7 @@ SolidCraft: Thiết kế chi tiết 3D theo tham số. Dự án rất mới.
 WordCraft: Soạn thảo có giao diện quen thuộc. Dự án rất mới.
 Typst: Hợp với luận văn, báo cáo có công thức.
 ! Mở file Word phức tạp có thể bị lệch bố cục. LibreOffice ổn định hơn nếu bạn trao đổi file nhiều.
-@excel | Microsoft Excel | bảng tính
+@excel | Microsoft Excel | làm bảng tính
 GridCraft: Bảng tính mã nguồn mở. Dự án rất mới.
 + qsv: Lọc, gộp, thống kê file CSV rất lớn bằng dòng lệnh.
 + Tabiew: Xem nhanh file CSV, Parquet trong terminal.
@@ -166,6 +166,6 @@ Sonic: Rất nhẹ, hợp với server nhỏ.
 @amazon-s3 | Amazon S3 | lưu trữ file
 Garage: Tự dựng trên vài máy nhỏ.
 RustFS: Hiệu năng cao, tương thích S3.
-@firebase | Firebase | backend cho app
+@firebase | Firebase | làm backend cho app
 TrailBase: Gói trong một file chạy, có đăng nhập và API.
 SurrealDB: Database có API thời gian thực.

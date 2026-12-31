@@ -42,6 +42,8 @@
     if (!e.viewTransition || calm.matches) return hold(null); const act = window.navigation?.activation, from = act?.from?.url ? new URL(act.from.url).pathname : "";
     hold(act?.navigationType === "traverse" && APP.test(from) ? linkTo(from) : APP.test(location.pathname) ? seen(head()) : null, e.viewTransition);
   });
+  if (location.hash.length > 1) root.dataset.neo = location.hash.slice(1);
+  try { const n = JSON.parse(localStorage.getItem("kho-fav")).length; if (n) { root.dataset.luu = n; root.style.setProperty("--luu", Math.min(12, n)); } } catch {  }
 
   sync();
   document.addEventListener("DOMContentLoaded", sync);

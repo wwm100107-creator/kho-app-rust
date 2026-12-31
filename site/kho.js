@@ -334,11 +334,9 @@ const whoHtml = (r, app, tags, cls = "sm") => {
     <div class="who">${app ? `<a ${pageOf(app)}>${esc(app.name)}</a>` : r.live ? `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${esc(name)}\u00a0<span aria-label="mở GitHub">↗</span></a>` : `<a href="/repo/${r.repo}/">${esc(name)}</a>`}<span class="path">${esc(r.repo)}</span>
       <p>${esc(say(app, r))}${tags.length ? `<span class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</span>` : ""}</p></div>`;
 };
-const segBtn = (value, label, attr) => `<button type="button" data-${attr}="${value}" aria-pressed="false">${esc(label)}</button>`;
+const press = (id, key, v) => { for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === v); };   // nút có sẵn trong index.html
 
 // ---- Bảng xếp hạng ----
-const SCOPES = [["rust", "Repo Rust"], ["all", "Toàn bộ GitHub"]];
-const BOARDS = [["stars", "Nhiều sao"], ["day", "Hôm nay"], ["week", "Tuần này"], ["fresh", "Mới nổi"]];
 const rank = { scope: "rust", board: "stars", data: null, asked: false, failed: false };
 const full = n => n.toLocaleString("vi-VN");
 const two = n => String(n).padStart(2, "0");
@@ -346,15 +344,12 @@ const when = t => { const d = new Date(t); return `${two(d.getHours())}:${two(d.
 
 function renderRank() {
   if ($("rank").hidden) return;
-  for (const [id, list, key] of [["r-scope", SCOPES, "scope"], ["r-board", BOARDS, "board"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, key)).join("");
-    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset[key] === rank[key]);
-  }
+  press("r-scope", "scope", rank.scope); press("r-board", "board", rank.board);
   const where = rank.scope === "rust" ? "repo Rust" : "repo trên GitHub";
   $("r-title").textContent = { stars: `100 ${where} nhiều sao nhất`, day: `Các ${where} tăng sao nhanh nhất trong ngày`, week: `Các ${where} tăng sao nhanh nhất trong tuần`, fresh: rank.scope === "rust" ? "Repo Rust mới nổi" : "Repo mới nổi trên GitHub" }[rank.board];
   const d = rank.data, note = t => { $("r-note").textContent = t; };
-  const empty = t => { $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
-  if (!d) { note(""); return empty(rank.failed ? "Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang." : "Đang tải bảng xếp hạng…"); }
+  const empty = (t, cho) => { $("r-list").className = cho ? "cho" : ""; $("r-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  if (!d) { note(""); return empty(rank.failed ? "Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang." : "Đang tải bảng xếp hạng…", !rank.failed); }
   const since = d.since[rank.board], upd = `Cập nhật lúc ${when(d.generated)}.`;
   note({ stars: `${upd}${d.since.day ? ` Số tăng giảm so với lúc ${when(d.since.day)}.` : ""}`, day: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, week: `${upd}${since ? ` So với lúc ${when(since)}.` : ""}`, fresh: `${upd} Dự án tạo trong 30 ngày qua, xếp theo số sao.` }[rank.board]);
   const rows = d[rank.scope][rank.board];
@@ -370,7 +365,7 @@ function renderRank() {
       <span class="val">${rising ? `<span class="${tone}">${plus}</span><small>★ ${full(r.stars)}</small>` : `★ ${full(r.stars)}${plus ? `<small class="${tone}">${plus}</small>` : ""}`}</span></li>`;
   };
   const good = rows.filter(r => /^[\w.-]+\/[\w.-]+$/.test(r.repo)), top = good.length > 5 ? 3 : 0;
-  $("r-list").innerHTML = `${top ? `<ol class="podium">${good.slice(0, 3).map(row).join("")}</ol>` : ""}<ol class="ranks"${top ? ' start="4"' : ""}>${good.slice(top).map((r, i) => row(r, i + top)).join("")}</ol>`;
+  $("r-list").className = ""; $("r-list").innerHTML = `${top ? `<ol class="podium">${good.slice(0, 3).map(row).join("")}</ol>` : ""}<ol class="ranks"${top ? ' start="4"' : ""}>${good.slice(top).map((r, i) => row(r, i + top)).join("")}</ol>`;
 }
 // ---- Tất cả repo ----
 const ALL = "https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/data/";
@@ -382,7 +377,6 @@ function grab(file) {
   const backup = new Promise((ok, no) => { let begun = false; const go = () => { if (begun) return; begun = true; one(CDN).then(ok, no); }; const t = setTimeout(go, 4000); first.then(() => clearTimeout(t), go); });
   return Promise.any([first, backup]);
 }
-const A_SORTS = [["stars", "Nhiều sao"], ["pushed", "Mới cập nhật"], ["created", "Mới tạo"]];
 const every = { lang: "", scope: "rust", sort: "stars", q: "", show: 50, meta: null, asked: false, failed: false, rows: { rust: [], all: [] }, wait: {}, live: null };
 const toRow = ([repo, stars, desc, lang, pushed, created, dead, topics = ""], i) => ({ repo, stars, desc, lang, pushed, created, dead: !!dead, topics, pos: i + 1 });
 
@@ -413,21 +407,18 @@ function fillLangs() {
 let turn = 0;
 async function renderAll() {
   if ($("all").hidden) return;
-  for (const [id, list, key] of [["a-scope", SCOPES, "scope"], ["a-sort", A_SORTS, "sort"]]) {
-    if (!$(id).children.length) $(id).innerHTML = list.map(([k, label]) => segBtn(k, label, "a" + key)).join("");
-    for (const b of $(id).children) b.setAttribute("aria-pressed", b.dataset["a" + key] === every[key]);
-  }
+  press("a-scope", "ascope", every.scope); press("a-sort", "asort", every.sort);
   const lang = every.scope === "all" ? every.lang : "";
   $("a-lang").hidden = every.scope !== "all";
-  const what = every.scope === "rust" ? "repo Rust" : lang ? `repo ${lang}` : "repo GitHub", box = t => { $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  const what = every.scope === "rust" ? "repo Rust" : lang ? `repo ${lang}` : "repo GitHub", box = (t, cho) => { $("a-list").className = cho ? "cho" : ""; $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   const m = every.meta;
-  if (!m) { $("a-title").textContent = `Tất cả ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được." : "Đang tải danh sách…"); }
+  if (!m) { $("a-title").textContent = `Tất cả ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được." : "Đang tải danh sách…", !every.failed); }
   const set = m[every.scope], q = norm(every.q.trim()), my = ++turn;
   if (every.scope === "all") fillLangs();
   const parts = q || lang || (every.scope === "all" && !set.langs) || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
   $("a-title").textContent = `${full(set.count)} ${what} từ ${full(set.min)} sao`;
   $("a-note").textContent = `Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp.${set.hidden ? ` Đã ẩn ${full(set.hidden)} repo có dấu hiệu bơm sao.` : ""}`;
-  if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Đang tải danh sách…");
+  if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Đang tải danh sách…", true);
   try { await need(every.scope, parts); } catch { if (my === turn) box("Mạng bị gián đoạn, chưa tải đủ danh sách. Bấm lại bộ lọc để thử lại."); return; }
   if (my !== turn) return;
   let rows = every.rows[every.scope];
@@ -442,7 +433,7 @@ async function renderAll() {
   if (q) $("a-title").textContent = `${full(rows.length)} ${what} khớp “${every.q.trim()}”`;
   if (!rows.length) return box("Không có repo nào khớp trong danh sách đã quét. Thử nút tìm trực tiếp trên GitHub.");
   const mine = myApps(), more = (q || lang || every.sort !== "stars" ? rows.length : set.count) - every.show;
-  $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
+  $("a-list").className = ""; $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Xem thêm 100 repo</button>` : ""}`;
 }
 
 // Hỏi thẳng GitHub, phủ mọi repo công khai. GitHub cho khoảng 10 lượt mỗi phút.
@@ -492,9 +483,11 @@ function useRank(d) {
   if (!d.rust?.stars || !d.all?.stars || (rank.data && !(d.generated > rank.data.generated))) return;
   rank.data = d; renderRank(); checkStale();
 }
+let asked = false;   // đã hỏi xong bản mới nhất trên GitHub, dù được hay không
 function checkStale() {
   // Kho app cập nhật khoảng mỗi giờ, hai mục còn lại khoảng 6 tiếng một lần.
-  const [t, limit, pace] = !$("rank").hidden ? [rank.data?.generated, 24, "6 tiếng một lần"] : !$("all").hidden ? [every.meta?.generated, 24, "6 tiếng một lần"] : [loadedAt, 8, "khoảng mỗi giờ"];
+  // Bản kèm theo web có thể cũ vài ngày. Phải chờ hỏi xong GitHub mới xét cũ hay mới, không thì dòng báo lóe lên rồi mất và đẩy cả trang nhảy.
+  const [t, limit, pace] = !$("rank").hidden ? [rank.done && rank.data?.generated, 24, "6 tiếng một lần"] : !$("all").hidden ? [every.meta?.generated, 24, "6 tiếng một lần"] : [asked && loadedAt, 8, "khoảng mỗi giờ"];
   const h = t ? (Date.now() - Date.parse(t)) / 36e5 : 0;
   $("stale").hidden = !(h > limit);
   if (h > limit) $("stale").textContent = `Số liệu trang này đang cũ: lần cập nhật gần nhất là ${when(t)}, cách đây ${h < 48 ? Math.floor(h) + " giờ" : Math.floor(h / 24) + " ngày"}. Bình thường trang cập nhật ${pace}.`;
@@ -503,11 +496,11 @@ setInterval(checkStale, 6e5);
 function showView() {
   const on = location.hash === "#xep-hang", onAll = location.hash === "#tat-ca";
   for (const el of [$("hero"), document.querySelector(".bar"), document.querySelector(".filters"), $("results")]) el.hidden = on || onAll;
-  $("rank").hidden = !on; $("all").hidden = !onAll;
+  $("rank").hidden = !on; $("all").hidden = !onAll; delete document.documentElement.dataset.neo;
   $("v-kho").toggleAttribute("aria-current", !on && !onAll); $("v-rank").toggleAttribute("aria-current", on || onAll);
   if (on && !rank.asked) {
     rank.asked = true;
-    Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { if (!rank.data) { rank.failed = true; renderRank(); } });
+    Promise.allSettled([load("/ranking.json", useRank), load(REMOTE + "ranking.json", useRank)]).then(() => { rank.done = true; if (!rank.data) { rank.failed = true; renderRank(); } checkStale(); });
   }
   const now = document.querySelector(".menu [aria-current]"); now.parentNode.scrollLeft = now.offsetLeft - 60;
   syncHome();
@@ -530,5 +523,6 @@ Promise.allSettled([load("/data.json", useData), load(REMOTE + "data.json", d =>
   for (const a of Goi.fresh(latest = d)) hot.add(a.repo);
   useData(d); if (hot.size) { renderChips(); render(); }
 })]).then(() => {
+  asked = true; checkStale();
   if (!APPS.length) { $("stale").hidden = false; $("stale").textContent = "Không tải được số liệu mới nên ô tìm và bộ lọc chưa dùng được. Kiểm tra mạng rồi tải lại trang."; }
 });
