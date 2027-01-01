@@ -730,3 +730,66 @@ title="Lưu app"> => title="Save app">
 "Không có giao diện" => "No interface"
 # Tên web: bản tiếng Anh viết không dấu
 Kiến Tha => Kien Tha
+
+# ---- tin tức ----
+<span class="w">Tin tức</span><span class="s">Tin</span> => <span class="w">News</span><span class="s">News</span>
+Tin tức AI, lập trình, app và bảo mật => AI, coding, app and security news
+Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới về AI, lập trình, app và bảo mật, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì. => Each day's tech stories most worth reading, on AI, coding, apps and security, explained in brief: what happened, the background and what people are saying.
+Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì. => Each day's tech stories most worth reading, explained in brief: what happened, the background and what people are saying.
+Tin tức => News
+Lọc tin theo nhóm => Filter news by topic
+>Lập trình</button> => >Coding</button>
+>App</button> => >Apps</button>
+>Bảo mật</button> => >Security</button>
+Đang kết nối… => Connecting…
+Phần tin tức cần bật JavaScript để tải tin mới. => Turn on JavaScript to load the latest news.
+Điểm và phần kể lại do AI viết từ bài gốc nên có thể sai, hãy mở bài gốc trước khi tin hoặc trích lại. Bài viết thuộc về nơi đăng. => Scores and summaries are written by AI from the original articles and can be wrong, so open the original before you rely on or quote it. Articles belong to their publishers.
+Đang nóng trên GitHub => Hot on GitHub today
+Nguồn đang nghe => Sources we follow
+ và bản mới của các app trong kho. => , plus new releases of the apps on this site.
+/Khi có người xem, mỗi nguồn được đọc lại sau (\d+) đến (\d+) phút\. Bản mới của app trong kho cập nhật khoảng mỗi giờ\./ => While someone is reading, each source is checked again every $1 to $2 minutes. App releases update about once an hour.
+Tin mới nhất => Latest news
+Xem tất cả tin tức => See all news
+>Khi bạn đọc tin tức< => >When you read the news<
+Máy chủ của Kiến Tha đọc các nguồn tin rồi gửi kết quả cho bạn, nên những nơi đó không biết bạn đang xem. Chỉ khi bấm vào một tin, bạn mới sang trang của nơi đăng. Google Gemini xếp nhóm, chấm điểm, dịch tiêu đề và tóm tắt các tin này. Gemini chỉ nhận nội dung tin, không nhận thông tin nào về bạn. => The Kien Tha server reads the news sources and sends you the results, so those sites don't know you are reading. You only visit a publisher's site when you click a story. Google Gemini sorts these stories by topic, scores them, translates headlines and writes the summaries. Gemini only receives the stories, never any information about you.
+Số sao tăng trong ngày => Stars gained in a day
+`${m} phút trước` => `${m} min ago`
+${x.s} ra bản ${x.r} => ${x.s} ${x.r} is out
+Bản mới trong kho => New release
+`${full(x.p)} điểm` => `${full(x.p)} points`
+`${p} trên Hacker News` => `${p} on Hacker News`
+, cũng có trên ${them => , also on ${them
+Xem thêm ${Math.min(MOI, l.length - show)} tin => Show ${Math.min(MOI, l.length - show)} more
+Chưa có tin nào thuộc nhóm này trong mấy ngày qua. => No stories on this topic in the past few days.
+`Có ${n} tin mới, bấm để xem` => `${n} new ${n === 1 ? "story" : "stories"}, click to show`
+`${s} giây trước` => `${s} ${s === 1 ? "second" : "seconds"} ago`
+`${Math.floor(s / 60)} phút trước` => `${Math.floor(s / 60)} min ago`
+`${Math.floor(s / 3600)} giờ trước` => `${Math.floor(s / 3600)} h ago`
+Mất mạng, đang hiện tin cũ => You are offline, showing earlier stories
+Mất mạng, chưa tải được tin => You are offline, no stories loaded
+Máy chủ đang bận, sẽ tự thử lại => The server is busy, will retry
+Kiểm lại lần cuối ${lau} => Last checked ${lau}
+Đang nghe trực tiếp, kiểm lại ${lau} => Live, checked ${lau}
+Đang không đọc được nguồn này => This source can't be reached right now
+Chưa tải được tin lúc này. => News couldn't be loaded right now.
+Chưa tải được tin. Trang sẽ tự thử lại sau ít phút. => News couldn't be loaded. This page will retry in a few minutes.
+Tin AI, lập trình, app và bảo mật trên thế giới, cập nhật liên tục. => AI, coding, app and security news from around the world, updated all day.
+Đáng đọc hôm nay => Worth reading today
+Xem lại tin đáng đọc của ngày khác => See the picks from another day
+<p id="tin-phu">Đang tải…</p> => <p id="tin-phu">Loading…</p>
+>Vừa ra< => >Just in<
+`Đáng đọc ngày ${gon(xem)}` => `Worth reading on ${gon(xem)}`
+`Đáng đọc ngày ${gon(n)}` => `Worth reading on ${gon(n)}`
+`Chọn ${d.l.length} trong ${full(d.tong)} tin của ngày hôm đó.` => `${d.l.length} picked from ${full(d.tong)} stories that day.`
+`Chọn ${d.l.length} trong ${full(d.tong)} tin của 24 giờ qua.` => `${d.l.length} picked from ${full(d.tong)} stories in the past 24 hours.`
+Không có tin nào thuộc nhóm này trong danh sách đáng đọc. => No stories on this topic among the picks.
+Đang đọc và chấm tin, vài phút nữa sẽ có. => Reading and scoring the stories. The picks will be here in a few minutes.
+Chưa mở được tin của ngày này. Bạn thử lại sau, hoặc chọn ngày khác. => Couldn't load that day's stories. Try again later, or choose another day.
+${d} trên 10 điểm => ${d} out of 10
+Điểm đáng đọc: ${d} trên 10 => Worth reading: ${d} out of 10
+"Bối cảnh" => "Background"
+"Tác động" => "Why it matters"
+"Bàn luận" => "Discussion"
+"Bối cảnh và bàn luận" => "Background and discussion"
+"Đọc bài gốc" => "Read the original"
+"Xem bàn luận trên Hacker News" => "See the discussion on Hacker News"

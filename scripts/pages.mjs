@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import dichTay from './dich-tay.mjs';
+import dichTay, { read as docDich } from './dich-tay.mjs';
+import { NGUON, NHOM } from '../site/api/_nguon.mjs';
 const SITE = 'https://kientha.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
 const EN = process.env.NGON === 'en', LOC = EN ? 'en-US' : 'vi-VN';
 const pub = new URL('../site/', import.meta.url), root = EN ? new URL('en/', pub) : pub, dir = new URL('app/', root);
@@ -56,9 +57,9 @@ for (const b of BO) for (const a of b.list) if (!LENH[a.page]?.w || REVIEW.get(a
 const NEED_EN = new Map((await text('en/nhu-cau.txt')).map(l => { const [vi, en, name, intro] = l.slice(1).split('|').map(s => s.trim()); return [vi, { en, name, intro }]; }));
 for (const n of NEEDS) { const e = NEED_EN.get(n.k); if (!e) throw new Error('en/nhu-cau.txt thiếu ' + n.k); if (EN) Object.assign(n, { name: e.name, intro: e.intro }); }
 // ---- Hai ngôn ngữ ----
-const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/repo/': '/en/repo/', '/404.html': '/en/' };
+const EN_PATH = { '/': '/en/', '/app/': '/en/app/', '/cai-nhieu/': '/en/install/', '/co-gi-moi/': '/en/new/', '/tin-tuc/': '/en/news/', '/so-sanh/': '/en/compare/', '/thay-the/': '/en/alternatives/', '/nhu-cau/': '/en/needs/', '/y-tuong/': '/en/ideas/', '/rieng-tu/': '/en/privacy/', '/gioi-thieu/': '/en/about/', '/repo/': '/en/repo/', '/404.html': '/en/' };
 const enPath = p => EN_PATH[p] ?? (/^\/app\/[^/]+\/$/.test(p) ? '/en' + p : /^\/thay-the\/[a-z0-9-]+\/$/.test(p) ? p.replace('/thay-the/', '/en/alternatives/') : /^\/nhu-cau\/[a-z0-9-]+\/$/.test(p) ? `/en/needs/${NEED_EN.get(p.split('/')[2])?.en ?? (() => { throw new Error('Không có nhu cầu ' + p); })()}/` : /^\/repo\/.+\/$/.test(p) ? '/en' + p : null);
-const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'so-sanh', 'nhan', 'goc', 'repo'];
+const EN_JS = ['kho', 'app', 'goi', 'mau', 'tim', 'y-tuong', 'cai-nhieu', 'co-gi-moi', 'tin-tuc', 'so-sanh', 'nhan', 'goc', 'repo'];
 const DICT = (await enText('giao-dien.txt')).map(l => { const cut = l.includes(' ==> ') ? ' ==> ' : ' => ', i = l.indexOf(cut); if (i < 0) throw new Error('giao-dien.txt: ' + l); const a = l.slice(0, i), b = l.slice(i + cut.length), r = a.match(/^\/(.+)\/([gimsu]*)$/s); return r ? [new RegExp(r[1], r[2] + 'g'), b] : [a, b]; }).sort((a, b) => (b[0].source ?? b[0]).length - (a[0].source ?? a[0]).length);
 const USED = new Set(), LEFT = new Map(), VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèẻẽẹềếểễệìỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 const enLinks = s => s.replace(/((?:href|content)="|"(?:url|item)":")(https:\/\/kientha\.vercel\.app)?(\/[^"#?]*)([#?][^"]*)?"/g, (m, pre, site = '', p, rest = '') => { if (pre.startsWith('content') && !site) return m; const to = enPath(p); return to ? `${pre}${site}${to}${rest}"` : m; }).replace(/src="\/([a-z-]+)\.js"/g, (m, k) => EN_JS.includes(k) ? `src="/en/${k}.js"` : m).replace(/<script src="\/en\/(kho|co-gi-moi|so-sanh)\.js" defer>/, m => '<script src="/en/desc.js" defer></script>\n' + m);
@@ -224,7 +225,7 @@ const badge = a => isNew(a) ? ' <span class="new">Mới ra</span>' : '';
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const menu = on => `<header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/icon.svg?v=4" width="32" height="32" alt="">Kiến Tha</a>
-  <nav class="menu" aria-label="Menu chính">${[['/#kho', 'Kho app', 'kho'], ['/nhu-cau/', '<span class="w">Theo nhu cầu</span><span class="s">Nhu cầu</span>', 'nhu-cau'], ['/thay-the/', '<span class="w">Thay thế phần mềm</span><span class="s">Thay thế</span>', 'thay-the'], ['/cai-nhieu/', '<span class="w">Cài nhiều app</span><span class="s">Cài nhiều</span>', 'cai'], ['/co-gi-moi/', '<span class="w">Có gì mới</span><span class="s">Mới</span>', 'moi'], ['/#xep-hang', '<span class="w">Bảng xếp hạng</span><span class="s">Xếp hạng</span>', 'rank']].map(([h, t, k]) => `<a href="${on === 'home' ? h.replace(/^\/#/, '#') : h}"${on === 'home' && h.startsWith('/#') ? ` id="v-${k}"` : ''}${k === 'cai' ? ' class="may-tinh"' : ''}${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <nav class="menu" aria-label="Menu chính">${[['/#kho', 'Kho app', 'kho'], ['/tin-tuc/', '<span class="w">Tin tức</span><span class="s">Tin</span>', 'tin'], ['/nhu-cau/', '<span class="w">Theo nhu cầu</span><span class="s">Nhu cầu</span>', 'nhu-cau'], ['/thay-the/', '<span class="w">Thay thế phần mềm</span><span class="s">Thay thế</span>', 'thay-the'], ['/cai-nhieu/', '<span class="w">Cài nhiều app</span><span class="s">Cài nhiều</span>', 'cai'], ['/co-gi-moi/', '<span class="w">Có gì mới</span><span class="s">Mới</span>', 'moi'], ['/#xep-hang', '<span class="w">Bảng xếp hạng</span><span class="s">Xếp hạng</span>', 'rank']].map(([h, t, k]) => `<a href="${on === 'home' ? h.replace(/^\/#/, '#') : h}"${on === 'home' && h.startsWith('/#') ? ` id="v-${k}"` : ''}${k === 'cai' ? ' class="may-tinh"' : ''}${k === on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <!--giu-->${EN ? `<a class="ngon" href="${here === '/404.html' ? '/' : here}" hreflang="vi" lang="vi" aria-label="Xem bản tiếng Việt">VI</a>` : `<a class="ngon" href="${enPath(here)}" hreflang="en" lang="en" aria-label="View in English">EN</a>`}<!--/giu-->
   <button class="mau" type="button" aria-label="Đổi ngày đêm"><svg class="troi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="trang" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
 </div></header>`;
@@ -240,7 +241,7 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
     </details>` : ''}
     <ul><li><a href="/gioi-thieu/">Giới thiệu và liên hệ</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul>
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
+  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/tin-tuc/">Tin tức</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
   <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
 </div></div></footer>`;
 const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ') + viet(a);
@@ -422,7 +423,7 @@ ${script(null, conf)}${more}
 </html>
 `;
 const put = async (path, html) => { const d = new URL('.' + (EN ? enPath(path) : path), pub); await fs.mkdir(d, { recursive: true }); await save(new URL('index.html', d), html); };
-if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'gioi-thieu/', 'repo/', 'cai-nhieu/', 'co-gi-moi/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
+if (!EN) for (const d of ['nhu-cau/', 'thay-the/', 'y-tuong/', 'rieng-tu/', 'gioi-thieu/', 'repo/', 'cai-nhieu/', 'co-gi-moi/', 'tin-tuc/', 'so-sanh/']) await fs.rm(new URL(d, root), { recursive: true, force: true });
 const needCard = (n, H) => group(`/nhu-cau/${n.k}/`, n.name, n.list.slice(0, 4), H), swapCard = x => group(`/thay-the/${x.k}/`, x.name, x.list.map(y => y.a));
 const around = (list, x, n) => { const i = list.indexOf(x); return [...list.slice(i + 1), ...list.slice(0, i)].slice(0, n); };
 for (const n of NEEDS) await put(`/nhu-cau/${n.k}/`, simple(`${n.name}: ${n.list.length} app nên thử`, [4, 3, 2].map(k => `${n.intro} Gồm ${n.list.slice(0, k).map(a => a.name).join(', ')}.`).find((s, i) => s.length <= 165 || i === 2), `/nhu-cau/${n.k}/`, n.name, n.intro,
@@ -486,6 +487,23 @@ await put('/co-gi-moi/', simple('Có gì mới: app Rust vừa ra bản mới', 
   <div class="tools"><div class="seg" id="loc" role="group" aria-label="Loại app">${[['gui', 'Có giao diện'], ['cli', 'Dòng lệnh'], ['all', 'Tất cả']].map(([k, t]) => `<button type="button" data-loc="${k}" aria-pressed="${k === 'gui'}">${t}</button>`).join('')}</div></div>
   <div class="cols"><main id="ban-moi">${moi.byDay(moi.newest(live).filter(a => a.kind === 'gui'), 40)}</main><aside id="ben">${moi.side(live)}</aside></div>
   <p class="note block" id="luc">${moi.stamp(generated)}</p>`, '', 'moi', '\n<script src="/co-gi-moi.js" defer></script>'));
+// ---- Tin tức ----
+// Tin chỉ có lúc xem (tin-tuc.js hỏi máy chủ), nên trang dựng sẵn khung chờ đúng cỡ, danh sách nguồn và năm repo đang nóng.
+const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`)
+  .replace(/\/\*NGUON\*\/[\s\S]*?\/\*END-NGUON\*\//, () => `/*NGUON*/const NGUON = ${JSON.stringify(Object.fromEntries(NGUON.map(x => [x.id, [x.ten, x.chu, x.mau]])))};/*END-NGUON*/`);
+const nongMa = (await fs.readFile(new URL('tin-tuc.js', pub), 'utf8')).replace(/\r\n/g, '\n').match(/\/\*NONG\*\/([\s\S]*?)\/\*END-NONG\*\//)[1].replace(/^\s*\/\/.*\n/gm, '');
+const nong = new Function('esc', 'full', (EN ? english(nongMa, 'tin-tuc.js') : nongMa) + '; return nong;')(esc, full), BXH = JSON.parse(await fs.readFile(new URL('ranking.json', pub), 'utf8')).all.day ?? [];
+const moTa = EN ? {} : Object.fromEntries((await docDich()).docs.find(d => d.page === '_mota').pairs), moTaVi = EN ? {} : { ...Object.fromEntries(BXH.filter(r => moTa[r.desc]).map(r => [r.repo.toLowerCase(), moTa[r.desc]])), ...JSON.parse(await fs.readFile(new URL('vi.json', pub), 'utf8')) };
+const choTin = (n, cls) => Array.from({ length: n }, () => `<li class="${cls} tin-cho" aria-hidden="true"><i></i><div><i></i><i></i></div></li>`).join(''), nhip = NGUON.map(x => x.moi);
+await put('/tin-tuc/', simple('Tin tức AI, lập trình, app và bảo mật', 'Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới về AI, lập trình, app và bảo mật, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì.', '/tin-tuc/', 'Tin tức', 'Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì.',
+  `<div class="tin-dau"><div class="seg" id="tin-loc" role="group" aria-label="Lọc tin theo nhóm">${[['', 'Tất cả'], ...Object.entries(NHOM)].map(([k, t]) => `<button type="button" data-l="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div><p class="tin-song" id="tin-song" data-song="cho"><i></i><span>Đang kết nối…</span></p></div>
+  <div class="cols"><main><noscript><div class="empty"><p>Phần tin tức cần bật JavaScript để tải tin mới.</p></div></noscript>
+  <section class="tin-hay" id="tin-hay" aria-labelledby="tin-hay-h"><div class="tin-hd"><h2 id="tin-hay-h">Đáng đọc hôm nay</h2><select id="tin-ngay" aria-label="Xem lại tin đáng đọc của ngày khác" hidden></select><p id="tin-phu">Đang tải…</p></div>
+  <div id="tin-chon" class="cho"><ol class="tin-hang">${Array.from({ length: 5 }, () => '<li class="tin-bai tin-doi" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></li>').join('')}</ol></div></section>
+  <section id="tin-vua"><h2>Vừa ra</h2><div class="tin-co" id="tin-co" role="status"></div><div id="tin-ds" class="cho"><ul class="tin-ds">${choTin(10, 'line tin')}</ul></div></section>
+  <p class="note tin-cuoi">Điểm và phần kể lại do AI viết từ bài gốc nên có thể sai, hãy mở bài gốc trước khi tin hoặc trích lại. Bài viết thuộc về nơi đăng.</p></main>
+  <aside><section class="side"><h2>Đang nóng trên GitHub</h2><ul class="tin-nong" id="tin-nong"><!--giu-->${nong(BXH, moTaVi, Object.fromEntries(apps.map(a => [a.repo?.toLowerCase(), a.page])))}<!--/giu--></ul></section>
+  <section class="side"><h2>Nguồn đang nghe</h2><p class="tin-nguon">${NGUON.map(x => `<span data-nguon="${x.id}">${esc(x.ten)}</span>`).join(', ')} và bản mới của các app trong kho.</p><p class="note">Khi có người xem, mỗi nguồn được đọc lại sau ${Math.min(...nhip)} đến ${Math.max(...nhip)} phút. Bản mới của app trong kho cập nhật khoảng mỗi giờ.</p></section></aside></div>`, '', 'tin', '\n<script src="/tin-tuc.js" defer></script>'));
 // ---- Bảng ý tưởng, quyền riêng tư, danh sách tên trang cho máy chủ ----
 const START = ['rustlings', 'tauri', 'egui'].map(k => apps.find(a => a.page === k)).filter(Boolean);
 await put('/y-tuong/', simple('Ý tưởng app đang chờ người làm', 'Những app người dùng cần mà chưa có, kèm số người cũng cần. Dành cho ai đang tìm ý tưởng để làm sản phẩm.', '/y-tuong/', 'Ý tưởng app đang chờ người làm', 'Những thứ người dùng tìm mà chưa có app nào làm được. Bạn cũng cần thì bấm vào, càng nhiều người cần càng đáng làm.',
@@ -498,6 +516,7 @@ await put('/rieng-tu/', simple('Quyền riêng tư', 'Web không cần tài kho�
   <h2>Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá</h2><p>Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên.</p>
   <h2>Khi bạn nhắn cho người làm web</h2><p>Tin nhắn và cách liên hệ bạn ghi được chuyển tới Telegram của người làm web. Máy chủ giữ thêm một bản, xóa khi tin được đánh dấu đã đọc hoặc sau 90 ngày. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt.</p>
   <h2>Khi bạn đọc phần giới thiệu của dự án</h2><p>Phần này lấy từ trang GitHub của dự án và do Google Gemini dịch, không kèm thông tin nào về bạn. Ảnh trong đó tải thẳng từ GitHub, nên GitHub thấy địa chỉ mạng của bạn như khi bạn mở GitHub. Trang chi tiết repo cũng hỏi GitHub số liệu mới nhất. Địa chỉ mạng được băm và chỉ dùng để chặn gọi hàng loạt.</p>
+  <h2>Khi bạn đọc tin tức</h2><p>Máy chủ của Kiến Tha đọc các nguồn tin rồi gửi kết quả cho bạn, nên những nơi đó không biết bạn đang xem. Chỉ khi bấm vào một tin, bạn mới sang trang của nơi đăng. Google Gemini xếp nhóm, chấm điểm, dịch tiêu đề và tóm tắt các tin này. Gemini chỉ nhận nội dung tin, không nhận thông tin nào về bạn.</p>
   <h2>Khi bạn xem web</h2><p>Trang tự đếm số lượt xem để biết app nào được quan tâm. Lúc bạn rời web, trình duyệt gửi về: những trang vừa mở, hôm nay bạn vào lần đầu hay chưa, từng ghé trước đây chưa, và đến từ đâu (chỉ ghi loại như Google, Facebook, vào thẳng). Máy chủ chỉ cộng vào các con số chung, không lưu mã máy hay địa chỉ mạng, nên không biết ai đã xem gì.</p>
   <h2>Trên máy bạn</h2><p>Danh sách app đã lưu và phiên bản bạn đã thấy, bộ app đang chọn cài, ngày bạn vào gần nhất, chế độ ngày đêm bạn chọn, mã trình duyệt và các ý bạn đã bấm nằm trong trình duyệt này. Xóa dữ liệu trang web là mất.</p>
   </main></div>`, '', ''));
@@ -521,15 +540,16 @@ await put('/gioi-thieu/', simple('Giới thiệu và liên hệ', 'Ai làm Kiế
     <label>Cách liên hệ lại (không bắt buộc)<input name="lh" maxlength="120" autocomplete="off" placeholder="Email, Telegram, Facebook"></label>
     <input name="web" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="acts"><button class="btn dark" type="submit">Gửi tin nhắn</button><span class="note" id="nhan-bao" role="status">Muốn được trả lời thì ghi cách liên hệ.</span></div></form></aside></div>`, '', '', '\n<script src="/nhan.js" defer></script>'));
-const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/y-tuong/', '/gioi-thieu/', '/repo/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
+const extra = ['/so-sanh/', '/cai-nhieu/', '/co-gi-moi/', '/tin-tuc/', '/y-tuong/', '/gioi-thieu/', '/repo/', '/rieng-tu/', '/nhu-cau/', ...NEEDS.map(n => `/nhu-cau/${n.k}/`), '/thay-the/', ...SWAPS.map(x => `/thay-the/${x.k}/`)];
 if (!EN) await fs.writeFile(new URL('trang.json', root), JSON.stringify([...apps.map(a => a.page), ...['/', '/app/', ...extra].flatMap(p => [p, enPath(p)])]));   // app chỉ ghi tên, trang khác ghi cả đường dẫn
 // ---- Nội dung ảnh chia sẻ: tên, một câu, biểu tượng ----
-const sign = a => ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
+const sign = a => a.chu ? { text: a.chu, hue: a.mau } : ICONS.has(a.page) ? { img: `/bieu-tuong/${a.page}.webp` } : { text: MARK.mark(a.name), hue: MARK.hue(a), ...(a.kind === 'cli' ? { cli: 1 } : {}) };
 const card = (path, title, text, list) => [cardKey(path), { title: EN ? english(title, 'the-chia-se.json') : title, text: EN ? english(text, 'the-chia-se.json') : text, icons: list.slice(0, 5).map(sign) }];
 await fs.writeFile(new URL(`../content/${EN ? 'en/' : ''}the-chia-se.json`, import.meta.url), JSON.stringify(Object.fromEntries([
   ...apps.map(a => card(`/app/${a.page}/`, a.name, a.desc, [a])), ...NEEDS.map(n => card(`/nhu-cau/${n.k}/`, n.name, n.intro, n.list)),
   ...SWAPS.map(x => card(`/thay-the/${x.k}/`, EN ? x.name + ' alternatives' : 'Thay thế ' + x.name, EN ? `${x.list.length > 1 ? x.list.length + ' apps for ' : 'An app for '}${x.what}: ${x.list.slice(0, 3).map(y => y.a.name).join(', ')}${x.list.length > 3 ? '…' : '.'}` : x.list.length > 1 ? `${x.list.length} app để ${x.what}: ${x.list.slice(0, 3).map(y => y.a.name).join(', ')}${x.list.length > 3 ? '…' : '.'}` : `Dùng ${x.list[0].a.name} để ${x.what}.`, x.list.map(y => y.a))),
   card('/cai-nhieu/', 'Cài nhiều app một lượt', 'Tích app bạn muốn, chép một lệnh, máy tự tải và cài hết.', BO[0].list), card('/so-sanh/', 'So sánh app', 'Đặt 2, 3 app cạnh nhau: điểm tốt, dung lượng, hệ máy, số sao.', FRONT), card('/co-gi-moi/', 'Có gì mới', 'App vừa ra bản mới hôm nay, app mới vào kho.', FRONT),
+  card('/tin-tuc/', 'Tin tức', 'Tin AI, lập trình, app và bảo mật trên thế giới, cập nhật liên tục.', ['openai', 'anthropic', 'github', 'hn', 'apple'].map(k => NGUON.find(x => x.id === k))),
   card('/nhu-cau/', 'Bạn cần làm gì?', 'Chọn việc cần làm để xem app phù hợp.', FRONT), card('/thay-the/', 'Thay thế phần mềm quen thuộc', 'Tìm app thay cho phần mềm bạn đang dùng.', FRONT)
 ]), null, 0).replace(/},"/g, '},\n"') + '\n');
 // ---- Trang không tìm thấy ----
@@ -559,6 +579,8 @@ const home = `<section class="wrap home" id="home">
   <div class="group-head"><h2>Bạn cần làm gì?</h2><a class="linkbtn" href="/nhu-cau/" aria-label="Xem cả ${NEEDS.length} nhu cầu">Xem cả ${NEEDS.length}</a></div>
   <div class="needs">${NEEDS.slice(0, 8).map(n => `<a class="need" href="/nhu-cau/${n.k}/">${esc(n.name)}<span class="icons">${n.list.filter(a => ICONS.has(a.page)).slice(0, 4).map(a => icon(a, 'xs').replace(' loading="lazy"', '')).join('')}</span></a>`).join('')}</div>
   <a class="dai" href="/cai-nhieu/"><span class="icons">${BO[0].list.map(a => icon(a, 'sm').replace(' loading="lazy"', '')).join('')}</span><span class="dai-chu"><b>Cài nhiều app một lượt</b><span>Tích app cần dùng, chép một lệnh, máy tự cài hết. Hợp khi vừa mua hoặc cài lại máy.</span></span><span class="btn">Chọn app</span></a>
+  <section class="tin-khung"><div class="group-head"><h2>Tin mới nhất</h2><a class="linkbtn" href="/tin-tuc/">Xem tất cả tin tức</a></div>
+  <ul class="tin-nha" id="tin-nha">${choTin(4, 'tin-o')}</ul></section>
   <div class="group-head"><h2>Nổi bật</h2></div>
   <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></a>`).join('')}</div>
 </section>`;
@@ -569,13 +591,12 @@ await save(new URL('index.html', root), html.replace(/đã có \d+ app mã ngu�
   .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
   .replace(/<!--KHO-->[\s\S]*?<!--\/KHO-->/, () => `<!--KHO-->${homeList}<!--/KHO-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
-const inject = s => s.replace(/\/\*ICONS\*\/[\s\S]*?\/\*END\*\//, () => `/*ICONS*/const ICONS = new Set("${[...ICONS].join(' ')}".split(" "));/*END*/`).replace(/\/\*TILE\*\/[\s\S]*?\/\*END-TILE\*\//, () => `/*TILE*/\n${TILE}\n/*END-TILE*/`);
 { const top = (await fs.readFile(new URL('kho.js', pub), 'utf8')).match(/const TOP = \{([^}]+)\}/)[1]; for (const [, c, k] of top.matchAll(/(\w+): "([a-z0-9-]+)"/g)) if (!SHOTS[k] || byPage.get(k)?.cat !== c) throw new Error(`App lớn của nhóm ${c} trong kho.js không có ảnh hoặc sai nhóm: ${k}`);
   // Chỗ nổi bật trên trang chủ chỉ dành cho dự án đã trên 6 tháng và còn hoạt động.
   for (const k of [...FEAT.map(f => f[0]), ...[...top.matchAll(/\w+: "([a-z0-9-]+)"/g)].map(m => m[1])]) if (isNew(byPage.get(k)) || byPage.get(k).archived) throw new Error(`${k} chưa đủ 6 tháng hoặc đã dừng, không đưa lên chỗ nổi bật`); }
-for (const k of ['kho', 'so-sanh', 'co-gi-moi']) await saveJs(k, inject(await fs.readFile(new URL(k + '.js', pub), 'utf8')));
+for (const k of ['kho', 'so-sanh', 'co-gi-moi', 'tin-tuc']) await saveJs(k, inject(await fs.readFile(new URL(k + '.js', pub), 'utf8')));
 if (EN) {
-  for (const k of EN_JS) if (!['kho', 'so-sanh', 'co-gi-moi'].includes(k)) await saveJs(k, await fs.readFile(new URL(k + '.js', pub), 'utf8'));
+  for (const k of EN_JS) if (!['kho', 'so-sanh', 'co-gi-moi', 'tin-tuc'].includes(k)) await saveJs(k, await fs.readFile(new URL(k + '.js', pub), 'utf8'));
   await fs.writeFile(new URL('desc.js', root), 'window.DESC=' + JSON.stringify(Object.fromEntries(apps.map(a => [a.page, a.desc]))) + ';\n');
 }
 const listed = ['/', '/app/', ...extra.filter(p => p !== '/repo/' && (Y_TUONG_MO || p !== '/y-tuong/')), ...apps.map(a => `/app/${a.page}/`)].flatMap(p => [p, enPath(p)]);

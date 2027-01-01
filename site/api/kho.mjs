@@ -6,6 +6,7 @@
 //   TELEGRAM_BOT_TOKEN                     bot báo và duyệt ý tưởng (thiếu: ý gửi về nằm chờ)
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { brotliCompressSync, brotliDecompressSync } from 'node:zlib';
+import { silent, tellAll, tin } from './_tin.mjs';
 import { AGED, byHand, careful, CHECKED, fetchDoc, flaw, HINT, isViet, needs, plainer, ready, render, said, soft, STYLE, valid, VERSION } from './_goc.mjs';
 
 const E = process.env;
@@ -86,7 +87,7 @@ const SAY = {
   'Viết dài hơn một chút giúp mình nhé.': 'Please write a little more.', 'Hôm nay bạn đã gửi 3 tin rồi, mai gửi tiếp nhé.': "You've sent 3 messages today. Come back tomorrow.", 'Hôm nay đã nhận đủ tin, mai bạn gửi lại giúp mình.': "We've received enough messages today. Please try tomorrow.",
   'Bạn mở nhanh quá, thử lại sau ít phút.': 'Too many pages opened. Try again in a few minutes.', 'Chưa lấy được trang gốc, thử lại sau.': "Couldn't load the project page. Try again later.",
   'Thiếu thông tin.': 'Something is missing.', 'Ý này không còn trên bảng.': 'This idea is no longer on the board.', 'Mạng của bạn đã bấm quá nhiều lần, thử lại sau.': 'Too many clicks from your network. Try again later.', 'Mạng của bạn đã đánh giá nhiều quá, thử lại sau.': 'Too many ratings from your network. Try again later.',
-  'Phần này chưa bật.': "This isn't available right now.", 'Máy chủ đang bận, thử lại sau.': 'The server is busy. Try again later.'
+  'Chưa có điểm tin của ngày này.': "There's no digest for this day.", 'Phần này chưa bật.': "This isn't available right now.", 'Máy chủ đang bận, thử lại sau.': 'The server is busy. Try again later.'
 };
 const enReply = async (req, r) => { if (r.status < 400 || new URL(req.url, SITE).searchParams.get('l') !== 'en') return r; const d = await r.json().catch(() => ({})); return json({ ...d, loi: SAY[d.loi] ?? 'Something went wrong. Try again later.' }, r.status); };
 
@@ -103,23 +104,25 @@ async function checkTicket({ ve, so }) {
 }
 
 // ---- Gemini ----
-async function gemini(system, text, schema) {
+// hay: thử mô hình viết hay trước, hết lượt thì sang mô hình nhanh. Dùng cho phần kể lại tin.
+async function gemini(system, text, schema, { max = 900, ms = 9000, hay } = {}) {
   if (!GEMINI) return null;
-  for (const model of MODELS) {
+  for (const model of hay ? [...(E.GEMINI_TIN?.split(' ') ?? POETS), ...MODELS].filter(m => !(resting.get(m) > Date.now())) : MODELS) {
     try {
       const r = await fetch(`${GEMINI_HOST}/v1beta/models/${model}:generateContent`, {
-        method: 'POST', signal: AbortSignal.timeout(9000), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: { temperature: 0, maxOutputTokens: 900, responseMimeType: 'application/json', responseSchema: schema } })
+        method: 'POST', signal: AbortSignal.timeout(ms), headers: { 'content-type': 'application/json', 'x-goog-api-key': GEMINI },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text }] }], generationConfig: { temperature: hay ? 0.3 : 0, maxOutputTokens: max, responseMimeType: 'application/json', responseSchema: schema, ...(hay && /^gemini.*(?<!lite)$/.test(model) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) } })
       });
       if (!r.ok) {
         const e = (await r.json().catch(() => ({}))).error ?? {};
         console.error('gemini', model, r.status, e.status, String(e.message ?? '').replace(/AIza[\w-]+|AQ\.[\w-]+/g, '…').slice(0, 260));
+        if (hay) { resting.set(model, Date.now() + (r.status === 429 ? (/PerDay/i.test(JSON.stringify(e.details ?? '')) ? untilPacific() * 1000 : 6e4) : r.status === 503 ? 6e4 : 864e5)); continue; }
         if (r.status === 404 || r.status === 400 || r.status === 503) continue;      // mô hình không còn hoặc đang bận thì thử cái kế tiếp
         return null;
       }
       const d = await r.json();
       return JSON.parse(d.candidates[0].content.parts.map(p => p.text ?? '').join(''));
-    } catch (e) { console.error('gemini', model, e.name, String(e.message).slice(0, 160)); return null; }
+    } catch (e) { console.error('gemini', model, e.name, String(e.message).slice(0, 160)); if (hay) continue; return null; }
   }
   return null;
 }
@@ -362,6 +365,9 @@ async function health() {
   if (!apps?.generated) bad.push('Không đọc được số liệu app trên GitHub.'); else if (hours(apps.generated) > 4) bad.push(`Số liệu app đã ${hours(apps.generated)} giờ chưa cập nhật (bình thường là 1 giờ).`);
   const at = all?.generated ?? all?.rust?.generated; if (!all) bad.push('Không đọc được danh sách tất cả repo.'); else if (at && hours(at) > 16) bad.push(`Danh sách tất cả repo đã ${hours(at)} giờ chưa cập nhật (bình thường là 6 giờ).`);
   if (GEMINI && !tidy(await gemini(ASK, 'app ghi chú', SHAPE)).length) bad.push('Gemini không trả lời. Ô tìm đang dùng bộ từ có sẵn.');
+  const heard = await oldNews().catch(() => null), mute = heard ? silent(heard) : [];
+  const late = heard ? Math.round((Date.now() - heard.luc) / 36e5) : 0;
+  if (late > 6) bad.push(`Trang Tin tức đã ${late} giờ chưa nghe được tin mới.`); else if (mute.length) bad.push(`Trang Tin tức không đọc được hơn một ngày nay: ${mute.join(', ')}.`);
   return { bad, apps };
 }
 async function report(h) {
@@ -539,6 +545,17 @@ const inLists = () => { if (!lists || Date.now() - listsAt > 36e5) { listsAt = D
   const m = new Map(), idx = await raw('/data/index.json'), got = await Promise.all([...idx.all.files, ...idx.rust.files].map(f => raw('/data/' + f))); for (const l of got) for (const r of l) m.set(r[0].toLowerCase(), r); return m; })().catch(e => { lists = undefined; throw e; }); } return lists; };
 let kho, khoAt = 0;
 const inKho = () => { if (!kho || Date.now() - khoAt > 36e5) { khoAt = Date.now(); kho = raw('/main/site/data.json').then(d => new Map(d.apps.filter(a => a.repo && okRepo(a.repo)).map(a => [a.repo.toLowerCase(), a]))).catch(e => { kho = undefined; throw e; }); } return kho; };
+// ---- Tin tức (_tin.mjs) ----
+const TIN = 'tin', oldNews = async () => { const [s] = STORE ? await redis(['GET', TIN]) : []; return s ? unpack(s) : null; };
+const ear = eu => ({ apps: inKho, doc: oldNews, hoi: GEMINI && !eu ? gemini : null, ghi: async (d, days = []) => { if (STORE) await redis(['SET', TIN, pack(d)], ...days.map(x => ['SET', 'tin-ngay:' + x.ngay, pack(x), 'EX', 40 * 86400])); } }), hear = eu => tin(ear(eu));
+async function news(req, day) {
+  if (day) {      // điểm tin của một ngày trước, chỉ giữ 40 ngày
+    const at = Date.parse(day + 'T00:00:00+07:00'), [s] = /^20\d\d-\d\d-\d\d$/.test(day) && at < Date.now() && at > Date.now() - 41 * 864e5 && STORE ? await redis(['GET', 'tin-ngay:' + day]) : [];
+    return s ? json(unpack(s), 200, `public, max-age=0, s-maxage=${Date.now() - at > 2 * 864e5 ? 86400 : 600}, stale-while-revalidate=86400`) : json({ loi: 'Chưa có điểm tin của ngày này.' }, 404, 'public, max-age=0, s-maxage=600');
+  }
+  const d = await hear(NO_FREE_AI.has(req.headers.get('x-vercel-ip-country'))); if (!d) return no('Máy chủ đang bận, thử lại sau.', 503);
+  return json(d, 200, 'public, max-age=0, s-maxage=50, stale-while-revalidate=86400');      // người xem nhận ngay bản có sẵn, bản mới được làm ở phía sau
+}
 async function makeDoc(repo, app, row, old) {
   let d; try { d = await fetchDoc(repo, app?.name, old); } catch (e) { console.error('goc', repo, e.message); return null; }
   if (d.same) return { ...old, at: today() };
@@ -685,6 +702,8 @@ async function behind() {
     let dry = false; const busy = new Set(), load = async a => { const d = await readDoc(a.repo); if (dry && !(d?.v >= STYLE)) return null; return d?.v === VERSION ? d : makeDoc(a.repo, a, null, d); };
     await Promise.all([
       tell(end).then(x => Object.assign(out, x), e => console.error('mota', e.message)),
+      // Nghe tin một lượt rồi tự mở trang tin, để bộ nhớ đệm có sẵn tin mới cho người vào sau.
+      hear().then(async d => { out.tin = d?.tin.length ?? 0; out.ke = await tellAll(ear(), end - 60000); return fetch((E.TEST_SITE || SITE) + '/api/kho/?v=tin', { signal: AbortSignal.timeout(20000) }).then(r => r.body?.cancel()); }).catch(e => console.error('tin', e.message)),
       // Vài thợ viết hay làm từ trên xuống.
       ...Array.from({ length: 2 }, async () => { while (better.length && Date.now() < end - 60000 && soon(POETS) < 40000) {
         const a = better.shift(); if (busy.has(a.repo)) continue; busy.add(a.repo); const d = await load(a); if (!d) continue; if (d.khong || d.viet || d.hay >= HAY) { d.hay = HAY; await saveDoc(a.repo, d, a); continue; }
@@ -725,6 +744,7 @@ async function onGet(req) {
     if (v === 'danhgia') { const page = u.searchParams.get('trang') ?? ''; if (!/^[a-z0-9-]{1,60}$/.test(page)) return no('Thiếu tên app.'); return json(await ratings(page), 200, 'public, max-age=0, s-maxage=3600, stale-while-revalidate=604800'); }
     if (v === 'goc') return STORE ? await doc(req, u) : no('Phần này chưa bật.', 503);
     if (v === 'dichnen') return await behind();
+    if (v === 'tin') return await news(req, u.searchParams.get('ngay'));
     if (v === 'mota') return STORE ? await told() : json({});
     if (v === 'anh') return await picture(u);
     if (v === 'noi') return await connect();
