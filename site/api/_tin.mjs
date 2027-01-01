@@ -4,10 +4,10 @@
 // vì gói miễn phí tính theo số giờ kho thức: chạm mỗi phút thì hết hạn mức giữa tháng, kéo theo phiếu và đánh giá cũng ngừng.
 import { createHash } from 'node:crypto';
 import { flaw, HINT, soft, valid } from './_goc.mjs';
-import { at, check, decode, HEAD, matter, misfit, neat, plain, SCORE, SHAPE as TOLD, TELL, worth } from './_ke.mjs';
+import { at, check, decode, HEAD, matter, misfit, neat, plain, SCORE, SHAPE as TOLD, TELL, WE, worth } from './_ke.mjs';
 import { NGUON, NHOM } from './_nguon.mjs';
 
-const E = process.env, DAY = 864e5, MIN = 6e4, V = 2, KV = 2;      // V: tăng lên khi đổi cách đọc luồng, để máy chủ đọc lại từ đầu; KV: tăng lên khi đổi phép kiểm trong _ke.mjs, để các tin đang hiện được kể lại
+const E = process.env, DAY = 864e5, MIN = 6e4, V = 2, KV = 3;      // V: tăng lên khi đổi cách đọc luồng, để máy chủ đọc lại từ đầu; KV: tăng lên khi đổi phép kiểm trong _ke.mjs, để các tin đang hiện được kể lại
 const BY = new Map(NGUON.map(n => [n.id, n])), HOST = E.TEST_TIN_HOST, WAIT = HOST ? 1500 : 5000;
 const MOST = 90, KEEP = 400, BATCH = 24, SAVE = 50 * MIN, POINTS = 25, PICK = 10, GOOD = 7;      // PICK: số tin đáng đọc; GOOD: điểm tối thiểu để được chọn; POINTS: bài trên Hacker News phải có từng này điểm mới lấy
 const idOf = s => createHash('sha256').update(s).digest('hex').slice(0, 10);
@@ -128,12 +128,12 @@ ${SCORE}
 "p" cao cho biết có nhiều người quan tâm, nhưng chưa chắc là đáng đọc.
 
 "v" là tiêu đề tiếng Việt:
-1. ĐÚNG. Không thêm ý, không đoán phần tiêu đề không nói. Giữ đúng mức chắc chắn: "may", "could" là "có thể", "reportedly" là "được cho là", "claims" là "nói rằng". Giữ mọi con số, số phiên bản và ý phủ định. Chữ nào không chắc nghĩa thì để nguyên tiếng Anh.
+1. ĐÚNG. Không thêm ý, không đoán phần tiêu đề không nói. Giữ đúng mức chắc chắn: "may", "could" là "có thể", "reportedly" là "được cho là", "claims" là "nói rằng". Giữ mọi con số, số phiên bản và ý phủ định. Chữ nào không chắc nghĩa thì để nguyên tiếng Anh. Tiêu đề viết ở ngôi "we", "our" thì thay bằng tên trong "n" ("We exposed…" ở 37signals.com → "37signals để lộ…"), ngôi "I" thì thay bằng "tác giả" nếu cần. Nơi đăng ở Mỹ nói "the government", "the Senate" mà không ghi nước nào thì là của Mỹ: viết "chính phủ Mỹ".
 2. DỄ HIỂU. Viết như tít báo Việt, gọn, tối đa 110 ký tự, chỉ viết hoa chữ đầu câu và tên riêng, AI luôn viết hoa. Không giật gân, không thêm dấu chấm than. Không kết thúc bằng dấu chấm.
 3. Giữ nguyên tên sản phẩm, công ty, người, mô hình, lệnh và các từ người Việt quen dùng: app, file, plugin, server, terminal, API, repo, commit, CPU, GPU, RAM, framework, token, agent, prompt, chip, robot, startup.
 4. Bỏ "Show HN:", "Tell HN:", "Ask HN:", "[video]", "[pdf]". Câu hỏi thì dịch thành câu hỏi. Tiêu đề chỉ có tên riêng thì chép lại tên đó.
 5. Tên riêng rồi dấu hai chấm rồi câu giới thiệu thì giữ tên, dịch câu giới thiệu.
-Từ hay sai: open-weight model → mô hình mở trọng số; release → bản phát hành, ra mắt; coding agent → agent viết mã; breach → vụ xâm nhập, rò rỉ dữ liệu; flaw → lỗ hổng; patch → bản vá; billion → tỷ; trillion → nghìn tỷ; raises $10M → gọi được 10 triệu USD; generally available → ra bản chính thức; deprecation → sắp ngừng hỗ trợ; cryptanalysis → phá mã; unicorn → startup tỷ đô.
+Từ hay sai: open-weight model → mô hình mở trọng số; release → bản phát hành, ra mắt; coding agent → agent viết mã; breach → vụ xâm nhập, rò rỉ dữ liệu; flaw → lỗ hổng; patch → bản vá; billion → tỷ; trillion → nghìn tỷ; raises $10M → gọi được 10 triệu USD; generally available → ra bản chính thức; deprecation → sắp ngừng hỗ trợ; cryptanalysis → phá mã; unicorn → startup tỷ đô; fusion power → điện nhiệt hạch; compromised account → tài khoản bị chiếm.
 
 Ví dụ:
 "Codex Desktop sends raw Git diffs to analytics with analytics disabled" → "Codex Desktop vẫn gửi nội dung thay đổi Git đi dù đã tắt thống kê"
@@ -142,10 +142,11 @@ Ví dụ:
 Tin có "nhac" là lần trước dịch hỏng: đọc lời nhắc rồi dịch lại cho đúng.`;
 // "$1.2M" thành "1,2 triệu USD", "2.66T" thành "2,66 nghìn tỷ": con số vẫn đúng dù viết khác, nên đổi về cùng một kiểu rồi mới so.
 const digits = s => s.replace(/(\d)[.,](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
-export function wrong(src, out, told) {      // told: tiêu đề của bản kể, số có thể lấy từ trong bài và đã được soát rồi
+export function wrong(src, out, told) {      // told: tiêu đề của bản kể, số đã được soát với bài gốc rồi nên không đòi giữ đủ số của tiêu đề cũ
   if (!out || out.length > 220 || !valid(src, out)) return 'Lần trước không dịch. Dịch sang tiếng Việt.';
   const why = flaw(src.replace(/\d+/g, ' '), out.replace(/\d+/g, ' '), false); if (why && !['ngan', 'so', 'dau'].includes(why)) return HINT[why] ?? why;
   const unit = told ? [] : misfit(src, out); if (unit.length) return `Lần trước sai đơn vị ở "${unit.join('", "')}": trillion là nghìn tỷ, billion là tỷ, million là triệu.`;
+  if (WE.test(out)) return 'Lần trước viết "chúng tôi", người đọc sẽ tưởng là trang này. Thay bằng tên trong "n".'; if (told) return '';
   const have = new Set([...(digits(out).match(/\d+(?:\.\d+)*/g) ?? []), ...worth(digits(out)).map(String)]), lost = (digits(src).match(/\d+(?:\.\d+)*/g) ?? []).filter(x => x.length > 1 && !have.has(x) && !have.has(String(Math.round(x * 1000))));      // 100K viết thành 100.000 vẫn đúng
   return lost.length ? `Lần trước thiếu hoặc sai con số ${lost.join(', ')}. Giữ đúng con số trong tiêu đề gốc.` : '';
 }
@@ -162,7 +163,7 @@ async function tell(ask, now) {
     for (const o of d) {
       const x = part[o?.i], l = o?.l, n = x && BY.get(x.n); if (!x || !(OK.has(l) || l === 'bo')) continue; const diem = Math.round(parseFloat(o.d)); x.d = diem >= 0 ? Math.min(10, diem) : 5; if (l === 'bo' && !n.loc) x.d = Math.max(4, x.d); if (x.d < GOOD - 1 || l === 'bo') delete x.e;
       if (l === 'bo') { if (n.loc) { x.l = 'bo'; done(x); } else { x.l = n.l; done(x, 'Tin này hợp với trang, hãy dịch tiêu đề.'); } continue; }      // nguồn chỉ đăng tin đúng chủ đề thì không bỏ tin nào, kể cả khi máy cho 0 điểm
-      const t = neat(soft(plain(o.v, 300), x.g), x.g).replace(/\s*\.$/, ''), why = wrong(x.g, t); x.l = l; if (!why && t !== x.g) x.t = t; done(x, why);
+      const t = neat(soft(plain(o.v, 300), x.g), x.g).replace(/\s*\.$/, '').replace(/(?<![?!])$/, /\?\s*$/.test(x.g) ? '?' : ''), why = wrong(x.g, t); x.l = l; if (!why && t !== x.g) x.t = t; done(x, why);
     }
   }));
 }
@@ -234,7 +235,7 @@ let running;
 async function run({ doc, ghi, hoi }) {
   if (!S) {
     const old = await doc().catch(() => null), s = fresh();
-    if (old?.tin) { s.luc = s.luu = old.luc; s.tin = new Map(old.tin.map(x => [x.i, x])); s.ng = old.ng ?? {}; s.nd = old.nd ?? {}; if (old.kv !== KV) for (const x of s.tin.values()) { if (x.k) x.cu = 1; delete x.z; delete x.cho; } if (old.v !== V || old.kv !== KV) for (const n of Object.values(s.ng)) { n.et = n.lm = ''; n.cho = 0; } }      // đọc lại luồng để lấy lại câu mô tả của tin sắp kể lại
+    if (old?.tin) { s.luc = s.luu = old.luc; s.tin = new Map(old.tin.map(x => [x.i, x])); s.ng = old.ng ?? {}; s.nd = old.nd ?? {}; if (old.kv !== KV) for (const x of s.tin.values()) { if (x.k) x.cu = 1; delete x.z; delete x.cho; if (x.t && !x.k && wrong(x.g, x.t)) { delete x.t; delete x.x; delete x.f; } } if (old.v !== V || old.kv !== KV) for (const n of Object.values(s.ng)) { n.et = n.lm = ''; n.cho = 0; } }      // đọc lại luồng để lấy lại câu mô tả của tin sắp kể lại
     S ??= s;
   }
   const now = Date.now(); await gather(now);
