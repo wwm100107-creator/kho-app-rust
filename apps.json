@@ -545,5 +545,7 @@
 {"name":"disktree","repo":"tobi/disktree","cat":"file","kind":"gui","win":true,"pick":false,"desc":"Xem thứ gì chiếm ổ đĩa bằng bản đồ ô màu, đánh dấu rồi xóa."},
 {"name":"LastWave","repo":"Clash-Projects/LastWave-Desktop","cat":"media","kind":"gui","win":true,"pick":false,"desc":"App YouTube Music không chính thức, có lời bài hát và bộ chỉnh âm."},
 {"name":"Stream Tube","repo":"Avaneesh-Inamdar/Stream-Tube-Desktop","cat":"media","kind":"gui","win":true,"pick":false,"desc":"App xem YouTube không chính thức cho Windows, Linux và Android.","viet":2},
-{"name":"DeskDive","repo":"lymvista/DeskDive","cat":"ai","kind":"cli","win":true,"pick":false,"desc":"Cho AI nhìn màn hình và điều khiển chuột, bàn phím trên máy bạn."}
+{"name":"DeskDive","repo":"lymvista/DeskDive","cat":"ai","kind":"cli","win":true,"pick":false,"desc":"Cho AI nhìn màn hình và điều khiển chuột, bàn phím trên máy bạn."},
+{"name":"Lap","repo":"julyx10/lap","cat":"media","kind":"gui","win":true,"pick":false,"desc":"Xem, sắp xếp và tìm lại ảnh có sẵn trong máy, không cần đưa lên mạng.","viet":2},
+{"name":"PixelPerch","repo":"Rover1218/PixelPerch","cat":"desktop","kind":"gui","win":true,"pick":false,"desc":"Thanh nhỏ kiểu Dynamic Island cho Windows: nhạc, tìm kiếm, ghi chú, danh sách đã chép.","viet":2}
 ]

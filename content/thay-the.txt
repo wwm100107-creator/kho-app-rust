@@ -10,6 +10,7 @@ Rnote: Dành cho ghi chú viết tay.
 @lightroom | Adobe Lightroom | chỉnh ảnh RAW
 RapidRAW: Chỉnh ảnh RAW không phá ảnh gốc, dùng GPU nên xem trước nhanh.
 LightCraft: Quản lý và chỉnh màu ảnh. Dự án rất mới.
++ Lap: Sắp xếp và tìm lại ảnh trong máy, không cần tài khoản. Không thay được phần chỉnh màu.
 ! Thông số chỉnh của Lightroom không mang sang được, chỉ có ảnh gốc.
 @photoshop | Adobe Photoshop | chỉnh sửa ảnh
 PhotoCraft: Có lớp, bút vẽ, đường cong màu. Dự án rất mới nên có thể còn lỗi.

@@ -1090,5 +1090,17 @@
   "h": 630,
   "src": "https://github.com/Clash-Projects/LastWave-Desktop/blob/HEAD/LastWave_Desktop_v7_1440p.png",
   "license": "GPL-3.0"
+ },
+ "lap": {
+  "w": 1120,
+  "h": 655,
+  "src": "https://github.com/julyx10/lap/blob/HEAD/docs/public/screenshots/lap_library.png",
+  "license": "GPL-3.0"
+ },
+ "pixelperch": {
+  "w": 1120,
+  "h": 570,
+  "src": "https://github.com/Rover1218/PixelPerch/blob/HEAD/docs/pictures/desktop.png",
+  "license": "MIT"
  }
 }

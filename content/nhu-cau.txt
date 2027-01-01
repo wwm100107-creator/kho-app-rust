@@ -2,7 +2,7 @@
 @don-may | Dọn máy, giải phóng ổ cứng | Ổ đầy, máy nhiều file trùng? Bắt đầu với MangoDisk hoặc Czkawka, xem kỹ danh sách trước khi xóa.
 MangoDisk, Czkawka, LightC, Windows Cleaner, dust, dua
 @chinh-anh | Chỉnh sửa ảnh | Từ chỉnh màu ảnh chụp tới nén ảnh cho web.
-RapidRAW, PhotoCraft, LightCraft, Graphite, VTracer, oxipng, gifski
+RapidRAW, PhotoCraft, LightCraft, Graphite, VTracer, oxipng, gifski, Lap
 @lam-video | Quay và dựng video | Quay màn hình, chống rung, dựng và làm hiệu ứng.
 Cap, Clipy, Gyroflow, Concat, FilmCraft, EffectCraft, Vibe
 @gui-file | Gửi file giữa các máy | Chuyển ảnh, video, tài liệu giữa điện thoại và máy tính mà không cần dây.

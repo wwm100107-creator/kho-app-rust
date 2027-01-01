@@ -26,7 +26,7 @@ bảng tính|bảng tính,excel,xlsx,*google sheet,*google sheets|spreadsheet,ex
 thuyết trình|slide,thuyết trình,powerpoint,trình chiếu|presentation,slide,powerpoint,pptx
 sửa ảnh|sửa ảnh,chỉnh ảnh,chỉnh sửa ảnh,photoshop,ghép ảnh,cắt ảnh,chỉnh màu ảnh,*edit ảnh,*edit hình,*chỉnh hình,*sửa hình,*lightroom,*gimp,*picsart,*làm đẹp ảnh,*xóa phông,*phần mềm ảnh|photo editor,image editor,photo editing,image editing,image manipulation,raw photo
 nén ảnh|nén ảnh,giảm dung lượng ảnh,tối ưu ảnh|image compression,image optimizer,compress image,png optimizer
-xem ảnh|xem ảnh,quản lý ảnh,thư viện ảnh,album ảnh|image viewer,photo viewer,photo gallery,photo management
+xem ảnh|xem ảnh,quản lý ảnh,thư viện ảnh,album ảnh,sắp xếp ảnh,tìm lại ảnh,kho ảnh,*tìm ảnh,*tìm hình,*ảnh cũ,*khuôn mặt,*google photos,*google ảnh|image viewer,photo viewer,photo gallery,photo management,photo library,photo organizer
 vẽ|vẽ tranh,vẽ minh họa,bảng vẽ,vẽ|drawing,painting,paint,sketch,whiteboard
 thiết kế|thiết kế,logo,banner,tờ rơi,đồ họa,đồ hoạ,vector,*canva,*figma,*illustrator,*coreldraw,*corel|graphic design,vector graphics,vector editor,design tool,desktop publishing,ui design
 dựng 3D từ ảnh|*ảnh chụp thành mô hình 3d,*ảnh thành 3d,*ảnh thành mô hình 3d,dựng cảnh 3d,từ ảnh chụp|gaussian splatting,photogrammetry,3d reconstruction
@@ -274,12 +274,14 @@ karaoke|karaoke|karaoke|karaoke lyrics
   }
   // ---- Xếp thứ tự kết quả, dùng chung cho trang chủ và scripts/thu-tim.mjs ----
   const mains = ideas => ideas.filter(i => !i.side && !i.odd).length || ideas.filter(i => !i.side).length;
+  // App mới đang bị phần mềm diệt virus báo: vẫn tìm ra, nhưng xếp sau các app làm cùng việc. Gỡ cảnh báo trong bài viết thì gỡ luôn ở đây.
+  const LAST = new Set(["pixelperch"]);
   const byFit = (x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s;
   // own: các ý bộ từ có sẵn tự hiểu, cộng thêm chút điểm khi đang xếp theo ý của Gemini. mine: hệ máy của người xem (win, mac, linux).
   function rank(ideas, items, { own, mine } = {}) {
     const need = mains(ideas);
     return items.map(x => ({ ...x, m: score(ideas, x.doc, x.facts) })).filter(x => x.m.n && (!need || x.m.main))
-      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 })).sort(byFit);
+      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 - (LAST.has(x.a.page) ? 1 : 0) })).sort(byFit);
   }
   // Repo chưa ai duyệt: ưu tiên repo nói đúng việc cần làm ngay đầu câu giới thiệu, nhiều sao và còn cập nhật.
   const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;

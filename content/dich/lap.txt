@@ -1,0 +1,133 @@
+# Lap | julyx10/lap
+
+E: Lap - Private Local Photo Manager
+V: Lap: quản lý ảnh riêng tư ngay trên máy
+
+E: Open-source desktop photo manager for macOS, Windows, and Linux.
+V: App quản lý ảnh mã nguồn mở cho macOS, Windows và Linux.
+
+E: Lap is a free, open-source, local-first photo manager for macOS, Windows, and Linux. Browse and organize your existing photo folders, search with on-device AI, and manage large libraries without a cloud account or subscription.
+V: Lap là app quản lý ảnh miễn phí, mã nguồn mở, chạy ngay trên máy, dùng được trên macOS, Windows và Linux. Bạn xem và sắp xếp các thư mục ảnh đang có, tìm ảnh bằng AI chạy trên máy, và quản lý kho ảnh lớn mà không cần tài khoản đám mây hay trả phí định kỳ.
+
+E: <1><2>OFFICIAL WEBSITE</2> | <3>DEMO</3></1>
+V: <1><2>TRANG CHÍNH THỨC</2> | <3>DÙNG THỬ</3></1>
+
+E: Lap’s only official website is currently <1>julyx10.github.io/lap</1>. <2/> is not an official website, has no affiliation with the Lap project, and is neither authorized nor endorsed by the project.
+V: Hiện trang chính thức duy nhất của Lap là <1>julyx10.github.io/lap</1>. <2/> không phải trang chính thức, không liên quan gì tới dự án Lap và không được dự án cho phép hay công nhận.
+
+E: Download Lap
+V: Tải Lap
+
+E: Please download Lap directly from <1>GitHub Releases</1> whenever possible, rather than from third-party websites.
+V: Nếu được, hãy tải Lap thẳng từ <1>GitHub Releases</1>, đừng tải từ trang của bên khác.
+
+E: Notarized by Apple
+V: Đã được Apple xác thực
+
+E: Unsigned. If your browser blocks the download, choose <1>Keep anyway</1>. If SmartScreen blocks the installer, choose <2>More info</2> → <3>Run anyway</3>.
+V: Chưa ký số. Nếu trình duyệt chặn file tải, chọn <1>Keep anyway</1>. Nếu SmartScreen chặn bộ cài, chọn <2>More info</2> → <3>Run anyway</3>.
+
+E: For Debian-based distros (Ubuntu, Debian, Linux Mint, etc.)
+V: Cho các bản Linux dòng Debian (Ubuntu, Debian, Linux Mint…)
+
+E: Make the file executable, then double-click to run
+V: Cho phép file chạy, rồi bấm đúp để mở
+
+E: macOS with Homebrew
+V: Cài trên macOS bằng Homebrew
+
+E: Previously installed via the <1/> tap? See the <2>migration instructions</2>.
+V: Trước đây cài qua tap <1/>? Xem <2>cách chuyển sang bản mới</2>.
+
+E: Why Lap
+V: Vì sao chọn Lap
+
+E: <1>Private, on-device AI.</1> Search by description, find similar photos, and browse by face with processing performed locally.
+V: <1>AI riêng tư, chạy trên máy.</1> Tìm ảnh bằng câu mô tả, tìm ảnh giống nhau và xem theo khuôn mặt, tất cả xử lý ngay trên máy.
+
+E: <1>Your folders, under your control.</1> Open existing folders directly. Your originals stay in place, with no required upload or library import.
+V: <1>Thư mục của bạn, bạn làm chủ.</1> Mở thẳng thư mục đang có. Ảnh gốc nằm yên tại chỗ, không phải tải lên hay nhập vào kho riêng.
+
+E: <1>Metadata that works across apps.</1> Read embedded EXIF/IPTC/XMP and existing sidecars, with support for saving edited metadata to XMP sidecars while leaving original files untouched.
+V: <1>Thông tin ảnh dùng được ở nhiều app.</1> Đọc EXIF/IPTC/XMP có sẵn trong ảnh và các file XMP đi kèm, lưu phần bạn sửa ra file XMP mà không đụng tới ảnh gốc.
+
+E: <1>Culling built for photographers.</1> Instant Space-bar preview, auto-advance after rating, autofocus area overlay, four-pane comparison, and duplicate keep rules.
+V: <1>Lọc ảnh theo kiểu người chụp ảnh.</1> Bấm phím cách để xem ngay, chấm điểm xong tự qua ảnh kế, hiện vùng lấy nét, so bốn ảnh cạnh nhau, và đặt quy tắc giữ ảnh nào khi bị trùng.
+
+E: <1>Built for libraries with 100,000+ photos and videos.</1> A native Rust core powers browsing, search, and scanning.
+V: <1>Chịu được kho hơn 100.000 ảnh và video.</1> Phần lõi viết bằng Rust lo việc xem, tìm và quét.
+
+E: <1>Free and open source.</1> No subscription, no account, no forced ecosystem. 19 languages, on macOS, Windows, and Linux.
+V: <1>Miễn phí và mã nguồn mở.</1> Không phí định kỳ, không tài khoản, không ép dùng chung hệ sinh thái nào. Có 19 ngôn ngữ, chạy trên macOS, Windows và Linux.
+
+E: <1>Flexible library browsing</1> by date, recently added, folder, location, camera, lens, tags, ratings, and faces, with sorting, filters, and search.
+V: <1>Xem kho ảnh theo nhiều cách</1>: theo ngày, mới thêm, thư mục, nơi chụp, máy ảnh, ống kính, nhãn, điểm và khuôn mặt, có sắp xếp, lọc và tìm.
+
+E: <1>Folder-first workflow</1> with multiple libraries, on-demand folder indexing, album relinking, drag-&-drop and copy-paste import/export, batch rename, filesystem sync, and safe move/copy/delete operations.
+V: <1>Làm việc theo thư mục</1>: nhiều kho ảnh, chỉ lập chỉ mục thư mục khi cần, nối lại album đã dời chỗ, nhập và xuất bằng kéo thả hoặc chép dán, đổi tên hàng loạt, theo kịp thay đổi trên ổ đĩa, và chuyển, chép, xóa an toàn.
+
+E: <1>Local AI search</1> for text prompts, visual similarity, subjects, face clustering, and optional multilingual search in 50+ languages.
+V: <1>Tìm bằng AI trên máy</1> theo câu mô tả, độ giống nhau, chủ thể, nhóm khuôn mặt, và có thể bật thêm tìm bằng hơn 50 ngôn ngữ.
+
+E: <1>Metadata editing and XMP sync</1>: read embedded EXIF/IPTC/XMP and sidecars, edit text fields, capture dates, GPS, and IPTC locations, and sync via <2>Save/Read Metadata to/from XMP</2> or opt-in automatic XMP writeback.
+V: <1>Sửa thông tin ảnh và đồng bộ XMP</1>: đọc EXIF/IPTC/XMP trong ảnh và file đi kèm, sửa phần chữ, ngày chụp, GPS và địa điểm IPTC, rồi đồng bộ bằng <2>Save/Read Metadata to/from XMP</2> hoặc bật tự động ghi ra XMP.
+
+E: <1>Smart Albums</1> save rule-based views with custom grouping, sorting, folder-name filters, and searchable value pickers.
+V: <1>Album thông minh</1> lưu cách xem theo quy tắc, tự chọn cách gom nhóm, sắp xếp, lọc theo tên thư mục và tìm trong danh sách giá trị.
+
+E: <1>Date-organized import</1> with day, month, year, or single-folder layouts, original filenames, and duplicate skipping.
+V: <1>Nhập ảnh xếp theo ngày</1>: chia theo ngày, tháng, năm hoặc để chung một thư mục, giữ tên gốc và bỏ qua ảnh trùng.
+
+E: <1>Collections and hierarchical tags</1> to organize files in bulk, with a drag-to-reorder tag tree and subtree counts.
+V: <1>Bộ sưu tập và nhãn nhiều tầng</1> để sắp xếp nhiều file một lúc, kéo để đổi thứ tự cây nhãn, có đếm số ảnh của từng nhánh.
+
+E: <1>Duplicate cleanup</1> with keep rules (preferred folders, format, size, date), optional ignore-JPEG-metadata matching, reclaimable-space summaries, and bulk removal.
+V: <1>Dọn ảnh trùng</1> theo quy tắc giữ lại (thư mục ưu tiên, định dạng, dung lượng, ngày), có thể bỏ qua khác biệt về thông tin trong JPEG, cho biết dọn được bao nhiêu chỗ và xóa hàng loạt.
+
+E: <1>Culling and comparison tools</1> including a four-pane comparison viewer with histograms and auto-advance.
+V: <1>Công cụ lọc và so ảnh</1>, gồm màn hình so bốn ảnh kèm biểu đồ sáng tối và tự qua ảnh kế.
+
+E: <1>Built-in editing</1> for crop, arbitrary-angle straighten, rotate, flip, resize, and basic image adjustments.
+V: <1>Chỉnh ảnh có sẵn</1>: cắt, xoay nghiêng theo góc bất kỳ, xoay, lật, đổi kích thước và chỉnh màu cơ bản.
+
+E: <1>Photo Collage</1> to compose selected photos into grid, justified-mosaic, or picture-pile layouts.
+V: <1>Ghép ảnh</1>: xếp các ảnh đã chọn thành lưới, mảng ghép đều hàng hoặc kiểu chồng ảnh.
+
+E: <1>Apple Live Photos and Google Motion Photos</1> with motion playback and a unified Smart Album filter.
+V: <1>Apple Live Photos và Google Motion Photos</1>: xem được phần chuyển động và lọc chung trong Album thông minh.
+
+E: <1>RAW + JPEG/HEIC pairs</1> displayed as one item and kept together during file operations, with a choice of deletion scope.
+V: <1>Cặp RAW + JPEG/HEIC</1> hiện thành một mục và luôn đi cùng nhau khi chuyển, chép file, lúc xóa thì chọn được xóa phần nào.
+
+E: <1>Configurable RAW thumbnails and previews</1> using RAW rendering or the camera's embedded preview, with adjustable brightness and RAW+JPEG pair display.
+V: <1>Tùy chỉnh ảnh thu nhỏ và ảnh xem trước của RAW</1>: dùng bản dựng từ RAW hoặc ảnh xem trước có sẵn của máy ảnh, chỉnh được độ sáng và cách hiện cặp RAW+JPEG.
+
+E: <1>Customizable File Info</1> with selectable fields, Camera Settings MakerNotes, lazy-loaded details, and an autofocus area overlay in the viewer.
+V: <1>Tự chọn thông tin file cần hiện</1>, gồm thông số riêng của hãng máy ảnh, phần chi tiết chỉ tải khi cần, và vùng lấy nét hiện đè lên ảnh.
+
+E: <1>Interactive Map View</1> to explore geotagged photos and videos in clusters that follow your current filters.
+V: <1>Xem trên bản đồ</1>: ảnh và video có vị trí được gom thành cụm, theo đúng bộ lọc bạn đang dùng.
+
+E: <1>Offline album browsing</1> that keeps albums on disconnected or network storage visible with cached thumbnails.
+V: <1>Xem album khi ổ không cắm</1>: album trên ổ rời hoặc ổ mạng vẫn hiện nhờ ảnh thu nhỏ đã lưu sẵn.
+
+E: <1>Cloud-only file browsing</1> for OneDrive Files On-Demand and macOS dataless files: indexed and shown without downloading. Lap never downloads them automatically.
+V: <1>Xem file chỉ nằm trên đám mây</1> của OneDrive và macOS: vẫn lập chỉ mục và hiện ra mà không tải về. Lap không bao giờ tự tải các file này.
+
+E: <1>Customizable light and dark themes</1>, optionally following the system appearance.
+V: <1>Giao diện sáng và tối chỉnh được</1>, có thể đổi theo hệ thống.
+
+E: <1>Broad format support</1> for 60+ image, RAW, and video formats, plus Affinity document previews.
+V: <1>Đọc được nhiều định dạng</1>: hơn 60 loại ảnh, RAW và video, xem trước được cả file Affinity.
+
+E: Your original photos and videos always remain ordinary files in their existing folders.
+V: Ảnh và video gốc luôn là file bình thường nằm trong thư mục cũ của bạn.
+
+E: Deleting Lap's database or configuration removes this local organization and index data, but does not delete your original media files.
+V: Xóa cơ sở dữ liệu hoặc cấu hình của Lap chỉ làm mất phần sắp xếp và chỉ mục trên máy, không xóa ảnh và video gốc.
+
+E: Lap works directly with your existing photo folders. Uninstalling Lap, or deleting its database and cache files, does <1>not</1> delete your original photos.
+V: Lap làm việc thẳng với các thư mục ảnh đang có. Gỡ Lap, hoặc xóa cơ sở dữ liệu và file tạm của Lap, <1>không</1> xóa ảnh gốc của bạn.
+
+E: Read the <1>Privacy Policy</1> for details on data handling and optional online services.
+V: Đọc <1>Chính sách riêng tư</1> để biết app xử lý dữ liệu thế nào và có những dịch vụ trên mạng nào không bắt buộc.

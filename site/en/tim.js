@@ -23,7 +23,7 @@ spreadsheets|spreadsheet,excel,xlsx|spreadsheet,excel,xlsx
 presentations|presentation,slide,slides,powerpoint|presentation,slide,powerpoint,pptx
 photo editing|edit photo,edit photos,photo editing,photo editor,image editor,photoshop,crop photos,edit pictures,edit images|photo editor,image editor,photo editing,image editing,image manipulation,raw photo
 image compression|compress images,compress photos,shrink images,smaller images,optimize images,image compression|image compression,image optimizer,compress image,png optimizer
-photo viewing|view photos,photo gallery,photo library,organize photos,image viewer|image viewer,photo viewer,photo gallery,photo management
+photo viewing|view photos,photo gallery,photo library,organize photos,image viewer,organise photos,manage photos,photo manager,*find photos,*find old photos,*old photos,*google photos|image viewer,photo viewer,photo gallery,photo management,photo library,photo organizer
 drawing|draw,drawing,paint,sketch,whiteboard|drawing,painting,paint,sketch,whiteboard
 graphic design|graphic design,design,logo,banner,flyer,vector|graphic design,vector graphics,vector editor,design tool,desktop publishing,ui design
 3D from photos|*photos to 3d,*photo to 3d,*3d from photos,gaussian splatting,photogrammetry|gaussian splatting,photogrammetry,3d reconstruction
@@ -251,11 +251,12 @@ karaoke|karaoke|karaoke|karaoke lyrics
     return out;
   }
   const mains = ideas => ideas.filter(i => !i.side && !i.odd).length || ideas.filter(i => !i.side).length;
+  const LAST = new Set(["pixelperch"]);
   const byFit = (x, y) => y.m.main - x.m.main || y.m.n - x.m.n || y.s - x.s;
   function rank(ideas, items, { own, mine } = {}) {
     const need = mains(ideas);
     return items.map(x => ({ ...x, m: score(ideas, x.doc, x.facts) })).filter(x => x.m.n && (!need || x.m.main))
-      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 })).sort(byFit);
+      .map(x => ({ ...x, s: x.m.w + (own?.length ? score(own, x.doc, x.facts).w * .5 : 0) + (x.a.kind === "gui" ? 1 : x.a.kind === "lib" ? -1.2 : 0) + (x.a.pick ? .4 : 0) + (mine && x.facts[mine] ? 1 : 0) + Math.log10((x.a.stars ?? 0) + 1) * .35 - (LAST.has(x.a.page) ? 1 : 0) })).sort(byFit);
   }
   const LIBRARY = / (library|crate|bindings|sdk|framework|wrapper|toolkit|boilerplate|template) /;
   function rankRepos(ideas, rows, { own } = {}) {

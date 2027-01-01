@@ -1,0 +1,169 @@
+# PixelPerch | Rover1218/PixelPerch
+
+E: <1>A Dynamic Island, a glass dock, and its own Start, Search and Alt+Tab for Windows 11 and 10.<2/>One 3 MB file, written in Rust.</1>
+V: <1>Một Dynamic Island, một thanh dock kính, cùng Start, tìm kiếm và Alt+Tab riêng cho Windows 11 và 10.<2/>Gói trong một file 3 MB, viết bằng Rust.</1>
+
+E: <1>⬇ Download</1> · <2>Microsoft Store</2> · <3>What's new</3>
+V: <1>⬇ Tải về</1> · <2>Microsoft Store</2> · <3>Có gì mới</3>
+
+E: PixelPerch sits at the top of your screen as a small pill with the time. Point at it and it opens: music, search, clipboard history, notes, reminders, quick settings and more. Switch on the rest if you like it, one by one: a glass dock in the place of the taskbar, and a Start, a Search and an Alt+Tab of its own.
+V: PixelPerch nằm trên đầu màn hình như một viên nhỏ hiện giờ. Rê chuột vào là nó mở ra: nhạc, tìm kiếm, lịch sử clipboard, ghi chú, nhắc việc, chỉnh nhanh và nhiều thứ khác. Thích thì bật thêm từng phần: thanh dock kính thay cho taskbar, cùng Start, tìm kiếm và Alt+Tab riêng.
+
+E: <1>Light.</1> One file of 3 MB. With the island, the dock, Start, Search and Alt+Tab all on, Task Manager shows about 50 to 70 MB of memory, and next to no processor time while you don't use it.
+V: <1>Nhẹ.</1> Một file 3 MB. Bật hết cả thanh nổi, dock, Start, tìm kiếm và Alt+Tab thì Task Manager báo khoảng 50 tới 70 MB bộ nhớ, và gần như không tốn CPU khi bạn không dùng tới.
+
+E: <1>Private.</1> No account and no tracking. What it keeps stays in one folder on your PC.
+V: <1>Riêng tư.</1> Không tài khoản, không theo dõi. Những gì app lưu đều nằm trong một thư mục trên máy bạn.
+
+E: <1>Out of the way.</1> It hides for games and fullscreen videos, and shrinks to a thin line over maximised windows. It can also hide completely until you point at it, which is good for OLED screens.
+V: <1>Không vướng mắt.</1> App tự ẩn khi bạn chơi game hay xem video toàn màn hình, và thu lại thành một vạch mỏng khi cửa sổ phóng to. Cũng có thể ẩn hẳn cho tới khi bạn rê chuột vào, hợp với màn hình OLED.
+
+E: <1>Yours to undo.</1> Everything beyond the island is off at first. Each part has a switch, and turned off it gives you Windows' own back.
+V: <1>Muốn bỏ là bỏ được.</1> Ngoài thanh nổi, mọi phần đều tắt sẵn. Phần nào cũng có nút bật tắt, tắt đi là Windows trở lại như cũ.
+
+E: New in 1.4.2: <1><2>Start, Search and Alt+Tab</2></1>. All three are off until you switch them on.
+V: Mới trong bản 1.4.2: <1><2>Start, tìm kiếm và Alt+Tab</2></1>. Cả ba đều tắt cho tới khi bạn bật lên.
+
+E: <1>Free here on GitHub, forever.</1> The Microsoft Store version costs a one-time <2>1.99 USD</2>. It is the same app with the same features and the same updates. The price is for the convenience: Microsoft checks and signs it, so Windows shows no warning, and the Store updates it for you.
+V: <1>Miễn phí mãi mãi trên GitHub.</1> Bản trên Microsoft Store giá <2>1,99 USD</2>, trả một lần. Đó vẫn là app này, cùng tính năng và cùng các bản cập nhật. Tiền đó là cho sự tiện lợi: Microsoft kiểm tra và ký số nên Windows không hiện cảnh báo, và Store tự cập nhật giúp bạn.
+
+E: <1>The only official downloads are here on GitHub and in the Microsoft Store.</1> Other websites aren't ours.
+V: <1>Chỉ có hai nơi tải chính thức là GitHub này và Microsoft Store.</1> Các trang khác không phải của chúng tôi.
+
+E: <1>On an older version?</1> Please update to 1.4.2. Versions before 1.4.1 have two security problems that are fixed since.
+V: <1>Đang dùng bản cũ?</1> Hãy cập nhật lên 1.4.2. Các bản trước 1.4.1 có hai lỗi bảo mật, nay đã sửa.
+
+E: <1>Updates come about once a week.</1> Issues and pull requests are looked at every 7 days. The <2>latest release</2> is always the main, stable one.
+V: <1>Khoảng mỗi tuần có một bản cập nhật.</1> Issue và pull request được xem 7 ngày một lần. <2>Bản mới nhất</2> luôn là bản chính, ổn định.
+
+E: There are two ways. Pick one, not both: only one copy runs at a time, and each has its own settings.
+V: Có hai cách. Chọn một thôi: mỗi lúc chỉ chạy được một bản, và mỗi bản có cài đặt riêng.
+
+E: Your PC
+V: Máy của bạn
+
+E: What to take
+V: Nên tải bản nào
+
+E: the Microsoft Store, or <1>PixelPerch-Setup.exe</1>
+V: Microsoft Store, hoặc <1>PixelPerch-Setup.exe</1>
+
+E: Windows 11 on ARM (Snapdragon)
+V: Windows 11 trên máy ARM (Snapdragon)
+
+E: Windows 10, version 2004 or later
+V: Windows 10, bản 2004 trở lên
+
+E: the same two: the Microsoft Store, or <1>PixelPerch-Setup.exe</1>
+V: vẫn hai bản đó: Microsoft Store, hoặc <1>PixelPerch-Setup.exe</1>
+
+E: <1>What is different on Windows 10 and ARM64?</1>
+V: <1>Trên Windows 10 và ARM64 có gì khác?</1>
+
+E: From the Microsoft Store (1.99 USD)
+V: Từ Microsoft Store (1,99 USD)
+
+E: Open <1>PixelPerch in the Microsoft Store</1> and click <2>Get</2> or <3>Install</3>. Windows shows no warning, and the Store keeps it up to date.
+V: Mở <1>PixelPerch trong Microsoft Store</1> rồi bấm <2>Get</2> hoặc <3>Install</3>. Windows không hiện cảnh báo, và Store tự cập nhật.
+
+E: With the setup file (free)
+V: Bằng bộ cài (miễn phí)
+
+E: Download <1>PixelPerch-Setup.exe</1> (on ARM: <2>PixelPerch-Setup-arm64.exe</2>) and open it.
+V: Tải <1>PixelPerch-Setup.exe</1> (máy ARM: <2>PixelPerch-Setup-arm64.exe</2>) rồi mở lên.
+
+E: Windows may say "Windows protected your PC", because the file isn't signed with a paid certificate. Click <1>More info</1>, then <2>Run anyway</2>.
+V: Windows có thể hiện "Windows protected your PC", vì file chưa ký bằng chứng chỉ trả phí. Bấm <1>More info</1>, rồi <2>Run anyway</2>.
+
+E: Choose a folder if you want another one, and click <1>Install</1>.
+V: Muốn cài vào chỗ khác thì chọn thư mục, rồi bấm <1>Install</1>.
+
+E: Windows asks for permission once. Say <1>Yes</1> if you want notifications in the island. With <2>No</2>, everything else still works, and you can allow it later in the Notifications tab.
+V: Windows hỏi quyền một lần. Chọn <1>Yes</1> nếu bạn muốn xem thông báo trong thanh nổi. Chọn <2>No</2> thì mọi thứ khác vẫn chạy, và bạn có thể cho phép sau trong mục Notifications.
+
+E: That's all. PixelPerch starts right away, and again each time you sign in. You can switch that off in Settings.
+V: Vậy là xong. PixelPerch chạy ngay, và tự mở mỗi lần bạn đăng nhập Windows. Có thể tắt việc này trong Settings.
+
+E: <1>What is that one permission for?</1>
+V: <1>Một lần hỏi quyền đó để làm gì?</1>
+
+E: Windows lets an app read notifications only if the app belongs to a <1>package</1>, and takes a package only if it trusts the certificate that signed it. PixelPerch carries a tiny package with its own certificate. Adding the certificate to this PC's "Trusted People" needs an administrator's Yes. The key behind the certificate signed this one package and was then destroyed, so nothing else can be signed with it. Uninstalling takes both away again.
+V: Windows chỉ cho app đọc thông báo nếu app thuộc một <1>gói cài</1>, và chỉ nhận gói khi tin chứng chỉ đã ký gói đó. PixelPerch mang theo một gói rất nhỏ với chứng chỉ riêng. Muốn thêm chứng chỉ này vào mục "Trusted People" của máy thì phải có quản trị viên đồng ý. Khóa của chứng chỉ chỉ ký đúng một gói này rồi bị hủy, nên không ký được thứ gì khác. Gỡ app thì cả hai cũng được gỡ.
+
+E: On PCs with <1>Smart App Control</1> switched on, Windows may block the setup altogether, as it does with most small unsigned apps.
+V: Trên máy bật <1>Smart App Control</1>, Windows có thể chặn hẳn bộ cài, giống như với đa số app nhỏ chưa ký số.
+
+E: Portable, without installing
+V: Bản chạy luôn, không cần cài
+
+E: Download <1>PixelPerch-portable-x64.zip</1> (on ARM: <2>PixelPerch-portable-arm64.zip</2>), unzip it anywhere and open <3/> inside. It is the same app: its settings stay in a <4/> folder beside it, and updates replace it where it is.
+V: Tải <1>PixelPerch-portable-x64.zip</1> (máy ARM: <2>PixelPerch-portable-arm64.zip</2>), giải nén vào đâu cũng được rồi mở <3/> bên trong. Đây vẫn là app đó: cài đặt nằm trong thư mục <4/> ngay bên cạnh, và khi cập nhật thì app được thay ngay tại chỗ.
+
+E: The island
+V: Thanh nổi (the island)
+
+E: Point at the pill to open it. Right-click PixelPerch's icon near the clock for Settings. Every tab can be switched on or off there. PixelPerch speaks 14 languages: English, Deutsch, Español, Français, हिन्दी, 日本語, 한국어, Português (Brasil), Русский, Türkçe, Tiếng Việt, 简体中文, 繁體中文 and עברית. It follows Windows, or pick one in <1>Settings, General</1>.
+V: Rê chuột vào viên nhỏ để mở. Bấm chuột phải vào biểu tượng PixelPerch cạnh đồng hồ để vào Settings. Mục nào cũng bật tắt được ở đó. PixelPerch có 14 ngôn ngữ: English, Deutsch, Español, Français, हिन्दी, 日本語, 한국어, Português (Brasil), Русский, Türkçe, Tiếng Việt, 简体中文, 繁體中文 và עברית. App tự theo ngôn ngữ của Windows, hoặc bạn chọn trong <1>Settings, General</1>.
+
+E: <1>Music</1>: whatever plays on your PC, with a seek bar, volume and, if you like, synced lyrics, on the closed island too, where they can stay over maximised windows. When several apps have something playing, dots switch between them.<2/><3/>
+V: <1>Nhạc</1>: bất cứ bài gì đang phát trên máy, có thanh tua, âm lượng và lời bài hát chạy theo nếu bạn thích, hiện cả trên thanh nổi lúc đang đóng, kể cả khi cửa sổ phóng to. Nhiều app cùng phát thì có các chấm để chuyển qua lại.<2/><3/>
+
+E: <1>Search</1> (Alt+Space): apps, settings and files. Windows' own tools such as Device Manager are found too, and an open app comes to the front. Paste a path, and Enter opens that file or folder. With nothing typed, the last 10 things you opened.<2/><3/>
+V: <1>Tìm kiếm</1> (Alt+Space): app, cài đặt và file. Tìm được cả công cụ có sẵn của Windows như Device Manager, app đang mở thì được đưa lên trước. Dán một đường dẫn rồi bấm Enter là mở file hoặc thư mục đó. Chưa gõ gì thì hiện 10 thứ bạn mở gần nhất.<2/><3/>
+
+E: <1>AI</1>: ChatGPT, Claude, Gemini and others, one click away in your browser. Drag the tiles into your own order.<2/><3/>
+V: <1>AI</1>: ChatGPT, Claude, Gemini và các AI khác, bấm một cái là mở trong trình duyệt. Kéo các ô để xếp theo ý bạn.<2/><3/>
+
+E: <1>Calendar</1>: the month, and reminders. Write "call mum 6pm", and the island tells you then.<2/><3/>
+V: <1>Lịch</1>: xem cả tháng, kèm nhắc việc. Ghi "call mum 6pm" thì tới giờ thanh nổi sẽ nhắc.<2/><3/>
+
+E: <1>Notes</1>: write something down. It is saved by itself.<2/><3/>
+V: <1>Ghi chú</1>: viết gì đó xuống, app tự lưu.<2/><3/>
+
+E: <1>File shelf</1>: drop files on the island, go to another folder or app, and drag them out again.<2/><3/>
+V: <1>Kệ file</1>: thả file lên thanh nổi, sang thư mục hoặc app khác, rồi kéo ra lại.<2/><3/>
+
+E: <1>Widgets</1>: weather, your drives and a timer.<2/><3/>
+V: <1>Widget</1>: thời tiết, các ổ đĩa và đồng hồ hẹn giờ.<2/><3/>
+
+E: <1>Wallpapers</1>: sections such as Calm, Nature and Space, cut to your screen. "Daily" brings a new one every day.<2/><3/>
+V: <1>Hình nền</1>: chia theo chủ đề như Calm, Nature, Space, cắt vừa màn hình của bạn. Chọn "Daily" thì mỗi ngày có hình mới.<2/><3/>
+
+E: <1>Tools</1>: screenshots, and files into other formats.<2/><3/>
+V: <1>Công cụ</1>: chụp màn hình, và đổi file sang định dạng khác.<2/><3/>
+
+E: <1>Task Manager</1>: what your PC is doing (the NPU too, if it has one), and an ✕ to end an app.<2/><3/>
+V: <1>Task Manager</1>: máy đang chạy gì (cả NPU nếu có), kèm dấu ✕ để tắt một app.<2/><3/>
+
+E: <1>Screen time</1>: how long you used each app, today, in the last 7 days, and by month and year if you keep it longer than 2 weeks.<2/><3/>
+V: <1>Thời gian dùng máy</1>: bạn dùng mỗi app bao lâu, tính hôm nay, 7 ngày qua, và theo tháng, năm nếu bạn cho lưu lâu hơn 2 tuần.<2/><3/>
+
+E: <1>Clipboard</1>: what you copied, to paste, pin, search or drag out.<2/><3/>
+V: <1>Clipboard</1>: những gì bạn đã chép, để dán, ghim, tìm hoặc kéo ra.<2/><3/>
+
+E: <1>Notifications</1>: the same ones as in Windows' notification centre. A small count on the closed island says how many are new; click one to open its app, or swipe it aside. A button turns Windows' Do Not Disturb on and off; while it is on, nothing pops up.<2/><3/>
+V: <1>Thông báo</1>: giống hệt trong trung tâm thông báo của Windows. Một con số nhỏ trên thanh nổi lúc đóng cho biết có bao nhiêu cái mới; bấm vào để mở app, hoặc gạt sang bên. Có nút bật tắt Không làm phiền của Windows; khi đang bật thì không có gì hiện lên.<2/><3/>
+
+E: <1>Quick Controls</1>: volume, brightness, Wi-Fi, Bluetooth, night light and more.<2/><3/>
+V: <1>Chỉnh nhanh</1>: âm lượng, độ sáng, Wi-Fi, Bluetooth, ánh sáng ban đêm và nhiều thứ khác.<2/><3/>
+
+E: <1>Todo</1>: tasks to tick off. Write "pay rent friday" and it gets that day; overdue ones turn red, and done ones fold away under "3 done".
+V: <1>Việc cần làm</1>: các việc để đánh dấu xong. Ghi "pay rent friday" là việc được xếp vào đúng thứ Sáu; việc quá hạn chuyển màu đỏ, việc đã xong gom lại dưới dòng "3 done".
+
+E: Times can be written in English, Chinese, Japanese and Korean, and in Turkish when that is PixelPerch's language.
+V: Giờ giấc viết được bằng tiếng Anh, Trung, Nhật, Hàn, và tiếng Thổ Nhĩ Kỳ khi PixelPerch đang dùng ngôn ngữ đó.
+
+E: Off at first. Switch it on in <1>Settings, Taskbar</1>, and it takes the place of Windows' taskbar:
+V: Lúc đầu tắt sẵn. Bật trong <1>Settings, Taskbar</1> thì dock thay chỗ thanh taskbar của Windows:
+
+E: All three are off at first, and Windows' own stay until you choose these.
+V: Cả ba lúc đầu đều tắt, phần của Windows vẫn giữ nguyên cho tới khi bạn chọn dùng.
+
+E: <1>From the Microsoft Store:</1> the Store updates it.
+V: <1>Từ Microsoft Store:</1> Store tự cập nhật.
+
+E: <1>With the setup file:</1> PixelPerch looks for a new version here on GitHub every hour. When there is one, an <2>Update</2> button shows in the island. One click puts it in place, and your settings stay. Nothing is installed without that click, and only updates signed with this project's own key are accepted.
+V: <1>Dùng bộ cài:</1> mỗi giờ PixelPerch lên GitHub này xem có bản mới không. Có thì nút <2>Update</2> hiện trong thanh nổi. Bấm một cái là cập nhật xong, cài đặt giữ nguyên. Bạn không bấm thì không có gì được cài, và app chỉ nhận bản cập nhật ký bằng khóa riêng của dự án.
+
+E: <1>Windows Settings, Apps, Installed apps, PixelPerch, Uninstall.</1> You can keep your settings and history, or delete them too. The copy from the Store always takes them with it, screenshots too, so copy the ones you want to keep first.
+V: <1>Windows Settings, Apps, Installed apps, PixelPerch, Uninstall.</1> Bạn có thể giữ lại cài đặt và lịch sử, hoặc xóa luôn. Bản từ Store thì luôn xóa hết, cả ảnh chụp màn hình, nên hãy chép những ảnh muốn giữ ra trước.

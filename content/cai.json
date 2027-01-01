@@ -130,6 +130,7 @@
   "komorebi": {"winget":"LGUG2Z.komorebi"},
   "ladybird": {"cask":"ladybird"},
   "lan-mouse": {"winget":"feschber.LanMouse"},
+  "lap": {"cask":"lap"},
   "lapce": {"winget":"Lapce.Lapce","cask":"lapce"},
   "lightcraft": {"winget":"ArtCraft.LightCraft","cask":"lightcraft"},
   "lighthouse": {"brew":"lighthouse"},

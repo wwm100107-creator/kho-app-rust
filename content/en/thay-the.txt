@@ -10,6 +10,7 @@ Rnote: For handwritten notes.
 @lightroom | Adobe Lightroom | editing RAW photos
 RapidRAW: Non-destructive RAW editing, with quick previews on your GPU.
 LightCraft: Photo library and color editing. Very new project.
++ Lap: Organizes and finds the photos on your computer, no account needed. Does not replace the color editing.
 ! Lightroom edits don't carry over, only the original photos.
 @photoshop | Adobe Photoshop | photo editing
 PhotoCraft: Layers, brushes and color curves. Very new, so expect some bugs.

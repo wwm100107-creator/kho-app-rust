@@ -3627,3 +3627,27 @@ h: People who already use AI to write code and want it to click around in the ap
 - With an online AI, pictures of your screen are sent to that AI provider.
 - The project started on 15 December 2026, and is installed and run from the command line.
 s: Cua uses a virtual machine to keep things separate, which is safer. agent-desktop reads the structure of windows instead of taking pictures of the screen.
+@lap
+d: Browse, organize and find the photos already on your computer, without uploading them.
+! According to the project, lapphotos.com is not its website. The real one is julyx10.github.io/lap, along with the project's GitHub.
+h: People with years of photos scattered across their drives who want to find them again without using the cloud.
++ Opens your existing photo folders directly. The originals stay where they are, and no account is needed.
++ Searches by description, finds similar photos and groups them by face, all on your own computer.
++ Finds duplicates to free up space, shows photos on a map, and does basic edits such as crop and rotate.
++ Runs on Windows, macOS and Linux.
+- The built-in search by description only understands English. Other languages need an extra multilingual model from Settings.
+- The Windows installer is about 240 MB and not signed, so Windows may show a warning.
+- Each time it starts, it sends the app version and operating system, with nothing that identifies you. According to the project, photos and file names are never sent.
+s: RapidRAW is the better fit for color work on RAW photos. Lap is for browsing, organizing and finding them.
+@pixelperch
+d: A small Dynamic Island-style bar for Windows with music, search, notes and clipboard history.
+! In December 2026 people reported that Windows Defender and Kaspersky flag this app's files as a virus. The author says it is a false alarm, and this site has not been able to verify that. Scan the file before you open it, and don't turn off your antivirus to install it.
+h: Windows 10 and 11 users who like the iPhone's Dynamic Island and want everyday tools close at hand.
++ Puts music, search, clipboard history, notes, a calendar and quick settings into one small bar at the top of the screen.
++ A single file of about 3 MB, with a portable version that needs no install.
++ No account needed.
++ Its own dock, Start menu and Alt+Tab are all off at first, so you can switch on only what you like.
+- The project only appeared in December 2026. Versions before 1.4.1 have security flaws, so always use the latest one.
+- The GitHub download is not signed, so Windows shows a warning, and Smart App Control may block it completely.
+- The Microsoft Store version costs 1.99 USD. The GitHub version is free and has the same features.
+s: Seelen UI and Smooth replace the whole taskbar. PixelPerch only adds a small bar at first, so it is easier to try.

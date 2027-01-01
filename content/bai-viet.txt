@@ -3083,3 +3083,26 @@ h: Người đã quen dùng AI viết code và muốn AI bấm được trong c�
 - Dùng AI trên mạng thì ảnh chụp màn hình của bạn được gửi tới nhà cung cấp AI đó.
 - Dự án mới từ ngày 15/12/2026, phải cài và chạy bằng dòng lệnh.
 s: Cua có máy ảo để cách ly nên an toàn hơn. agent-desktop đọc cấu trúc cửa sổ thay vì chụp màn hình.
+@lap
+! Theo dự án, lapphotos.com không phải trang của họ. Trang đúng là julyx10.github.io/lap và GitHub của dự án.
+h: Người có nhiều năm ảnh nằm rải rác trong ổ cứng, muốn tìm lại mà không đưa lên đám mây.
++ Mở thẳng thư mục ảnh đang có, ảnh gốc nằm yên tại chỗ, không cần tài khoản.
++ Tìm ảnh bằng câu mô tả, tìm ảnh giống nhau, gom ảnh theo khuôn mặt, đều xử lý ngay trên máy.
++ Tìm ảnh trùng để dọn ổ, xem ảnh trên bản đồ, cắt, xoay và chỉnh cơ bản.
++ Giao diện có tiếng Việt, chạy trên Windows, macOS, Linux.
+- Phần tìm bằng câu mô tả có sẵn chỉ hiểu tiếng Anh. Muốn gõ tiếng khác phải tải thêm mô hình đa ngôn ngữ trong Cài đặt.
+- Bộ cài cho Windows khoảng 240 MB và chưa ký số, nên Windows có thể hiện cảnh báo lúc cài.
+- Mỗi lần mở, app gửi về phiên bản app và hệ điều hành, không kèm thông tin nhận ra bạn. Theo dự án, ảnh và tên file không bị gửi đi.
+s: RapidRAW hợp hơn khi cần chỉnh màu ảnh RAW. Lap lo việc xem, sắp xếp và tìm lại ảnh.
+@pixelperch
+! Tháng 12/2026 có người báo Windows Defender và Kaspersky nhận file của app này là virus. Tác giả nói là báo nhầm, trang này chưa kiểm chứng được. Hãy tra virus trước khi mở, và đừng tắt phần mềm diệt virus để cài.
+h: Người dùng Windows 10, 11 thích kiểu Dynamic Island của iPhone và muốn mở nhanh những thứ hay dùng.
++ Gom nhạc, tìm kiếm, danh sách đã chép, ghi chú, lịch và chỉnh nhanh vào một thanh nhỏ trên đầu màn hình.
++ Một file khoảng 3 MB, có cả bản chạy luôn không cần cài.
++ Giao diện có tiếng Việt, không cần tài khoản.
++ Thanh dock, menu Start và Alt+Tab riêng đều tắt sẵn, thích phần nào thì bật phần đó.
+- Dự án mới ra tháng 12/2026. Các bản trước 1.4.1 có lỗi bảo mật, nên luôn dùng bản mới nhất.
+- File tải trên GitHub chưa ký số nên Windows hiện cảnh báo, máy bật Smart App Control có thể chặn hẳn.
+- Nhắc việc chưa hiểu giờ viết bằng tiếng Việt, phải gõ kiểu tiếng Anh như "6pm".
+- Bản trên Microsoft Store giá 1,99 USD. Bản trên GitHub miễn phí và có cùng tính năng.
+s: Seelen UI và Smooth thay hẳn thanh taskbar. PixelPerch lúc đầu chỉ thêm một thanh nhỏ nên dễ thử hơn.
