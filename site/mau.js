@@ -14,9 +14,9 @@
   const sync = () => paint(read() || system());
 
   // Như bật tắt đèn trong kho: sang ngày thì ánh sáng tỏa ra từ nút, sang đêm thì ánh sáng rút về nút.
-  let now, light;
+  let now, light, want; // want: màu đang đổi tới. Trình duyệt vẽ màu mới trễ một nhịp, đọc màu đang hiện thì bấm nhanh hai lần sẽ mất một lần
   const flip = b => {
-    const next = root.dataset.mau === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); b.style.removeProperty("--tre"); } };
+    const next = want = (root.dataset.doi ? want : root.dataset.mau) === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); b.style.removeProperty("--tre"); } };
     save(next); light?.cancel(); // vòng sáng lần trước còn giữ hình cuối, để lại là che sai lần này
     if (!document.startViewTransition) { const t = now = {}; root.dataset.doi = "mo"; paint(next); setTimeout(done, 400, t); return; }
     const k = b.getBoundingClientRect(), x = k.left + k.width / 2, y = k.top + k.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));

@@ -10,9 +10,9 @@
     const b = document.querySelector(".mau"), t = v === "dem" ? "Switch to day mode" : "Switch to night mode"; if (b) { b.title = t; b.setAttribute("aria-label", t); }
   };
   const sync = () => paint(read() || system());
-  let now, light;
+  let now, light, want;
   const flip = b => {
-    const next = root.dataset.mau === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); b.style.removeProperty("--tre"); } };
+    const next = want = (root.dataset.doi ? want : root.dataset.mau) === "dem" ? "ngay" : "dem", done = t => { if (now === t) { delete root.dataset.doi; light?.cancel(); b.style.removeProperty("--tre"); } };
     save(next); light?.cancel();
     if (!document.startViewTransition) { const t = now = {}; root.dataset.doi = "mo"; paint(next); setTimeout(done, 400, t); return; }
     const k = b.getBoundingClientRect(), x = k.left + k.width / 2, y = k.top + k.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
