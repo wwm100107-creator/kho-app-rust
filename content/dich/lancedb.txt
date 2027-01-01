@@ -1,0 +1,22 @@
+# LanceDB | lancedb/lancedb
+
+E: LanceDB is the multimodal lakehouse for AI, where teams store, generate features, search, and curate the data that trains their models. Built on the open <1>Lance format</1>.
+V: LanceDB là kho dữ liệu đa phương thức cho AI, nơi các nhóm lưu trữ, tạo đặc trưng, tìm kiếm và chọn lọc dữ liệu để huấn luyện mô hình. Xây trên <1>định dạng Lance</1> mở.
+
+E: Store images, video, audio, text and embeddings next to their metadata, in versioned tables. Add feature columns without rewriting the data, run vector, full-text and hybrid search with SQL filters, and stream shuffled batches into PyTorch, all on the same table.
+V: Lưu ảnh, video, âm thanh, chữ và embedding cạnh thông tin đi kèm, trong các bảng có phiên bản. Thêm cột đặc trưng mà không phải ghi lại dữ liệu, tìm theo vector, toàn văn và kết hợp, có lọc bằng SQL, và truyền từng lô xáo trộn vào PyTorch, tất cả trên cùng một bảng.
+
+E: The core is written in Rust, with SDKs for Python, TypeScript and Rust. <1>LanceDB Embedded</1> is open source and runs inside your application, like SQLite, with your data on local disk or in object storage. LanceDB Enterprise adds distributed indexing, search and jobs, SQL, computed columns and near-duplicate detection at production scale. See <2>Embedded vs Enterprise</2>.
+V: Phần lõi viết bằng Rust, có SDK cho Python, TypeScript và Rust. <1>LanceDB Embedded</1> là mã nguồn mở, chạy ngay trong app của bạn như SQLite, dữ liệu nằm trên ổ đĩa hoặc trong lưu trữ đối tượng. LanceDB Enterprise thêm lập chỉ mục, tìm kiếm và chạy việc phân tán, SQL, cột tính sẵn và phát hiện dữ liệu gần trùng ở quy mô chạy thật. Xem <2>Embedded vs Enterprise</2>.
+
+E: For questions, join us on <1>Discord</1>. For bugs and feature requests, open a <2>GitHub issue</2>. LanceDB is open source under the <3>Apache 2.0</3> license.
+V: Cần hỏi, mời bạn vào <1>Discord</1>. Báo lỗi hoặc đề nghị tính năng, hãy mở <2>issue trên GitHub</2>. LanceDB là mã nguồn mở theo giấy phép <3>Apache 2.0</3>.
+
+E: One table, the whole pipeline:
+V: Một bảng, trọn cả đường ống:
+
+E: <1>Join Us and Contribute</1>
+V: <1>Tham gia và đóng góp</1>
+
+E: <1>Feature engineering →</1>
+V: <1>Tạo đặc trưng dữ liệu →</1>

@@ -1,0 +1,28 @@
+# Cargo | rust-lang/cargo
+
+E: Cargo downloads your Rust project’s dependencies and compiles your project.
+V: Cargo tải các gói phụ thuộc của dự án Rust và biên dịch dự án cho bạn.
+
+E: <1>To start using Cargo</1>, learn more at <2>The Cargo Book</2>.
+V: <1>Để bắt đầu dùng Cargo</1>, đọc <2>The Cargo Book</2>.
+
+E: <1>To start developing Cargo itself</1>, read the <2>Cargo Contributor Guide</2>.
+V: <1>Để bắt đầu phát triển chính Cargo</1>, đọc <2>Cargo Contributor Guide</2>.
+
+E: The Cargo binary distributed through with Rust is maintained by the Cargo team for use by the wider ecosystem. For all other uses of this crate (as a binary or library) this is maintained by the Cargo team, primarily for use by Cargo and not intended for external use (except as a transitive dependency). This crate may make major changes to its APIs.
+V: File chạy Cargo phát hành cùng Rust do nhóm Cargo duy trì cho cả hệ sinh thái. Các cách dùng khác của crate này (như file chạy hoặc thư viện) cũng do nhóm Cargo duy trì, nhưng chủ yếu để Cargo tự dùng, không nhắm tới người dùng bên ngoài (trừ khi là gói phụ thuộc gián tiếp). API của crate này có thể thay đổi lớn.
+
+E: Adding new subcommands to Cargo
+V: Thêm lệnh con mới cho Cargo
+
+E: Cargo is designed to be extensible with new subcommands without having to modify Cargo itself. See <1>Custom subcommands</1> for more details and the <2>Cargo Plugins category</2> on crates.io for a list of community-developed subcommands.
+V: Cargo được thiết kế để thêm lệnh con mới mà không phải sửa chính Cargo. Xem chi tiết ở <1>Custom subcommands</1>, và danh sách lệnh con do cộng đồng làm ở <2>mục Cargo Plugins</2> trên crates.io.
+
+E: Cargo releases coincide with Rust releases. High level release notes are available as part of <1>Rust's release notes</1>. Detailed release notes are available in the <2>changelog</2>.
+V: Cargo phát hành cùng lúc với Rust. Ghi chú tóm tắt nằm trong <1>ghi chú phát hành của Rust</1>. Ghi chú chi tiết có trong <2>lịch sử thay đổi</2>.
+
+E: Reporting issues
+V: Báo lỗi
+
+E: Found a bug? We'd love to know about it!
+V: Bạn gặp lỗi? Hãy cho chúng tôi biết!

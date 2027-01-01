@@ -1,0 +1,43 @@
+# ccusage | ccusage/ccusage
+
+E: Analyze coding (agent) CLI token usage and costs from local data.
+V: Phân tích lượng token và chi phí của các agent viết code trong dòng lệnh, từ dữ liệu có sẵn trên máy.
+
+E: Supported Sources
+V: Các nguồn được hỗ trợ
+
+E: ccusage reads local usage data from coding agent CLIs and turns it into daily, weekly, monthly, and session reports.
+V: ccusage đọc dữ liệu sử dụng trên máy của các agent viết code rồi lập báo cáo theo ngày, tuần, tháng và theo phiên.
+
+E: Source
+V: Nguồn
+
+E: Focused command example
+V: Ví dụ lệnh cho riêng từng nguồn
+
+E: Claude Code
+V: Claude Code
+
+E: Codex
+V: Codex
+
+E: Amp
+V: Amp
+
+E: Droid
+V: Droid
+
+E: Codebuff
+V: Codebuff
+
+E: Cline
+V: Cline
+
+E: Hermes Agent
+V: Hermes Agent
+
+E: pi-agent
+V: pi-agent
+
+E: Goose
+V: Goose

@@ -1,0 +1,31 @@
+# McFly | cantino/mcfly
+
+E: <1>Seeking co-maintainers</1>: I don't have much time to maintain this project these days. If someone would like to jump in and become a co-maintainer, it would be appreciated!
+V: <1>Đang tìm người cùng bảo trì</1>: dạo này mình không có nhiều thời gian cho dự án. Nếu ai muốn vào cùng bảo trì thì mình rất biết ơn!
+
+E: McFly - fly through your shell history
+V: McFly - bay qua lịch sử lệnh của bạn
+
+E: McFly replaces your default <1/> shell history search with an intelligent search engine that takes into account your working directory and the context of recently executed commands. McFly's suggestions are prioritized in real time with a small neural network.
+V: McFly thay phần tìm lịch sử lệnh <1/> mặc định bằng một bộ tìm kiếm thông minh, có tính tới thư mục đang làm và những lệnh vừa chạy. Gợi ý của McFly được xếp hạng ngay lập tức bằng một mạng nơ-ron nhỏ.
+
+E: TL;DR: an upgraded <1/> where history results make sense for what you're working on right now.
+V: Nói gọn: một <1/> được nâng cấp, cho kết quả hợp với việc bạn đang làm lúc này.
+
+E: Rebinds <1/> to bring up a full-screen reverse history search prioritized with a small neural network.
+V: Gán lại <1/> để mở màn hình tìm ngược lịch sử, xếp hạng bằng một mạng nơ-ron nhỏ.
+
+E: Augments your shell history to track command exit status, timestamp, and execution directory in a SQLite database.
+V: Ghi thêm trạng thái thoát, thời điểm và thư mục chạy của từng lệnh vào cơ sở dữ liệu SQLite.
+
+E: Maintains your normal shell history file as well so that you can stop using McFly whenever you want.
+V: Vẫn giữ file lịch sử shell bình thường, nên bạn ngừng dùng McFly lúc nào cũng được.
+
+E: Unicode support throughout.
+V: Hỗ trợ Unicode ở mọi chỗ.
+
+E: Includes a simple action to scrub any history item from the McFly database and your shell history files.
+V: Có cách đơn giản để xóa một mục khỏi cơ sở dữ liệu của McFly và file lịch sử shell.
+
+E: Designed to be extensible for other shells in the future.
+V: Được thiết kế để sau này mở rộng cho shell khác.

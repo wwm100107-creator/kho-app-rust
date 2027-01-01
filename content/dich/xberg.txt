@@ -1,0 +1,28 @@
+# Xberg | xberg-io/xberg
+
+E: <1>The fast, precise document-intelligence engine — for every language.</1>
+V: <1>Engine hiểu tài liệu nhanh, chính xác, dùng được với mọi ngôn ngữ lập trình.</1>
+
+E: Point Xberg at anything — a PDF, a scanned image, a spreadsheet, an audio file, a URL, a whole archive, or a source tree — and get back clean text, tables, metadata, and structured data. One engine handles format detection, reading, OCR, and extraction, so you never stitch a pipeline together from a dozen libraries.
+V: Đưa cho Xberg bất cứ thứ gì: PDF, ảnh scan, bảng tính, file âm thanh, URL, cả một file nén hay một thư mục mã nguồn, và nhận lại chữ sạch, bảng, thông tin đi kèm và dữ liệu có cấu trúc. Một engine lo hết việc nhận dạng định dạng, đọc, nhận chữ trong ảnh và lấy thông tin, nên bạn không phải ghép cả chục thư viện lại với nhau.
+
+E: <1>141 formats · 172 file extensions</1> · <2>587 upstream tree-sitter grammars</2> · <3>15 language bindings</3> · <4>6 output formats</4> · OCR · transcription · embeddings
+V: <1>141 định dạng · 172 đuôi file</1> · <2>587 ngữ pháp tree-sitter gốc</2> · <3>dùng được từ 15 ngôn ngữ</3> · <4>6 định dạng xuất</4> · OCR · chép lời · embedding
+
+E: The fastest, most precise open-source document and PDF-to-Markdown engine — <1>see the benchmarks</1>.
+V: Engine mã nguồn mở nhanh và chính xác nhất để đọc tài liệu và chuyển PDF sang Markdown: <1>xem kết quả đo</1>.
+
+E: <1>Install</1> · <2>What you get</2> · <3>Capabilities</3> · <4>CLI</4> · <5>Docs</5>
+V: <1>Cài đặt</1> · <2>Bạn nhận được gì</2> · <3>Khả năng</3> · <4>Dòng lệnh</4> · <5>Tài liệu</5>
+
+E: <1>Xberg is the next iteration of <2>Kreuzberg</2>.</1> Same document-intelligence engine, rebuilt and released under a new name.
+V: <1>Xberg là thế hệ tiếp theo của <2>Kreuzberg</2>.</1> Vẫn engine hiểu tài liệu đó, được làm lại và phát hành dưới tên mới.
+
+E: Point Xberg at anything — a PDF, a spreadsheet, a scanned image, an audio file, a URL, an archive, a source tree — and get back clean, structured content you can use right away. One core does the format detection, reading, and extraction, so you don't assemble a pipeline yourself. Call it from Rust, Python, Node.js, Go, Java, C#, Ruby, PHP, Elixir, Dart, Swift, Zig, WASM, Kotlin, or C FFI, and run it as a library, CLI tool, REST API, or MCP server.
+V: Đưa cho Xberg bất cứ thứ gì: PDF, bảng tính, ảnh scan, file âm thanh, URL, file nén, thư mục mã nguồn, và nhận lại nội dung sạch, có cấu trúc để dùng ngay. Một phần lõi lo việc nhận dạng định dạng, đọc và lấy thông tin, nên bạn không phải tự ghép đường ống. Gọi nó từ Rust, Python, Node.js, Go, Java, C#, Ruby, PHP, Elixir, Dart, Swift, Zig, WASM, Kotlin hoặc C FFI, và chạy như thư viện, công cụ dòng lệnh, REST API hoặc MCP server.
+
+E: Jupyter, MyST-NB, Jupytext percent/light, saved outputs, cell visibility tags
+V: Jupyter, MyST-NB, Jupytext percent/light, kết quả đã lưu, thẻ ẩn hiện ô
+
+E: FictionBook, DocBook XML, OPML outlines
+V: FictionBook, DocBook XML, dàn ý OPML

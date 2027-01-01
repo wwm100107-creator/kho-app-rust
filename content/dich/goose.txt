@@ -1,0 +1,31 @@
+# Goose | aaif-goose/goose
+
+E: Open Intelligence Kit (oi-kit) and goose
+V: Open Intelligence Kit (oi-kit) và goose
+
+E: <1>Build agents that run anywhere with oi-kit.</1>
+V: <1>Dùng oi-kit để làm AI agent chạy được ở mọi nơi.</1>
+
+E: Both live in this repository. goose is part of the <1>Agentic AI Foundation (AAIF)</1> at the Linux Foundation.
+V: Cả hai nằm trong repo này. goose thuộc <1>Agentic AI Foundation (AAIF)</1> của Linux Foundation.
+
+E: Build with oi-kit
+V: Làm agent với oi-kit
+
+E: Compose an agent from a state machine, operations, tools, model providers, and context management. Your application owns the interface, policies, and storage.
+V: Ghép một agent từ máy trạng thái, các thao tác, công cụ, nhà cung cấp mô hình và cách quản lý ngữ cảnh. Giao diện, quy định và nơi lưu trữ do app của bạn quyết định.
+
+E: <1>Control how the agent works.</1> Compose operations for tool execution, approvals, compaction, and your application's own behavior.
+V: <1>Kiểm soát cách agent làm việc.</1> Ghép các thao tác để chạy công cụ, xin duyệt, rút gọn ngữ cảnh và hành vi riêng của app.
+
+E: <1>Resume from saved state.</1> Supply your own storage and let the state machine determine what to do next from the persisted conversation.
+V: <1>Chạy tiếp từ trạng thái đã lưu.</1> Bạn tự chọn nơi lưu, máy trạng thái sẽ dựa vào cuộc trò chuyện đã lưu để quyết định bước tiếp theo.
+
+E: <1>Run in different environments.</1> Use the core runtime in native applications, on servers, or in WebAssembly hosts.
+V: <1>Chạy ở nhiều môi trường.</1> Dùng phần lõi trong app gốc, trên máy chủ, hoặc trong môi trường WebAssembly.
+
+E: <1>Run models in-process.</1> Load supported local models directly, without Ollama or a separate inference server, with control over model loading and inference.
+V: <1>Chạy mô hình ngay trong tiến trình.</1> Nạp thẳng các mô hình được hỗ trợ trên máy, không cần Ollama hay máy chủ suy luận riêng, và kiểm soát được cách nạp lẫn cách chạy mô hình.
+
+E: Rust exposes the full agent runtime. Python and Kotlin bindings currently cover model providers, streaming, and conversation compaction. oi-kit is in alpha; use the documentation version that matches your dependencies.
+V: Bản Rust có đủ phần chạy agent. Bản cho Python và Kotlin hiện mới có nhà cung cấp mô hình, trả kết quả dần và rút gọn cuộc trò chuyện. oi-kit còn ở giai đoạn alpha; hãy đọc tài liệu đúng phiên bản bạn đang dùng.

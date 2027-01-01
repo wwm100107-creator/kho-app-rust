@@ -1,0 +1,64 @@
+# RustScan | bee-san/RustScan
+
+E: ➡️ <1>Discord</1> | <2>Installation Guide</2> | <3>Usage Guide</3> ⬅️
+V: ➡️ <1>Discord</1> | <2>Hướng dẫn cài</2> | <3>Hướng dẫn sử dụng</3> ⬅️
+
+E: <1>Fast, smart, effective.</1>
+V: <1>Nhanh, thông minh, hiệu quả.</1>
+
+E: 🤔 What is this?
+V: 🤔 Đây là gì?
+
+E: The Modern Port Scanner. <1>Find ports quickly (3 seconds at its fastest)</1>. Run scripts through our scripting engine (Python, Perl, Lua, Shell and any other language).
+V: Công cụ quét cổng mạng hiện đại. <1>Tìm cổng rất nhanh (nhanh nhất chỉ 3 giây)</1>. Chạy script qua bộ chạy script của chúng tôi (Python, Perl, Lua, Shell và ngôn ngữ bất kỳ).
+
+E: You can install RustScan's binary from our <1>releases page</1>.
+V: Bạn có thể lấy file chạy của RustScan ở <1>trang phát hành</1>.
+
+E: We would prefer you to install with a package manager so it is tested and works for your system.
+V: Chúng tôi khuyên bạn cài bằng trình quản lý gói, vì cách đó đã được thử và chạy được trên hệ của bạn.
+
+E: RustScan is in many repositories already. Install it with whatever tools you wish:
+V: RustScan đã có trong nhiều kho gói. Cài bằng công cụ nào tùy bạn:
+
+E: RustScan only officially supports Cargo installations, if you want to use that please install Rust and then <1/>
+V: RustScan chỉ hỗ trợ chính thức cách cài bằng Cargo. Muốn dùng cách này, hãy cài Rust rồi chạy <1/>
+
+E: Example installations include:
+V: Ví dụ các cách cài:
+
+E: Arch:
+V: Arch:
+
+E: Antivirus warnings
+V: Cảnh báo từ phần mềm diệt virus
+
+E: Some antivirus programs flag RustScan as a "hacktool", "riskware" or "potentially unwanted" program because it is a port scanner. See <1>Antivirus warnings</1> for how to check your download and report a false positive.
+V: Một số phần mềm diệt virus coi RustScan là "hacktool", "riskware" hoặc phần mềm "có thể không mong muốn" vì nó quét cổng mạng. Xem <1>Antivirus warnings</1> để biết cách kiểm file tải về và báo nhầm lẫn cho hãng.
+
+E: 🐧 <1>ARM Support</1>
+V: 🐧 <1>Chạy trên ARM</1>
+
+E: 💾 <1>Saving the Results</1>
+V: 💾 <1>Lưu kết quả</1>
+
+E: 📄 <1>Exporting Nmap Reports</1>
+V: 📄 <1>Xuất báo cáo Nmap</1>
+
+E: 🔗 <1>Pipes: Targets In, Ports Out</1>
+V: 🔗 <1>Dùng pipe: đưa mục tiêu vào, lấy cổng ra</1>
+
+E: 📜 <1>Scripting Guide</1>
+V: 📜 <1>Hướng dẫn viết script</1>
+
+E: 🔍 <1>Nmap's NSE Scripts</1>
+V: 🔍 <1>Script NSE của Nmap</1>
+
+E: 🌐 <1>Scanning Through a Proxy</1>
+V: 🌐 <1>Quét qua proxy</1>
+
+E: 🤝 <1>SYN Scan</1>
+V: 🤝 <1>Quét SYN</1>
+
+E: ⏱️ <1>Adaptive Timing</1>
+V: ⏱️ <1>Tự chỉnh thời gian chờ</1>

@@ -1,0 +1,22 @@
+# Ruffle | ruffle-rs/ruffle
+
+E: <3><4>website</4> | <5>demo</5> | <6>nightly builds</6> | <7>wiki</7></3>
+V: <3><4>trang web</4> | <5>dùng thử</5> | <6>bản nightly</6> | <7>wiki</7></3>
+
+E: Ruffle is an Adobe Flash Player emulator written in the Rust programming language. Ruffle targets both the desktop and the web using WebAssembly.
+V: Ruffle là trình giả lập Adobe Flash Player viết bằng Rust. Ruffle chạy được cả trên máy tính lẫn trên web nhờ WebAssembly.
+
+E: Ruffle supports ActionScript 1, 2 and 3 pretty well, but it's still not finished by any means. Please report any issues in the <1>Issue Tracker</1>.
+V: Ruffle hỗ trợ khá tốt ActionScript 1, 2 và 3, nhưng còn lâu mới gọi là hoàn thiện. Gặp lỗi gì, bạn báo ở <1>trang báo lỗi</1> nhé.
+
+E: Using Ruffle
+V: Dùng Ruffle
+
+E: The easiest way to try out Ruffle is to visit the <1>web demo page</1>, then click the "Select File" button to load a SWF file of your choice.
+V: Cách dễ nhất để dùng thử Ruffle là vào <1>trang dùng thử trên web</1>, bấm nút "Select File" rồi chọn một file SWF của bạn.
+
+E: <1>Nightly builds</1> of Ruffle are available for desktop and web platforms.
+V: <1>Bản nightly</1> của Ruffle có cho cả máy tính lẫn web.
+
+E: For more detailed instructions, see our <1>wiki page</1>.
+V: Hướng dẫn chi tiết hơn có ở <1>trang wiki</1>.

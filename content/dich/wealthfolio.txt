@@ -1,0 +1,25 @@
+# Wealthfolio | wealthfolio/wealthfolio
+
+E: Wealthfolio
+V: Wealthfolio
+
+E: The open-source, private portfolio tracker — investments, net worth, spending, and simulations. <1/> Local-first: your data lives on your device. <2/> <3/> <4>Website</4> · <5>Discord</5> · <6>Twitter</6> · <7>Releases</7>
+V: App theo dõi danh mục đầu tư riêng tư, mã nguồn mở: đầu tư, tài sản ròng, chi tiêu và mô phỏng. <1/> Ưu tiên chạy trên máy: dữ liệu nằm trên thiết bị của bạn. <2/> <3/> <4>Trang web</4> · <5>Discord</5> · <6>Twitter</6> · <7>Bản phát hành</7>
+
+E: <1><2>⬇️ Download for macOS · Windows · Linux</2></1> · <3>📱 iOS App</3> · <4>🤖 Android App</4> · <5>🐳 Docker</5>
+V: <1><2>⬇️ Tải cho macOS · Windows · Linux</2></1> · <3>📱 App iOS</3> · <4>🤖 App Android</4> · <5>🐳 Docker</5>
+
+E: <1>Wealthfolio</1> is an open-source, private portfolio tracker — investments, net worth, spending, and simulations. All your data is stored locally on your device: no cloud database, no account required, free forever.
+V: <1>Wealthfolio</1> là app theo dõi danh mục đầu tư riêng tư, mã nguồn mở: đầu tư, tài sản ròng, chi tiêu và mô phỏng. Mọi dữ liệu lưu ngay trên thiết bị của bạn: không có cơ sở dữ liệu trên đám mây, không cần tài khoản, miễn phí mãi mãi.
+
+E: For automatic brokerage syncing (30+ institutions, read-only) and encrypted multi-device sync, there's <1><2>Wealthfolio Connect</2></1> — an optional subscription that covers the real cost of the brokerage data connections. The app never requires it: manual tracking and CSV import are free, forever.
+V: Muốn tự đồng bộ với công ty chứng khoán (hơn 30 nơi, chỉ đọc) và đồng bộ mã hóa giữa nhiều thiết bị, có <1><2>Wealthfolio Connect</2></1>, gói đăng ký không bắt buộc, để trả chi phí thật của các kết nối dữ liệu đó. App không bao giờ bắt bạn mua: nhập tay và nhập file CSV miễn phí mãi mãi.
+
+E: Visit the website at <1>wealthfolio.app</1>.
+V: Ghé trang web <1>wealthfolio.app</1>.
+
+E: <1>📊 Portfolio Tracking</1> - Track your investments across multiple accounts and asset types, including options and short positions
+V: <1>📊 Theo dõi danh mục</1> - theo dõi khoản đầu tư trên nhiều tài khoản và nhiều loại tài sản, kể cả quyền chọn và vị thế bán khống
+
+E: <1>📈 Performance Analytics</1> - True time-weighted and money-weighted returns, benchmark comparison, historical analysis, and a choice of cost basis method (FIFO, weighted average, LIFO, HIFO)
+V: <1>📈 Phân tích kết quả</1> - lợi nhuận tính theo thời gian và theo dòng tiền, so với chỉ số chuẩn, phân tích quá khứ, và chọn cách tính giá vốn (FIFO, bình quân gia quyền, LIFO, HIFO)

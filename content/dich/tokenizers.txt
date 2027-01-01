@@ -1,0 +1,19 @@
+# tokenizers | huggingface/tokenizers
+
+E: The SOTA tokenization library on all languages, all models, all hardwares.
+V: Thư viện tách token hàng đầu cho mọi ngôn ngữ, mọi mô hình, mọi phần cứng.
+
+E: Our goal with <1/> is to develop and maintain the industry's standard tokenization engine, making it the defacto place for everyone to contribute to the whole ecosystem.
+V: Mục tiêu của chúng tôi với <1/> là phát triển và duy trì bộ tách token chuẩn của ngành, trở thành nơi mặc nhiên để mọi người cùng đóng góp cho cả hệ sinh thái.
+
+E: v1.0.0 does not ship every feature of 0.23 yet. See the <1>roadmap</1> for what is missing, what is planned, and what to do in the meantime.
+V: v1.0.0 chưa có đủ tính năng của 0.23. Xem <1>kế hoạch</1> để biết còn thiếu gì, sẽ làm gì và tạm thời nên làm sao.
+
+E: For Rust, add the crate to your <1/>:
+V: Với Rust, thêm crate vào <1/>:
+
+E: Downloading from the Hub (<1/>) is an opt-in feature. Training is not in this crate yet: use the <2/> crate directly. The crate's <3>Using the rust crate</3> section lists every feature and how to build a smaller binary.
+V: Tải từ Hub (<1/>) là tính năng phải tự bật. Crate này chưa có phần huấn luyện: hãy dùng thẳng crate <2/>. Mục <3>Using the rust crate</3> liệt kê mọi tính năng và cách build file chạy nhỏ hơn.
+
+E: Sub-crates
+V: Các crate con

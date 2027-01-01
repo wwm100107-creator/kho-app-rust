@@ -1,0 +1,49 @@
+# TensorZero | tensorzero/tensorzero
+
+E: <1>TensorZero is an open-source LLMOps platform that unifies:</1>
+V: <1>TensorZero là nền tảng LLMOps mã nguồn mở, gộp làm một:</1>
+
+E: <1>Gateway:</1> access every LLM provider through a unified API, built for performance (<1ms p99 latency)
+V: <1>Cổng gọi:</1> dùng mọi nhà cung cấp LLM qua một API thống nhất, làm ra cho tốc độ (độ trễ p99 <1ms)
+
+E: <1>Observability:</1> store inferences and feedback in your database, available programmatically or in the UI
+V: <1>Theo dõi:</1> lưu các lượt gọi mô hình và phản hồi trong cơ sở dữ liệu của bạn, xem được bằng code hoặc giao diện
+
+E: <1>Evaluation:</1> benchmark individual inferences or end-to-end workflows using heuristics, LLM judges, etc.
+V: <1>Đánh giá:</1> chấm từng lượt gọi hoặc cả quy trình bằng quy tắc, bằng LLM chấm điểm…
+
+E: <1>Optimization:</1> collect metrics and human feedback to optimize prompts, models, and inference strategies
+V: <1>Tối ưu:</1> thu số liệu và phản hồi của người dùng để tối ưu prompt, mô hình và cách gọi
+
+E: <1>Experimentation:</1> ship with confidence with built-in A/B testing, routing, fallbacks, retries, etc.
+V: <1>Thử nghiệm:</1> phát hành tự tin hơn nhờ có sẵn A/B test, định tuyến, dự phòng, thử lại…
+
+E: You can take what you need, adopt incrementally, and complement with other tools. It plays nicely with the <1>OpenAI SDK</1>, <2>OpenTelemetry</2>, and <3>every major LLM provider</3>.
+V: Bạn lấy phần mình cần, dùng dần, và kết hợp với công cụ khác. Nó dùng được với <1>OpenAI SDK</1>, <2>OpenTelemetry</2> và <3>mọi nhà cung cấp LLM lớn</3>.
+
+E: TensorZero is used by companies ranging from frontier AI startups to the Fortune 10 and fuels ~1% of global LLM API spend today.
+V: TensorZero được nhiều công ty dùng, từ startup AI hàng đầu tới nhóm Fortune 10, và hiện phục vụ khoảng 1% chi tiêu API LLM toàn cầu.
+
+E: <1><2>Website</2></1> · <3><4>Docs</4></3> · <5><6>Twitter</6></5> · <7><8>Slack</8></7> · <9><10>Discord</10></9> <11/> <12/> <13><14>Quick Start (5min)</14></13> · <15><16>Deployment Guide</16></15> · <17><18>API Reference</18></17> · <19><20>Configuration Reference</20></19>
+V: <1><2>Trang web</2></1> · <3><4>Tài liệu</4></3> · <5><6>Twitter</6></5> · <7><8>Slack</8></7> · <9><10>Discord</10></9> <11/> <12/> <13><14>Bắt đầu nhanh (5 phút)</14></13> · <15><16>Hướng dẫn triển khai</16></15> · <17><18>Tra cứu API</18></17> · <19><20>Tra cứu cấu hình</20></19>
+
+E: 🆕 TensorZero Autopilot
+V: 🆕 TensorZero Autopilot
+
+E: This example shows how to use TensorZero to optimize a data extraction pipeline. We demonstrate techniques like fine-tuning and dynamic in-context learning (DICL). In the end, an optimized GPT-4o Mini model outperforms GPT-4o on this task — at a fraction of the cost and latency — using a small amount of training data.
+V: Ví dụ này cho thấy cách dùng TensorZero để tối ưu một pipeline trích xuất dữ liệu, bằng các kỹ thuật như fine-tuning và học động theo ngữ cảnh (DICL). Kết quả: mô hình GPT-4o Mini sau khi tối ưu làm việc này tốt hơn GPT-4o, với chi phí và độ trễ chỉ bằng một phần nhỏ, mà chỉ cần ít dữ liệu huấn luyện.
+
+E: 🌐 LLM Gateway
+V: 🌐 Cổng gọi LLM
+
+E: 🔍 LLM Observability
+V: 🔍 Theo dõi LLM
+
+E: 📈 LLM Optimization
+V: 📈 Tối ưu LLM
+
+E: 📊 LLM Evaluation
+V: 📊 Đánh giá LLM
+
+E: 🧪 LLM Experimentation
+V: 🧪 Thử nghiệm LLM

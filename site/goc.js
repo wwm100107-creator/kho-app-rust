@@ -67,7 +67,7 @@
     const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { prune(i); break; }
     if (d.cut) { const p = el("p", "Trang gốc còn dài. ", { className: "note" }); p.append(out("Đọc tiếp trên GitHub")); body.append(p); }
     copies(); contents();
-    const src = [d.may ? "Bản dịch máy từ " : "Lấy nguyên từ ", out("trang gốc của dự án"), `, theo giấy phép ${d.lic}.`, d.may ? " Có thể có chỗ dịch chưa chuẩn." : ""];
+    const day = EN ? d.luc : d.luc?.split("-").reverse().join("/"), src = [d.may ? "Bản dịch máy từ " : "Lấy nguyên từ ", out("trang gốc của dự án"), `, theo giấy phép ${d.lic}.`, day ? ` So lại với trang gốc ngày ${day}.` : "", d.may ? " Có thể có chỗ dịch chưa chuẩn." : ""];
     say.replaceChildren(...(extra ? [extra] : src)); fit(); document.dispatchEvent(new CustomEvent("goc", { detail: d }));
   }
   async function start() {

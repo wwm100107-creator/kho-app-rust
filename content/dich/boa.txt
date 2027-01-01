@@ -1,0 +1,49 @@
+# Boa | boa-dev/boa
+
+E: Boa is an experimental JavaScript lexer, parser and interpreter written in Rust 🦀, it has support for <1>more</1> than 90% of the latest ECMAScript specification. We continuously improve the conformance to keep up with the ever-evolving standard.
+V: Boa là bộ đọc, phân tích và chạy JavaScript thử nghiệm, viết bằng Rust 🦀, hỗ trợ <1>hơn</1> 90% đặc tả ECMAScript mới nhất. Chúng tôi liên tục nâng mức tương thích để theo kịp bộ chuẩn luôn thay đổi.
+
+E: ⚡️ Live Demo (Wasm)
+V: ⚡️ Chạy thử (Wasm)
+
+E: Try out the engine now at the live Wasm playground <1>here</1>!
+V: Thử engine ngay trên trang Wasm <1>ở đây</1>!
+
+E: Prefer a CLI? Feel free to try out <1/>!
+V: Thích dòng lệnh hơn? Mời bạn thử <1/>!
+
+E: Boa currently publishes and actively maintains the following crates:
+V: Boa hiện phát hành và duy trì các crate sau:
+
+E: <1><2/></1> - Boa's ECMAScript Abstract Syntax Tree
+V: <1><2/></1> - cây cú pháp ECMAScript của Boa
+
+E: <1><2/></1> - Boa's CLI && REPL implementation
+V: <1><2/></1> - dòng lệnh và REPL của Boa
+
+E: <1><2/></1> - Boa's implementation of ECMAScript builtin objects and execution
+V: <1><2/></1> - phần thực thi và các đối tượng có sẵn của ECMAScript
+
+E: <1><2/></1> - Boa's garbage collector
+V: <1><2/></1> - bộ dọn rác của Boa
+
+E: <1><2/></1> - Boa's string interner
+V: <1><2/></1> - bộ gộp chuỗi trùng của Boa
+
+E: <1><2/></1> - Boa's lexer and parser
+V: <1><2/></1> - bộ tách từ và phân tích cú pháp của Boa
+
+E: <1><2/></1> - Boa's ICU4X data provider
+V: <1><2/></1> - phần cung cấp dữ liệu ICU4X của Boa
+
+E: <1><2/></1> - Boa's WebAPI features
+V: <1><2/></1> - các tính năng WebAPI của Boa
+
+E: <1><2/></1> - Boa's ECMAScript string implementation.
+V: <1><2/></1> - phần chuỗi ký tự ECMAScript của Boa.
+
+E: <1><2/></1> - Utility library that enables a pointer to be associated with a tag of type <3/>.
+V: <1><2/></1> - thư viện tiện ích giúp gắn một thẻ kiểu <3/> vào con trỏ.
+
+E: The <1/> and <2/> crates are deprecated.
+V: Hai crate <1/> và <2/> không còn được khuyên dùng.

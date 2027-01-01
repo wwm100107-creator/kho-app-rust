@@ -1,0 +1,31 @@
+# Spacedrive | spacedriveapp/spacedrive
+
+E: <1>Your data should not have to live on somebody else's computer to be useful.</1>
+V: <1>Dữ liệu của bạn không cần phải nằm trên máy của người khác thì mới có ích.</1>
+
+E: <1><2>Download</2></1> • <3>Docs</3> • <4>Discord</4> • <5>Build from source</5>
+V: <1><2>Tải về</2></1> • <3>Tài liệu</3> • <4>Discord</4> • <5>Tự build từ mã nguồn</5>
+
+E: <1>Spacedrive 2.0 Beta is planned for December 5, 2026.</1>
+V: <1>Spacedrive 2.0 Beta dự kiến ra ngày 5/12/2026.</1>
+
+E: Beta commits to Spacedrive's data model and to preserving your library as it evolves. The release makes self-owned storage practical across your devices. It brings portable source indexes, private remote access, mounts, history, and one API for people and software. beta.1 supports macOS and Linux; Windows builds stay in the nightly.
+V: Bản Beta chốt mô hình dữ liệu của Spacedrive và cam kết giữ nguyên thư viện của bạn khi app thay đổi. Nhờ bản này, tự giữ dữ liệu trên nhiều thiết bị trở thành chuyện làm được. Bản này có chỉ mục mang theo được, truy cập từ xa riêng tư, gắn ổ, lịch sử, và một API chung cho cả người lẫn phần mềm. beta.1 hỗ trợ macOS và Linux; bản cho Windows vẫn ở kênh nightly.
+
+E: Nightly CLI and daemon builds are available now from the <1>nightly release</1>. They are unsigned, move with every push to <2/>, and can break, so keep backups of any library you point them at. See <3>Install a nightly</3>. The beta will appear on the <4>releases page</4> when it ships.
+V: Bản nightly của CLI và daemon đã có tại <1>trang bản nightly</1>. Các bản này chưa ký số, thay đổi theo mỗi lần đẩy mã lên <2/> và có thể lỗi, nên hãy sao lưu mọi thư viện bạn cho chúng đọc. Xem <3>Install a nightly</3>. Bản beta sẽ có ở <4>trang phát hành</4> khi ra mắt.
+
+E: Spacedrive is open personal data infrastructure. It turns the storage you control into one private filesystem across your devices, drives, servers, and the clouds you choose.
+V: Spacedrive là hạ tầng mở cho dữ liệu cá nhân. Nó gộp các nơi lưu trữ bạn đang nắm thành một hệ thống file riêng tư duy nhất, trải khắp thiết bị, ổ đĩa, máy chủ và những dịch vụ đám mây bạn chọn.
+
+E: Bring your data home without giving up search, protection, intelligence, sharing, or access from anywhere. No hosted account, no vendor control plane, no telemetry.
+V: Đưa dữ liệu về nhà mà không phải từ bỏ tìm kiếm, bảo vệ, AI, chia sẻ hay truy cập từ mọi nơi. Không cần tài khoản trên máy chủ của ai, không bị nhà cung cấp điều khiển, không gửi dữ liệu sử dụng.
+
+E: Own where your data lives
+V: Tự quyết nơi dữ liệu của bạn nằm
+
+E: Join the <1>Discord community</1>.
+V: Tham gia <1>cộng đồng Discord</1>.
+
+E: <1>History that stays useful.</1> Freeze a source at a point in time, browse an offline snapshot, and inspect which operation changed it.
+V: <1>Lịch sử luôn hữu ích.</1> Đóng băng một nguồn dữ liệu tại một thời điểm, xem bản chụp khi không có mạng và biết thao tác nào đã làm nó thay đổi.

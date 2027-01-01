@@ -1,0 +1,22 @@
+# innernet | tonarino/innernet
+
+E: A private network system that uses <1>WireGuard</1> under the hood. See the <2>announcement blog post</2> for a longer-winded explanation.
+V: Hệ thống mạng riêng dùng <1>WireGuard</1> bên dưới. Giải thích dài hơn có trong <2>bài blog giới thiệu</2>.
+
+E: <1/> is similar in its goals to Slack's <2>nebula</2> or <3>Tailscale</3>, but takes a bit of a different approach. It aims to take advantage of existing networking concepts like CIDRs and the security properties of WireGuard to turn your computer's basic IP networking into more powerful ACL primitives.
+V: <1/> có mục tiêu giống <2>nebula</2> của Slack hay <3>Tailscale</3>, nhưng làm hơi khác. Nó tận dụng những khái niệm mạng sẵn có như CIDR và tính an toàn của WireGuard, để biến mạng IP bình thường trên máy bạn thành công cụ phân quyền mạnh hơn.
+
+E: <1/> is not an official WireGuard project, and WireGuard is a registered trademark of Jason A. Donenfeld.
+V: <1/> không phải dự án WireGuard chính thức, và WireGuard là nhãn hiệu đã đăng ký của Jason A. Donenfeld.
+
+E: This has not received an independent security audit, and should be considered experimental software at this early point in its lifetime.
+V: Phần mềm này chưa được kiểm tra bảo mật độc lập, và nên coi là còn thử nghiệm ở giai đoạn đầu này.
+
+E: Server Creation
+V: Tạo máy chủ
+
+E: Every <1/> network needs a coordination server to manage peers and provide endpoint information so peers can directly connect to each other. Create a new one with
+V: Mạng <1/> nào cũng cần một máy chủ điều phối để quản lý các máy và cho biết địa chỉ, để các máy nối thẳng với nhau. Tạo máy chủ mới bằng
+
+E: The init wizard will ask you questions about your network and give you some reasonable defaults. It's good to familiarize yourself with <1>network CIDRs</1> as a lot of innernet's access control is based upon them. As an example, let's say the root CIDR for this network is <2/>. Server initialization creates a special "infra" CIDR which contains the <3/> server itself and is reachable from all CIDRs on the network.
+V: Phần khởi tạo sẽ hỏi bạn vài câu về mạng và đưa sẵn giá trị mặc định hợp lý. Bạn nên làm quen với <1>CIDR mạng</1>, vì phần lớn cách phân quyền của innernet dựa vào đó. Ví dụ, giả sử CIDR gốc của mạng này là <2/>. Khi khởi tạo, máy chủ tạo một CIDR đặc biệt tên "infra", chứa chính máy chủ <3/> và truy cập được từ mọi CIDR trong mạng.

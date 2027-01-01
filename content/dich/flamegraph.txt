@@ -1,0 +1,34 @@
+# flamegraph | flamegraph-rs/flamegraph
+
+E: [cargo-]flamegraph
+V: [cargo-]flamegraph
+
+E: A Rust-powered flamegraph generator with additional support for Cargo projects! It can be used to profile anything, not just Rust projects! No perl or pipes required <3
+V: Công cụ tạo biểu đồ lửa chạy bằng Rust, hỗ trợ thêm dự án Cargo! Đo được mọi chương trình, không chỉ dự án Rust! Không cần perl hay nối ống lệnh <3
+
+E: Built on top of <1>@jonhoo's</1> wonderful <2>Inferno</2> all-rust flamegraph generation library!
+V: Xây trên thư viện <2>Inferno</2> tuyệt vời của <1>@jonhoo</1>, tạo biểu đồ lửa hoàn toàn bằng Rust!
+
+E: You might want to also try <1>samply</1>, which provides a more interactive UI using a seamless integration with Firefox's Profiler web UI. It is also written in Rust and has better macOS support.
+V: Bạn cũng có thể thử <1>samply</1>, có giao diện tương tác hơn nhờ kết hợp liền mạch với trang Profiler của Firefox. Nó cũng viết bằng Rust và hỗ trợ macOS tốt hơn.
+
+E: Install it, and run
+V: Cài nó rồi chạy
+
+E: How to use flamegraphs: <1>what's a flamegraph, and how can I use it to guide systems performance work?</1>
+V: Cách dùng biểu đồ lửa: <1>biểu đồ lửa là gì, và dùng nó để tìm chỗ cần tăng tốc ra sao?</1>
+
+E: [cargo-]flamegraph supports
+V: [cargo-]flamegraph hỗ trợ
+
+E: <1>Linux</1>: relies on <2/>
+V: <1>Linux</1>: dựa vào <2/>
+
+E: <1>MacOS</1>: relies on <2/>
+V: <1>macOS</1>: dựa vào <2/>
+
+E: <1>Windows</1>: native support with the <2>blondie</2> library; also works with <3/> on Windows
+V: <1>Windows</1>: chạy thẳng nhờ thư viện <2>blondie</2>; cũng dùng được với <3/> trên Windows
+
+E: <1/> will make the <2/> and <3/> binaries available in your cargo binary directory. On most systems this is something like <4/>.
+V: <1/> sẽ đặt file chạy <2/> và <3/> vào thư mục file chạy của cargo. Trên hầu hết các hệ, thư mục đó là <4/>.

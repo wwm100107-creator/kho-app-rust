@@ -1,0 +1,40 @@
+# SolidCraft | tangency-labs/solidcraft
+
+E: <1>Open-source parametric 3D CAD for Windows, macOS, Linux and the web.</1>
+V: <1>CAD 3D theo thông số, mã nguồn mở, cho Windows, macOS, Linux và web.</1>
+
+E: <1>Website</1> · <2>Download</2> · <3>Try it in the browser</3> · <4>Documentation</4> · <5>Discord</5>
+V: <1>Trang web</1> · <2>Tải về</2> · <3>Thử trên trình duyệt</3> · <4>Tài liệu</4> · <5>Discord</5>
+
+E: <1>Windows:</1> the <2>installer</2>.
+V: <1>Windows:</1> <2>bộ cài</2>.
+
+E: <1>macOS:</1> <2>Apple silicon</2> or <3>Intel</3>.
+V: <1>macOS:</1> <2>Apple silicon</2> hoặc <3>Intel</3>.
+
+E: <1>Linux:</1> the <2>AppImage</2>, or the <3>apt repository</3> on Debian and Ubuntu.
+V: <1>Linux:</1> <2>AppImage</2>, hoặc <3>kho apt</3> trên Debian và Ubuntu.
+
+E: <1>Web:</1> <2>try it in your browser</2>, no install.
+V: <1>Web:</1> <2>thử ngay trên trình duyệt</2>, không cần cài.
+
+E: Every other package (ARM64, Snap, Flatpak, .deb, .rpm, portable) is on the <1>downloads page</1>.
+V: Các gói khác (ARM64, Snap, Flatpak, .deb, .rpm, portable) có ở <1>trang tải về</1>.
+
+E: <1>Part modelling:</1> constrained sketches, extrude, revolve, sweep, loft, fillet, shell, holes, threads and patterns on an editable timeline, driven by parameters.
+V: <1>Dựng chi tiết:</1> bản phác có ràng buộc, đùn khối, xoay khối, quét, loft, bo góc, tạo vỏ, lỗ, ren và mảng lặp trên dòng thời gian sửa được, điều khiển bằng tham số.
+
+E: <1>Surfaces:</1> lofts, boundaries, patches, blends, trim, stitch and thicken, plus freeform Forms.
+V: <1>Bề mặt:</1> loft, boundary, patch, blend, cắt, khâu và làm dày, cùng khối tự do (Forms).
+
+E: <1>Sheet metal:</1> flanges, hems, tabs, unfold and refold, flat patterns to DXF.
+V: <1>Kim loại tấm:</1> mép gập, viền, tai, trải phẳng và gập lại, xuất hình trải ra DXF.
+
+E: <1>Plastic parts:</1> bosses, lips and snap fits.
+V: <1>Chi tiết nhựa:</1> trụ bắt vít, gờ và khớp cài.
+
+E: <1>Weldments:</1> frame members from a profile library, gussets, end caps, copes and welds.
+V: <1>Kết cấu hàn:</1> thanh khung lấy từ thư viện biên dạng, bản mã, nắp đầu, cắt khớp và mối hàn.
+
+E: <1>Assemblies:</1> joints, gears and cams, motion studies, interference checks, exploded views and a bill of materials.
+V: <1>Lắp ráp:</1> khớp nối, bánh răng và cam, mô phỏng chuyển động, kiểm va chạm, hình tách rời và bảng kê vật tư.

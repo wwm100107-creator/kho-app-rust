@@ -1,0 +1,46 @@
+# Kanata | jtroo/kanata
+
+E: Improve your keyboard comfort
+V: Để gõ phím thoải mái hơn
+
+E: What does this do?
+V: Nó làm gì?
+
+E: This is a cross-platform software keyboard remapper for Linux, macOS and Windows. A short summary of the features:
+V: Đây là phần mềm đổi chức năng phím cho Linux, macOS và Windows. Tóm tắt tính năng:
+
+E: multiple layers of key functionality
+V: nhiều lớp chức năng cho phím
+
+E: advanced key behaviour customization (e.g. tap-hold, macros, unicode)
+V: tùy chỉnh cách phím hoạt động ở mức nâng cao (ví dụ nhấn nhanh khác giữ lâu, macro, unicode)
+
+E: To see all of the features, see the <1>configuration guide</1>.
+V: Xem mọi tính năng trong <1>hướng dẫn cấu hình</1>.
+
+E: You can find pre-built binaries in the <1>releases page</1> or read on for build instructions.
+V: File chạy sẵn có ở <1>trang phát hành</1>, hoặc đọc tiếp để biết cách tự build.
+
+E: You can see a <1>list of known issues here</1>.
+V: Xem <1>danh sách lỗi đã biết ở đây</1>.
+
+E: Demo video
+V: Video minh họa
+
+E: <1>Showcase of multi-layer functionality (30s, 1.7 MB)</1>.
+V: <1>Xem thử phím nhiều lớp (30 giây, 1,7 MB)</1>.
+
+E: Online simulator
+V: Trình mô phỏng trên web
+
+E: You can check out the <1>online simulator</1> to test configuration validity and test input simulation.
+V: Mở <1>trình mô phỏng trên web</1> để kiểm cấu hình có đúng không và thử gõ phím giả lập.
+
+E: Why is this useful?
+V: Nó có ích ở chỗ nào?
+
+E: Imagine if, instead of pressing Shift to type uppercase letters, we had giant keyboards with separate keys for lowercase and uppercase letters. I hope we can all agree: that would be a terrible user experience!
+V: Hãy tưởng tượng: thay vì nhấn Shift để gõ chữ hoa, ta có bàn phím khổng lồ với phím riêng cho chữ thường và chữ hoa. Chắc ai cũng đồng ý là dùng như vậy thì khổ lắm!
+
+E: A way to think of how Shift keys work is that they switch your input to another layer of functionality where you now type uppercase letters and symbols instead of lowercase letters and numbers.
+V: Có thể hiểu phím Shift thế này: nó chuyển bàn phím sang một lớp chức năng khác, lúc đó bạn gõ ra chữ hoa và ký hiệu thay vì chữ thường và số.

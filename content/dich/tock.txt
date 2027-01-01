@@ -1,0 +1,40 @@
+# Tock | tock/tock
+
+E: Tock is an embedded operating system designed for running multiple concurrent, mutually distrustful applications on Cortex-M and RISC-V based embedded platforms. Tock's design centers around protection, both from potentially malicious applications and from device drivers. Tock uses two mechanisms to protect different components of the operating system. First, the kernel and device drivers are written in Rust, a systems programming language that provides compile-time memory safety and type safety. Tock uses Rust to protect the kernel (e.g. the scheduler and hardware abstraction layer) from platform specific device drivers as well as isolate device drivers from each other. Second, Tock uses memory protection units to isolate applications from each other and the kernel.
+V: Tock là hệ điều hành nhúng, được thiết kế để chạy đồng thời nhiều app không tin nhau trên các thiết bị nhúng dùng Cortex-M và RISC-V. Thiết kế của Tock xoay quanh việc bảo vệ, cả trước app có thể có ý xấu lẫn trước driver thiết bị. Tock dùng hai cơ chế để bảo vệ các phần của hệ điều hành. Thứ nhất, nhân và driver viết bằng Rust, ngôn ngữ lập trình hệ thống bảo đảm an toàn bộ nhớ và kiểu ngay lúc biên dịch. Tock dùng Rust để bảo vệ nhân (ví dụ bộ lập lịch và lớp trừu tượng phần cứng) khỏi driver riêng của từng nền tảng, và cách ly các driver với nhau. Thứ hai, Tock dùng bộ bảo vệ bộ nhớ của vi điều khiển để cách ly các app với nhau và với nhân.
+
+E: Tock 2.x!
+V: Tock 2.x!
+
+E: Tock is now on its second major release! For a summary of the latest new features and improvements, check out the <1>changelog</1>.
+V: Tock nay đã tới bản lớn thứ hai! Tóm tắt các tính năng và cải tiến mới nhất xem ở <1>lịch sử thay đổi</1>.
+
+E: There are a variety of resources for learning about Tock, contributing to the project, and getting help.
+V: Có nhiều tài liệu để tìm hiểu Tock, đóng góp cho dự án và nhờ giúp đỡ.
+
+E: About Tock
+V: Về Tock
+
+E: <1>The Tock Book</1>: online tutorials and documentation
+V: <1>The Tock Book</1>: bài hướng dẫn và tài liệu trên mạng
+
+E: <1>Getting Started with Secure Embedded Systems</1>: Tock textbook
+V: <1>Getting Started with Secure Embedded Systems</1>: sách giáo khoa về Tock
+
+E: Developing Tock
+V: Phát triển Tock
+
+E: <1>Tock API Docs</1>
+V: <1>Tài liệu API của Tock</1>
+
+E: <1>Code Review Guidelines</1>
+V: <1>Quy định review code</1>
+
+E: <1>Matrix Channel</1>
+V: <1>Kênh Matrix</1>
+
+E: <1>Slack Channel</1>
+V: <1>Kênh Slack</1>
+
+E: <1>Email List</1>
+V: <1>Danh sách email</1>

@@ -1,0 +1,28 @@
+# Glicol | chaosprint/glicol
+
+E: Glicol (an acronym for "graph-oriented live coding language") is a computer music language with both its language and audio engine written in <1>Rust programming language</1>, a modern alternative to C/C++. Given this low-level nature, Glicol can run on many different platforms such as browsers, VST plugins and Bela board. Glicol's synth-like syntax and powerful audio engine also make it possible to combine high-level synth or sequencer control with low-level sample-accurate audio synthesis, all in real-time.
+V: Glicol (viết tắt của "graph-oriented live coding language") là ngôn ngữ nhạc máy tính; cả ngôn ngữ lẫn engine âm thanh đều viết bằng <1>Rust</1>, lựa chọn hiện đại thay cho C/C++. Nhờ chạy ở mức thấp, Glicol dùng được trên nhiều nền tảng như trình duyệt, plugin VST và bo mạch Bela. Cú pháp giống synth và engine âm thanh mạnh của Glicol cho phép kết hợp điều khiển synth hoặc sequencer ở mức cao với tổng hợp âm thanh mức thấp, chính xác tới từng mẫu, tất cả theo thời gian thực.
+
+E: 🚀 The Web App
+V: 🚀 App web
+
+E: The easiest way to try Glicol:
+V: Cách dễ nhất để thử Glicol:
+
+E: There you can find guides, demos, docs, and apps for collaboration.
+V: Ở đó có hướng dẫn, bản mẫu, tài liệu và app để làm nhạc chung.
+
+E: Near-native, garbage-collection-free and memory-safe real-time audio in web browsers
+V: Âm thanh thời gian thực trong trình duyệt: gần nhanh như app gốc, không có bộ dọn rác, an toàn bộ nhớ
+
+E: Quick reference in consoles with <1/>
+V: Tra cứu nhanh trong console bằng <1/>
+
+E: The web app automatically loads samples; you can also drag and drop local samples in the browser editor
+V: App web tự nạp mẫu âm thanh; bạn cũng có thể kéo thả mẫu trên máy vào ô soạn trong trình duyệt
+
+E: Robust error handling: error reported in console, but previous music will continue!
+V: Xử lý lỗi chắc chắn: lỗi báo trong console, còn nhạc đang phát vẫn chạy tiếp!
+
+E: Mix JavaScript code to create visuals with Hydra synth made by @ojack
+V: Trộn code JavaScript để tạo hình ảnh với synth Hydra của @ojack

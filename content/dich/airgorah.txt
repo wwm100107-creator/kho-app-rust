@@ -1,0 +1,25 @@
+# Airgorah | martin-olivier/airgorah
+
+E: A WiFi security auditing software
+V: Phần mềm kiểm tra bảo mật WiFi
+
+E: <1>Installation</1> | <2>Usage</2> | <3>Credits</3>
+V: <1>Cài đặt</1> | <2>Cách dùng</2> | <3>Ghi công</3>
+
+E: <1/> is a WiFi security auditing software that can capture nearby WiFi traffic, discover clients connected to access points, perform deauthentication attacks, capture handshakes and PMKIDs, and crack the password of access points.
+V: <1/> là phần mềm kiểm tra bảo mật WiFi, có thể bắt lưu lượng WiFi xung quanh, tìm các máy đang nối vào điểm phát, tấn công ngắt kết nối (deauthentication), bắt handshake và PMKID, và dò mật khẩu của điểm phát.
+
+E: It is written in Rust and uses <1>GTK4</1> for the graphical part.
+V: App viết bằng Rust, phần giao diện dùng <1>GTK4</1>.
+
+E: This software only works on <1/>. The graphical interface runs as a normal user (so it works under both <2/> and <3/>). When a privileged operation is needed, it launches a small privileged agent (<4/>) via <5/>, which will prompt for authentication once.
+V: Phần mềm này chỉ chạy trên <1/>. Giao diện chạy bằng quyền người dùng thường (nên dùng được trên cả <2/> lẫn <3/>). Khi cần thao tác có quyền cao, app gọi một chương trình nhỏ có đặc quyền (<4/>) qua <5/>, và chỉ hỏi mật khẩu một lần.
+
+E: You will also need a wireless network card that supports <1/> and <2/>.
+V: Bạn cũng cần card mạng không dây hỗ trợ <1/> và <2/>.
+
+E: The installation instructions are available <1>here</1>.
+V: Hướng dẫn cài có <1>ở đây</1>.
+
+E: The documentation about the usage of the application is available <1>here</1>.
+V: Tài liệu về cách dùng app có <1>ở đây</1>.

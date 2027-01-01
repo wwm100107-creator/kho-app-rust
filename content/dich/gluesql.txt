@@ -1,0 +1,28 @@
+# GlueSQL | gluesql/gluesql
+
+E: An Embeddable Multi-Model SQL Engine
+V: Engine SQL nhúng được, dùng với nhiều mô hình dữ liệu
+
+E: GlueSQL is an embeddable, multi-model SQL database engine written in Rust. It combines SQL with the flexibility to work across different data models and storage environments. It is also available for JavaScript applications in the browser and Node.js.
+V: GlueSQL là engine cơ sở dữ liệu SQL nhúng được, viết bằng Rust, dùng với nhiều mô hình dữ liệu. Nó kết hợp SQL với khả năng chạy trên nhiều kiểu dữ liệu và môi trường lưu trữ khác nhau. Nó cũng dùng được cho app JavaScript trong trình duyệt và Node.js.
+
+E: Why GlueSQL?
+V: Vì sao chọn GlueSQL?
+
+E: GlueSQL is quite sticky: it brings SQL to your application's storage. Use a provided storage backend or implement a custom adapter to query existing data without moving it into a separate database. GlueSQL handles SQL parsing, planning, and execution.
+V: GlueSQL đúng là "keo dính": nó mang SQL tới nơi lưu trữ sẵn có của app. Dùng phần lưu trữ có sẵn hoặc tự viết phần nối riêng để truy vấn dữ liệu đang có mà không phải chuyển sang cơ sở dữ liệu khác. GlueSQL lo việc phân tích, lập kế hoạch và chạy SQL.
+
+E: <1>Choose a storage backend:</1> use in-memory storage, embedded databases, local files, object stores, or external databases.
+V: <1>Chọn nơi lưu trữ:</1> bộ nhớ, cơ sở dữ liệu nhúng, file trên máy, lưu trữ đối tượng hoặc cơ sở dữ liệu bên ngoài.
+
+E: <1>Work with flexible data:</1> query schema-defined and schemaless tables together, including MAP and LIST values.
+V: <1>Làm việc với dữ liệu linh hoạt:</1> truy vấn chung bảng có schema và không có schema, kể cả giá trị MAP và LIST.
+
+E: <1>Choose a query interface:</1> write SQL or compose queries with the Rust Query Builder, both backed by the same engine.
+V: <1>Chọn cách truy vấn:</1> viết SQL hoặc ghép truy vấn bằng Rust Query Builder, cả hai chạy trên cùng một engine.
+
+E: <1>Explore the documentation →</1>
+V: <1>Khám phá tài liệu →</1>
+
+E: GlueSQL's minimum supported Rust version (MSRV) is 1.94.0. For development and tests, use the toolchain specified in <1>rust-toolchain.toml</1>.
+V: Phiên bản Rust tối thiểu (MSRV) của GlueSQL là 1.94.0. Khi phát triển và kiểm thử, dùng bộ công cụ ghi trong <1>rust-toolchain.toml</1>.

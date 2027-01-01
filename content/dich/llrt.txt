@@ -1,0 +1,76 @@
+# LLRT | awslabs/llrt
+
+E: LLRT (<1>L</1>ow <2>L</2>atency <3>R</3>un<4>t</4>ime) is a lightweight JavaScript runtime designed to address the growing demand for fast and efficient Serverless applications. LLRT offers up to over <5>10x</5> faster startup and up to <6>2x</6> overall lower cost compared to other JavaScript runtimes running on <7>AWS Lambda</7>
+V: LLRT (viết tắt của <1>L</1>ow <2>L</2>atency <3>R</3>un<4>t</4>ime) là môi trường chạy JavaScript gọn nhẹ, làm ra cho nhu cầu app serverless nhanh và hiệu quả ngày càng tăng. So với các môi trường JavaScript khác trên <7>AWS Lambda</7>, LLRT khởi động nhanh hơn tới hơn <5>10 lần</5> và tổng chi phí thấp hơn tới <6>2 lần</6>
+
+E: It's built in Rust, utilizing QuickJS as JavaScript engine, ensuring efficient memory usage and swift startup.
+V: Nó viết bằng Rust, dùng QuickJS làm engine JavaScript, nên ít tốn bộ nhớ và khởi động nhanh.
+
+E: LLRT is an <1>experimental</1> package. It is subject to change and intended only for evaluation purposes.
+V: LLRT là gói <1>thử nghiệm</1>. Nó có thể thay đổi và chỉ dành để đánh giá.
+
+E: <1>LLRT - <2>DynamoDB Put, ARM, 128MB</2>:<3> <4/></3></1>
+V: <1>LLRT - <2>DynamoDB Put, ARM, 128MB</2>:<3> <4/></3></1>
+
+E: <1>Node.js 20 - <2>DynamoDB Put, ARM, 128MB</2>:<3> <4/></3></1>
+V: <1>Node.js 20 - <2>DynamoDB Put, ARM, 128MB</2>:<3> <4/></3></1>
+
+E: HTTP benchmarks measured in <1>round trip time</1> for a cold start (<2>why?</2>)
+V: Đo HTTP bằng <1>thời gian đi và về</1> ở lần khởi động nguội (<2>vì sao?</2>)
+
+E: Install locally
+V: Cài trên máy
+
+E: Install the LLRT runtime from crates.io:
+V: Cài LLRT từ crates.io:
+
+E: This build does not include the AWS SDK; bundle your dependencies with your application.
+V: Bản này không kèm AWS SDK; bạn hãy gói các phụ thuộc vào app của mình.
+
+E: Configure Lambda functions to use LLRT
+V: Cấu hình hàm Lambda để dùng LLRT
+
+E: Download the last LLRT release from <1/>
+V: Tải bản LLRT mới nhất từ <1/>
+
+E: Option 1: Custom runtime (recommended)
+V: Cách 1: runtime tự chọn (nên dùng)
+
+E: Choose <1/> and package the LLRT <2/> binary together with your JS code.
+V: Chọn <1/> và đóng gói file <2/> của LLRT cùng code JS của bạn.
+
+E: Other features
+V: Tính năng khác
+
+E: Analytics
+V: Phân tích dữ liệu
+
+E: Application integration
+V: Tích hợp ứng dụng
+
+E: Business applications
+V: Ứng dụng doanh nghiệp
+
+E: Compute services
+V: Dịch vụ tính toán
+
+E: Developer tools
+V: Công cụ cho lập trình viên
+
+E: Front-end web and mobile services
+V: Dịch vụ web và di động phía người dùng
+
+E: Machine Learning (ML) and Artificial Intelligence (AI)
+V: Học máy (ML) và trí tuệ nhân tạo (AI)
+
+E: Management and governance
+V: Quản lý và quản trị
+
+E: Networking and content delivery
+V: Mạng và phân phối nội dung
+
+E: Security, identity, and compliance
+V: Bảo mật, danh tính và tuân thủ
+
+E: Other bundled packages
+V: Các gói khác có sẵn

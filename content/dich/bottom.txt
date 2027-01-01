@@ -1,0 +1,52 @@
+# bottom | ClementTsang/bottom
+
+E: bottom (btm)
+V: bottom (btm)
+
+E: A customizable cross-platform graphical process/system monitor for the terminal.<1/>Supports Linux, macOS, and Windows. Inspired by <2>gtop</2>, <3>gotop</3>, and <4>htop</4>.
+V: Trình theo dõi tiến trình và hệ thống bằng đồ thị trong terminal, tùy chỉnh được, chạy trên nhiều hệ điều hành.<1/>Hỗ trợ Linux, macOS và Windows. Lấy cảm hứng từ <2>gtop</2>, <3>gotop</3> và <4>htop</4>.
+
+E: <1> Demo using the <2>Gruvbox</2> theme (<3/>), along with <4>IBM Plex Mono</4> </1>
+V: <1> Bản xem thử dùng giao diện màu <2>Gruvbox</2> (<3/>), với phông <4>IBM Plex Mono</4> </1>
+
+E: As (yet another) process/system visualization and management application, bottom supports the typical features:
+V: Là (thêm) một app xem và quản lý tiến trình, hệ thống, bottom có đủ các tính năng quen thuộc:
+
+E: Graphical visualization widgets for data over time, like:
+V: Đồ thị dữ liệu theo thời gian, như:
+
+E: <1>CPU usage</1> at an average and per-core level
+V: <1>Mức dùng CPU</1>, trung bình và từng nhân
+
+E: <1>RAM, swap, cache, and VRAM usage</1>
+V: <1>Mức dùng RAM, swap, bộ nhớ đệm và VRAM</1>
+
+E: <1>Network I/O</1>
+V: <1>Lượng mạng vào/ra</1>
+
+E: <1>Temperature</1>
+V: <1>Nhiệt độ</1>
+
+E: <1>Disk I/O</1>
+V: <1>Đọc/ghi ổ đĩa</1>
+
+E: <1>GPU usage</1>
+V: <1>Mức dùng GPU</1>
+
+E: with support for increasing and decreasing the current time interval displayed.
+V: và cho tăng, giảm khoảng thời gian đang hiện.
+
+E: Widgets for displaying info about:
+V: Các ô hiện thông tin về:
+
+E: <1>Disk capacity, usage, and I/O</1>
+V: <1>Dung lượng, mức dùng và đọc/ghi ổ đĩa</1>
+
+E: <1>Temperature sensors</1>
+V: <1>Cảm biến nhiệt độ</1>
+
+E: <1>Battery usage</1>
+V: <1>Mức pin</1>
+
+E: <1>A process widget</1> for displaying, sorting, and searching info about processes, as well as support for:
+V: <1>Ô tiến trình</1> để xem, sắp xếp và tìm tiến trình, ngoài ra còn hỗ trợ:

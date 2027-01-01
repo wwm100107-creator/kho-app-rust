@@ -1,0 +1,40 @@
+# Jacobi | cactus-compute/jacobi
+
+E: A machine learning framework for Rust compiled via <1>XLA/PJRT</1> to CPUs, GPUs (CUDA, ROCm), and TPUs, with native AMX/SME2 and Metal acceleration on Apple Silicon. Jacobi feels like PyTorch, compiles like JAX, and integrates with the ML ecosystem (Hugging Face, ONNX, Safetensors, NumPy, Candle).
+V: Bộ khung học máy cho Rust, biên dịch qua <1>XLA/PJRT</1> để chạy trên CPU, GPU (CUDA, ROCm) và TPU, có tăng tốc AMX/SME2 và Metal trên Apple Silicon. Jacobi dùng giống PyTorch, biên dịch như JAX, và kết hợp được với hệ sinh thái máy học (Hugging Face, ONNX, Safetensors, NumPy, Candle).
+
+E: This repository has transitioned from the Cactus inference engine to full machine learning training in Rust, open-sourcing <1>Jacobi</1> from our internal training pipeline. Built directly on Rust and XLA/PJRT for production-scale training and inference, the prior git history is preserved for existing Cactus Engine users.
+V: Repo này đã chuyển từ engine suy luận Cactus sang huấn luyện máy học đầy đủ bằng Rust, mở mã nguồn <1>Jacobi</1> từ đường ống huấn luyện nội bộ của chúng tôi. Nó xây thẳng trên Rust và XLA/PJRT để huấn luyện và chạy mô hình ở quy mô thật; lịch sử git cũ vẫn được giữ cho người đang dùng Cactus Engine.
+
+E: <1/> tanh network for 200 full-batch steps on 2,048 points of <2/> in <3/>.
+V: Mạng <1/> dùng tanh, 200 bước với toàn bộ dữ liệu, trên 2.048 điểm của <2/> trong <3/>.
+
+E: Median of 5 runs after 1 warm-up with identical initial weights and matching convergence (<1/>).
+V: Trung vị của 5 lần chạy sau 1 lần khởi động, cùng trọng số ban đầu và hội tụ như nhau (<1/>).
+
+E: Framework
+V: Framework
+
+E: Nvidia B300
+V: Nvidia B300
+
+E: Nvidia B300 CPU
+V: Nvidia B300 CPU
+
+E: Nvidia B200
+V: Nvidia B200
+
+E: Nvidia B200 CPU
+V: Nvidia B200 CPU
+
+E: Apple M5 Max GPU
+V: Apple M5 Max GPU
+
+E: Apple M5 Max CPU
+V: Apple M5 Max CPU
+
+E: <1>Jacobi 0.1.0 (jit + for_loop)</1>
+V: <1>Jacobi 0.1.0 (jit + for_loop)</1>
+
+E: 15-Step CE Loss (PleIAs/SYNTH)
+V: Loss CE sau 15 bước (PleIAs/SYNTH)

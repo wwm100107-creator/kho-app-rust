@@ -1,0 +1,31 @@
+# Kaku | tw93/Kaku
+
+E: A modern Mac terminal that looks good, runs fast, and works with AI out of the box.
+V: Terminal hiện đại cho Mac: đẹp, nhanh, và dùng được với AI ngay khi cài xong.
+
+E: <1>Website</1> · <2>Docs</2> · <3>Compare</3> · <4>Download</4>
+V: <1>Trang web</1> · <2>Tài liệu</2> · <3>So sánh</3> · <4>Tải về</4>
+
+E: Why
+V: Vì sao có Kaku
+
+E: Kaku (書く, かく) means "to write" in Japanese. It is a macOS terminal based on WezTerm, with fonts, themes, shell integration, and Mac shortcuts already configured, while preserving full Lua customization.
+V: Kaku (書く, かく) trong tiếng Nhật nghĩa là "viết". Đây là terminal cho macOS dựa trên WezTerm, với phông chữ, theme, tích hợp shell và phím tắt Mac đã chỉnh sẵn, mà vẫn tùy biến đầy đủ bằng Lua.
+
+E: Kaku is for writing code, alongside <1>Waza</1> (技) for engineering habits and <2>Kami</2> (紙) for documents.
+V: Kaku dùng để viết code, đi cùng <1>Waza</1> (技) cho thói quen kỹ thuật và <2>Kami</2> (紙) cho tài liệu.
+
+E: Download the <1>Kaku DMG</1>, open it, and drag Kaku into Applications. Or install with Homebrew:
+V: Tải <1>file DMG của Kaku</1>, mở ra rồi kéo Kaku vào thư mục Applications. Hoặc cài bằng Homebrew:
+
+E: Open Kaku to set up shell integration, install missing optional tools with <1/>, and check your installed version with <2/>.
+V: Mở Kaku để thiết lập tích hợp shell, cài các công cụ phụ còn thiếu bằng <1/>, và xem phiên bản đang dùng bằng <2/>.
+
+E: <1>Ready to use</1>: JetBrains Mono, automatic dark and light themes, copy on select, and familiar Mac shortcuts
+V: <1>Dùng được ngay</1>: phông JetBrains Mono, tự đổi theme tối và sáng, bôi đen là sao chép, và phím tắt quen thuộc của Mac
+
+E: <1>Tabs and panes</1>: Split your workspace, jump between tabs with Tab Navigator, and restore windows, panes, and working directories when you reopen Kaku
+V: <1>Tab và khung</1>: chia không gian làm việc, nhảy giữa các tab bằng Tab Navigator, và khôi phục cửa sổ, khung, thư mục đang làm khi mở lại Kaku
+
+E: <1>Right-click menu</1>: Paste, search, open AI chat, split or close the clicked pane, and open or close tabs without remembering shortcuts
+V: <1>Menu chuột phải</1>: dán, tìm, mở trò chuyện AI, chia hoặc đóng khung vừa bấm, mở hoặc đóng tab mà không cần nhớ phím tắt

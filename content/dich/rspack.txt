@@ -1,0 +1,31 @@
+# Rspack | web-infra-dev/rspack
+
+E: Rspack is a fast Rust-based bundler for the web. It modernizes the webpack API to enable seamless replacement of webpack while delivering lightning-fast build speeds.
+V: Rspack là bộ đóng gói web nhanh, viết bằng Rust. Nó làm mới API của webpack để thay webpack dễ dàng mà build nhanh như chớp.
+
+E: 🚀 <1>Fast Startup</1>: Based on Rust, the build speed is extremely fast, bringing you the ultimate development experience.
+V: 🚀 <1>Khởi động nhanh</1>: nhờ Rust, tốc độ build cực nhanh, phát triển rất sướng tay.
+
+E: ⚡ <1>Lightning HMR</1>: With a built-in incremental compilation mechanism, HMR is extremely fast and fully capable of developing large-scale projects.
+V: ⚡ <1>HMR nhanh như chớp</1>: nhờ biên dịch từng phần có sẵn, HMR cực nhanh và đủ sức cho dự án lớn.
+
+E: 📦 <1>Webpack Compatible</1>: Compatible with plugins and loaders in the webpack ecosystem, seamlessly integrating excellent libraries built by the community.
+V: 📦 <1>Tương thích webpack</1>: dùng được plugin và loader của webpack, nên tận dụng được các thư viện hay của cộng đồng.
+
+E: 🎨 <1>Module Federation</1>: Provide first-class support for Module Federation to facilitate the development of large-scale web applications.
+V: 🎨 <1>Module Federation</1>: hỗ trợ đầy đủ Module Federation để làm app web cỡ lớn dễ hơn.
+
+E: 🛠️ <1>Production Optimization</1>: Various optimization strategies are built in by default, such as tree shaking, minification, etc.
+V: 🛠️ <1>Tối ưu bản phát hành</1>: có sẵn nhiều cách tối ưu như bỏ code thừa (tree shaking), nén code…
+
+E: 🎯 <1>Framework Agnostic</1>: Not bound to any frontend framework, ensuring enough flexibility.
+V: 🎯 <1>Không kén framework</1>: không gắn với framework giao diện nào, nên rất linh hoạt.
+
+E: Read <1>Introduction</1> for details.
+V: Xem chi tiết ở phần <1>Introduction</1>.
+
+E: 🦀 Rstack
+V: 🦀 Rstack
+
+E: Rspack is part of Rstack, the fast, unified JavaScript toolchain for developers and agents.
+V: Rspack là một phần của Rstack, bộ công cụ JavaScript nhanh, thống nhất cho lập trình viên và agent.

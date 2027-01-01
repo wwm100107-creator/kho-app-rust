@@ -1,0 +1,28 @@
+# Netcatty | binaricat/Netcatty
+
+E: <1>🔥 AI-Powered SSH Client, SFTP Browser & Terminal Manager 🚀</1><2/> <3><4>netcatty.app</4></3>
+V: <1>🔥 App SSH, duyệt file SFTP và quản lý terminal có AI 🚀</1><2/> <3><4>netcatty.app</4></3>
+
+E: A beautiful, feature-rich SSH workspace built with Rust and GPUI.<1/> 🔥 Built-in AI Agent · 🧩 Plugin System · Split terminals · Vault views · SFTP workflows · Custom themes — all in one.
+V: Không gian làm việc SSH đẹp, nhiều tính năng, làm bằng Rust và GPUI.<1/> 🔥 Có sẵn AI agent · 🧩 Hệ thống plugin · Chia đôi terminal · Nhiều kiểu xem Vault · Làm việc với SFTP · Theme tự chỉnh, tất cả trong một.
+
+E: <1>Notice:</1> The plugin system and the current official plugins (Netcatty Database and Netcatty Monitor) are still in an unstable stage. Please keep that in mind while using them. If you run into a problem, feel free to <2>open an Issue</2> — I'll fix it as soon as I can. See the <3>announcement</3>.
+V: <1>Lưu ý:</1> Hệ thống plugin và các plugin chính thức hiện có (Netcatty Database và Netcatty Monitor) vẫn chưa ổn định. Khi dùng, bạn nhớ điều đó nhé. Gặp vấn đề thì cứ <2>mở một Issue</2>, mình sẽ sửa sớm nhất có thể. Xem <3>thông báo</3>.
+
+E: 🔥 Catty Agent — Your IT Ops AI Partner
+V: 🔥 Catty Agent: trợ thủ AI cho việc vận hành máy chủ
+
+E: 🚀 <1>Boost your IT ops daily work with AI power.</1> Catty Agent is the built-in AI assistant that understands your servers, executes commands, and handles complex multi-host operations — all through natural conversation.
+V: 🚀 <1>Dùng AI để làm việc vận hành hằng ngày nhanh hơn.</1> Catty Agent là trợ lý AI có sẵn, hiểu các máy chủ của bạn, chạy lệnh và xử lý việc phức tạp trên nhiều máy, tất cả chỉ bằng trò chuyện thường ngày.
+
+E: 🔥 What can Catty Agent do?
+V: 🔥 Catty Agent làm được gì?
+
+E: 🚀 <1>Natural language server management</1> — just tell it what you need, no more memorizing commands
+V: 🚀 <1>Quản lý máy chủ bằng lời nói thường</1>: chỉ cần nói bạn muốn gì, không phải nhớ lệnh nữa
+
+E: 🔥 <1>Real-time server diagnostics</1> — check status, inspect logs, monitor resources through conversation
+V: 🔥 <1>Chẩn đoán máy chủ ngay lập tức</1>: hỏi để xem trạng thái, đọc log, theo dõi tài nguyên
+
+E: 🚀 <1>Multi-host orchestration</1> — coordinate tasks across multiple servers simultaneously
+V: 🚀 <1>Điều phối nhiều máy</1>: phối hợp công việc trên nhiều máy chủ cùng lúc

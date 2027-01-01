@@ -1,0 +1,31 @@
+# Paru | Morganamilo/paru
+
+E: Feature packed AUR helper
+V: Trình trợ giúp AUR đầy ắp tính năng
+
+E: Paru is your standard pacman wrapping AUR helper with lots of features and minimal interaction.
+V: Paru là trình trợ giúp AUR bọc ngoài pacman theo kiểu quen thuộc, nhiều tính năng mà ít phải thao tác.
+
+E: General Tips
+V: Mẹo chung
+
+E: <1>Man pages</1>: For documentation on paru's options and config file see <2/> and <3/> respectively.
+V: <1>Trang hướng dẫn (man)</1>: tài liệu về tùy chọn và file cấu hình của paru lần lượt ở <2/> và <3/>.
+
+E: <1>Color</1>: Paru only enables color if color is enabled in pacman. Enable <2/> in your <3/>.
+V: <1>Màu</1>: Paru chỉ bật màu khi pacman bật màu. Bật <2/> trong <3/>.
+
+E: <1>File based review</1>: To get a more advanced review process enable <2/> with your file manager of choice in <3/>.
+V: <1>Duyệt bằng app quản lý file</1>: muốn xem kỹ hơn trước khi cài, bật <2/> với app quản lý file bạn thích trong <3/>.
+
+E: <1>Flip search order</1>: To get search results to start at the bottom and go upwards, enable <2/> in <3/>.
+V: <1>Đảo thứ tự tìm</1>: muốn kết quả bắt đầu từ dưới lên, bật <2/> trong <3/>.
+
+E: <1>Editing PKGBUILDs</1>: When editing PKGBUILDs, you can commit your changes to make them permanent. When the package is upgraded, <2/> will try to merge your changes with upstream's.
+V: <1>Sửa PKGBUILD</1>: khi sửa PKGBUILD, bạn có thể commit để giữ thay đổi lâu dài. Lúc gói được nâng cấp, <2/> sẽ cố gộp thay đổi của bạn với bản gốc.
+
+E: <1>PKGBUILD syntax highlighting</1>: You can install <2><3/></2> to enable syntax highlighting during PKGBUILD review.
+V: <1>Tô màu cú pháp PKGBUILD</1>: cài <2><3/></2> để tô màu cú pháp khi xem PKGBUILD.
+
+E: <1>Tracking -git packages</1>: Paru tracks -git package by monitoring the upstream repository. Paru can only do this for packages that paru itself installed. <2/> will make paru aware of packages it did not install.
+V: <1>Theo dõi gói -git</1>: Paru theo dõi gói -git bằng cách xem repo gốc. Nó chỉ làm được với gói do chính paru cài. <2/> sẽ giúp paru biết tới những gói nó không cài.

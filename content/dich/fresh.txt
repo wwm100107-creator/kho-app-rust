@@ -1,0 +1,31 @@
+# Fresh | sinelaw/fresh
+
+E: A modern, full-featured terminal text editor, <1>with zero configuration</1>. Familiar keybindings, mouse support, and IDE-level features — no learning curve required.
+V: Trình soạn thảo trong terminal hiện đại, đủ tính năng, <1>không cần cấu hình</1>. Phím tắt quen thuộc, dùng được chuột và có tính năng ngang IDE, không phải học lại từ đầu.
+
+E: <1>Official Website</1> · <2>Documentation</2> · <3>Discord</3> · <4>Contributing</4>
+V: <1>Trang web chính thức</1> · <2>Tài liệu</2> · <3>Discord</3> · <4>Đóng góp</4>
+
+E: Fresh brings the intuitive UX of VS Code and Sublime Text to the terminal. Standard keybindings, full mouse support, menus, and a command palette — everything works the way you'd expect, right out of the box. No modes, no memorizing shortcuts.
+V: Fresh mang cách dùng dễ hiểu của VS Code và Sublime Text vào terminal. Phím tắt chuẩn, chuột đầy đủ, menu và bảng lệnh: mọi thứ chạy đúng như bạn nghĩ, ngay khi mở lên. Không có chế độ, không phải nhớ phím tắt.
+
+E: Built for real-world performance: Fresh handles <1>multi-gigabyte files</1> with negligible memory overhead and delivers consistently low-latency input, regardless of file size.
+V: Làm ra cho việc thật: Fresh mở được <1>file nặng nhiều gigabyte</1> mà hầu như không tốn thêm bộ nhớ, và gõ luôn mượt dù file lớn cỡ nào.
+
+E: Command Palette & Fuzzy Finder
+V: Bảng lệnh và tìm gần đúng
+
+E: One shortcut to find files, run commands, switch buffers, and jump to any line.
+V: Một phím tắt để tìm file, chạy lệnh, đổi file đang mở và nhảy tới dòng bất kỳ.
+
+E: Multitask with the Orchestrator
+V: Làm nhiều việc cùng lúc với Orchestrator
+
+E: Start each task in its own worktree, hop between them with an arrow key, and leave the rest running.
+V: Mở mỗi việc trong một worktree riêng, chuyển qua lại bằng phím mũi tên, còn các việc khác cứ chạy tiếp.
+
+E: Multi-Cursor Editing
+V: Sửa bằng nhiều con trỏ
+
+E: Select and edit multiple occurrences simultaneously — the same workflow you know from graphical editors.
+V: Chọn và sửa nhiều chỗ cùng lúc, đúng cách bạn quen ở các trình soạn thảo có giao diện.

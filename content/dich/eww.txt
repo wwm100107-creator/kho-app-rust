@@ -1,0 +1,43 @@
+# eww | elkowar/eww
+
+E: Elkowars Wacky Widgets is a standalone widget system made in Rust that allows you to implement your own, custom widgets in any window manager.
+V: Elkowars Wacky Widgets là hệ thống widget độc lập viết bằng Rust, cho bạn tự làm widget riêng trong bất kỳ trình quản lý cửa sổ nào.
+
+E: Documentation <1>and instructions on how to install</1> can be found <2>here</2>.
+V: Tài liệu <1>và hướng dẫn cài</1> có <2>ở đây</2>.
+
+E: Dharmx also wrote a nice, beginner friendly introductory guide for eww <1>here</1>.
+V: Dharmx cũng viết một bài hướng dẫn nhập môn eww rất hay, dễ hiểu cho người mới, <1>ở đây</1>.
+
+E: Check out another cool project by me
+V: Xem thêm một dự án thú vị khác của mình
+
+E: I'm currently busy working <1>yolk</1>, which is a dotfile management solution that supports a unique spin on templating: <2>templating without template files</2>.
+V: Mình đang bận làm <1>yolk</1>, một công cụ quản lý dotfile có cách làm mẫu rất riêng: <2>dùng mẫu mà không cần file mẫu</2>.
+
+E: To find out more, check out the <1>website and documentation</1>!
+V: Muốn biết thêm, mời bạn xem <1>trang web và tài liệu</1>!
+
+E: (Note that some of these still make use of the old configuration syntax.)
+V: (Lưu ý: vài ví dụ trong này vẫn dùng cú pháp cấu hình cũ.)
+
+E: A basic bar, see <1>examples</1> <2/>
+V: Một thanh đơn giản, xem <1>ví dụ</1> <2/>
+
+E: <1>Some setups by Druskus20</1> <2/>
+V: <1>Vài kiểu bài trí của Druskus20</1> <2/>
+
+E: <1>My own vertical bar</1>
+V: <1>Thanh dọc của chính mình</1>
+
+E: <1>Vertical Bar by Rxyhn</1>
+V: <1>Thanh dọc của Rxyhn</1>
+
+E: <1>Setup by Axarva</1> <2/>
+V: <1>Kiểu bài trí của Axarva</1> <2/>
+
+E: <1>Setup by adi1090x</1> <2/>
+V: <1>Kiểu bài trí của adi1090x</1> <2/>
+
+E: <1>i3 Bar replacement by owenrumney</1> <2/> <3/>
+V: <1>Thanh thay cho i3 Bar, của owenrumney</1> <2/> <3/>

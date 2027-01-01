@@ -1,0 +1,28 @@
+# Rio | raphamorim/rio
+
+E: <1/> <2/>Rio Terminal
+V: <1/> <2/>Rio Terminal
+
+E: Rio is a modern terminal built to run everywhere. <1/> <2>About</2> · <3>Install</3> · <4>Config</4> · <5>Changelog</5> · <6>Sponsor</6>
+V: Rio là terminal hiện đại, làm ra để chạy ở mọi nơi. <1/> <2>Giới thiệu</2> · <3>Cài đặt</3> · <4>Cấu hình</4> · <5>Lịch sử thay đổi</5> · <6>Tài trợ</6>
+
+E: Documentation: <1>rioterm.com</1>.
+V: Tài liệu: <1>rioterm.com</1>.
+
+E: If you use and like Rio, please consider sponsoring it: your support helps to cover the fees required to maintain the project and to validate the time spent working on it!
+V: Nếu bạn dùng và thích Rio, hãy cân nhắc tài trợ: sự ủng hộ của bạn giúp trả các chi phí duy trì dự án, và cho thấy thời gian bỏ ra là xứng đáng!
+
+E: Demo with split and CRT on MacOS
+V: Chia khung và hiệu ứng màn hình CRT trên macOS
+
+E: Demo with blurred background on Linux
+V: Nền mờ trên Linux
+
+E: Demo of Rio running on a Steam Deck
+V: Rio chạy trên Steam Deck
+
+E: Minimal stable rust version
+V: Phiên bản Rust ổn định tối thiểu
+
+E: Rio's MSRV is 1.100.0.
+V: Rio cần Rust từ 1.100.0 trở lên.

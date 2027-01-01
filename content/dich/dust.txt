@@ -1,0 +1,40 @@
+# dust | bootandy/dust
+
+E: du + rust = dust. Like du but more intuitive.
+V: du + rust = dust. Giống du nhưng dễ hiểu hơn.
+
+E: Because I want an easy way to see where my disk is being used.
+V: Vì mình muốn có cách dễ dàng để thấy ổ đĩa đang bị dùng vào đâu.
+
+E: Study the above demo
+V: Xem kỹ đoạn minh họa ở trên
+
+E: We cd into a webapp it is 72K in size.
+V: Ta cd vào một app web nặng 72K.
+
+E: We see 32K in the <1/> folder. Note the bar jumps to 44%. Half of the webapp is in src
+V: Thấy 32K nằm trong thư mục <1/>. Để ý thanh ngang nhảy lên 44%. Tức gần nửa app web nằm trong src
+
+E: We see 8K in the <1/>. The bar jumps down to 11% but a shadow stays at 44% showing that it is part of the <2/> folder
+V: Thấy 8K nằm trong <1/>. Thanh ngang tụt xuống 11% nhưng vẫn còn bóng mờ ở 44%, cho thấy nó thuộc thư mục <2/>
+
+E: We then demo the -d 2 flag - Show a depth of 2 folders
+V: Tiếp theo là cờ -d 2: hiện sâu 2 cấp thư mục
+
+E: We demo the -n 5 flag - Show only 5 items (by default we show terminal height items)
+V: Rồi cờ -n 5: chỉ hiện 5 mục (mặc định hiện vừa chiều cao terminal)
+
+E: Quick Install (Linux, macOS, Windows)
+V: Cài nhanh (Linux, macOS, Windows)
+
+E: Cargo
+V: Cargo
+
+E: 🍺 Homebrew (Mac OS)
+V: 🍺 Homebrew (Mac OS)
+
+E: 🍺 Homebrew (Linux)
+V: 🍺 Homebrew (Linux)
+
+E: DNF (Fedora Linux)
+V: DNF (Fedora Linux)

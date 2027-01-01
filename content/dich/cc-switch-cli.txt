@@ -1,0 +1,28 @@
+# CC Switch CLI | SaladDay/cc-switch-cli
+
+E: <1>Manage Claude Code, Codex, Gemini, OpenCode, Hermes, OpenClaw, and Pi from one interactive TUI or scriptable CLI.</1>
+V: <1>Quản lý Claude Code, Codex, Gemini, OpenCode, Hermes, OpenClaw và Pi từ một giao diện terminal tương tác hoặc dòng lệnh viết được thành script.</1>
+
+E: This project is a <1>CLI fork</1> of <2>CC-Switch</2>.
+V: Dự án này là <1>bản dòng lệnh tách ra</1> từ <2>CC-Switch</2>.
+
+E: 🔄 The WebDAV sync feature is fully compatible with the upstream project.
+V: 🔄 Tính năng đồng bộ WebDAV tương thích hoàn toàn với dự án gốc.
+
+E: <1>Changelog:</1> <2>CHANGELOG.md</2>
+V: <1>Lịch sử thay đổi:</1> <2>CHANGELOG.md</2>
+
+E: Home
+V: Trang chính
+
+E: Switch
+V: Chuyển đổi
+
+E: <1>TUI Mode (Recommended)</1>
+V: <1>Chế độ giao diện terminal (nên dùng)</1>
+
+E: Use the full-screen interface to switch providers, manage accounts, review sessions, and inspect proxy status.
+V: Dùng giao diện toàn màn hình để đổi nhà cung cấp, quản lý tài khoản, xem lại phiên và kiểm trạng thái proxy.
+
+E: <1>Command-Line Mode</1>
+V: <1>Chế độ dòng lệnh</1>

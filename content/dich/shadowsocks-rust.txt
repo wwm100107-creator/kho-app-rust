@@ -1,0 +1,55 @@
+# shadowsocks-rust | shadowsocks/shadowsocks-rust
+
+E: shadowsocks
+V: shadowsocks
+
+E: This is a port of <1>shadowsocks</1>.
+V: Đây là bản chuyển sang Rust của <1>shadowsocks</1>.
+
+E: shadowsocks is a fast tunnel proxy that helps you bypass firewalls.
+V: shadowsocks là proxy đường hầm nhanh, giúp bạn vượt tường lửa.
+
+E: <1><2>shadowsocks</2></1>
+V: <1><2>shadowsocks</2></1>
+
+E: shadowsocks core protocol
+V: giao thức lõi shadowsocks
+
+E: <1><2>shadowsocks-service</2></1>
+V: <1><2>shadowsocks-service</2></1>
+
+E: Services for serving shadowsocks
+V: Các dịch vụ để phục vụ shadowsocks
+
+E: <1><2>shadowsocks-rust</2></1>
+V: <1><2>shadowsocks-rust</2></1>
+
+E: Binaries running common shadowsocks services
+V: Các file chạy cho những dịch vụ shadowsocks thông dụng
+
+E: <1>spyophobia/shadowsocks-gtk-rs</1> A GUI on Linux for <2/> using GTK, <3>discussion</3>
+V: <1>spyophobia/shadowsocks-gtk-rs</1> Giao diện GTK trên Linux cho <2/>, <3>thảo luận</3>
+
+E: <1>honwen/openwrt-shadowsocks-rust</1> OpenWRT solution for <2/>, <3>discussion</3>
+V: <1>honwen/openwrt-shadowsocks-rust</1> Bản <2/> cho OpenWRT, <3>thảo luận</3>
+
+E: <1>cg31/shadowsocks-windows-gui-rust</1> Windows GUI client, <2>discussion</2>
+V: <1>cg31/shadowsocks-windows-gui-rust</1> App có giao diện cho Windows, <2>thảo luận</2>
+
+E: Build & Install
+V: Build và cài
+
+E: Optional Features
+V: Tính năng tùy chọn
+
+E: <1/> - Uses <2><3/></2> as DNS resolver instead of <4/>'s builtin.
+V: <1/> - Dùng <2><3/></2> để phân giải DNS thay cho bộ có sẵn của <4/>.
+
+E: <1/> - Allow using HTTP protocol for <2/>
+V: <1/> - Cho phép <2/> dùng giao thức HTTP
+
+E: <1/> - Support HTTPS with <2><3/></2>
+V: <1/> - Hỗ trợ HTTPS bằng <2><3/></2>
+
+E: <1/> - Allow using tunnel protocol for <2/>
+V: <1/> - Cho phép <2/> dùng giao thức đường hầm

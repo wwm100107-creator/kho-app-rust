@@ -1,0 +1,28 @@
+# Hurl | Orange-OpenSource/hurl
+
+E: What's Hurl?
+V: Hurl là gì?
+
+E: Hurl is a command line tool that runs <1>HTTP requests</1> defined in a simple <2>plain text format</2>.
+V: Hurl là công cụ dòng lệnh chạy <1>các yêu cầu HTTP</1> viết bằng <2>định dạng chữ thuần đơn giản</2>.
+
+E: It can chain requests, capture values and evaluate queries on headers and body response. Hurl is very versatile: it can be used for both <1>fetching data</1> and <2>testing HTTP</2> sessions.
+V: Nó nối nhiều yêu cầu lại với nhau, lấy giá trị ra và truy vấn trên header lẫn nội dung trả về. Hurl rất đa năng: dùng để <1>lấy dữ liệu</1> hoặc để <2>kiểm thử HTTP</2> đều được.
+
+E: Hurl makes it easy to work with <1>HTML</1> content, <2>REST / SOAP / GraphQL</2> APIs, or any other <3>XML / JSON</3> based APIs.
+V: Hurl giúp làm việc dễ dàng với nội dung <1>HTML</1>, API <2>REST / SOAP / GraphQL</2>, hay mọi API dùng <3>XML / JSON</3> khác.
+
+E: Chaining multiple requests is easy:
+V: Nối nhiều yêu cầu rất dễ:
+
+E: Also an HTTP Test Tool
+V: Cũng là công cụ kiểm thử HTTP
+
+E: Hurl can run HTTP requests but can also be used to <1>test HTTP responses</1>. Different types of queries and predicates are supported, from <2>XPath</2> and <3>JSONPath</3> on body response, to assert on status code and response headers.
+V: Ngoài việc gửi yêu cầu HTTP, Hurl còn dùng để <1>kiểm thử kết quả HTTP</1>. Nó hỗ trợ nhiều kiểu truy vấn và điều kiện, từ <2>XPath</2> và <3>JSONPath</3> trên nội dung trả về tới kiểm mã trạng thái và header.
+
+E: It is well adapted for <1>REST / JSON APIs</1>
+V: Nó rất hợp với <1>API REST / JSON</1>
+
+E: Success.
+V: Thành công.

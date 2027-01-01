@@ -1,0 +1,34 @@
+# LiteParse | run-llama/liteparse
+
+E: LiteParse is a standalone OSS PDF parsing tool focused exclusively on <1>fast and light</1> parsing. It provides high-quality spatial text parsing with bounding boxes, without proprietary LLM features or cloud dependencies. Everything runs locally on your machine.
+V: LiteParse là công cụ đọc PDF mã nguồn mở, chạy độc lập, chỉ tập trung vào việc đọc <1>nhanh và nhẹ</1>. Nó lấy chữ chất lượng cao kèm vị trí và khung bao, không có tính năng LLM đóng hay phụ thuộc đám mây. Mọi thứ chạy ngay trên máy bạn.
+
+E: <1>Hitting the limits of local parsing?</1> For complex documents (dense tables, multi-column layouts, charts, handwritten text, or scanned PDFs), you'll get significantly better results with <2>LlamaParse</2>, our cloud-based document parser built for production document pipelines. LlamaParse handles the hard stuff so your models see clean, structured data and markdown.
+V: <1>Đọc trên máy không đủ dùng?</1> Với tài liệu phức tạp (bảng dày đặc, nhiều cột, biểu đồ, chữ viết tay hoặc PDF scan), <2>LlamaParse</2> cho kết quả tốt hơn hẳn; đó là dịch vụ đọc tài liệu trên đám mây của chúng tôi, làm ra cho các đường ống tài liệu chạy thật. LlamaParse lo phần khó để mô hình của bạn nhận được dữ liệu và Markdown sạch, có cấu trúc.
+
+E: <1>Sign up for LlamaParse free</1>
+V: <1>Đăng ký LlamaParse miễn phí</1>
+
+E: <1>Fast Text Parsing</1>: Spatial text parsing using PDFium, ~2-5ms per page
+V: <1>Đọc chữ nhanh</1>: lấy chữ kèm vị trí bằng PDFium, khoảng 2-5 ms mỗi trang
+
+E: <1>Flexible OCR System</1>:
+V: <1>Nhận chữ trong ảnh (OCR) linh hoạt</1>:
+
+E: <1>Built-in</1>: Tesseract (zero setup, bundled with the library)
+V: <1>Có sẵn</1>: Tesseract (không cần cài đặt gì, đi kèm thư viện)
+
+E: <1>OCRia-nano (opt-in)</1>: LiteParse's own CPU models (line detector, script router, four <2/> recognizers, and multimodal LayoutNet with axial table attention). <3/> once, then it is the OCR backend (<4>details</4>)
+V: <1>OCRia-nano (tự chọn bật)</1>: các mô hình chạy bằng CPU của riêng LiteParse (tìm dòng chữ, phân loại hệ chữ, bốn bộ nhận dạng <2/>, và LayoutNet đa phương thức để hiểu bảng). Chạy <3/> một lần là nó thành bộ OCR chính (<4>chi tiết</4>)
+
+E: <1>HTTP Servers</1>: Plug in any OCR server (EasyOCR, PaddleOCR, custom)
+V: <1>Máy chủ HTTP</1>: gắn máy chủ OCR bất kỳ (EasyOCR, PaddleOCR, tự làm)
+
+E: Visual Grounding
+V: Định vị trên trang
+
+E: <1>napi-rs</1> - Node.js native bindings
+V: <1>napi-rs</1> - binding native cho Node.js
+
+E: <1>PyO3</1> - Python native bindings
+V: <1>PyO3</1> - binding native cho Python

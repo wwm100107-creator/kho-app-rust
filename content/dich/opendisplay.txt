@@ -1,0 +1,31 @@
+# OpenDisplay | peetzweg/opendisplay
+
+E: <1>Turn your spare devices into second monitors for your Mac — free, open source, no subscription.</1>
+V: <1>Biến thiết bị cũ thành màn hình phụ cho máy Mac: miễn phí, mã nguồn mở, không thu phí tháng.</1>
+
+E: iPhone, iPad, spare Macs, and Android; there's a Linux sender and receiver too. A self-hosted alternative to Apple Sidecar, Duet Display, and Luna Display: true extended display (not just mirroring), Retina-sharp, over USB or WiFi, with touch and scroll input.
+V: Dùng được iPhone, iPad, máy Mac cũ và Android; có cả bản gửi và nhận cho Linux. Đây là lựa chọn tự cài thay cho Apple Sidecar, Duet Display và Luna Display: mở rộng màn hình thật sự (không chỉ chiếu lại), nét như Retina, qua USB hoặc WiFi, nhận cả chạm và cuộn.
+
+E: <1>Website</1> · <2>Quick start</2> · <3>How it works</3> · <4>FAQ</4> · <5>Contributing</5>
+V: <1>Trang web</1> · <2>Bắt đầu nhanh</2> · <3>Cách hoạt động</3> · <4>Câu hỏi thường gặp</4> · <5>Đóng góp</5>
+
+E: Why OpenDisplay exists
+V: Vì sao có OpenDisplay
+
+E: Turning an iPhone or iPad into an external display for a Mac is a solved problem — but every existing option has a catch:
+V: Biến iPhone hay iPad thành màn hình ngoài cho Mac là chuyện đã có người làm, nhưng cách nào cũng có điểm vướng:
+
+E: <1>Apple Sidecar</1> is free but requires both devices on the <2>same Apple ID</2>, doesn't support iPhones at all, and only works on supported hardware pairs.
+V: <1>Apple Sidecar</1> miễn phí nhưng bắt hai thiết bị dùng <2>chung một Apple ID</2>, không hỗ trợ iPhone, và chỉ chạy trên những cặp máy được hỗ trợ.
+
+E: <1>Duet Display</1> moved to a subscription.
+V: <1>Duet Display</1> đã chuyển sang thu phí theo tháng.
+
+E: <1>Luna Display</1> requires a hardware dongle.
+V: <1>Luna Display</1> cần cắm thêm một đầu USB riêng.
+
+E: OpenDisplay is the missing option: a <1>free, open-source, no-account, no-dongle</1> way to use the iOS device you already own as a true second display. If you were about to write your own — don't! Contribute here instead; the hard parts (virtual display creation, low-latency H.264 pipeline, USB transport, input injection) are already working.
+V: OpenDisplay là lựa chọn còn thiếu: cách <1>miễn phí, mã nguồn mở, không tài khoản, không cần đầu cắm</1> để dùng thiết bị iOS sẵn có làm màn hình thứ hai thật sự. Nếu bạn sắp tự viết một cái thì đừng! Hãy đóng góp ở đây; những phần khó (tạo màn hình ảo, truyền H.264 độ trễ thấp, truyền qua USB, gửi thao tác chạm) đã chạy được rồi.
+
+E: Best
+V: Tốt nhất

@@ -1,0 +1,16 @@
+# Amp | jmacdonald/amp
+
+E: Amp: A text editor for your terminal.
+V: Amp: trình soạn văn bản cho terminal.
+
+E: Heavily inspired by Vi/Vim. Amp aims to take the core interaction model of Vim, simplify it, and bundle in the essential features required for a modern text editor.
+V: Lấy cảm hứng nhiều từ Vi/Vim. Amp muốn giữ cách thao tác cốt lõi của Vim, làm nó đơn giản hơn, và kèm sẵn những tính năng thiết yếu của một trình soạn văn bản hiện đại.
+
+E: Written with ❤️ in <1>Rust</1>.
+V: Viết bằng <1>Rust</1> với tất cả ❤️.
+
+E: Amp's internals (data structures, syntax highlighting, workspace management, etc.) have been built as a separate crate: <1>scribe</1>.
+V: Phần bên trong của Amp (cấu trúc dữ liệu, tô màu cú pháp, quản lý workspace…) được tách thành crate riêng: <1>scribe</1>.
+
+E: For a full overview, along with documentation and installation instructions, visit <1>amp.rs</1>.
+V: Giới thiệu đầy đủ, tài liệu và cách cài có ở <1>amp.rs</1>.

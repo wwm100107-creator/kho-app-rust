@@ -1,0 +1,25 @@
+# Farm | farm-fe/farm
+
+E: Intro
+V: Giới thiệu
+
+E: Farm is a Rust native web build tool. Its compiler and built-in compilation plugins handle the module graph, transformation, bundling and optimization in Rust. Official Rust plugins extend this pipeline for frameworks, styling, assets and documentation.
+V: Farm là công cụ build web chạy bằng Rust. Trình biên dịch và các plugin có sẵn lo sơ đồ module, chuyển đổi, đóng gói và tối ưu, tất cả bằng Rust. Các plugin Rust chính thức mở rộng thêm cho framework, kiểu dáng, file kèm và tài liệu.
+
+E: Node.js provides configuration, CLI and development-server orchestration. JavaScript plugins, React rendering and application runtimes remain part of the stack where needed. Vite-compatible plugin adapters provide a migration path; they are not the definition of Farm’s architecture.
+V: Node.js lo phần cấu hình, dòng lệnh và máy chủ phát triển. Plugin JavaScript, việc vẽ React và môi trường chạy của app vẫn có mặt khi cần. Có phần chuyển tiếp cho plugin tương thích Vite để bạn chuyển dần sang; chúng không phải là kiến trúc chính của Farm.
+
+E: Farm 2 is the current stable release, and <1/> installs it. If you are on 1.x, follow the <2>migration guide</2>.
+V: Farm 2 là bản ổn định hiện nay, và <1/> sẽ cài bản này. Nếu đang dùng 1.x, làm theo <2>hướng dẫn chuyển đổi</2>.
+
+E: Online experience
+V: Dùng thử trên mạng
+
+E: Why Farm?
+V: Vì sao chọn Farm?
+
+E: Farm puts the compiler and compilation extensions on a native Rust foundation, with one plugin architecture for development and production. It combines incremental compilation and configurable bundling with adapters for existing JavaScript tooling. See <1>Why Farm</1> for architecture and migration details.
+V: Farm đặt trình biên dịch và các phần mở rộng trên nền Rust, với một kiến trúc plugin chung cho cả lúc phát triển lẫn lúc phát hành. Nó kết hợp biên dịch từng phần và đóng gói cấu hình được, kèm phần nối với công cụ JavaScript sẵn có. Chi tiết về kiến trúc và chuyển đổi xem ở <1>Why Farm</1>.
+
+E: <1>Rust native compilation</1>: a Rust compiler and built-in plugins for scripts, CSS, HTML, JSON, resolution and production optimization.
+V: <1>Biên dịch bằng Rust</1>: trình biên dịch Rust và các plugin có sẵn cho script, CSS, HTML, JSON, tìm module và tối ưu bản phát hành.

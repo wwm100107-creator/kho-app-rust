@@ -1,0 +1,28 @@
+# NectarLink | thtbee/nectarlink
+
+E: <1>Your Android phone and your PC, working as one.</1>
+V: <1>Điện thoại Android và PC của bạn, làm việc như một.</1>
+
+E: Notifications, messages, calls, clipboard, files, photos, screen mirroring and phone apps in windows, between Android and Windows 10 (2004+), Windows 11, Linux or a Mac (preview). Free and open source. Local-first, end-to-end encrypted, no account and no cloud.
+V: Thông báo, tin nhắn, cuộc gọi, clipboard, file, ảnh, chiếu màn hình và mở app điện thoại trong cửa sổ, giữa Android và Windows 10 (2004 trở lên), Windows 11, Linux hoặc Mac (bản xem trước). Miễn phí, mã nguồn mở. Dữ liệu ở trên máy bạn, mã hóa đầu cuối, không cần tài khoản, không qua đám mây.
+
+E: Hi, I'm Bee, and yes, a bee built an app called NectarLink. I build cool stuff in the open on <1>𝕏 @thtbee_</1>, so come see what's next. Feedback, bugs or ideas? DM me directly, or come hang out in the <2>Hive on Discord</2>.
+V: Chào bạn, mình là Bee (con ong), và đúng vậy, một con ong làm ra app tên NectarLink (mật hoa). Mình làm mấy thứ hay ho một cách công khai trên <1>𝕏 @thtbee_</1>, ghé xem sắp có gì nhé. Có góp ý, lỗi hay ý tưởng? Nhắn thẳng cho mình, hoặc vào chơi ở <2>Hive trên Discord</2>.
+
+E: Why NectarLink
+V: Vì sao có NectarLink
+
+E: NectarLink came out of my own frustration. I kept juggling Phone Link for notifications and messages, KDE Connect for the clipboard and LocalSend for files, and always wanted one app that did all of it. So I made one.
+V: NectarLink ra đời từ nỗi bực của chính mình. Mình cứ phải dùng xen kẽ Phone Link cho thông báo và tin nhắn, KDE Connect cho clipboard và LocalSend cho file, mà luôn muốn có một app làm hết. Nên mình làm ra nó.
+
+E: It covers what those three did for me, with one app on each side, plus a lot of new features I wanted that I think you'll enjoy having too.
+V: App thay được cả ba thứ trên, mỗi bên chỉ cần một app, lại có thêm nhiều tính năng mới mà mình muốn có và nghĩ bạn cũng sẽ thích.
+
+E: Needs
+V: Yêu cầu
+
+E: <1>Windows (x64)</1>
+V: <1>Windows (x64)</1>
+
+E: <1>Installer (.exe)</1>
+V: <1>Bộ cài (.exe)</1>

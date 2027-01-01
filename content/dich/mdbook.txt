@@ -1,0 +1,10 @@
+# mdBook | rust-lang/mdBook
+
+E: mdBook is a utility to create modern online books from Markdown files.
+V: mdBook là công cụ tạo sách trực tuyến hiện đại từ file Markdown.
+
+E: Check out the <1><2>User Guide</2></1> for a list of features and installation and usage information. The User Guide also serves as a demonstration to showcase what a book looks like.
+V: Xem <1><2>Hướng dẫn sử dụng</2></1> để biết các tính năng, cách cài và cách dùng. Bản hướng dẫn này cũng là ví dụ cho thấy một cuốn sách trông ra sao.
+
+E: If you are interested in contributing to the development of mdBook, check out the <1>Contribution Guide</1>.
+V: Nếu muốn góp sức phát triển mdBook, xem <1>hướng dẫn đóng góp</1>.

@@ -1,0 +1,22 @@
+# Arke | Koimsurai/Arke
+
+E: <1>A file explorer for Windows that never freezes.</1><2/> GPU-rendered, written in Rust, one small exe.
+V: <1>Trình quản lý file cho Windows không bao giờ bị đơ.</1><2/> Vẽ bằng GPU, viết bằng Rust, chỉ một file exe nhỏ.
+
+E: <1><2>arke.page</2></1> · <3>Guides</3>
+V: <1><2>arke.page</2></1> · <3>Hướng dẫn</3>
+
+E: Not sure which one? Most PCs are x64. Needs Windows 10 version 1809, Windows Server 2019 or later.
+V: Không biết chọn bản nào? Hầu hết PC là x64. Cần Windows 10 bản 1809, Windows Server 2019 trở lên.
+
+E: <1>All releases</1> · <2>Scoop</2> · <3>Linux preview</3>
+V: <1>Tất cả bản phát hành</1> · <2>Scoop</2> · <3>Bản Linux dùng thử</3>
+
+E: Arke is published only here on <1>GitHub Releases</1> and through the <2>Scoop bucket</2>, with a mirror on <3>SourceForge</3>. <4>arke.page</4> is the official website, and its download buttons lead to those same GitHub releases. Other sites aren't run by me, and their files don't match the official releases; <5/> and <6/> <7>serve malware</7>. Every release lists SHA-256 checksums to check against, and Arke never asks for administrator rights when it first starts.
+V: Arke chỉ phát hành ở đây, trên <1>GitHub Releases</1>, và qua <2>bucket của Scoop</2>, có bản sao trên <3>SourceForge</3>. <4>arke.page</4> là trang web chính thức, nút tải ở đó dẫn tới đúng các bản trên GitHub này. Những trang khác không phải của mình, file ở đó không khớp với bản chính thức; <5/> và <6/> <7>phát tán mã độc</7>. Mỗi bản phát hành đều kèm mã SHA-256 để đối chiếu, và Arke không bao giờ đòi quyền quản trị khi mở lần đầu.
+
+E: to copy 20,000 small files<1/><2>File Explorer: 3½ min</2>
+V: để chép 20.000 file nhỏ<1/><2>File Explorer: 3 phút rưỡi</2>
+
+E: Arke is applying to SignPath Foundation for code signing. Releases aren't signed yet.
+V: Arke đang xin SignPath Foundation ký số cho app. Các bản phát hành hiện chưa được ký.

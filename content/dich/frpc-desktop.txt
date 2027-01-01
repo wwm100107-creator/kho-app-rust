@@ -1,0 +1,28 @@
+# frpc-desktop | luckjiawei/frpc-desktop
+
+E: 🎉 Cross-platform desktop client for FRP, visual configuration, easily achieve intranet penetration! <1/> All frp versions / Multiple instances / Cloudflare Tunnel / Light & dark theme / Free and open source
+V: 🎉 App máy tính cho FRP, chạy trên nhiều hệ điều hành, cấu hình bằng giao diện, giúp truy cập máy trong mạng nội bộ từ bên ngoài thật dễ! <1/> Dùng được mọi phiên bản frp / Chạy nhiều phiên cùng lúc / Cloudflare Tunnel / Theme sáng và tối / Miễn phí, mã nguồn mở
+
+E: 🎊 <1>10,000+ Downloads Milestone!</1> Thank you for your support!
+V: 🎊 <1>Đã vượt mốc 10.000 lượt tải!</1> Cảm ơn bạn đã ủng hộ!
+
+E: <1>📖 Docs</1> <2>中文</2>
+V: <1>📖 Tài liệu</1> <2>Tiếng Trung</2>
+
+E: 💡 If you prefer a <1>web UI</1>, try <2>Podux</2> — the browser-based frpc manager from the same author.
+V: 💡 Nếu thích dùng <1>giao diện web</1>, bạn thử <2>Podux</2>, app quản lý frpc trên trình duyệt của cùng tác giả.
+
+E: Get the latest packages from <1>Releases</1>:
+V: Lấy gói mới nhất ở <1>Releases</1>:
+
+E: <1/> and <2/> installers; portable <3/> (standalone EXE, x64)
+V: Bộ cài <1/> và <2/>; bản portable <3/> (chỉ một file EXE, x64)
+
+E: <1/> (Apple Silicon and Intel)
+V: <1/> (Apple Silicon và Intel)
+
+E: Extract the Windows portable zip and run <1/>. It requires the <2>Microsoft Edge WebView2 Runtime</2>, which is normally already present on current Windows 10/11 systems.
+V: Giải nén file zip portable cho Windows rồi chạy <1/>. App cần <2>Microsoft Edge WebView2 Runtime</2>, thường đã có sẵn trên Windows 10/11 hiện nay.
+
+E: 2.0 is a full rebuild on Tauri 2 — installers are much smaller than the 1.x Electron builds.
+V: Bản 2.0 được viết lại hoàn toàn trên Tauri 2, bộ cài nhỏ hơn nhiều so với bản 1.x dùng Electron.

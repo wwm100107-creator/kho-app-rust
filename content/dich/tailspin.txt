@@ -1,0 +1,31 @@
+# tailspin | bensadeh/tailspin
+
+E: A log file highlighter
+V: Công cụ tô màu file log
+
+E: 🪵 View (or <1/>) any log file of any format
+V: 🪵 Xem (hoặc <1/>) mọi file log, định dạng nào cũng được
+
+E: 🍰 No setup or config required
+V: 🍰 Không cần cài đặt hay cấu hình gì
+
+E: 🌈 Highlights numbers, dates, IP-addresses, UUIDs, URLs and more
+V: 🌈 Tô nổi số, ngày tháng, địa chỉ IP, UUID, URL và nhiều thứ khác
+
+E: ⚙️ All highlight groups are customizable
+V: ⚙️ Tùy chỉnh được mọi nhóm tô màu
+
+E: 🧬 Easy to integrate with other commands
+V: 🧬 Dễ kết hợp với lệnh khác
+
+E: 📦 Also available as a <1>crate</1>
+V: 📦 Cũng có dạng <1>crate</1>
+
+E: <1/> works by reading through a log file line by line, running a series of matchers against each line. The matchers recognize patterns you expect to find in a logfile, like dates, numbers, severity keywords and more.
+V: <1/> đọc file log từng dòng và cho mỗi dòng qua một loạt bộ nhận dạng. Chúng nhận ra những thứ hay gặp trong file log, như ngày tháng, số, từ khóa mức độ và nhiều thứ khác.
+
+E: <1/> does not make any assumptions on the format or position of the items it wants to highlight. For this reason, it requires no configuration and the highlighting will work consistently across different logfiles.
+V: <1/> không đoán trước định dạng hay vị trí của những thứ cần tô. Vì vậy nó không cần cấu hình, và tô màu nhất quán ở mọi file log.
+
+E: The binary name for <1/> is <2/>.
+V: Tên file chạy của <1/> là <2/>.

@@ -1,0 +1,28 @@
+# Stoat | stoatchat/stoatchat
+
+E: Stoat Backend
+V: Phần máy chủ của Stoat
+
+E: The services and libraries that power the Stoat service.
+V: Các dịch vụ và thư viện vận hành Stoat.
+
+E: Core: Configuration
+V: Lõi: cấu hình
+
+E: Core: Database Implementation
+V: Lõi: phần làm việc với cơ sở dữ liệu
+
+E: Core: S3 and encryption subroutines
+V: Lõi: các hàm S3 và mã hóa
+
+E: Core: API Models
+V: Lõi: mô hình dữ liệu của API
+
+E: Core: Permission Logic
+V: Lõi: xử lý quyền
+
+E: Core: User Presence
+V: Lõi: trạng thái có mặt của người dùng
+
+E: Core: Result and Error types
+V: Lõi: kiểu kết quả và lỗi

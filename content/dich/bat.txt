@@ -1,0 +1,34 @@
+# bat | sharkdp/bat
+
+E: <1/><2/> <3><4/></3><5/> A <6>cat(1)</6> clone with syntax highlighting and Git integration.
+V: <1/><2/> <3><4/></3><5/> Bản thay cho lệnh <6>cat(1)</6>, có tô màu cú pháp và kết hợp với Git.
+
+E: Syntax highlighting
+V: Tô màu cú pháp
+
+E: <1/> supports syntax highlighting for a large number of programming and markup languages:
+V: <1/> tô màu cho rất nhiều ngôn ngữ lập trình và ngôn ngữ đánh dấu:
+
+E: Git integration
+V: Kết hợp với Git
+
+E: <1/> communicates with <2/> to show modifications with respect to the index (see left sidebar):
+V: <1/> hỏi <2/> để hiện những chỗ đã sửa so với bản trong index (xem cột bên trái):
+
+E: Show non-printable characters
+V: Hiện ký tự không in được
+
+E: You can use the <1/>/<2/> option to show and highlight non-printable characters:
+V: Dùng tùy chọn <1/>/<2/> để hiện và làm nổi các ký tự không in được:
+
+E: Automatic paging
+V: Tự chia trang
+
+E: By default, <1/> pipes its own output to a pager (e.g. <2/>) if the output is too large for one screen. If you would rather <3/> work like <4/> all the time (never page output), you can set <5/> as an option, either on the command line or in your configuration file. If you intend to alias <6/> to <7/> in your shell configuration, you can use <8/> to preserve the default behavior.
+V: Mặc định, <1/> đưa kết quả vào trình xem từng trang (như <2/>) nếu quá dài so với một màn hình. Nếu muốn <3/> luôn hoạt động như <4/> (không bao giờ chia trang), bạn đặt tùy chọn <5/> ở dòng lệnh hoặc trong file cấu hình. Nếu định đặt bí danh <6/> thành <7/> trong cấu hình shell, bạn có thể dùng <8/> để giữ cách hoạt động mặc định.
+
+E: File concatenation
+V: Nối file
+
+E: Even with a pager set, you can still use <1/> to concatenate files 😉. Whenever <2/> detects a non-interactive terminal (i.e. when you pipe into another process or into a file), <3/> will act as a drop-in replacement for <4/> and fall back to printing the plain file contents, regardless of the <5/> option's value.
+V: Dù đã đặt trình xem từng trang, bạn vẫn dùng <1/> để nối file được 😉. Khi <2/> nhận ra không phải terminal tương tác (tức là bạn chuyển kết quả sang chương trình khác hoặc vào file), <3/> hoạt động y như <4/> và in nội dung thuần, bất kể tùy chọn <5/> là gì.

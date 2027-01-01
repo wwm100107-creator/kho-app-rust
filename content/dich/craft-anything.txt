@@ -1,0 +1,25 @@
+# Craft Anything | storytold/craft-anything
+
+E: <1>See how any website, app or game works, then have AI build your own version; an open-source, clean-room engine in pure Rust.</1><2/> Point it at a target, say what you want, and it studies the original with real inspection tools,<3/> has a coding agent build a new project, checks the result against the original and refines it.
+V: <1>Xem trang web, app hay game bất kỳ hoạt động ra sao, rồi nhờ AI làm bản của riêng bạn: engine mã nguồn mở, viết mới từ đầu hoàn toàn bằng Rust.</1><2/> Chỉ vào thứ bạn muốn, nói bạn cần gì, nó nghiên cứu bản gốc bằng công cụ soi thật,<3/> cho agent viết code dựng dự án mới, so kết quả với bản gốc rồi chỉnh dần.
+
+E: <1><2>Download Craft Anything</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>Tải Craft Anything</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/> <3>A website project: each check says how alike the build is, you approve anything outside the rules, and the plan shows what's left.</3>
+V: <1/> <2/> <3>Một dự án trang web: mỗi lần kiểm cho biết bản dựng giống tới đâu, bạn duyệt những gì nằm ngoài quy tắc, và kế hoạch cho thấy còn lại việc gì.</3>
+
+E: 🔍 Study anything
+V: 🔍 Nghiên cứu bất cứ thứ gì
+
+E: Websites, desktop apps, phone apps, games and files: real inspection tools find out how they're built and what they do, with the evidence behind every answer.
+V: Trang web, app máy tính, app điện thoại, game và file: công cụ soi thật tìm ra chúng được làm thế nào và làm được gì, câu trả lời nào cũng có bằng chứng.
+
+E: 🛠️ Build your own
+V: 🛠️ Tự làm bản của bạn
+
+E: Say what you want ("Recreate this website", "Recreate this game's gameplay in Rust") and a coding agent builds a new project in the stack you ask for.
+V: Nói bạn muốn gì ("Làm lại trang web này", "Làm lại cách chơi của game này bằng Rust"), agent viết code sẽ dựng dự án mới bằng công nghệ bạn chọn.
+
+E: ✅ Checked, not guessed
+V: ✅ Có kiểm tra, không đoán mò

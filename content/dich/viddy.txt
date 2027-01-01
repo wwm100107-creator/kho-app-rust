@@ -1,0 +1,58 @@
+# viddy | sachaos/viddy
+
+E: Modern <1/> command.
+V: Lệnh <1/> đời mới.
+
+E: Viddy well, gopher. Viddy well.
+V: Xem cho kỹ nhé, gopher. Xem cho kỹ.
+
+E: Basic features of original watch command.
+V: Đủ tính năng cơ bản của lệnh watch gốc.
+
+E: Execute command periodically, and display the result.
+V: Chạy lệnh theo chu kỳ và hiện kết quả.
+
+E: color output.
+V: hiện màu.
+
+E: diff highlight.
+V: tô nổi chỗ khác nhau.
+
+E: Time machine mode. 😎
+V: Chế độ cỗ máy thời gian. 😎
+
+E: Rewind like video.
+V: Tua lại như xem video.
+
+E: Go to the past, and back to the future.
+V: Về quá khứ, rồi trở lại tương lai.
+
+E: Look back history.
+V: Xem lại lịch sử.
+
+E: Save and load history.
+V: Lưu và mở lại lịch sử.
+
+E: See output in pager.
+V: Xem kết quả theo từng trang.
+
+E: Vim like keymaps.
+V: Phím tắt giống Vim.
+
+E: Search text.
+V: Tìm chữ.
+
+E: Suspend and restart execution.
+V: Tạm dừng và chạy tiếp.
+
+E: Support shell alias
+V: Dùng được lệnh tắt của shell
+
+E: See detail <1/>
+V: Xem chi tiết <1/>
+
+E: Customize keymappings.
+V: Tùy chỉnh phím tắt.
+
+E: Customize color.
+V: Tùy chỉnh màu.

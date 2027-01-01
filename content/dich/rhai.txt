@@ -1,0 +1,40 @@
+# Rhai | rhaiscript/rhai
+
+E: Rhai - Embedded Scripting for Rust
+V: Rhai - ngôn ngữ script nhúng cho Rust
+
+E: Rhai is an embedded scripting language and evaluation engine for Rust that gives a safe and easy way to add scripting to any application.
+V: Rhai là ngôn ngữ script nhúng kèm bộ thực thi cho Rust, cho bạn cách an toàn và dễ dàng để thêm script vào bất kỳ app nào.
+
+E: Targets and builds
+V: Nền tảng và các kiểu build
+
+E: All CPU and O/S targets supported by Rust, including:
+V: Mọi CPU và hệ điều hành mà Rust hỗ trợ, gồm:
+
+E: WebAssembly (WASM)
+V: WebAssembly (WASM)
+
+E: Minimum Rust version 1.66.0
+V: Cần Rust 1.66.0 trở lên
+
+E: Standard features
+V: Tính năng chính
+
+E: Simple language similar to JavaScript+Rust with <1>dynamic</1> typing.
+V: Ngôn ngữ đơn giản, giống JavaScript+Rust, kiểu <1>động</1>.
+
+E: Fairly efficient evaluation - 1 million iterations in 0.14 sec on a single-core 2.6 GHz Linux VM running <1>this script</1> by the standard AST walker.
+V: Chạy khá nhanh: 1 triệu vòng lặp trong 0,14 giây trên máy ảo Linux một nhân 2,6 GHz chạy <1>script này</1> với bộ duyệt cây cú pháp thông thường.
+
+E: <1>Rhai Grain</1> bytecodes compiler and VM for even faster evaluation (around 1.8-2x). Enable with the <2/> feature.
+V: <1>Rhai Grain</1>: bộ biên dịch bytecode và máy ảo để chạy nhanh hơn nữa (khoảng 1,8-2 lần). Bật bằng tính năng <2/>.
+
+E: Tight integration with native Rust <1>functions</1> and <2>types</2>, including <3>getters/setters</3>, <4>methods</4> and <5>indexers</5>.
+V: Kết hợp chặt với <1>hàm</1> và <2>kiểu</2> của Rust, gồm <3>getter/setter</3>, <4>phương thức</4> và <5>truy cập theo chỉ số</5>.
+
+E: Freely pass Rust values into a script as <1>variables</1>/<2>constants</2> via an external <3><4/></3> - all clonable Rust types are supported; no need to implement any special trait. Or tap directly into the <5>variable resolution process</5>.
+V: Thoải mái đưa giá trị Rust vào script dưới dạng <1>biến</1>/<2>hằng</2> qua một <3><4/></3> bên ngoài; mọi kiểu Rust sao chép được đều dùng được, không cần viết trait riêng nào. Hoặc can thiệp thẳng vào <5>bước tìm biến</5>.
+
+E: Built-in support for most common <1>data types</1> including booleans, <2>integers</2>, <3>floating-point numbers</3> (including <4><5/></4>), <6>strings</6>, <7>Unicode characters</7>, <8>arrays</8> (including packed <9>byte arrays</9>) and <10>object maps</10>.
+V: Có sẵn hầu hết <1>kiểu dữ liệu</1> thông dụng, gồm boolean, <2>số nguyên</2>, <3>số thực</3> (gồm cả <4><5/></4>), <6>chuỗi</6>, <7>ký tự Unicode</7>, <8>mảng</8> (gồm cả <9>mảng byte</9> gọn) và <10>object map</10>.

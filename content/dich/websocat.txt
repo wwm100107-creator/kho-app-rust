@@ -1,0 +1,16 @@
+# websocat | vi/websocat
+
+E: Netcat, curl and socat for <1>WebSockets</1>.
+V: Netcat, curl và socat dành cho <1>WebSocket</1>.
+
+E: Connect to public echo server (Ctrl+d to quit)
+V: Nối tới máy chủ echo công khai (Ctrl+d để thoát)
+
+E: Serve and connect
+V: Mở máy chủ và kết nối
+
+E: Open a tab in Chromium using remote debugging.
+V: Mở một tab trong Chromium bằng gỡ lỗi từ xa.
+
+E: Proxy TCP connections to WebSocket connections and back.
+V: Chuyển kết nối TCP sang WebSocket và ngược lại.

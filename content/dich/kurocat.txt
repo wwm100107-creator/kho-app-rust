@@ -1,0 +1,28 @@
+# KuroCat | qianyiai/KuroCat
+
+E: KuroCat — 开源 3D 桌面打字小黑猫 & AI 伴侣
+V: KuroCat: mèo đen 3D gõ phím trên desktop, kiêm bạn đồng hành AI, mã nguồn mở
+
+E: <1>免费开源的 3D / 2D 透明置顶桌面打字小黑猫 & AI 编程伴侣 · 唯一官网 <2>kurocat.org</2></1><3/> <4>轻量 Rust + Tauri v2 打造 · 一张照片把自家毛孩子放上桌 · 实时显示 AI Agent 任务进度 · 输密码自动捂眼 · OBS 免抠像</4>
+V: <1>Mèo đen 3D / 2D nền trong suốt, luôn nổi trên desktop và gõ phím theo bạn, kiêm bạn đồng hành khi viết code với AI, miễn phí và mã nguồn mở · Trang web chính thức duy nhất <2>kurocat.org</2></1><3/> <4>Gọn nhẹ nhờ Rust + Tauri v2 · Một tấm ảnh là đưa được thú cưng nhà bạn lên màn hình · Hiện tiến độ công việc của AI agent ngay lập tức · Tự che mắt khi bạn gõ mật khẩu · Đưa vào OBS không cần tách nền</4>
+
+E: <1> <2><3>☁️ 夸克网盘</3></2> · <4><5>🌐 官网试玩</5></4> · <6><7>🧩 技能广场</7></6> · <8><9>🎨 皮肤广场</9></8> · <10><11>📥 快速下载</11></10> · <12><13>⚡ vs Bongo Cat</13></12> · <14><15>🎥 OBS 源</15></14> · <16><17>✦ AI 伴侣</17></16> · <18><19>🍺 Homebrew</19></18> </1>
+V: <1> <2><3>☁️ Tải qua Quark</3></2> · <4><5>🌐 Thử trên trang web</5></4> · <6><7>🧩 Kho skill</7></6> · <8><9>🎨 Kho skin</9></8> · <10><11>📥 Tải nhanh</11></10> · <12><13>⚡ So với Bongo Cat</13></12> · <14><15>🎥 Nguồn OBS</15></14> · <16><17>✦ Bạn đồng hành AI</17></16> · <18><19>🍺 Homebrew</19></18> </1>
+
+E: <1>KuroCat</1> 是一款免费开源的 <2>3D / 2D 桌面打字小黑猫 & AI 编程伴侣</2>（唯一官网：<3><4>kurocat.org</4></3>，开源免费 Bongo Cat 替代），坐在桌面透明键盘上实时同步你的每一次敲击与鼠标操作，内置 7 款免费角色、开源技能与皮肤广场、OBS 免抠像透明直播源、系统级密码框自动闭眼防偷窥及原生 MCP 任务联动，支持 Windows（含 Win7）、macOS、Linux（含deepin/麒麟/龙芯）与 Android 全平台。
+V: <1>KuroCat</1> là <2>mèo đen 3D / 2D gõ phím trên desktop, kiêm bạn đồng hành khi viết code với AI</2>, miễn phí và mã nguồn mở (trang web chính thức duy nhất: <3><4>kurocat.org</4></3>, lựa chọn mã nguồn mở thay cho Bongo Cat). Mèo ngồi trên bàn phím trong suốt ngoài desktop và làm theo từng phím, từng cú chuột của bạn. App có sẵn 7 nhân vật miễn phí, kho skill và skin mã nguồn mở, nguồn phát nền trong suốt cho OBS, tự nhắm mắt khi gặp ô mật khẩu để tránh lộ, và kết nối công việc qua MCP. Chạy trên Windows (cả Win7), macOS, Linux (gồm deepin, Kylin, Loongson) và Android.
+
+E: <1>KuroCat</1> is a free, open-source 3D/2D desktop typing black cat pet & AI companion (<2><3>kurocat.org</3></2>). Built with lightweight Rust + Tauri v2, it mirrors your keyboard and mouse in real time with transparent OBS overlay, privacy password eye-cover, community skins & skills plaza, and a built-in MCP server for Claude Code, Cursor, and Codex.
+V: <1>KuroCat</1> là mèo đen 3D/2D gõ phím trên desktop và bạn đồng hành AI, miễn phí, mã nguồn mở (<2><3>kurocat.org</3></2>). Làm gọn nhẹ bằng Rust + Tauri v2, mèo làm theo bàn phím và chuột của bạn ngay lập tức, có lớp phủ trong suốt cho OBS, che mắt khi gõ mật khẩu, kho skin và skill của cộng đồng, và có sẵn MCP server cho Claude Code, Cursor và Codex.
+
+E: 🎬 实机演示
+V: 🎬 Xem chạy thật
+
+E: <1>🌐 <2>打开官网在线试玩（直接敲键盘 & 摸猫头）→</2></1> · <3>☕ 技能生态 1080P 原片</3> · <4>🐈‍⬛ 9s 含音效 MP4</4> · <5>🐳 大肥鱼 1080P 原片</5> · <6>⛵ 帆船钓鱼 1080P 原片</6>
+V: <1>🌐 <2>Mở trang web để thử ngay (gõ phím và xoa đầu mèo) →</2></1> · <3>☕ Video gốc 1080P về skill</3> · <4>🐈‍⬛ MP4 9 giây có tiếng</4> · <5>🐳 Video gốc 1080P cá voi</5> · <6>⛵ Video gốc 1080P câu cá trên thuyền buồm</6>
+
+E: <1>💡 夸克网盘全平台分流</1>：<2><3>打开「KuroCat 谦一_官方」→</3></2>（口令 <4/>），点开即免费支持开源！
+V: <1>💡 Tải mọi bản qua Quark</1>: <2><3>mở 「KuroCat 谦一_官方」 →</3></2> (mã <4/>), bấm vào là bạn đã ủng hộ dự án miễn phí!
+
+E: <1/> AI 编程伴侣 & 一键定制你家毛孩子
+V: <1/> Bạn đồng hành khi viết code với AI, và làm mèo giống thú cưng nhà bạn bằng một cú bấm

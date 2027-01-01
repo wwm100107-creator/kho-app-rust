@@ -1,0 +1,28 @@
+# Candle | huggingface/candle
+
+E: Candle is a minimalist ML framework for Rust with a focus on performance (including GPU support) and ease of use. Try our online demos: <1>whisper</1>, <2>LLaMA2</2>, <3>T5</3>, <4>yolo</4>, <5>Segment Anything</5>.
+V: Candle là bộ khung học máy tối giản cho Rust, chú trọng hiệu năng (có hỗ trợ GPU) và dễ dùng. Chạy thử trên mạng: <1>whisper</1>, <2>LLaMA2</2>, <3>T5</3>, <4>yolo</4>, <5>Segment Anything</5>.
+
+E: Make sure that you have <1><2/></1> correctly installed as described in <3><4>Installation</4></3>.
+V: Chắc chắn rằng bạn đã cài đúng <1><2/></1> như mô tả ở <3><4>Installation</4></3>.
+
+E: Let's see how to run a simple matrix multiplication. Write the following to your <1/> file:
+V: Cùng xem cách chạy một phép nhân ma trận đơn giản. Viết đoạn sau vào file <1/>:
+
+E: <1/> should display a tensor of shape <2/>.
+V: <1/> sẽ hiện ra một tensor kích thước <2/>.
+
+E: Having installed <1/> with Cuda support, simply define the <2/> to be on GPU:
+V: Khi đã cài <1/> có hỗ trợ Cuda, chỉ cần khai báo <2/> là GPU:
+
+E: For more advanced examples, please have a look at the following section.
+V: Muốn xem ví dụ nâng cao hơn, mời đọc phần tiếp theo.
+
+E: Check out our examples
+V: Xem các ví dụ của chúng tôi
+
+E: These online demos run entirely in your browser:
+V: Các bản thử này chạy hoàn toàn trong trình duyệt của bạn:
+
+E: <1>yolo</1>: pose estimation and object recognition.
+V: <1>yolo</1>: ước lượng tư thế và nhận diện đồ vật.

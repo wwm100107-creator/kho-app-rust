@@ -1,0 +1,31 @@
+# Obscura | h4ckf0r0day/obscura
+
+E: <1>The open-source headless browser for AI agents and web scraping.</1><2/> Lightweight, stealthy, and built in Rust.
+V: <1>Trình duyệt không giao diện, mã nguồn mở, cho AI agent và lấy dữ liệu web.</1><2/> Nhẹ, khó bị phát hiện, viết bằng Rust.
+
+E: Native rendering without a Chromium browser process
+V: Tự hiển thị trang, không cần tiến trình Chromium
+
+E: Capture screenshots, screencast live pages, and export PDFs directly with Obscura.
+V: Chụp màn hình, truyền hình trang đang chạy và xuất PDF ngay bằng Obscura.
+
+E: Obscura is a headless browser engine written in Rust for web scraping and AI agent automation. It runs JavaScript through V8 and exposes a Chrome DevTools Protocol endpoint for Puppeteer and Playwright. Browser feature support varies by build. The WebGL preview has the limits documented below.
+V: Obscura là engine trình duyệt không giao diện viết bằng Rust, dùng để lấy dữ liệu web và tự động hóa cho AI agent. Nó chạy JavaScript qua V8 và mở cổng Chrome DevTools Protocol cho Puppeteer và Playwright. Tính năng trình duyệt được hỗ trợ khác nhau tùy bản build. Bản xem trước WebGL có các giới hạn ghi bên dưới.
+
+E: <1>Obscura inspired Cloudflare Kitesurf’s first prototype</1> <2/> Cloudflare began by porting Obscura to Workers while developing its new agent-first browser. <3/> <4> Read Cloudflare’s engineering story → </4>
+V: <1>Obscura là nguồn cảm hứng cho bản thử đầu tiên của Cloudflare Kitesurf</1> <2/> Cloudflare đã bắt đầu bằng việc đưa Obscura lên Workers khi làm trình duyệt mới dành cho agent. <3/> <4> Đọc câu chuyện kỹ thuật của Cloudflare → </4>
+
+E: Obscura Cloud
+V: Obscura Cloud
+
+E: We are working on <1>Obscura Cloud</1> the hosted version, with managed infrastructure, residential proxies, and dedicated support. For people who want the engine without operating it themselves.
+V: Chúng tôi đang làm <1>Obscura Cloud</1>, bản chạy sẵn trên mạng, có hạ tầng được quản lý, proxy dân cư và hỗ trợ riêng, cho những ai muốn dùng engine mà không phải tự vận hành.
+
+E: The open-source engine stays Apache-2.0, fully featured. No feature gating, ever.
+V: Engine mã nguồn mở vẫn giữ giấy phép Apache-2.0, đủ tính năng. Không bao giờ khóa tính năng.
+
+E: <1><2>Get on the waitlist →</2></1> <3/> <4><5>📅 Book a demo →</5></4>
+V: <1><2>Vào danh sách chờ →</2></1> <3/> <4><5>📅 Đặt lịch giới thiệu →</5></4>
+
+E: Archive suffix
+V: Đuôi file nén

@@ -1,0 +1,19 @@
+# bore | ekzhang/bore
+
+E: A modern, simple TCP tunnel in Rust that exposes local ports to a remote server, bypassing standard NAT connection firewalls. <1>That's all it does: no more, and no less.</1>
+V: Đường hầm TCP đơn giản, hiện đại, viết bằng Rust, đưa cổng trên máy bạn ra một máy chủ từ xa, vượt qua tường lửa NAT thông thường. <1>Nó chỉ làm đúng việc đó: không hơn, không kém.</1>
+
+E: <1>The public relay at <2/> has been retired.</1> The domain will continue to redirect to this GitHub repository. If you used the public relay, update <3/> or <4/> to point to your own server.
+V: <1>Máy chủ chuyển tiếp công khai ở <2/> đã ngừng.</1> Tên miền này sẽ tiếp tục chuyển tới repo GitHub này. Nếu bạn từng dùng nó, hãy sửa <3/> hoặc <4/> trỏ tới máy chủ của bạn.
+
+E: This exposes <1/> at <2/>, where the server picks an available port and the client prints it.
+V: Lệnh này đưa <1/> ra ở <2/>; máy chủ chọn một cổng còn trống và máy bạn in ra cổng đó.
+
+E: Similar to <1>localtunnel</1> and <2>ngrok</2>, except <3/> is intended to be a highly efficient, unopinionated tool for forwarding TCP traffic that is simple to install and easy to self-host, with no frills attached.
+V: Giống <1>localtunnel</1> và <2>ngrok</2>, nhưng <3/> chỉ muốn là công cụ chuyển tiếp TCP thật hiệu quả, không áp đặt, dễ cài, dễ tự dựng, không có gì rườm rà.
+
+E: (<1/> totals about 400 lines of safe, async Rust code and is trivial to set up — just run a single binary for the client and server.)
+V: (<1/> gồm khoảng 400 dòng Rust an toàn, bất đồng bộ, và cài rất dễ: chỉ một file chạy cho cả hai phía.)
+
+E: <1/> is packaged as a Homebrew core formula.
+V: <1/> có sẵn trong kho chính của Homebrew.

@@ -1,0 +1,22 @@
+# agent-desktop | vercel-labs/agent-desktop
+
+E: Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree.
+V: Cho AI agent dùng máy tính: thấy và điều khiển app trên macOS, Windows và Linux qua cây trợ năng của hệ điều hành.
+
+E: agent-desktop gives an AI agent computer use without screenshots or pixel matching. It reads the accessibility tree of a desktop app and returns it as JSON, with a ref for every element the agent can act on. The agent clicks or types on a ref, reads the UI again to check the result, and repeats. The loop lives in your agent; agent-desktop has no model inside. It ships as a CLI and a C library.
+V: agent-desktop giúp AI agent dùng máy tính mà không cần chụp màn hình hay dò từng điểm ảnh. Nó đọc cây trợ năng của app rồi trả về JSON, kèm mã cho từng phần tử mà agent thao tác được. Agent bấm hoặc gõ vào một mã, đọc lại giao diện để kiểm kết quả, rồi lặp lại. Vòng lặp nằm trong agent của bạn; agent-desktop không có mô hình AI bên trong. Nó có dạng dòng lệnh và thư viện C.
+
+E: Snapshots, clipboard reads, screenshots, command output, and debug artifacts can contain private desktop content. Keep them out of public logs and uploads.
+V: Bản đọc giao diện, nội dung clipboard, ảnh chụp, kết quả lệnh và file gỡ lỗi có thể chứa nội dung riêng tư trên máy. Đừng để chúng lọt vào log công khai hay file tải lên.
+
+E: Bun, Yarn and pnpm can install the same package. It includes native binaries and platform helpers for x64 and ARM64. For direct execution without a JavaScript launcher, download the matching native archive from <1>GitHub Releases</1> and keep its helper beside the executable.
+V: Bun, Yarn và pnpm cài được cùng gói này. Gói có sẵn file chạy và trình trợ giúp cho x64 và ARM64. Muốn chạy thẳng mà không qua JavaScript, tải file nén đúng với máy từ <1>GitHub Releases</1> và để trình trợ giúp cạnh file chạy.
+
+E: On macOS and Linux, Homebrew also works: <1/>. There is no official Scoop package yet. The repository no longer maintains a custom Homebrew tap or Scoop bucket.
+V: Trên macOS và Linux, Homebrew cũng dùng được: <1/>. Chưa có gói Scoop chính thức. Repo không còn duy trì tap Homebrew hay bucket Scoop riêng.
+
+E: <1>Snapshots and refs</1>
+V: <1>Snapshot và ref</1>
+
+E: <1>Errors and recovery</1>
+V: <1>Lỗi và cách khắc phục</1>

@@ -1,0 +1,31 @@
+# Apache Maka | apache/maka
+
+E: Apache Maka (Incubating)
+V: Apache Maka (Incubating)
+
+E: <1>A local-first, native AI agent workspace — zero Electron.</1>
+V: <1>Không gian làm việc với AI agent, ưu tiên chạy trên máy, không dùng Electron.</1>
+
+E: One Rust Runtime Host and one native UI engine across <1>macOS, Windows, Linux, iOS, Terminal, and self-hosted Web</1>,<2/> recording every run, approval, and tool receipt in an append-only SQLite log.
+V: Một Runtime Host viết bằng Rust và một engine giao diện gốc, dùng chung cho <1>macOS, Windows, Linux, iOS, Terminal và bản web tự cài</1>,<2/> ghi lại mọi lần chạy, mọi lần duyệt và mọi kết quả công cụ vào một nhật ký SQLite chỉ thêm, không sửa.
+
+E: <1>Baka in action</1> — dispatch parallel workers and triage approvals from one Waiting-on-you action queue:
+V: <1>Xem thực tế</1>: giao việc cho nhiều agent chạy song song, và duyệt các yêu cầu trong một hàng đợi "chờ bạn":
+
+E: Why Maka
+V: Vì sao có Maka
+
+E: Most agent tools are either a thin chat box wrapped in Electron or a headless CLI that loses state the moment a terminal closes. <1>Apache Maka (Incubating)</1> puts a single background <2>Rust Runtime Host</2> underneath every surface — owning model execution, permissions, OS sandboxes, and crash-recoverable SQLite state — so you can switch between Desktop, Terminal, iOS, and Web without interrupting running work.
+V: Hầu hết công cụ agent hoặc là một khung chat mỏng bọc trong Electron, hoặc là dòng lệnh mất hết trạng thái khi đóng terminal. <1>Apache Maka (Incubating)</1> đặt một <2>Rust Runtime Host</2> chạy nền bên dưới mọi giao diện, lo việc chạy mô hình, quyền, sandbox của hệ điều hành và trạng thái SQLite khôi phục được sau sự cố, nên bạn đổi qua lại giữa Desktop, Terminal, iOS và Web mà việc đang chạy không bị ngắt.
+
+E: Native Everywhere — Zero Electron
+V: App gốc ở mọi nơi, không Electron
+
+E: <1>Desktop</1>: Native AppKit on <2>macOS</2>, Direct2D on <3>Windows</3>, and GTK4 on <4>Linux</4> — fast startup, low idle memory, smooth high-refresh rendering.
+V: <1>Máy tính</1>: AppKit trên <2>macOS</2>, Direct2D trên <3>Windows</3> và GTK4 trên <4>Linux</4>, mở nhanh, ít tốn bộ nhớ khi rảnh, hình mượt ở tần số quét cao.
+
+E: <1>GUI in Terminal</1>: Run the exact same graphical workbench (including live charts and interactive cards) right inside your terminal.
+V: <1>Giao diện đồ họa trong terminal</1>: chạy đúng bàn làm việc đồ họa đó (kể cả biểu đồ trực tiếp và thẻ tương tác) ngay trong terminal.
+
+E: <1>Pixel-accurate graphical workbench inside your terminal</1> — same session, sidebar, and live UI against the same background Host:
+V: <1>Bàn làm việc đồ họa chuẩn từng điểm ảnh ngay trong terminal</1> — cùng phiên, cùng thanh bên và giao diện trực tiếp, chạy với cùng một Host nền:

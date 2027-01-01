@@ -1,0 +1,31 @@
+# Psst | jpochyla/psst
+
+E: A fast Spotify client with a native GUI written in Rust, without Electron. Psst is still very early in development, lacking in features, stability, and general user experience. It's fully cross-platform, supporting Windows, Linux, and macOS. Contributions are welcome!
+V: App nghe Spotify nhanh, có giao diện thật viết bằng Rust, không dùng Electron. Psst còn ở giai đoạn rất sớm, chưa đủ tính năng, chưa thật ổn định và dùng chưa thật mượt. App chạy trên cả Windows, Linux và macOS. Rất mong có người đóng góp!
+
+E: <1>Note:</1> A Spotify Premium account is required.
+V: <1>Lưu ý:</1> Cần có tài khoản Spotify Premium.
+
+E: <1>ℹ️ As of February 2026, Spotify <2>changed developer access</2>, and Psst now requires your own Spotify Developer Client ID for Web API features (search, library, playlists).</1> Register an app at the <3>Spotify Developer Dashboard</3> (redirect URI: <4/> and enable Web API), then enter its Client ID on Psst's sign-in screen.
+V: <1>ℹ️ Từ tháng 2/2026, Spotify <2>đổi cách cấp quyền cho lập trình viên</2>, nên Psst cần Client ID lập trình viên Spotify của chính bạn để dùng các tính năng Web API (tìm kiếm, thư viện, danh sách phát).</1> Đăng ký một app ở <3>Spotify Developer Dashboard</3> (redirect URI: <4/> và bật Web API), rồi nhập Client ID của nó ở màn hình đăng nhập của Psst.
+
+E: GitHub Actions automatically builds and releases new versions when changes are pushed to the <1/> branch. You can download the latest release for Windows, Linux, and macOS from the <2>GitHub Releases page</2>.
+V: GitHub Actions tự build và phát hành bản mới mỗi khi có thay đổi đẩy lên nhánh <1/>. Bạn tải bản mới nhất cho Windows, Linux và macOS ở <2>trang GitHub Releases</2>.
+
+E: Download Link
+V: Link tải
+
+E: Linux (x86_64)
+V: Linux (x86_64)
+
+E: Linux (aarch64)
+V: Linux (aarch64)
+
+E: Debian Package (amd64)
+V: Gói Debian (amd64)
+
+E: Debian Package (arm64)
+V: Gói Debian (arm64)
+
+E: Follow/unfollow
+V: Theo dõi / bỏ theo dõi

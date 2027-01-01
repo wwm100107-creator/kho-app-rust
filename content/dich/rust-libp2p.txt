@@ -1,0 +1,43 @@
+# rust-libp2p | libp2p/rust-libp2p
+
+E: Central repository for work on libp2p
+V: Repo trung tâm cho việc phát triển libp2p
+
+E: This repository is the central place for Rust development of the <1>libp2p</1> spec.
+V: Repo này là nơi chính để phát triển đặc tả <1>libp2p</1> bằng Rust.
+
+E: <1>Main documentation</1> can be found on <2/>.
+V: <1>Tài liệu chính</1> có ở <2/>.
+
+E: The <1><2>examples</2></1> folder contains small binaries showcasing the many protocols in this repository.
+V: Thư mục <1><2>examples</2></1> có các chương trình nhỏ, minh họa nhiều giao thức trong repo này.
+
+E: For <1>security related issues</1> please <2>file a private security vulnerability report</2> . Please do not file a public issue on GitHub.
+V: Với <1>vấn đề bảo mật</1>, hãy <2>gửi báo cáo lỗ hổng riêng tư</2>. Xin đừng mở issue công khai trên GitHub.
+
+E: To <1>report bugs, suggest improvements or request new features</1> please open a GitHub issue on this repository.
+V: Để <1>báo lỗi, góp ý hoặc đề nghị tính năng mới</1>, hãy mở issue trên GitHub trong repo này.
+
+E: For <1>rust-libp2p specific questions</1> please use the GitHub <2>Discussions</2> forum <3/>.
+V: Với <1>câu hỏi riêng về rust-libp2p</1>, hãy dùng <2>Discussions</2> trên GitHub <3/>.
+
+E: For <1>discussions and questions related to multiple libp2p implementations</1> please use the libp2p <2>Discourse</2> forum <3/>.
+V: Với <1>trao đổi và câu hỏi liên quan tới nhiều bản libp2p</1>, hãy dùng diễn đàn <2>Discourse</2> của libp2p <3/>.
+
+E: For synchronous discussions join the <1>open rust-libp2p maintainer calls</1> or the <2>biweekly libp2p community calls</2>.
+V: Muốn trao đổi trực tiếp, mời vào <1>cuộc gọi mở của người bảo trì rust-libp2p</1> hoặc <2>cuộc gọi cộng đồng libp2p hai tuần một lần</2>.
+
+E: Community Guidelines
+V: Quy tắc cộng đồng
+
+E: The libp2p project operates under the <1>IPFS Code of Conduct</1>.
+V: Dự án libp2p theo <1>Quy tắc ứng xử của IPFS</1>.
+
+E: tl;dr
+V: nói gọn
+
+E: Be respectful.
+V: Hãy tôn trọng nhau.
+
+E: We're here to help: <1>abuse@ipfs.io</1>
+V: Chúng tôi sẵn sàng giúp: <1>abuse@ipfs.io</1>

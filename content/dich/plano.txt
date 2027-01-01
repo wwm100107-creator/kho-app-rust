@@ -1,0 +1,22 @@
+# Plano | katanemo/plano
+
+E: <1>The AI-native proxy server and data plane for agentic apps.</1><2/><3/> Plano pulls out the rote plumbing work and decouples you from brittle framework abstractions, centralizing what shouldn’t be bespoke in every codebase - like agent routing and orchestration, rich agentic signals and traces for continuous improvement, guardrail filters for safety and moderation, and smart LLM routing APIs for model agility. Use any language or AI framework, and deliver agents faster to production.
+V: <1>Máy chủ proxy và lớp dữ liệu sinh ra cho AI, dành cho app có agent.</1><2/><3/> Plano lo phần "đi ống nước" nhàm chán và giúp bạn khỏi phụ thuộc vào những lớp bọc framework dễ gãy, gom về một chỗ những thứ không nên viết lại trong từng bộ mã nguồn: định tuyến và điều phối agent, tín hiệu và trace phong phú để cải thiện liên tục, bộ lọc an toàn và kiểm duyệt, và API định tuyến LLM thông minh để dễ đổi mô hình. Dùng ngôn ngữ hay framework AI nào cũng được, và đưa agent vào chạy thật nhanh hơn.
+
+E: <1>Quickstart Guide</1> • <2>Build Agentic Apps with Plano</2> • <3>Documentation</3> • <4>Contact</4>
+V: <1>Hướng dẫn nhanh</1> • <2>Build Agentic Apps with Plano</2> • <3>Tài liệu</3> • <4>Liên hệ</4>
+
+E: Star ⭐️ the repo if you found Plano useful — new releases and updates land here first.
+V: Tặng sao ⭐️ cho repo nếu bạn thấy Plano có ích: bản phát hành và cập nhật mới đều ra ở đây trước.
+
+E: Building agentic demos is easy. Shipping agentic applications safely, reliably, and repeatably to production is hard. After the thrill of a quick hack, you end up building the “hidden middleware” to reach production: routing logic to reach the right agent, guardrail hooks for safety and moderation, evaluation and observability glue for continuous learning, and model/provider quirks scattered across frameworks and application code.
+V: Làm bản demo có agent thì dễ. Đưa app có agent vào chạy thật sao cho an toàn, đáng tin và lặp lại được mới khó. Sau niềm vui của bản làm nhanh, bạn lại phải xây cả lớp "middleware ngầm" để chạy thật: chọn đúng agent, rào chắn an toàn và kiểm duyệt, phần đánh giá và theo dõi để học liên tục, cùng những điểm lạ của từng mô hình và nhà cung cấp nằm rải rác trong framework và code app.
+
+E: Plano solves this by moving core delivery concerns into a unified, out-of-process dataplane.
+V: Plano giải quyết bằng cách đưa các phần lõi đó vào một lớp dữ liệu thống nhất, chạy tách khỏi app.
+
+E: <1>🚦 Orchestration:</1> Low-latency orchestration between agents; add new agents without modifying app code.
+V: <1>🚦 Điều phối:</1> điều phối giữa các agent với độ trễ thấp; thêm agent mới mà không phải sửa code app.
+
+E: Infrastructure Concern
+V: Phần hạ tầng phải lo

@@ -1,0 +1,46 @@
+# SeaORM | SeaQL/sea-orm
+
+E: SeaORM is a powerful ORM for building web services in Rust
+V: SeaORM là ORM mạnh để xây dịch vụ web bằng Rust
+
+E: Support us with a ⭐ !
+V: Ủng hộ chúng tôi bằng một ⭐ nhé!
+
+E: 🐚 SeaORM
+V: 🐚 SeaORM
+
+E: <1>中文文档</1>
+V: <1>Tài liệu tiếng Trung</1>
+
+E: Advanced Relations
+V: Quan hệ nâng cao
+
+E: Model complex relationships 1-1, 1-N, M-N, and even self-referential in a high-level, conceptual way.
+V: Mô tả quan hệ phức tạp 1-1, 1-N, M-N, cả quan hệ tự trỏ về mình, ở mức dễ hình dung.
+
+E: Familiar Concepts
+V: Khái niệm quen thuộc
+
+E: Inspired by popular ORMs in the Ruby, Python, and Node.js ecosystem, SeaORM offers a developer experience that feels instantly recognizable.
+V: Lấy cảm hứng từ các ORM phổ biến của Ruby, Python và Node.js, SeaORM cho cảm giác quen tay ngay từ đầu.
+
+E: Feature Rich
+V: Nhiều tính năng
+
+E: SeaORM is a batteries-included ORM with filters, pagination, and nested queries to accelerate building REST, GraphQL, and gRPC APIs.
+V: SeaORM có sẵn đủ thứ: lọc, chia trang và truy vấn lồng nhau, giúp làm API REST, GraphQL và gRPC nhanh hơn.
+
+E: Production Ready
+V: Sẵn sàng chạy thật
+
+E: With 250k+ weekly downloads, SeaORM is production-ready, trusted by startups and enterprises worldwide.
+V: Với hơn 250 nghìn lượt tải mỗi tuần, SeaORM đã sẵn sàng chạy thật, được startup và doanh nghiệp khắp thế giới tin dùng.
+
+E: TLS configuration
+V: Cấu hình TLS
+
+E: SeaORM's default features do not enable TLS. To select a TLS backend for SQLx, you need to add a SQLx dependency with the desired TLS feature.
+V: Các tính năng mặc định của SeaORM không bật TLS. Để chọn phần TLS cho SQLx, bạn thêm gói SQLx với tính năng TLS mong muốn.
+
+E: For example, to use sqlx-postgres with tokio and AWS-LC:
+V: Ví dụ, để dùng sqlx-postgres với tokio và AWS-LC:

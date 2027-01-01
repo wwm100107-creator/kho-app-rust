@@ -1,0 +1,25 @@
+# mistral.rs | EricLBuehler/mistral.rs
+
+E: | <1><2>Documentation</2></1> | <3><4>Quickstart</4></3> | <5><6>Supported models</6></5> | <7><8>Rust SDK</8></7> | <9><10>Python SDK</10></9> | <11><12>Discord</12></11> |
+V: | <1><2>Tài liệu</2></1> | <3><4>Bắt đầu nhanh</4></3> | <5><6>Mô hình hỗ trợ</6></5> | <7><8>SDK Rust</8></7> | <9><10>SDK Python</10></9> | <11><12>Discord</12></11> |
+
+E: Latest
+V: Mới nhất
+
+E: <1>Inkling 2 Mini</1>: native text and image inference for the looped Inkling 2 architecture, with NVFP4/MXFP8 experts loaded as shipped, reasoning separation, and tool calling.
+V: <1>Inkling 2 Mini</1>: chạy sẵn chữ và ảnh cho kiến trúc vòng lặp Inkling 2, nạp nguyên các chuyên gia NVFP4/MXFP8 như bản phát hành, tách phần suy luận và gọi được công cụ.
+
+E: <1>LFM3 family</1>: text with LFM3, image and video with LFM3-VL, speech input and output with LFM3-Audio, and combined text, image, video, and audio with LFM3-Omni. Includes ISQ, paged attention, and chunked prefill; text/VL also support GGUF. <2>Model notes</2>
+V: <1>Họ LFM3</1>: chữ với LFM3, ảnh và video với LFM3-VL, nghe và nói với LFM3-Audio, kết hợp chữ, ảnh, video và âm thanh với LFM3-Omni. Có ISQ, paged attention và nạp đầu vào theo từng phần; bản chữ và VL còn hỗ trợ GGUF. <2>Ghi chú về mô hình</2>
+
+E: <1>v0.9.5</1>: paged attention is now the default on supported Metal models, with automatic memory planning across the CLI and SDKs. Existing memory and device-mapping options have changed; see the <2>upgrade guide</2>. This release also adds <3>Qwen3.8-Flash-Next</3> and <4>CUDA 13.4 source builds</4>.
+V: <1>v0.9.5</1>: paged attention nay là mặc định trên các mô hình Metal được hỗ trợ, tự tính bộ nhớ ở cả dòng lệnh lẫn SDK. Các tùy chọn về bộ nhớ và chia thiết bị đã thay đổi; xem <2>hướng dẫn nâng cấp</2>. Bản này còn thêm <3>Qwen3.8-Flash-Next</3> và <4>build từ mã nguồn với CUDA 13.4</4>.
+
+E: <1>Muse Glimmer 30B</1>: native text, image, and video inference with ATEM tool calling, reasoning controls, LoRA, ISQ/UQFF, and companion-projector GGUF loading. <2>Model notes</2>
+V: <1>Muse Glimmer 30B</1>: chạy sẵn chữ, ảnh và video, có gọi công cụ ATEM, chỉnh mức suy luận, LoRA, ISQ/UQFF và nạp GGUF kèm file projector. <2>Ghi chú về mô hình</2>
+
+E: <1>GGUF loading</1>: load a local file with <2/>, or select a published artifact with <3/>. Tokenizer, configuration, and multimodal projector files are discovered when the available metadata identifies them unambiguously. <4>Guide</4>
+V: <1>Nạp GGUF</1>: nạp file trên máy bằng <2/>, hoặc chọn bản đã đăng bằng <3/>. File tokenizer, cấu hình và projector đa phương thức được tự tìm khi thông tin đi kèm chỉ rõ chúng. <4>Hướng dẫn</4>
+
+E: <1>OpenAI-compatible Skills</1>: upload <2/> bundles and reference them from Responses requests for reusable procedures, helper scripts, and local data. <3>Guide</3>
+V: <1>Skills tương thích OpenAI</1>: tải lên gói <2/> rồi gọi tới từ yêu cầu Responses, để dùng lại quy trình, script phụ và dữ liệu trên máy. <3>Hướng dẫn</3>

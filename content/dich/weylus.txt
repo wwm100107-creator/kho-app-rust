@@ -1,0 +1,43 @@
+# Weylus | H-M-H/Weylus
+
+E: Weylus turns your tablet or smart phone into a graphic tablet/touch screen for your computer!
+V: Weylus biến máy tính bảng hoặc điện thoại thành bảng vẽ/màn hình cảm ứng cho máy tính!
+
+E: Weylus in action with <1>Xournal++</1>:
+V: Weylus đang chạy với <1>Xournal++</1>:
+
+E: Control your mouse with your tablet
+V: Điều khiển chuột bằng máy tính bảng
+
+E: Mirror your screen to your tablet
+V: Chiếu màn hình máy tính lên máy tính bảng
+
+E: Send keyboard input using physical keyboards
+V: Gõ bằng bàn phím rời
+
+E: Hardware accelerated video encoding
+V: Mã hóa video bằng phần cứng
+
+E: The above features are available on all Operating Systems but Weylus works best on Linux. Additional features on Linux are:
+V: Các tính năng trên có ở mọi hệ điều hành, nhưng Weylus chạy tốt nhất trên Linux. Trên Linux còn có thêm:
+
+E: Support for a stylus/pen (supports pressure and tilt)
+V: Hỗ trợ bút cảm ứng (nhận lực nhấn và độ nghiêng)
+
+E: Multi-touch: Try it with software that supports multi-touch, like Krita, and see for yourself!
+V: Cảm ứng đa điểm: thử với phần mềm hỗ trợ cảm ứng đa điểm như Krita để tự cảm nhận!
+
+E: Capturing specific windows and only drawing to them
+V: Lấy hình riêng một cửa sổ và chỉ vẽ lên cửa sổ đó
+
+E: Faster screen mirroring
+V: Chiếu màn hình nhanh hơn
+
+E: Tablet as second screen
+V: Dùng máy tính bảng làm màn hình thứ hai
+
+E: Just grab the latest release for your OS from the <1>releases page</1> and install it on your computer. No apps except a modern browser (Firefox 80+, iOS/iPadOS 13+) are required on your tablet. <2>If you run Linux make sure to follow the instructions described <3>here</3> to enable uinput for features like pressure sensitivity and multitouch!</2>
+V: Lấy bản mới nhất cho hệ điều hành của bạn ở <1>trang phát hành</1> rồi cài lên máy tính. Trên máy tính bảng không cần cài app nào, chỉ cần trình duyệt đời mới (Firefox 80+, iOS/iPadOS 13+). <2>Nếu bạn dùng Linux, nhớ làm theo hướng dẫn <3>ở đây</3> để bật uinput cho các tính năng như nhận lực nhấn và cảm ứng đa điểm!</2>
+
+E: Stylus/Touch
+V: Bút và cảm ứng

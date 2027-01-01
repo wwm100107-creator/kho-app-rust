@@ -1,0 +1,46 @@
+# fnm | Schniz/fnm
+
+E: Fast Node Manager (<1/>)
+V: Fast Node Manager (<1/>)
+
+E: 🚀 Fast and simple Node.js version manager, built in Rust
+V: 🚀 Trình quản lý phiên bản Node.js nhanh và đơn giản, viết bằng Rust
+
+E: 🌎 Cross-platform support (macOS, Windows, Linux)
+V: 🌎 Chạy trên nhiều hệ điều hành (macOS, Windows, Linux)
+
+E: ✨ Single file, easy installation, instant startup
+V: ✨ Chỉ một file, dễ cài, mở tức thì
+
+E: 🚀 Built with speed in mind
+V: 🚀 Làm ra với mục tiêu tốc độ
+
+E: 📂 Works with <1/> and <2/> files
+V: 📂 Dùng được với file <1/> và <2/>
+
+E: Using a script (macOS/Linux)
+V: Dùng script (macOS/Linux)
+
+E: For <1/>, <2/> and <3/> shells, there's an <4>automatic installation script</4>.
+V: Với shell <1/>, <2/> và <3/>, có sẵn <4>script cài tự động</4>.
+
+E: First ensure that <1/> and <2/> are already installed on your operating system. Then execute:
+V: Trước hết, chắc chắn máy đã có <1/> và <2/>. Rồi chạy:
+
+E: Upgrade
+V: Nâng cấp
+
+E: On macOS, it is as simple as <1/>.
+V: Trên macOS, chỉ cần <1/>.
+
+E: On other operating systems, upgrading <1/> is almost the same as installing it. To prevent duplication in your shell config file, pass <2/> to the install command:
+V: Trên hệ điều hành khác, nâng cấp <1/> gần giống như cài mới. Để không bị lặp dòng trong file cấu hình shell, thêm <2/> vào lệnh cài:
+
+E: Parameters
+V: Tham số
+
+E: Set a custom directory for fnm to be installed. The default is <1/> (if <2/> is not defined it falls back to <3/> on linux and <4/> on MacOS).
+V: Đặt thư mục riêng để cài fnm. Mặc định là <1/> (nếu <2/> chưa được đặt thì dùng <3/> trên Linux và <4/> trên macOS).
+
+E: fnm is also supported but is not entirely covered. You can set up a startup script for <1>cmd.exe</1> or <2>Windows Terminal</2> and append the following lines:
+V: Ở đây fnm cũng chạy được nhưng chưa hỗ trợ trọn vẹn. Bạn đặt một script khởi động cho <1>cmd.exe</1> hoặc <2>Windows Terminal</2>, rồi thêm các dòng sau:

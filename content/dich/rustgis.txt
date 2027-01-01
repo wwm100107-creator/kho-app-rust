@@ -1,0 +1,28 @@
+# RustGIS | opengeos/RustGIS
+
+E: <1>A fast, free and open-source GIS in pure Rust for mapping, analyzing and sharing geospatial data.</1><2/> Native on Windows, macOS and Linux, and in your web browser. Your data stays on your machine unless you send it to an AI model you choose, and every action is a command you can script.
+V: <1>GIS nhanh, miễn phí, mã nguồn mở, viết hoàn toàn bằng Rust, để làm bản đồ, phân tích và chia sẻ dữ liệu địa lý.</1><2/> Chạy thẳng trên Windows, macOS và Linux, và trong trình duyệt. Dữ liệu ở lại trên máy bạn, trừ khi bạn gửi nó cho mô hình AI bạn chọn, và thao tác nào cũng là một lệnh viết script được.
+
+E: Why RustGIS
+V: Vì sao chọn RustGIS
+
+E: <1>Fast and small.</1> One native program, drawn on the GPU, with no runtime to install and no server to run.
+V: <1>Nhanh và nhỏ.</1> Một chương trình gốc, vẽ bằng GPU, không phải cài thêm runtime, không phải chạy máy chủ.
+
+E: <1>Runs everywhere.</1> The same app on Windows, macOS and Linux, compiled to WebAssembly at <2>web.rustgis.app</2> with nothing to install, and on Android and iOS phones and tablets for <3>field work</3>.
+V: <1>Chạy ở mọi nơi.</1> Cùng một app trên Windows, macOS và Linux, chạy trên web bằng WebAssembly tại <2>web.rustgis.app</2> mà không cần cài, và trên điện thoại, máy tính bảng Android và iOS để <3>làm việc ngoài thực địa</3>.
+
+E: <1>Local and private.</1> Your files are read and written on your machine, and nothing is uploaded on its own. The network is used only when you ask for it: web basemaps, plugins, the GeoLibre tools and the AI model you pick, which receives your questions and the data it reads to answer them.
+V: <1>Ngay trên máy và riêng tư.</1> File được đọc và ghi trên máy bạn, không có gì tự gửi đi. App chỉ dùng mạng khi bạn yêu cầu: bản đồ nền trên web, plugin, công cụ GeoLibre và mô hình AI bạn chọn, mô hình này nhận câu hỏi của bạn và dữ liệu nó đọc để trả lời.
+
+E: <1>Everything is a command.</1> Every button in the ribbon is a command with an id. Script it from <2/>, chain it in notebooks and models, use completion in the Script pane, or ask the AI Assistant to run it for you.
+V: <1>Mọi thứ đều là lệnh.</1> Mỗi nút trên thanh ribbon là một lệnh có mã riêng. Viết script từ <2/>, ghép trong notebook và model, dùng gợi ý trong khung Script, hoặc nhờ AI Assistant chạy giúp.
+
+E: <1>Familiar.</1> A ribbon laid out in the order of the work (Home, Data, Style, Edit, Analyze, View, Publish), Layers and Browser panes, an attribute table, and undo for every change.
+V: <1>Quen thuộc.</1> Thanh ribbon xếp theo thứ tự công việc (Home, Data, Style, Edit, Analyze, View, Publish), khung Layers và Browser, bảng thuộc tính, và hoàn tác cho mọi thay đổi.
+
+E: The <1><2/> package</1> on PyPI: the engine in-process, <3/> in Jupyter, <4/> for the open desktop app and <5/> in Qt applications
+V: <1>Gói <2/></1> trên PyPI: chạy engine ngay trong Python, <3/> cho Jupyter, <4/> để điều khiển app desktop đang mở và <5/> cho app Qt
+
+E: Create, move, rotate, scale, merge, split and explode features; vertex editing, constrained rotated boxes with paddle/numeric controls, cut polygons, reshape and trace along an edge; coincident polygon vertices in a layer moved together with Shared Vertices turned on; snapping, templates, elevation, traverse, topology rules; domains, subtypes, attribute rules, contingent values, relationships, archiving; Calculate Field with an expression language and Calculate Geometry in metric or imperial units, from the attribute table; edits saved back to GeoPackage and PostGIS tables, and published back to the Shapefile or GeoJSON file a layer was read from (desktop); undo for everything in the project (undoing a save doesn't reverse what was written to the table)
+V: Tạo, di chuyển, xoay, co giãn, gộp, tách và phân rã đối tượng; sửa đỉnh, vẽ hộp xoay theo góc ràng buộc bằng cần gạt hoặc nhập số, cắt vùng, nắn lại hình và vẽ men theo cạnh; bật Shared Vertices thì các đỉnh trùng nhau của nhiều vùng trong một lớp di chuyển cùng lúc; bắt dính, mẫu vẽ, độ cao, đo khép góc (traverse), quy tắc topology; miền giá trị, kiểu phụ, quy tắc thuộc tính, giá trị phụ thuộc, quan hệ, lưu trữ lịch sử; Calculate Field với ngôn ngữ biểu thức và Calculate Geometry theo hệ mét hoặc hệ Anh, ngay từ bảng thuộc tính; bản sửa được lưu ngược vào bảng GeoPackage và PostGIS, và ghi ngược ra chính file Shapefile hoặc GeoJSON đã mở (bản desktop); hoàn tác được mọi thứ trong dự án (hoàn tác một lần lưu thì không rút lại những gì đã ghi vào bảng)

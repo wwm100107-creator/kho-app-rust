@@ -1,0 +1,28 @@
+# gitoxide | GitoxideLabs/gitoxide
+
+E: <1/> is an implementation of <2/> written in Rust for developing future-proof applications which strive for correctness and performance while providing a pleasant and unsurprising developer experience.
+V: <1/> là bản viết lại <2/> bằng Rust, để làm những app dùng được lâu dài, đặt sự đúng đắn và hiệu năng lên trước, mà lập trình viên dùng vẫn dễ chịu và không gặp bất ngờ.
+
+E: There are two primary ways to use <1/>:
+V: Có hai cách chính để dùng <1/>:
+
+E: <1>As Rust library</1>: Use the <2><3/></2> crate as a Cargo dependency for API access.
+V: <1>Như thư viện Rust</1>: thêm crate <2><3/></2> vào Cargo để gọi API.
+
+E: <1>As command-line tool</1>: The <2/> binary as development tool to help testing the API in real repositories, and the <3/> binary with workflow-enhancing tools. Both binaries may forever be unstable, <4>do not rely on them in scripts</4>.
+V: <1>Như công cụ dòng lệnh</1>: file chạy <2/> là công cụ phát triển, giúp thử API trên repo thật; file chạy <3/> có các công cụ giúp làm việc thuận hơn. Cả hai có thể không bao giờ ổn định, <4>đừng dùng chúng trong script</4>.
+
+E: Download a Binary Release
+V: Tải bản chạy sẵn
+
+E: Using <1/>, one is able to fetch <2>binary releases</2>. You can install it via <3/>, assuming the <4>rust toolchain</4> is present.
+V: Dùng <1/>, bạn lấy được <2>bản chạy sẵn</2>. Cài nó bằng <3/>, với điều kiện máy đã có <4>bộ công cụ Rust</4>.
+
+E: Then install gitoxide with <1/>. This downloads the <2/> archive when the release has one for your platform. Otherwise it may install a prebuilt binary from the third-party <3>quickinstall</3> host, or else build the default <4/> configuration from source.
+V: Rồi cài gitoxide bằng <1/>. Lệnh này tải gói <2/> nếu bản phát hành có gói cho máy bạn. Nếu không, nó có thể cài file chạy sẵn từ máy chủ <3>quickinstall</3> của bên thứ ba, hoặc build cấu hình <4/> mặc định từ mã nguồn.
+
+E: See the <1>releases section</1> for manual installation and various alternative builds that are <2>slimmer</2> or <3>smaller</3>, depending on your needs, for <4>Linux</4>, <5>MacOS</5> and <6>Windows</6>.
+V: Xem <1>mục phát hành</1> để cài thủ công và chọn các bản build <2>gọn hơn</2> hoặc <3>nhỏ hơn</3> tùy nhu cầu, cho <4>Linux</4>, <5>macOS</5> và <6>Windows</6>.
+
+E: <1/> archives use <2/> for HTTPS. In v0.62.0 they prefer classical X25519. Starting with the first release after v0.62.0, they prefer hybrid post-quantum key exchange (<3/>), with classical P-384 (<4/>) as the first fallback. In <5/> and <6/> archives, the linked libcurl and its TLS backend decide this.
+V: Gói <1/> dùng <2/> cho HTTPS. Ở v0.62.0 chúng ưu tiên X25519 kiểu cũ. Từ bản phát hành đầu tiên sau v0.62.0, chúng ưu tiên trao đổi khóa lai chống máy tính lượng tử (<3/>), và P-384 kiểu cũ (<4/>) là phương án dự phòng đầu tiên. Với các gói <5/> và <6/>, việc này do libcurl đi kèm và phần TLS của nó quyết định.

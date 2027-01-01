@@ -1,0 +1,40 @@
+# Lan Mouse | feschber/lan-mouse
+
+E: Lan Mouse is a <1>cross-platform</1> mouse and keyboard sharing software similar to universal-control on Apple devices. It allows for using multiple PCs via a single set of mouse and keyboard. This is also known as a Software KVM switch.
+V: Lan Mouse là phần mềm dùng chung chuột và bàn phím <1>giữa nhiều hệ điều hành</1>, giống Universal Control trên thiết bị Apple. Bạn dùng nhiều PC bằng một bộ chuột và bàn phím. Kiểu này còn gọi là bộ chuyển KVM bằng phần mềm.
+
+E: Goal of this project is to be an open-source alternative to proprietary tools like <1>Synergy 2/3</1>, <2>Share Mouse</2> and other open source tools like <3>Deskflow</3> or <4>Input Leap</4> (Synergy fork).
+V: Mục tiêu là trở thành lựa chọn mã nguồn mở thay cho các công cụ đóng như <1>Synergy 2/3</1>, <2>Share Mouse</2> và các công cụ mã nguồn mở khác như <3>Deskflow</3> hay <4>Input Leap</4> (bản tách từ Synergy).
+
+E: Focus lies on performance, ease of use and a maintainable implementation that can be expanded to support additional backends for e.g. Android, iOS, ... in the future.
+V: Dự án chú trọng tốc độ, sự dễ dùng và mã dễ bảo trì, để sau này mở rộng cho các hệ khác như Android, iOS…
+
+E: <1><2>blazingly fast™</2></1> because it's written in rust.
+V: <1><2>nhanh kinh khủng™</2></1> vì viết bằng Rust.
+
+E: <1>Now with a gtk frontend</1>
+V: <1>Nay đã có giao diện GTK</1>
+
+E: Lan Mouse encrypts all network traffic using the DTLS implementation provided by <1>WebRTC.rs</1>. There are currently no mitigations in place for timing side-channel attacks.
+V: Lan Mouse mã hóa mọi dữ liệu qua mạng bằng DTLS của <1>WebRTC.rs</1>. Hiện chưa có cách chống tấn công kênh phụ dựa vào thời gian.
+
+E: OS Support
+V: Hệ điều hành được hỗ trợ
+
+E: Most current desktop environments and operating systems are fully supported, this includes
+V: Hầu hết môi trường desktop và hệ điều hành hiện nay đều được hỗ trợ đầy đủ, gồm
+
+E: GNOME >= 45
+V: GNOME >= 45
+
+E: KDE Plasma >= 6.1
+V: KDE Plasma >= 6.1
+
+E: Most wlroots based compositors, including Sway (>= 1.8), Hyprland and Wayfire
+V: Hầu hết trình quản lý cửa sổ dựa trên wlroots, gồm Sway (>= 1.8), Hyprland và Wayfire
+
+E: Systemd Service
+V: Chạy bằng dịch vụ systemd
+
+E: Client hooks
+V: Hook cho client

@@ -1,0 +1,28 @@
+# Worktrunk | max-sixty/worktrunk
+
+E: <1>December 2026</1>: Worktrunk was <2>released</2> at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
+V: <1>Tháng 12/2026</1>: Worktrunk <2>ra mắt</2> hồi đầu năm và nhanh chóng trở thành công cụ quản lý git worktree được dùng nhiều nhất. Nó được làm bằng cả tấm lòng (không có code AI cẩu thả!). Có gì vướng, xin hãy báo cho mình: mình đang dồn sức để Worktrunk ngày càng tốt hơn, và giúp được nhiều nhất là khi mọi người nêu ra vấn đề họ thấy.
+
+E: Worktrunk is a CLI for git worktree management, designed for running AI agents in parallel.
+V: Worktrunk là công cụ dòng lệnh quản lý git worktree, được thiết kế để chạy nhiều AI agent song song.
+
+E: Worktrunk's three core commands make worktrees as easy as branches. Plus, Worktrunk has a bunch of quality-of-life features to simplify working with many parallel changes, including hooks to automate local workflows & copy-on-write build caches.
+V: Ba lệnh chính của Worktrunk khiến worktree dễ dùng như nhánh. Ngoài ra còn nhiều tiện ích giúp làm việc với nhiều thay đổi cùng lúc, gồm hook để tự động hóa việc trên máy và bộ nhớ đệm build kiểu chép khi ghi.
+
+E: A quick demo:
+V: Xem nhanh:
+
+E: 📚 Full documentation at <1>worktrunk.dev</1> 📚
+V: 📚 Tài liệu đầy đủ ở <1>worktrunk.dev</1> 📚
+
+E: Context: git worktrees
+V: Bối cảnh: git worktree
+
+E: AI agents like Claude Code and Codex can handle longer tasks without supervision, such that it's possible to manage 5-10+ in parallel. Git's native worktree feature gives each agent its own working directory, so they don't step on each other's changes.
+V: AI agent như Claude Code và Codex làm được việc dài hơn mà không cần ai trông, nên bạn có thể quản 5-10 agent trở lên cùng lúc. Tính năng worktree có sẵn của Git cho mỗi agent một thư mục làm việc riêng, nên chúng không giẫm lên thay đổi của nhau.
+
+E: But the git worktree UX is clunky. Even a task as small as starting a new worktree requires typing the branch name three times: <1/>, then <2/>.
+V: Nhưng dùng git worktree khá lằng nhằng. Chỉ để mở một worktree mới cũng phải gõ tên nhánh ba lần: <1/>, rồi <2/>.
+
+E: Worktrunk makes git worktrees as easy as branches
+V: Worktrunk khiến git worktree dễ dùng như nhánh

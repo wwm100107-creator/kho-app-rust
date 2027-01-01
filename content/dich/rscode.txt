@@ -1,0 +1,52 @@
+# RSCode | rokartur/rscode
+
+E: Use your VS Code settings, shortcuts and extensions on macOS, Linux and Windows.
+V: Dùng lại cài đặt, phím tắt và tiện ích VS Code của bạn trên macOS, Linux và Windows.
+
+E: <1>Compare RSCode with VS Code and Zed in the latest release notes</1>.
+V: <1>So sánh RSCode với VS Code và Zed trong ghi chú bản mới nhất</1>.
+
+E: Coverage
+V: Mức hoàn thành
+
+E: The <1>ledger</1> tracks 442 parts and 243 milestone tasks. 1 work item is still open: 1 for Windows. A part matches VS Code 1:1 when upstream tests or a named check against VS Code pass. The count excludes 156 parts left out by design.
+V: <1>Bảng theo dõi</1> gồm 442 phần và 243 việc theo cột mốc. Còn 1 việc chưa xong: 1 cho Windows. Một phần được tính là giống hệt VS Code khi vượt qua bộ thử gốc hoặc một phép so sánh cụ thể với VS Code. Con số này không tính 156 phần cố ý bỏ ra.
+
+E: 23 parts with open gaps · Area and milestone details
+V: 23 phần còn thiếu · Chi tiết theo mảng và cột mốc
+
+E: Each part counts once, even when several issues describe its gaps.
+V: Mỗi phần chỉ tính một lần, dù có nhiều issue nói về chỗ thiếu của nó.
+
+E: <1/> · 10 gaps · <2>#595</2>, <3>#414</3>, <4>#402</4>, <5>#864</5>, <6>#366</6>
+V: <1/> · thiếu 10 chỗ · <2>#595</2>, <3>#414</3>, <4>#402</4>, <5>#864</5>, <6>#366</6>
+
+E: <1/> · 8 gaps · <2>#526</2>, <3>#477</3>, <4>#420</4>
+V: <1/> · thiếu 8 chỗ · <2>#526</2>, <3>#477</3>, <4>#420</4>
+
+E: <1/> · 7 gaps · <2>#422</2>
+V: <1/> · thiếu 7 chỗ · <2>#422</2>
+
+E: <1/> · 4 gaps · <2>#282</2>, <3>#564</3>
+V: <1/> · thiếu 4 chỗ · <2>#282</2>, <3>#564</3>
+
+E: <1/> · 3 gaps · <2>#897</2>
+V: <1/> · thiếu 3 chỗ · <2>#897</2>
+
+E: <1/> · 2 gaps · <2>#370</2>, <3>#326</3>
+V: <1/> · thiếu 2 chỗ · <2>#370</2>, <3>#326</3>
+
+E: <1/> · 2 gaps · <2>#719</2>, <3>#1716</3>
+V: <1/> · thiếu 2 chỗ · <2>#719</2>, <3>#1716</3>
+
+E: <1/> · 2 gaps · <2>#464</2>, <3>#634</3>
+V: <1/> · thiếu 2 chỗ · <2>#464</2>, <3>#634</3>
+
+E: <1/> · 1 gap · <2>#1729</2>
+V: <1/> · thiếu 1 chỗ · <2>#1729</2>
+
+E: <1/> · 1 gap · <2>#601</2>
+V: <1/> · thiếu 1 chỗ · <2>#601</2>
+
+E: <1/> · 1 gap · <2>#241</2>
+V: <1/> · thiếu 1 chỗ · <2>#241</2>

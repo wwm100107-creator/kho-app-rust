@@ -1,0 +1,37 @@
+# termusic | tramhao/termusic
+
+E: Terminal Music and Podcast Player written in Rust
+V: Trình nghe nhạc và podcast trong terminal, viết bằng Rust
+
+E: Listen to music and podcasts freely as both in freedom and free of charge!
+V: Nghe nhạc và podcast tự do, theo cả hai nghĩa: tự do và miễn phí!
+
+E: <1>Freedom</1>: As time goes by, online service providers control pretty much everything we listen to. Complicated copyright issues make things worse. If my favorite song cannot be found on a website, I'll probably just not listen to them for years.
+V: <1>Tự do</1>: dần dần, các dịch vụ trên mạng nắm gần như mọi thứ ta nghe. Chuyện bản quyền rắc rối càng làm mọi thứ tệ hơn. Nếu không tìm thấy bài hát yêu thích trên một trang web, có lẽ mình sẽ không nghe nó suốt nhiều năm.
+
+E: <1>Free of charge</1>: You can download from YouTube, NetEase, Migu and KuGou for free. No need to register for monthly paid memberships.
+V: <1>Miễn phí</1>: bạn tải được từ YouTube, NetEase, Migu và KuGou mà không mất tiền. Không cần đăng ký gói trả phí hằng tháng.
+
+E: As a contributor of <1>GOMU</1>, I met serious problems during development. The main problem is data race condition. So I rewrote the player in rust, and hope to solve the problem.
+V: Khi đóng góp cho <1>GOMU</1>, mình gặp vấn đề nghiêm trọng lúc phát triển, chủ yếu là tranh chấp dữ liệu giữa các luồng. Vì vậy mình viết lại trình nghe nhạc bằng rust, hy vọng giải quyết được.
+
+E: Below are the audio formats supported by the various backends.
+V: Dưới đây là các định dạng âm thanh mà từng engine phát nhạc hỗ trợ.
+
+E: In the case that metadata is not supported, an attempt will still be made to play the file.
+V: Nếu không đọc được thông tin bài hát, app vẫn thử phát file đó.
+
+E: Container
+V: Định dạng chứa
+
+E: Rusty
+V: Rusty
+
+E: Gstreamer
+V: Gstreamer
+
+E: Metadata
+V: Thông tin bài hát
+
+E: MP4 / M4A
+V: MP4 / M4A

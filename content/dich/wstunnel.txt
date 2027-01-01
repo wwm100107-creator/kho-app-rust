@@ -1,0 +1,34 @@
+# wstunnel | erebe/wstunnel
+
+E: Most of the time when you are using a public network, you are behind some kind of firewall or proxy. One of their purpose is to constrain you to only use certain kind of protocols and consult only a subset of the web. Nowadays, the most widespread protocol is http and is de facto allowed by third party equipment.
+V: Khi dùng mạng công cộng, phần lớn bạn nằm sau một tường lửa hoặc proxy nào đó. Một trong các việc của chúng là ép bạn chỉ dùng vài giao thức nhất định và chỉ xem được một phần của web. Ngày nay, giao thức phổ biến nhất là http, và thiết bị mạng hầu như luôn cho nó đi qua.
+
+E: Wstunnel uses the websocket protocol which is compatible with http in order to bypass firewalls and proxies. Wstunnel allows you to tunnel whatever traffic you want and access whatever resources/site you need.
+V: Wstunnel dùng giao thức websocket, vốn tương thích với http, để vượt tường lửa và proxy. Wstunnel cho bạn đưa bất kỳ lưu lượng nào qua đường hầm và truy cập bất kỳ tài nguyên, trang nào bạn cần.
+
+E: My inspiration came from <1>this project</1> but as I don't want to install npm and nodejs to use this tool, I remade it in <2>Haskell</2> Rust and improved it.
+V: Mình lấy cảm hứng từ <1>dự án này</1>, nhưng vì không muốn cài npm và nodejs chỉ để dùng nó, mình làm lại bằng <2>Haskell</2> Rust và cải tiến thêm.
+
+E: <1>What to expect:</1>
+V: <1>Bạn sẽ có:</1>
+
+E: Easy to use
+V: Dễ dùng
+
+E: Good error messages and debug information
+V: Thông báo lỗi và thông tin gỡ lỗi rõ ràng
+
+E: Static forward (reverse) tunneling (TCP, UDP, Unix socket, Stdio)
+V: Đường hầm cố định, cả chiều ngược (TCP, UDP, Unix socket, Stdio)
+
+E: Dynamic (reverse) tunneling (Socks5 proxy, HTTP proxy and Transparent Proxy)
+V: Đường hầm linh hoạt, cả chiều ngược (proxy Socks5, proxy HTTP và proxy trong suốt)
+
+E: Support for using http proxy (when behind one) as gateway
+V: Dùng được proxy http làm cửa ra (khi bạn đang ở sau proxy)
+
+E: Support of proxy protocol
+V: Hỗ trợ proxy protocol
+
+E: Support for tls/https server with certificates auto-reload (with embedded self-signed certificate, or your own)
+V: Hỗ trợ máy chủ tls/https, tự nạp lại chứng chỉ (dùng chứng chỉ tự ký có sẵn hoặc của bạn)

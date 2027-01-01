@@ -1,0 +1,40 @@
+# xh | ducaale/xh
+
+E: <1/> is a friendly and fast tool for sending HTTP requests. It reimplements as much as possible of <2>HTTPie's</2> excellent design, with a focus on improved performance.
+V: <1/> là công cụ gửi yêu cầu HTTP nhanh và dễ dùng. Nó làm lại nhiều nhất có thể thiết kế tuyệt vời của <2>HTTPie</2>, và chú trọng chạy nhanh hơn.
+
+E: via cURL (Linux & macOS)
+V: bằng cURL (Linux và macOS)
+
+E: via Powershell (Windows)
+V: bằng PowerShell (Windows)
+
+E: via a package manager
+V: bằng trình quản lý gói
+
+E: Any
+V: Mọi hệ
+
+E: Cargo*
+V: Cargo*
+
+E: <1>Huber</1>
+V: <1>Huber</1>
+
+E: <1>Mise</1>
+V: <1>Mise</1>
+
+E: Android (<1>Termux</1>)
+V: Android (<1>Termux</1>)
+
+E: pkg
+V: pkg
+
+E: Android (<1>Magisk</1>/<2>KernelSU</2>)
+V: Android (<1>Magisk</1>/<2>KernelSU</2>)
+
+E: MMRL**
+V: MMRL**
+
+E: Alpine Linux
+V: Alpine Linux

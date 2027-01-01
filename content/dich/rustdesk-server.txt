@@ -1,0 +1,43 @@
+# RustDesk Server | rustdesk/rustdesk-server
+
+E: RustDesk Server Program
+V: Chương trình máy chủ RustDesk
+
+E: <1><2>Manual</2></1>
+V: <1><2>Sách hướng dẫn</2></1>
+
+E: <1><2>Configuration & environment variables</2></1>
+V: <1><2>Cấu hình và biến môi trường</2></1>
+
+E: <1><2>How to migrate OSS to Pro</2></1>
+V: <1><2>Cách chuyển từ bản mã nguồn mở lên Pro</2></1>
+
+E: Self-host your own RustDesk server, it is free and open source.
+V: Tự dựng máy chủ RustDesk của riêng bạn, miễn phí và mã nguồn mở.
+
+E: <1>Need more features?</1> <2>RustDesk Server Pro</2> might suit you better.
+V: <1>Cần thêm tính năng?</1> <2>RustDesk Server Pro</2> có thể hợp với bạn hơn.
+
+E: <1>Want to develop your own server?</1> Start with <2>rustdesk-server-demo</2>, a simpler starting point than this repository.
+V: <1>Muốn tự viết máy chủ?</1> Bắt đầu với <2>rustdesk-server-demo</2>, đơn giản hơn repo này.
+
+E: <1/> and <2/> can be configured with command-line flags, environment variables, or an <3/> / config file. Run <4/> or <5/> to see the available flags.
+V: <1/> và <2/> cấu hình được bằng tham số dòng lệnh, biến môi trường, hoặc file <3/> / file cấu hình. Chạy <4/> hoặc <5/> để xem các tham số.
+
+E: The most common options:
+V: Các tùy chọn hay dùng nhất:
+
+E: Env var
+V: Biến môi trường
+
+E: Applies to
+V: Dùng cho
+
+E: Key
+V: Khóa
+
+E: hbbs, hbbr
+V: hbbs, hbbr
+
+E: <1/> loads/generates one by default
+V: <1/> mặc định sẽ nạp hoặc tự tạo một khóa

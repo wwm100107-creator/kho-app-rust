@@ -1,0 +1,22 @@
+# egui | emilk/egui
+
+E: 🖌 egui: an easy-to-use GUI in pure Rust
+V: 🖌 egui: giao diện đồ họa dễ dùng, viết hoàn toàn bằng Rust
+
+E: 👉 <1>Click to run the web demo</1> 👈
+V: 👉 <1>Bấm để chạy thử trên web</1> 👈
+
+E: egui (pronounced "e-gooey") is a simple, fast, and highly portable immediate mode GUI library for Rust. egui runs on the web, natively, and <1>in your favorite game engine</1>.
+V: egui (đọc là "i-gu-i") là thư viện giao diện đơn giản, nhanh, chạy được ở rất nhiều nơi, theo kiểu vẽ lại mỗi khung hình (immediate mode), dành cho Rust. egui chạy trên web, trên máy, và <1>trong game engine bạn thích</1>.
+
+E: egui aims to be the easiest-to-use Rust GUI library, and the simplest way to make a web app in Rust.
+V: egui muốn là thư viện giao diện Rust dễ dùng nhất, và là cách đơn giản nhất để làm app web bằng Rust.
+
+E: egui can be used anywhere you can draw textured triangles, which means you can easily integrate it into your game engine of choice.
+V: Chỗ nào vẽ được tam giác có ảnh phủ là dùng được egui, nên bạn dễ dàng lắp nó vào game engine mình chọn.
+
+E: <1><2/></1> is the official egui framework, which supports writing apps for Web, Linux, Mac, Windows, and Android.
+V: <1><2/></1> là bộ khung chính thức của egui, dùng để viết app cho web, Linux, Mac, Windows và Android.
+
+E: Sections:
+V: Các mục:

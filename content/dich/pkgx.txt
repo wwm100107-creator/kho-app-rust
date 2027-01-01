@@ -1,0 +1,28 @@
+# pkgx | pkgxdev/pkgx
+
+E: <1/> is a 4 MiB, standalone binary that can <2>run anything</2>.
+V: <1/> là một file chạy độc lập 4 MiB, <2>chạy được mọi thứ</2>.
+
+E: You want your tools to <1>just work</1> and we want that too. We pride ourselves on packaging things as well as possible because we want you to change the world with what you build and not have to worry about the rest.
+V: Bạn muốn công cụ <1>cứ thế mà chạy</1>, chúng tôi cũng muốn vậy. Chúng tôi tự hào đóng gói mọi thứ tốt nhất có thể, để bạn thay đổi thế giới bằng những gì mình làm ra mà không phải lo phần còn lại.
+
+E: Run Anything
+V: Chạy mọi thứ
+
+E: Run <1>Any Version</1> of Anything
+V: Chạy <1>mọi phiên bản</1> của mọi thứ
+
+E: Run Anywhere
+V: Chạy ở mọi nơi
+
+E: macOS >= 11
+V: macOS >= 11
+
+E: 64 bit Intel & Apple Silicon
+V: Intel và Apple Silicon 64 bit
+
+E: glibc >=2.28 <1>repology</1>
+V: glibc >=2.28 <1>repology</1>
+
+E: libgcc
+V: libgcc

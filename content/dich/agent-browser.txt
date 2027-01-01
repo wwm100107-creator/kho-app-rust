@@ -1,0 +1,22 @@
+# agent-browser | vercel-labs/agent-browser
+
+E: Browser automation for AI agents: open pages, read them as an accessibility tree, and act on elements from the shell.
+V: Tự động hóa trình duyệt cho AI agent: mở trang, đọc trang dưới dạng cây trợ năng, và thao tác trên từng phần tử từ shell.
+
+E: agent-browser is a native Rust CLI that gives an AI agent a browser it can drive one command at a time. <1/> returns the page as compact text with a ref such as <2/> for each element. The agent acts on a ref, reads the page again to check the result, and repeats. The browser stays open between commands, so each step is one short shell call.
+V: agent-browser là công cụ dòng lệnh viết bằng Rust, cho AI agent một trình duyệt để điều khiển từng lệnh một. <1/> trả trang về dạng chữ gọn, mỗi phần tử có một mã như <2/>. Agent thao tác theo mã đó, đọc lại trang để kiểm kết quả, rồi lặp lại. Trình duyệt vẫn mở giữa các lệnh, nên mỗi bước chỉ là một lệnh ngắn.
+
+E: <1>Homebrew:</1> <2/>, then <3/>.
+V: <1>Homebrew:</1> <2/>, rồi <3/>.
+
+E: <1>Linux:</1> <2/> also installs the browser's system libraries.
+V: <1>Linux:</1> <2/> cài luôn các thư viện hệ thống mà trình duyệt cần.
+
+E: <1>No install:</1> <2/>.
+V: <1>Không cần cài:</1> <2/>.
+
+E: Project installs, building from source, <1/>, and <2/> are covered in <3>Installation</3>.
+V: Cách cài cho từng dự án, tự build từ mã nguồn, <1/> và <2/> có trong mục <3>Installation</3>.
+
+E: The snapshot for <1/>:
+V: Ảnh chụp dạng chữ của <1/>:

@@ -1,0 +1,31 @@
+# rustfmt | rust-lang/rustfmt
+
+E: A tool for formatting Rust code according to style guidelines.
+V: Công cụ định dạng code Rust theo quy tắc trình bày chung.
+
+E: If you'd like to help out (and you should, it's a fun project!), see <1>Contributing.md</1> and our <2>Code of Conduct</2>.
+V: Nếu muốn góp sức (nên thử, dự án này vui lắm!), mời bạn xem <1>Contributing.md</1> và <2>Quy tắc ứng xử</2>.
+
+E: You can use rustfmt in Travis CI builds. We provide a minimal Travis CI configuration (see <1>here</1>).
+V: Bạn dùng được rustfmt trong các bản build Travis CI. Chúng tôi có sẵn cấu hình Travis CI tối giản (xem <1>ở đây</1>).
+
+E: You can run <1/> with Rust 1.24 and above.
+V: Chạy được <1/> với Rust 1.24 trở lên.
+
+E: On the Stable toolchain
+V: Với bộ công cụ Stable
+
+E: To install:
+V: Để cài:
+
+E: To run on a cargo project in the current working directory:
+V: Để chạy trên dự án cargo trong thư mục hiện tại:
+
+E: On the Nightly toolchain
+V: Với bộ công cụ Nightly
+
+E: For the latest and greatest <1/>, nightly is required.
+V: Muốn <1/> mới nhất và tốt nhất thì cần nightly.
+
+E: Rustfmt tries to work on as much Rust code as possible. Sometimes, the code doesn't even need to compile! In general, we are looking to limit areas of instability; in particular, post-1.0, the formatting of most code should not change as Rustfmt improves. However, there are some things that Rustfmt can't do or can't do well (and thus where formatting might change significantly, even post-1.0). We would like to reduce the list of limitations over time.
+V: Rustfmt cố xử lý được càng nhiều code Rust càng tốt. Đôi khi code còn chẳng cần biên dịch được! Nhìn chung, chúng tôi muốn thu hẹp những chỗ chưa ổn định; đặc biệt, sau bản 1.0, cách trình bày của phần lớn code không nên thay đổi khi Rustfmt tốt lên. Tuy vậy, có vài thứ Rustfmt không làm được hoặc làm chưa tốt (nên ở đó cách trình bày có thể thay đổi nhiều, kể cả sau 1.0). Chúng tôi muốn rút ngắn dần danh sách hạn chế này.

@@ -1,0 +1,40 @@
+# Makepad | makepad/makepad
+
+E: Socials
+V: Mạng xã hội
+
+E: Discord: <1/>
+V: Discord: <1/>
+
+E: Rik Arends: <1/>
+V: Rik Arends: <1/>
+
+E: Makepad is an AI-accelerated application and game development environment for Rust. It combines a high-performance UI runtime, a live-editable design language, and a fast iteration loop so you can build native and web apps with a tight feedback cycle.
+V: Makepad là môi trường làm app và game bằng Rust, có AI giúp nhanh hơn. Nó kết hợp phần chạy giao diện hiệu năng cao, ngôn ngữ thiết kế sửa được ngay khi đang chạy, và vòng thử nhanh, để bạn làm app chạy thẳng trên máy và app web mà thấy kết quả tức thì.
+
+E: It also has a large set of AI backends integrated for embedding llms or generative AI models inside applications or run them easily on local hardware
+V: Nó còn tích hợp sẵn rất nhiều phần chạy AI, để nhúng LLM hoặc mô hình tạo sinh vào app, hoặc chạy chúng dễ dàng trên máy của bạn
+
+E: This repository contains the core engine, widgets, tools, and examples.
+V: Repo này chứa engine lõi, widget, công cụ và ví dụ.
+
+E: What Makepad Is
+V: Makepad là gì
+
+E: A cross-platform UI runtime for native and web targets.
+V: Phần chạy giao diện cho nhiều nền tảng, cả app gốc lẫn web.
+
+E: A Rust-first framework with a scriptable UI DSL.
+V: Bộ khung lấy Rust làm chính, có ngôn ngữ giao diện riêng viết được thành script.
+
+E: A studio app for running, inspecting, and iterating on examples and projects.
+V: App studio để chạy, xem và chỉnh dần các ví dụ và dự án.
+
+E: An AI-accelerated workflow: structure and tooling aimed at making code generation, refactoring, and iteration faster and safer.
+V: Cách làm việc có AI giúp sức: cấu trúc và công cụ nhằm khiến việc tạo code, sửa code và thử lại nhanh và an toàn hơn.
+
+E: Simple forward 3D renderer for making games on Quest and all other supported platforms
+V: Bộ vẽ 3D đơn giản để làm game trên Quest và mọi nền tảng được hỗ trợ khác
+
+E: Streaming Splash: fast, animated, streaming UI example.
+V: Streaming Splash: ví dụ giao diện chạy theo luồng, nhanh và có chuyển động.

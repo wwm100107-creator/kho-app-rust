@@ -1,0 +1,31 @@
+# ripgrep | BurntSushi/ripgrep
+
+E: ripgrep (rg)
+V: ripgrep (rg)
+
+E: ripgrep is a line-oriented search tool that recursively searches the current directory for a regex pattern. By default, ripgrep will respect gitignore rules and automatically skip hidden files/directories and binary files. (To disable all automatic filtering by default, use <1/>.) ripgrep has first class support on Windows, macOS and Linux, with binary downloads available for <2>every release</2>. ripgrep is similar to other popular search tools like The Silver Searcher, ack and grep.
+V: ripgrep là công cụ tìm theo từng dòng: nó tìm một mẫu biểu thức chính quy trong thư mục hiện tại và mọi thư mục con. Mặc định, ripgrep theo quy tắc gitignore và tự bỏ qua file/thư mục ẩn cùng file nhị phân. (Muốn tắt hết các bộ lọc tự động này, dùng <1/>.) ripgrep hỗ trợ trọn vẹn Windows, macOS và Linux, có file chạy sẵn cho <2>mọi bản phát hành</2>. ripgrep giống các công cụ tìm kiếm quen thuộc khác như The Silver Searcher, ack và grep.
+
+E: Dual-licensed under MIT or the <1>UNLICENSE</1>.
+V: Dùng giấy phép kép: MIT hoặc <1>UNLICENSE</1>.
+
+E: Documentation quick links
+V: Link nhanh tới tài liệu
+
+E: <1>Regex syntax</1>
+V: <1>Cú pháp biểu thức chính quy</1>
+
+E: <1>Configuration files</1>
+V: <1>File cấu hình</1>
+
+E: <1>Building</1>
+V: <1>Tự build</1>
+
+E: Screenshot of search results
+V: Ảnh chụp kết quả tìm
+
+E: Quick examples comparing tools
+V: Ví dụ nhanh so sánh các công cụ
+
+E: This example searches the entire <1>Linux kernel source tree</1> (after running <2/>) for <3/>, where all matches must be words. Timings were collected on a system with an Intel i9-12900K 5.2 GHz.
+V: Ví dụ này tìm trong toàn bộ <1>mã nguồn nhân Linux</1> (sau khi chạy <2/>) mẫu <3/>, chỉ lấy kết quả là cả từ. Thời gian đo trên máy dùng Intel i9-12900K 5,2 GHz.

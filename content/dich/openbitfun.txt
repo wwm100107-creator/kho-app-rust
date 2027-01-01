@@ -1,0 +1,43 @@
+# OpenBitFun | openBitFun/OpenBitFun
+
+E: Team up with your favorite agents.
+V: Lập nhóm với các agent bạn thích.
+
+E: OpenBitFun is an open-source, distributed AI workspace for software development.<1/> Ask agents to edit code and run tests in the desktop app or CLI. Review the changes on your phone or in a browser.
+V: OpenBitFun là không gian làm việc AI phân tán, mã nguồn mở, dành cho phát triển phần mềm.<1/> Nhờ agent sửa code và chạy thử trong app máy tính hoặc dòng lệnh. Xem lại thay đổi trên điện thoại hoặc trình duyệt.
+
+E: <1>Get 2.0 Preview</1> · <2>Docs</2> · <3>Community</3>
+V: <1>Tải 2.0 Preview</1> · <2>Tài liệu</2> · <3>Cộng đồng</3>
+
+E: 2.0 Preview
+V: Bản 2.0 Preview
+
+E: The 2.0 preview keeps the core features of 1.x and pairs a <1>Rust engine</1> with a <2>native NSH interface</2>.
+V: Bản xem trước 2.0 giữ các tính năng chính của 1.x, và ghép <1>engine Rust</1> với <2>giao diện NSH gốc</2>.
+
+E: Fast startup
+V: Mở nhanh
+
+E: The UI and backend start together. Reopen a long session and the most recent turns appear first.
+V: Giao diện và phần xử lý khởi động cùng lúc. Mở lại một phiên dài, những lượt gần nhất hiện ra trước.
+
+E: One interface
+V: Một giao diện
+
+E: The desktop, phone, and browser share the same interface. Task progress updates in real time.
+V: Máy tính, điện thoại và trình duyệt dùng chung một giao diện. Tiến độ công việc cập nhật tức thì.
+
+E: Remote desktop
+V: Điều khiển máy từ xa
+
+E: Grant access on the host computer, then view and control its desktop from a phone or another computer.
+V: Cấp quyền trên máy cần điều khiển, rồi xem và điều khiển màn hình của nó từ điện thoại hoặc máy khác.
+
+E: Upgrading from 1.x preserves your sessions, workspaces, and settings. Remote control requires 2.0 on both devices.
+V: Nâng cấp từ 1.x vẫn giữ các phiên, không gian làm việc và cài đặt. Điều khiển từ xa cần cả hai thiết bị dùng bản 2.0.
+
+E: Take your work with you
+V: Mang công việc theo bạn
+
+E: Sign in to the same account on your computers, phone, and servers. <1>OpenBitFun Link</1> connects them so you can pick a machine and open its files, terminals, and sessions.
+V: Đăng nhập cùng một tài khoản trên máy tính, điện thoại và máy chủ. <1>OpenBitFun Link</1> nối chúng lại, để bạn chọn một máy rồi mở file, terminal và phiên làm việc của máy đó.

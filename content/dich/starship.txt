@@ -1,0 +1,43 @@
+# Starship | starship/starship
+
+E: <1>Website</1> · <2>Installation</2> · <3>Configuration</3>
+V: <1>Trang web</1> · <2>Cài đặt</2> · <3>Cấu hình</3>
+
+E: <1>The minimal, blazing-fast, and infinitely customizable prompt for any shell!</1>
+V: <1>Dấu nhắc lệnh tối giản, nhanh như chớp, tùy chỉnh vô hạn cho mọi shell!</1>
+
+E: <1>Fast:</1> it's fast – <2>really really</2> fast! 🚀
+V: <1>Nhanh:</1> nhanh, <2>thật sự rất</2> nhanh! 🚀
+
+E: <1>Customizable:</1> configure every aspect of your prompt.
+V: <1>Tùy chỉnh được:</1> chỉnh mọi chi tiết của dấu nhắc lệnh.
+
+E: <1>Universal:</1> works on any shell, on any operating system.
+V: <1>Dùng ở mọi nơi:</1> chạy trên mọi shell, mọi hệ điều hành.
+
+E: <1>Intelligent:</1> shows relevant information at a glance.
+V: <1>Thông minh:</1> chỉ hiện thông tin đang cần, liếc qua là thấy.
+
+E: <1>Feature rich:</1> support for all your favorite tools.
+V: <1>Nhiều tính năng:</1> hỗ trợ các công cụ bạn hay dùng.
+
+E: <1>Easy:</1> quick to install – start using it in minutes.
+V: <1>Dễ:</1> cài nhanh, vài phút là dùng được.
+
+E: <1><2>Explore the Starship docs ▶</2></1>
+V: <1><2>Đọc tài liệu Starship ▶</2></1>
+
+E: A <1>Nerd Font</1> installed and enabled in your terminal (for example, try the <2>FiraCode Nerd Font</2>).
+V: Một phông <1>Nerd Font</1> đã cài và bật trong terminal (ví dụ <2>FiraCode Nerd Font</2>).
+
+E: Step 1. Install Starship
+V: Bước 1. Cài Starship
+
+E: Select your operating system from the list below to view installation instructions:
+V: Chọn hệ điều hành trong danh sách dưới đây để xem cách cài:
+
+E: Install Starship using any of the following package managers:
+V: Cài Starship bằng một trong các trình quản lý gói sau:
+
+E: Repository
+V: Repo

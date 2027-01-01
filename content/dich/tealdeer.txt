@@ -1,0 +1,46 @@
+# tealdeer | tealdeer-rs/tealdeer
+
+E: Crate
+V: Crate
+
+E: CI (Linux/macOS/Windows)
+V: CI (Linux/macOS/Windows)
+
+E: A very fast implementation of <1>tldr</1> in Rust: Simplified, example based and community-driven man pages.
+V: Bản <1>tldr</1> rất nhanh viết bằng Rust: trang hướng dẫn lệnh rút gọn, toàn ví dụ, do cộng đồng viết.
+
+E: If you pronounce "tldr" in English, it sounds somewhat like "tealdeer". Hence the project name :)
+V: Đọc "tldr" theo tiếng Anh nghe na ná "tealdeer". Tên dự án từ đó mà ra :)
+
+E: In case you're in a hurry and just want to quickly try tealdeer, you can find static binaries on the <1>GitHub releases page</1>!
+V: Nếu đang vội và chỉ muốn thử nhanh tealdeer, bạn lấy file chạy ở <1>trang phát hành trên GitHub</1>!
+
+E: Docs (Installing, Usage, Configuration)
+V: Tài liệu (cài đặt, cách dùng, cấu hình)
+
+E: User documentation is available at <1/>!
+V: Tài liệu cho người dùng có ở <1/>!
+
+E: The docs are generated using <1>mdbook</1>. They can be edited through the markdown files in the <2/> directory.
+V: Tài liệu được tạo bằng <1>mdbook</1>. Muốn sửa, sửa các file Markdown trong thư mục <2/>.
+
+E: High level project goals:
+V: Mục tiêu chính của dự án:
+
+E: ☑ Download and cache pages
+V: ☑ Tải trang về và lưu lại trên máy
+
+E: ☑ Don't require a network connection for anything besides updating the cache
+V: ☑ Không cần mạng, trừ lúc cập nhật các trang đã lưu
+
+E: ☑ Comply with the <1>tldr client specification</1>
+V: ☑ Theo đúng <1>đặc tả client tldr</1>
+
+E: ☑ Advanced highlighting and configuration
+V: ☑ Tô màu và cấu hình nâng cao
+
+E: ☑ Be fast
+V: ☑ Chạy nhanh
+
+E: A tool like <1/> should be as frictionless as possible to use and show the output as fast as possible.
+V: Một công cụ như <1/> phải dùng nhẹ nhàng nhất và hiện kết quả nhanh nhất có thể.

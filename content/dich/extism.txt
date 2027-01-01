@@ -1,0 +1,31 @@
+# Extism | extism/extism
+
+E: Extism is a lightweight framework for building with WebAssembly (Wasm). It supports running Wasm code on servers, the edge, CLIs, IoT, browsers and everything in between. Extism is designed to be "universal" in that it supports a common interface, no matter where it runs.
+V: Extism là bộ khung gọn nhẹ để làm phần mềm với WebAssembly (Wasm). Nó chạy được code Wasm trên máy chủ, ở vùng biên, trong công cụ dòng lệnh, thiết bị IoT, trình duyệt và mọi nơi ở giữa. Extism được thiết kế để "dùng ở đâu cũng vậy": chạy ở đâu thì cách gọi cũng giống nhau.
+
+E: <1>Note:</1> One of the primary use cases for Extism is <2>building extensible software & plugins</2>. You want to be able to execute arbitrary, untrusted code from your users? Extism makes this safe and practical to do.
+V: <1>Lưu ý:</1> một trong những việc chính người ta dùng Extism là <2>làm phần mềm mở rộng được và plugin</2>. Bạn muốn chạy code bất kỳ, không đáng tin của người dùng? Extism khiến việc đó an toàn và làm được thật.
+
+E: Additionally, Extism adds some extra utilities on top of standard Wasm runtimes. For example, we support persistent memory/module-scope variables, secure & host-controlled HTTP without WASI, runtime limiters & timers, simpler host function linking, and more. Extism users build:
+V: Ngoài ra, Extism thêm vài tiện ích so với các trình chạy Wasm thông thường. Ví dụ: bộ nhớ giữ lâu và biến ở mức module, HTTP an toàn do app chủ kiểm soát mà không cần WASI, giới hạn và hẹn giờ khi chạy, cách nối hàm của app chủ đơn giản hơn… Người dùng Extism làm ra:
+
+E: plug-in systems
+V: hệ thống plugin
+
+E: FaaS platforms
+V: nền tảng FaaS
+
+E: code generators
+V: công cụ sinh code
+
+E: web applications
+V: app web
+
+E: & much more...
+V: và còn nhiều nữa...
+
+E: Supported Targets
+V: Nền tảng hỗ trợ
+
+E: We currently provide releases for the following targets:
+V: Hiện chúng tôi phát hành cho các nền tảng sau:

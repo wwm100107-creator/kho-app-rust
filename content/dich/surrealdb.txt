@@ -1,0 +1,19 @@
+# SurrealDB | surrealdb/surrealdb
+
+E: <1/> What is SurrealDB?
+V: <1/> SurrealDB là gì?
+
+E: SurrealDB is a multi-model database built in Rust designed to unify multiple data models into a single engine. SurrealDB combines document, graph, relational, time-series, geospatial and key-value data types with powerful search and retrieval functionalities (full-text, vector, hybrid) and real-time and event-driven capabilities, enabling developers to build powerful applications faster and more efficiently. SurrealDB can also be used as a backend-as-a-service given its support for end user authentication. Given that it’s a single Rust binary, SurrealDB can run embedded (in‐app), in the browser (via WebAssembly), in the edge, self-hosted as single backend node, or in a distributed cluster in the cloud.
+V: SurrealDB là cơ sở dữ liệu đa mô hình viết bằng Rust, gộp nhiều kiểu dữ liệu vào một engine. SurrealDB kết hợp dữ liệu dạng tài liệu, đồ thị, bảng, chuỗi thời gian, địa lý và khóa-giá trị, với khả năng tìm kiếm mạnh (toàn văn, vector, kết hợp), cập nhật tức thì và chạy theo sự kiện, giúp lập trình viên làm app mạnh nhanh hơn. Vì có sẵn xác thực người dùng cuối, SurrealDB cũng dùng được như phần máy chủ trọn gói. Chỉ là một file Rust, SurrealDB chạy được bên trong app, trong trình duyệt (qua WebAssembly), ở biên mạng, tự cài trên một máy chủ, hoặc thành cụm phân tán trên đám mây.
+
+E: SurrealDB is used for data-intensive systems such as applications requiring multiple data types, data layer for AI agents, knowledge graphs, real-time apps (e.g. recommendation engines, fraud detection systems) and embedded/edge systems. With SurrealDB, you can simplify your database and API infrastructure, reduce development time, and build secure, performant apps quickly and cost-effectively.
+V: SurrealDB dùng cho các hệ thống nặng về dữ liệu, như app cần nhiều kiểu dữ liệu, lớp dữ liệu cho AI agent, đồ thị tri thức, app tức thời (ví dụ hệ thống gợi ý, phát hiện gian lận) và hệ thống nhúng hoặc ở biên mạng. Với SurrealDB, bạn đơn giản hóa cơ sở dữ liệu và API, bớt thời gian phát triển, làm app an toàn, nhanh mà tiết kiệm.
+
+E: <1>Key features of SurrealDB include:</1>
+V: <1>Các tính năng chính của SurrealDB:</1>
+
+E: <1>Reduces development time</1>: SurrealDB simplifies your database and API stack by removing the need for most server-side components, allowing you to build secure, performant apps faster and cheaper.
+V: <1>Bớt thời gian phát triển</1>: SurrealDB đơn giản hóa cơ sở dữ liệu và API bằng cách bỏ đi phần lớn thành phần phía máy chủ, để bạn làm app an toàn, nhanh hơn và rẻ hơn.
+
+E: If you want to run a beta release, before the next version is released, the <1/> version:
+V: Muốn dùng bản beta, tức bản ra trước phiên bản kế tiếp, thì cài bản <1/>:

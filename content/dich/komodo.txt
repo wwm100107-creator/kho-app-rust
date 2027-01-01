@@ -1,0 +1,34 @@
+# Komodo | moghtech/komodo
+
+E: A tool to build and deploy software across many servers.
+V: Công cụ để build và triển khai phần mềm lên nhiều máy chủ.
+
+E: 🦎 <1>See the docs</1>
+V: 🦎 <1>Xem tài liệu</1>
+
+E: 🦎 <1>Try the Demo</1> - Login: <2/> : <3/>
+V: 🦎 <1>Dùng thử</1> - Đăng nhập: <2/> : <3/>
+
+E: 🦎 <1>See the Build Server</1> - Login: <2/> : <3/>
+V: 🦎 <1>Xem máy chủ build</1> - Đăng nhập: <2/> : <3/>
+
+E: 🦎 <1>Join the Discord</1>
+V: 🦎 <1>Vào Discord</1>
+
+E: 🦎 <1>Check out Cicada</1>: Securely deliver secrets and configuration files straight to your applications, including Komodo.
+V: 🦎 <1>Xem thêm Cicada</1>: đưa khóa bí mật và file cấu hình thẳng tới app của bạn một cách an toàn, kể cả Komodo.
+
+E: The Komodo dragon is the largest living member of the <1><2>Monitor</2> family of lizards</1>.
+V: Rồng Komodo là thành viên lớn nhất còn sống của <1>họ <2>kỳ đà (Monitor)</2></1>.
+
+E: There is no limit to the number of servers you can connect, and there will never be. There is no limit to what API you can use for automation, and there never will be.
+V: Không giới hạn số máy chủ bạn kết nối, và sẽ không bao giờ giới hạn. Không giới hạn API nào bạn dùng để tự động hóa, và sẽ không bao giờ giới hạn.
+
+E: Warning. This is open source software (GPL-V3), and while we make a best effort to ensure releases are stable and bug-free, there are no warranties. Use at your own risk.
+V: Lưu ý. Đây là phần mềm mã nguồn mở (GPL-V3). Chúng tôi cố hết sức để các bản phát hành ổn định và không lỗi, nhưng không có bảo hành nào. Bạn tự chịu rủi ro khi dùng.
+
+E: Light Theme
+V: Giao diện sáng
+
+E: Dark Theme
+V: Giao diện tối

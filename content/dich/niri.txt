@@ -1,0 +1,34 @@
+# niri | niri-wm/niri
+
+E: A scrollable-tiling Wayland compositor.
+V: Trình quản lý cửa sổ cho Wayland, xếp cửa sổ cạnh nhau và cuộn ngang.
+
+E: <1>Getting Started</1> | <2>Configuration</2> | <3>Setup Showcase</3>
+V: <1>Bắt đầu</1> | <2>Cấu hình</2> | <3>Khoe cách bài trí</3>
+
+E: Windows are arranged in columns on an infinite strip going to the right. Opening a new window never causes existing windows to resize.
+V: Cửa sổ được xếp thành cột trên một dải dài vô tận về bên phải. Mở cửa sổ mới không bao giờ làm các cửa sổ đang có đổi kích thước.
+
+E: Every monitor has its own separate window strip. Windows can never "overflow" onto an adjacent monitor.
+V: Mỗi màn hình có dải cửa sổ riêng. Cửa sổ không bao giờ "tràn" sang màn hình bên cạnh.
+
+E: Workspaces are dynamic and arranged vertically. Every monitor has an independent set of workspaces, and there's always one empty workspace present all the way down.
+V: Không gian làm việc tự thêm bớt và xếp theo chiều dọc. Mỗi màn hình có bộ không gian làm việc độc lập, và dưới cùng luôn có một cái trống.
+
+E: The workspace arrangement is preserved across disconnecting and connecting monitors where it makes sense. When a monitor disconnects, its workspaces will move to another monitor, but upon reconnection they will move back to the original monitor.
+V: Khi rút ra hay cắm lại màn hình, cách sắp xếp vẫn được giữ nếu hợp lý. Rút một màn hình thì các không gian làm việc của nó chuyển sang màn hình khác, cắm lại thì chúng trở về chỗ cũ.
+
+E: Built from the ground up for scrollable tiling
+V: Được viết từ đầu cho kiểu xếp cửa sổ cuộn ngang
+
+E: <1>Dynamic workspaces</1> like in GNOME
+V: <1>Không gian làm việc tự thêm bớt</1> như trong GNOME
+
+E: An <1>Overview</1> that zooms out workspaces and windows
+V: Chế độ <1>Overview</1> thu nhỏ để thấy toàn bộ không gian làm việc và cửa sổ
+
+E: Built-in screenshot UI
+V: Có sẵn giao diện chụp màn hình
+
+E: Monitor and window screencasting through xdg-desktop-portal-gnome
+V: Quay màn hình hoặc cửa sổ qua xdg-desktop-portal-gnome

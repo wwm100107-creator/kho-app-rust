@@ -1,0 +1,22 @@
+# OpenHuman | tinyhumansai/openhuman
+
+E: <1>The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS.</1><2/> A desktop app for people. A Rust library for developers.
+V: <1>Nền tảng chạy agent mã nguồn mở nhanh nhất, rẻ nhất, hiệu quả nhất. Chạy hơn 500 agent trên một VPS giá 10 USD.</1><2/> Một app máy tính cho người dùng. Một thư viện Rust cho lập trình viên.
+
+E: <1>Docs</1> · <2>Rust quickstart</2> · <3>Benchmarks</3> · <4>Discussions</4> · <5>Discord</5> · <6>Reddit</6> · <7>X</7> · <8>@senamakel (creator)</8>
+V: <1>Tài liệu</1> · <2>Bắt đầu nhanh với Rust</2> · <3>Đo tốc độ</3> · <4>Thảo luận</4> · <5>Discord</5> · <6>Reddit</6> · <7>X</7> · <8>@senamakel (tác giả)</8>
+
+E: 🎉 Within one week of launch, OpenHuman became the <1>number one trending repository on GitHub</1> for nine days in a row.
+V: 🎉 Chưa đầy một tuần sau khi ra mắt, OpenHuman thành <1>repo thịnh hành số một trên GitHub</1> suốt chín ngày liền.
+
+E: <1>Early beta.</1> OpenHuman is under active development, so expect rough edges.
+V: <1>Bản beta đầu.</1> OpenHuman đang được phát triển tích cực, nên còn nhiều chỗ chưa trau chuốt.
+
+E: The easiest way is to download the desktop app from <1>tinyhumans.ai/openhuman</1> or the <2>latest release</2>. There is a <3/> for macOS, an <4/> or <5/> for Windows, and a <6/> or <7/> for Linux.
+V: Cách dễ nhất là tải app máy tính từ <1>tinyhumans.ai/openhuman</1> hoặc <2>bản phát hành mới nhất</2>. Có file <3/> cho macOS, <4/> hoặc <5/> cho Windows, và <6/> hoặc <7/> cho Linux.
+
+E: Prefer the terminal? The install script picks the right package for your system, checks its checksum and installs it:
+V: Thích dùng terminal? Script cài sẽ chọn đúng gói cho máy bạn, kiểm mã checksum rồi cài:
+
+E: To preview what the macOS and Linux script would do, end the command with <1/>. Other options and troubleshooting are in <2>INSTALL.md</2>.
+V: Muốn xem trước script cho macOS và Linux sẽ làm gì, thêm <1/> vào cuối lệnh. Các tùy chọn khác và cách xử lý sự cố có trong <2>INSTALL.md</2>.

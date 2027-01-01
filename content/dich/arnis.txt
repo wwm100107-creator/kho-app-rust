@@ -1,0 +1,19 @@
+# Arnis | louis-e/arnis
+
+E: Arnis creates complex and accurate Minecraft Java Edition (1.21.4+, or 1.21.1 and 1.20.1 for modpacks), Bedrock Edition, Luanti (Minetest) and Hytale worlds that reflect real-world geography, topography, and architecture.
+V: Arnis tạo ra các thế giới Minecraft Java Edition (1.21.4 trở lên, hoặc 1.21.1 và 1.20.1 cho modpack), Bedrock Edition, Luanti (Minetest) và Hytale phức tạp, chính xác, đúng với địa lý, địa hình và công trình ngoài đời thật.
+
+E: This free and open source project is designed to handle large-scale geographic data from the real world and generate detailed Minecraft worlds. The algorithm processes geospatial data from OpenStreetMap as well as elevation data to create an accurate Minecraft representation of terrain and architecture. Generate your hometown, big cities, and natural landscapes with ease!
+V: Dự án miễn phí, mã nguồn mở này xử lý được dữ liệu địa lý cỡ lớn của thế giới thật để tạo ra thế giới Minecraft chi tiết. Thuật toán lấy dữ liệu bản đồ từ OpenStreetMap cùng dữ liệu độ cao rồi dựng lại địa hình và công trình thật chính xác. Tạo quê bạn, các thành phố lớn hay cảnh thiên nhiên đều dễ dàng!
+
+E: <1><2>Want mobile generation or larger map sizes?</2> <3>MapSmith</3> generates worlds in your browser, no install required.</1>
+V: <1><2>Muốn tạo bằng điện thoại, hoặc cần bản đồ lớn hơn?</2> <3>MapSmith</3> tạo thế giới ngay trên trình duyệt, không cần cài.</1>
+
+E: <1/> <2>This GitHub page and <3>arnismc.com</3> are the only official project websites. Do not download Arnis from any other website.</2>
+V: <1/> <2>Chỉ có trang GitHub này và <3>arnismc.com</3> là trang chính thức của dự án. Đừng tải Arnis từ trang nào khác.</2>
+
+E: <1/><2/> Download the <3>latest release</3> or <4>compile</4> the project on your own.
+V: <1/><2/> Tải <3>bản phát hành mới nhất</3> hoặc tự <4>biên dịch</4> dự án.
+
+E: Choose your area on the map using the rectangle tool, then simply click on <1>Start Generation</1>! Additionally, you can customize various generation settings, such as world scale, spawn point, or building interior generation.
+V: Chọn vùng bạn muốn trên bản đồ bằng công cụ hình chữ nhật, rồi bấm <1>Start Generation</1>! Bạn cũng có thể chỉnh nhiều thông số, như tỉ lệ thế giới, điểm xuất hiện, hay có tạo nội thất trong nhà hay không.

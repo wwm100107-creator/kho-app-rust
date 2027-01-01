@@ -1,0 +1,7 @@
+# Pagefind | Pagefind/pagefind
+
+E: Pagefind is a fully static search library that aims to perform well on large sites, while using as little of your users’ bandwidth as possible, and without hosting any infrastructure.
+V: Pagefind là thư viện tìm kiếm hoàn toàn tĩnh: chạy tốt trên trang lớn, tốn ít băng thông của người xem nhất có thể, và bạn không phải dựng hạ tầng nào.
+
+E: The full documentation on using Pagefind can be found at <1/>.
+V: Tài liệu đầy đủ về cách dùng Pagefind có ở <1/>.

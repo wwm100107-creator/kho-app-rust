@@ -1,0 +1,52 @@
+# NautilusTrader | nautechsystems/nautilus_trader
+
+E: Branch
+V: Nhánh
+
+E: Rust
+V: Rust
+
+E: Python
+V: Python
+
+E: <1>Support</1>: <2>support@nautilustrader.io</2>
+V: <1>Hỗ trợ</1>: <2>support@nautilustrader.io</2>
+
+E: NautilusTrader is an open-source, production-grade, Rust-native engine for multi-asset, multi-venue trading systems.
+V: NautilusTrader là engine mã nguồn mở, đủ chuẩn chạy thật, lõi viết bằng Rust, dành cho hệ thống giao dịch nhiều loại tài sản trên nhiều sàn.
+
+E: The system spans research, deterministic simulation, and live execution within a single event-driven architecture, with Python serving as the control plane for strategy logic, configuration, and orchestration.
+V: Hệ thống gồm cả nghiên cứu, mô phỏng cho kết quả lặp lại được, và giao dịch thật trong cùng một kiến trúc chạy theo sự kiện; Python là nơi viết chiến lược, cấu hình và điều phối.
+
+E: Type
+V: Loại
+
+E: Data Provider
+V: Nhà cung cấp dữ liệu
+
+E: Derivatives Exchange
+V: Sàn phái sinh
+
+E: Sports Betting Exchange
+V: Sàn cá cược thể thao
+
+E: Crypto Exchange (CEX)
+V: Sàn tiền mã hóa (CEX)
+
+E: DeFi Data Provider
+V: Nhà cung cấp dữ liệu DeFi
+
+E: Crypto Exchange (DEX)
+V: Sàn tiền mã hóa (DEX)
+
+E: Brokerage (multi-venue)
+V: Môi giới (nhiều sàn)
+
+E: Prediction Market (CEX)
+V: Thị trường dự đoán (CEX)
+
+E: Prediction Market (DEX)
+V: Thị trường dự đoán (DEX)
+
+E: Crypto Data Provider
+V: Nhà cung cấp dữ liệu tiền mã hóa

@@ -1,0 +1,25 @@
+# fframes | dmtrKovalenko/fframes
+
+E: <1>Video vibe coding framework that is actually fast.</1>
+V: <1>Bộ khung làm video bằng AI mà thật sự nhanh.</1>
+
+E: What is it for
+V: Dùng để làm gì
+
+E: <1>fframes</1> is a Rust framework for rendering videos from code. You can work with an AI agent, preview changes in real time and export the finished video on the GPU.
+V: <1>fframes</1> là bộ khung Rust để dựng video từ code. Bạn làm việc cùng AI agent, xem thay đổi ngay lập tức và xuất video hoàn chỉnh bằng GPU.
+
+E: In our <1>4K SVG export benchmark</1>, fframes with Skia GPU exported a 10-second animation in 4.07 seconds. Remotion with FFmpeg took 118.68 seconds on the same M4 Max. Each pipeline ran once on this scene.
+V: Trong <1>phép đo xuất SVG 4K</1> của chúng tôi, fframes với Skia GPU xuất đoạn hoạt hình 10 giây trong 4,07 giây. Remotion với FFmpeg mất 118,68 giây trên cùng máy M4 Max. Mỗi bên chạy một lần với cảnh này.
+
+E: Start with a skill and ask your favorite AI agent to make something you want. Then iterate.
+V: Bắt đầu bằng một skill, nhờ AI agent bạn thích làm ra thứ mình muốn, rồi chỉnh dần.
+
+E: Here is how your videos composed in the code
+V: Video của bạn trong code trông như sau
+
+E: Every frame is an SVG tree returned by a Rust function, written with the <1/> macro. From <2>examples/hello-world</2>, shortened: a square moves along a timeline and a line of text prints the current frame.
+V: Mỗi khung hình là một cây SVG do hàm Rust trả về, viết bằng macro <1/>. Trích từ <2>examples/hello-world</2>, đã rút gọn: một ô vuông chạy theo dòng thời gian và một dòng chữ in số khung hình hiện tại.
+
+E: <1>Show the code</1>
+V: <1>Xem code</1>

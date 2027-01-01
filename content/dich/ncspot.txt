@@ -1,0 +1,31 @@
+# ncspot | hrkfdn/ncspot
+
+E: An ncurses Spotify client written in Rust using librespot
+V: App Spotify cho terminal, viết bằng Rust, dùng librespot
+
+E: ncspot is an ncurses Spotify client written in Rust using librespot. It is heavily inspired by ncurses MPD clients, such as <1>ncmpc</1>. My motivation was to provide a simple and resource friendly alternative to the official client as well as to support platforms that currently don't have a Spotify client, such as the *BSDs.
+V: ncspot là app Spotify dạng ncurses viết bằng Rust, dùng librespot. Nó lấy cảm hứng nhiều từ các app MPD dạng ncurses như <1>ncmpc</1>. Mình muốn có một lựa chọn đơn giản, ít tốn máy thay cho app chính thức, và hỗ trợ cả những nền tảng chưa có app Spotify như họ *BSD.
+
+E: ncspot only works with a Spotify premium account as it offers features that are not available for free accounts.
+V: ncspot chỉ dùng được với tài khoản Spotify Premium vì nó có những tính năng mà tài khoản miễn phí không có.
+
+E: Support for tracks, albums, playlists, genres, searching...
+V: Hỗ trợ bài hát, album, playlist, thể loại, tìm kiếm...
+
+E: Small <1>resource footprint</1>
+V: <1>Ít tốn tài nguyên</1>
+
+E: Support for a lot of platforms
+V: Chạy trên rất nhiều nền tảng
+
+E: Vim keybindings out of the box
+V: Có sẵn phím tắt kiểu Vim
+
+E: IPC socket for remote control
+V: Có socket IPC để điều khiển từ xa
+
+E: ncspot is available on macOS (Homebrew), Windows (Scoop, WinGet), Linux (native package, Flathub and Snapcraft) and the BSD's. Detailed installation instructions for each platform can be found <1>here</1>.
+V: ncspot có cho macOS (Homebrew), Windows (Scoop, WinGet), Linux (gói gốc, Flathub và Snapcraft) và các hệ BSD. Cách cài chi tiết cho từng nền tảng xem <1>ở đây</1>.
+
+E: A configuration file can be provided. The default location is <1/>. Detailed configuration information can be found <2>here</2>.
+V: Bạn có thể dùng file cấu hình. Vị trí mặc định là <1/>. Chi tiết về cấu hình xem <2>ở đây</2>.

@@ -1,0 +1,25 @@
+# DesignCraft | storytold/designcraft
+
+E: <1>Page layout and publishing; an open-source, modern desktop publishing and page layout studio, built in pure Rust.</1>
+V: <1>Dàn trang và xuất bản: app dàn trang hiện đại, mã nguồn mở, viết hoàn toàn bằng Rust.</1>
+
+E: A fast, open-source desktop publishing and page layout workflow. It runs natively on macOS, Windows and Linux, and in the browser via WebAssembly.<1/> <2>By the ArtCraft team.</2>
+V: App dàn trang nhanh, mã nguồn mở. Chạy thẳng trên macOS, Windows và Linux, và trên trình duyệt nhờ WebAssembly.<1/> <2>Do nhóm ArtCraft làm.</2>
+
+E: <1><2>DesignCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>DesignCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/><3><4>Quarterly, Spring Issue</4>: threaded three-column body text, a wrapped pull quote and parent-page folios, all set by DesignCraft's own paragraph composer.</3>
+V: <1/> <2/><3><4>Quarterly, số Mùa xuân</4>: bài viết ba cột nối dòng, câu trích có chữ chạy vòng quanh và số trang từ trang mẫu, tất cả do bộ sắp chữ của chính DesignCraft xử lý.</3>
+
+E: The sample magazine
+V: Tạp chí mẫu
+
+E: Every page below was laid out by DesignCraft from code (<1/>) and exported by its own renderer. Try it yourself with <2/>, or start the app with <3/>.
+V: Mọi trang dưới đây do DesignCraft dàn bằng mã (<1/>) và xuất bằng bộ vẽ của chính nó. Bạn tự thử bằng <2/>, hoặc mở app bằng <3/>.
+
+E: <1><2>Cover.</2> A full-bleed graphic frame, display type and an italic deck.</1>
+V: <1><2>Trang bìa.</2> Khung ảnh tràn lề, chữ tiêu đề lớn và dòng dẫn in nghiêng.</1>
+
+E: <1><2>Styles.</2> Kicker rule, headline, deck, caption and justified two-column body.</1>
+V: <1><2>Kiểu chữ.</2> Dòng nhỏ trên đầu, tiêu đề, dòng dẫn, chú thích ảnh và bài viết hai cột căn đều.</1>

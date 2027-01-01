@@ -1,0 +1,28 @@
+# Prime Agent | PrimeIntellect-ai/prime-agent
+
+E: Prime Agent: A Self-Improving RLM Harness
+V: Prime Agent: bộ chạy agent kiểu RLM, tự cải thiện
+
+E: <1>Documentation</1> • <2>Verifiers</2> • <3>PRIME-RL</3>
+V: <1>Tài liệu</1> • <2>Verifiers</2> • <3>PRIME-RL</3>
+
+E: Prime Agent is an open-source coding and research agent for general and long-running work. It is designed around two core abstractions:
+V: Prime Agent là agent mã nguồn mở để viết code và nghiên cứu, dùng cho việc chung và việc chạy dài. Nó được thiết kế quanh hai ý chính:
+
+E: The <1><2>Recursive Language Model (RLM)</2></1> treats context as variables (<3>prompt-as-a-variable</3>) and tools like recursive subagents as function calls (<4>programmatic tool /sub-agent calling</4>) inside a persistent REPL.
+V: <1><2>Recursive Language Model (RLM)</2></1> coi ngữ cảnh là biến (<3>prompt là biến</3>), và coi công cụ như agent con đệ quy là lệnh gọi hàm (<4>gọi công cụ và agent con bằng code</4>) trong một REPL luôn mở.
+
+E: The <1><2>Continual Harness</2></1> stores supplemental prompts, memories, skill descriptions, and reusable subagent specifications as durable state that Prime Agent can refine through small, evidence-backed updates, local to the session by default.
+V: <1><2>Continual Harness</2></1> lưu prompt bổ sung, trí nhớ, mô tả skill và các mẫu agent con dùng lại được thành trạng thái lâu dài, để Prime Agent chỉnh dần bằng những cập nhật nhỏ có bằng chứng; mặc định chỉ áp dụng trong phiên.
+
+E: Install the latest stable version with the one-command installer:
+V: Cài bản ổn định mới nhất bằng một lệnh:
+
+E: On Windows, install from PowerShell:
+V: Trên Windows, cài bằng PowerShell:
+
+E: The Windows installer downloads the latest stable Windows x64 build and verifies its checksum before installation.
+V: Bộ cài cho Windows tải bản ổn định mới nhất cho Windows x64 và kiểm mã checksum trước khi cài.
+
+E: Why Prime Agent
+V: Vì sao chọn Prime Agent

@@ -1,0 +1,28 @@
+# Rustls | rustls/rustls
+
+E: Rustls is a modern TLS library written in Rust.
+V: Rustls là thư viện TLS hiện đại viết bằng Rust.
+
+E: Rustls is used in production at many organizations and projects. We aim to maintain reasonable API surface stability but the API may evolve as we make changes to accommodate new features or performance improvements.
+V: Rustls đang chạy thật ở nhiều tổ chức và dự án. Chúng tôi cố giữ API tương đối ổn định, nhưng API có thể thay đổi khi cần thêm tính năng hoặc tăng hiệu năng.
+
+E: We have a <1>roadmap</1> for our future plans. We also have <2>benchmarks</2> to prevent performance regressions and to let you evaluate rustls on your target hardware.
+V: Dự định sắp tới có trong <1>kế hoạch</1>. Chúng tôi cũng có <2>các phép đo</2> để phát hiện khi bị chậm đi, và để bạn đánh giá rustls trên phần cứng của mình.
+
+E: If you'd like to help out, please see <1>CONTRIBUTING.md</1>.
+V: Muốn góp sức, mời bạn xem <1>CONTRIBUTING.md</1>.
+
+E: The maintainers pronounce "rustls" as rustles (rather than rust-TLS), but we don't feel strongly about it.
+V: Những người duy trì đọc "rustls" như chữ rustles (chứ không phải rust-TLS), nhưng đọc thế nào cũng được.
+
+E: Approach
+V: Cách tiếp cận
+
+E: Rustls is a TLS library that aims to provide a good level of cryptographic security, requires no configuration to achieve that security, and provides no unsafe features or obsolete cryptography by default.
+V: Rustls là thư viện TLS muốn cho mức an toàn mật mã tốt mà không cần cấu hình gì, và mặc định không có tính năng kém an toàn hay thuật toán lỗi thời.
+
+E: Rustls implements TLS1.2 and TLS1.3 for both clients and servers. See <1>the full list of protocol features</1>.
+V: Rustls hỗ trợ TLS1.2 và TLS1.3 cho cả phía gọi lẫn phía phục vụ. Xem <1>danh sách đầy đủ tính năng của giao thức</1>.
+
+E: While Rustls itself is platform independent, it requires the use of cryptography primitives for implementing the cryptography algorithms used in TLS. In Rustls, a <1><2/></1> represents a collection of crypto primitive implementations.
+V: Bản thân Rustls không phụ thuộc nền tảng, nhưng nó cần các hàm mật mã cơ bản để chạy những thuật toán dùng trong TLS. Trong Rustls, một <1><2/></1> là một bộ các hàm mật mã như vậy.

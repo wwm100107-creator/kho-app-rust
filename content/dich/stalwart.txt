@@ -1,0 +1,52 @@
+# Stalwart | stalwartlabs/stalwart
+
+E: <1>Stalwart</1> is an open-source mail & collaboration server with JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV and Microsoft Exchange support and a wide range of modern features. It is written in Rust and designed to be secure, fast, robust and scalable.
+V: <1>Stalwart</1> là máy chủ thư và làm việc chung mã nguồn mở, hỗ trợ JMAP, IMAP4, POP3, SMTP, CalDAV, CardDAV, WebDAV và Microsoft Exchange, cùng nhiều tính năng hiện đại. Nó viết bằng Rust, được thiết kế để an toàn, nhanh, bền và mở rộng được.
+
+E: <1>Email</1> server with complete protocol support:
+V: Máy chủ <1>email</1> hỗ trợ đầy đủ các giao thức:
+
+E: JMAP:
+V: JMAP:
+
+E: <1>JMAP for Mail</1> server.
+V: Máy chủ <1>JMAP for Mail</1>.
+
+E: <1>JMAP for Sieve Scripts</1>.
+V: <1>JMAP for Sieve Scripts</1>.
+
+E: <1>JMAP Object Metadata</1> (without Binary values) for e-mails, mailboxes, calendars, contacts, files and Sieve scripts.
+V: <1>JMAP Object Metadata</1> (không gồm giá trị Binary) cho email, hộp thư, lịch, danh bạ, file và script Sieve.
+
+E: <1>WebSocket</1>, <2>Blob Management</2> and <3>Quotas</3> extensions.
+V: Các phần mở rộng <1>WebSocket</1>, <2>Blob Management</2> và <3>Quotas</3>.
+
+E: IMAP:
+V: IMAP:
+
+E: <1>IMAP4rev2</1> and <2>IMAP4rev1</2> server.
+V: Máy chủ <1>IMAP4rev2</1> và <2>IMAP4rev1</2>.
+
+E: <1>ManageSieve</1> server.
+V: Máy chủ <1>ManageSieve</1>.
+
+E: Numerous <1>extensions</1> supported.
+V: Hỗ trợ rất nhiều <1>phần mở rộng</1>.
+
+E: POP3:
+V: POP3:
+
+E: <1>POP3</1> server.
+V: Máy chủ <1>POP3</1>.
+
+E: <1>STLS</1> and <2>SASL</2> support as well as other <3>extensions</3>.
+V: Hỗ trợ <1>STLS</1>, <2>SASL</2> và các <3>phần mở rộng</3> khác.
+
+E: SMTP:
+V: SMTP:
+
+E: SMTP server with built-in <1>DMARC</1>, <2>DKIMv2</2> (including post-quantum signatures), <3>DKIMv1</3>, <4>SPF</4> and <5>ARC</5> support for message authentication.
+V: Máy chủ SMTP có sẵn <1>DMARC</1>, <2>DKIMv2</2> (gồm cả chữ ký chống máy tính lượng tử), <3>DKIMv1</3>, <4>SPF</4> và <5>ARC</5> để xác thực thư.
+
+E: Distributed virtual queues with delayed delivery, priority delivery, quotas, routing rules and throttling support.
+V: Hàng đợi ảo phân tán, hỗ trợ hẹn gửi sau, gửi ưu tiên, hạn mức, quy tắc định tuyến và giới hạn tốc độ gửi.

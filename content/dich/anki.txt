@@ -1,0 +1,13 @@
+# Anki | ankitects/anki
+
+E: This repo contains the source code for the computer version of <1>Anki</1>.
+V: Repo này chứa mã nguồn của <1>Anki</1> bản máy tính.
+
+E: Anki is a spaced repetition program. Please see the <1>website</1> to learn more.
+V: Anki là chương trình giúp ghi nhớ bằng cách ôn lại ngắt quãng. Xem <1>trang web</1> để biết thêm.
+
+E: Anki Betas
+V: Bản Anki beta
+
+E: If you'd like to try development builds of Anki but don't feel comfortable building the code, please see <1>Anki betas</1>.
+V: Bạn muốn dùng thử bản Anki đang phát triển nhưng ngại tự build thì xem <1>Anki betas</1>.

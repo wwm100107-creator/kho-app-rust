@@ -1,0 +1,43 @@
+# GlazeWM | glzr-io/glazewm
+
+E: V3 is finally out - check out the changelog <1>here</1> 🔥
+V: V3 cuối cùng đã ra mắt - xem các thay đổi <1>tại đây</1> 🔥
+
+E: <1>A tiling window manager for Windows inspired by i3wm.</1>
+V: <1>Trình quản lý cửa sổ dạng xếp gạch cho Windows, lấy cảm hứng từ i3wm.</1>
+
+E: GlazeWM lets you easily organize windows and adjust their layout on the fly by using keyboard-driven commands.
+V: GlazeWM giúp bạn sắp xếp cửa sổ và đổi bố cục ngay lập tức bằng lệnh bàn phím.
+
+E: <1>Installation</1> • <2>Default keybindings</2> • <3>Config documentation</3> • <4>FAQ</4> • <5>Contributing ↗</5>
+V: <1>Cài đặt</1> • <2>Phím tắt mặc định</2> • <3>Tài liệu cấu hình</3> • <4>Câu hỏi thường gặp</4> • <5>Đóng góp ↗</5>
+
+E: Simple YAML configuration
+V: Cấu hình YAML đơn giản
+
+E: Multi-monitor support
+V: Hỗ trợ nhiều màn hình
+
+E: Customizable rules for specific windows
+V: Đặt được quy tắc riêng cho từng cửa sổ
+
+E: Easy one-click installation
+V: Cài dễ bằng một cú bấm
+
+E: Integration with <1>Zebar</1> as a status bar
+V: Kết hợp với <1>Zebar</1> làm thanh trạng thái
+
+E: <1>The latest version of GlazeWM is downloadable via <2>releases</2>.</1> Zebar can optionally be installed as well via a checkbox during installation.
+V: <1>Bản GlazeWM mới nhất có ở <2>trang phát hành</2>.</1> Khi cài, bạn có thể đánh dấu ô để cài thêm Zebar.
+
+E: GlazeWM is also available through several package managers:
+V: GlazeWM cũng có trên vài trình quản lý gói:
+
+E: <1>Winget</1>
+V: <1>Winget</1>
+
+E: <1>Chocolatey</1>
+V: <1>Chocolatey</1>
+
+E: <1>Scoop</1>
+V: <1>Scoop</1>

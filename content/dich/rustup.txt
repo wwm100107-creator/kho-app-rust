@@ -1,0 +1,13 @@
+# rustup | rust-lang/rustup
+
+E: Rustup: the Rust toolchain installer
+V: Rustup: bộ cài công cụ Rust
+
+E: <1>Rustup</1> installs <2>The Rust Programming Language</2> from the official release channels, enabling you to easily switch between stable, beta, and nightly compilers and keep them updated. It makes cross-compiling simpler with binary builds of the standard library for common platforms. And it runs on all platforms Rust supports, including Windows.
+V: <1>Rustup</1> cài <2>ngôn ngữ lập trình Rust</2> từ các kênh phát hành chính thức, giúp bạn dễ dàng đổi giữa trình biên dịch bản ổn định, beta và nightly, và luôn cập nhật chúng. Nó cũng giúp biên dịch cho hệ khác đơn giản hơn nhờ có sẵn thư viện chuẩn đã build cho các nền tảng thông dụng. Rustup chạy trên mọi nền tảng mà Rust hỗ trợ, kể cả Windows.
+
+E: See <1><2>The Rustup book</2></1> for documentation on installing and using Rustup.
+V: Xem <1><2>sách Rustup</2></1> để biết cách cài và dùng Rustup.
+
+E: The latest documentation for the main branch can be found under <1>devel</1>.
+V: Tài liệu mới nhất của nhánh chính có ở <1>devel</1>.

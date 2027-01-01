@@ -1,0 +1,19 @@
+# Tauri | tauri-apps/tauri
+
+E: Tauri is a framework for building tiny, blazingly fast binaries for all major operating systems. Developers can integrate any front-end framework that compiles to HTML, JS and CSS for building their user interface. The backend of the application is a rust-sourced binary with an API that the front-end can interact with.
+V: Tauri là bộ khung để làm app nhỏ gọn, nhanh như chớp cho mọi hệ điều hành lớn. Lập trình viên dùng bất kỳ framework giao diện web nào biên dịch ra HTML, JS và CSS. Phần xử lý của app là một file chạy viết bằng Rust, có API để giao diện gọi tới.
+
+E: The user interface in Tauri apps currently leverages <1><2/></1> as a window handling library on macOS, Windows, Linux, Android and iOS. To render your application, Tauri uses <3>WRY</3>, a library which provides a unified interface to the system webview, leveraging WKWebView on macOS & iOS, WebView2 on Windows, WebKitGTK on Linux and Android System WebView on Android.
+V: Giao diện của app Tauri hiện dùng <1><2/></1> để quản lý cửa sổ trên macOS, Windows, Linux, Android và iOS. Để hiển thị app, Tauri dùng <3>WRY</3>, thư viện cho một cách gọi chung tới webview của hệ thống: WKWebView trên macOS và iOS, WebView2 trên Windows, WebKitGTK trên Linux và Android System WebView trên Android.
+
+E: To learn more about the details of how all of these pieces fit together, please consult this <1>ARCHITECTURE.md</1> document.
+V: Muốn hiểu các phần này ghép với nhau ra sao, đọc <1>ARCHITECTURE.md</1>.
+
+E: If you are interested in making a tauri app, please visit the <1>documentation website</1>.
+V: Nếu bạn muốn làm app bằng Tauri, mời vào <1>trang tài liệu</1>.
+
+E: The quickest way to get started is to install the <1>prerequisites</1> for your system and create a new project with <2><3/></2>. For example with <4/>:
+V: Cách nhanh nhất để bắt đầu là cài <1>những thứ cần có</1> cho hệ điều hành của bạn rồi tạo dự án mới bằng <2><3/></2>. Ví dụ với <4/>:
+
+E: The list of Tauri's features includes, but is not limited to:
+V: Tính năng của Tauri gồm có (và chưa phải tất cả):

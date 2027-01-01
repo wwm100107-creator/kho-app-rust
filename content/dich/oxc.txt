@@ -1,0 +1,43 @@
+# Oxc | oxc-project/oxc
+
+E: <1>/oʊ ɛks siː/</1>
+V: <1>/oʊ ɛks siː/</1>
+
+E: The Oxidation Compiler is a collection of high-performance tools for JavaScript and TypeScript written in Rust.
+V: Oxc (The Oxidation Compiler) là bộ công cụ hiệu năng cao cho JavaScript và TypeScript, viết bằng Rust.
+
+E: Oxc is part of <1>VoidZero</1>'s vision for a unified, high-performance toolchain for JavaScript. It powers <2>Rolldown</2> (<3>Vite</3>'s bundler) and enables the next generation of ultra-fast development tools that work seamlessly together.
+V: Oxc là một phần trong hướng đi của <1>VoidZero</1>: một bộ công cụ JavaScript thống nhất, hiệu năng cao. Nó đứng sau <2>Rolldown</2> (bộ đóng gói của <3>Vite</3>) và mở đường cho thế hệ công cụ phát triển cực nhanh, chạy ăn khớp với nhau.
+
+E: For more information, check out our website at <1>oxc.rs</1>.
+V: Xem thêm trên trang web <1>oxc.rs</1>.
+
+E: <1>* Oxidation is the chemical process that creates rust</1>
+V: <1>* Oxidation (oxy hóa) là quá trình hóa học tạo ra gỉ sắt (rust)</1>
+
+E: 🙋 Who's using Oxc?
+V: 🙋 Ai đang dùng Oxc?
+
+E: <1>Rolldown</1> and <2>Nuxt</2> use Oxc for parsing. <3>Rolldown</3> also uses Oxc for transformation and minification. <4>Nova</4>, <5>swc-node</5>, and <6>knip</6> use <7>oxc_resolver</7> for module resolution. <8>Preact</8>, <9>Shopify</9>, <10>ByteDance</10>, and <11>Shopee</11> use oxlint for linting.
+V: <1>Rolldown</1> và <2>Nuxt</2> dùng Oxc để phân tích cú pháp. <3>Rolldown</3> còn dùng Oxc để chuyển đổi và nén code. <4>Nova</4>, <5>swc-node</5> và <6>knip</6> dùng <7>oxc_resolver</7> để tìm module. <8>Preact</8>, <9>Shopify</9>, <10>ByteDance</10> và <11>Shopee</11> dùng oxlint để soi lỗi.
+
+E: <1>See more projects using Oxc →</1>
+V: <1>Xem thêm các dự án dùng Oxc →</1>
+
+E: 🔧 Lint or Format a Codebase
+V: 🔧 Soi lỗi hoặc định dạng mã nguồn
+
+E: <1>Lint</1>: <2>Oxlint</2> — <3/>
+V: <1>Soi lỗi</1>: <2>Oxlint</2> — <3/>
+
+E: <1>Format</1>: <2>Oxfmt</2> — <3/>
+V: <1>Định dạng</1>: <2>Oxfmt</2> — <3/>
+
+E: 🧰 Build Tooling on Top of Oxc
+V: 🧰 Làm công cụ trên nền Oxc
+
+E: Parse JavaScript and TypeScript: <1>Parser</1>
+V: Phân tích JavaScript và TypeScript: <1>Parser</1>
+
+E: Transform TypeScript, JSX, and modern JavaScript: <1>Transformer</1>
+V: Chuyển đổi TypeScript, JSX và JavaScript đời mới: <1>Transformer</1>

@@ -1,0 +1,43 @@
+# Ryot | ignisda/ryot
+
+E: A self-hosted tracker for what you watch, read, play and train.
+V: App tự dựng để theo dõi những gì bạn xem, đọc, chơi và tập luyện.
+
+E: <1>Live Demo</1> • <2>Documentation</2> • <3>Discord</3> • <4>Pro Features</4>
+V: <1>Chạy thử</1> • <2>Tài liệu</2> • <3>Discord</3> • <4>Tính năng Pro</4>
+
+E: What is Ryot?
+V: Ryot là gì?
+
+E: Ryot (<1>R</1>oll <2>Y</2>our <3>O</3>wn <4>T</4>racker), pronounced "riot", comes with plugins for media and fitness. You can create personal trackers for anything else without code, and install or write plugins that add new kinds of tracking.
+V: Ryot (<1>R</1>oll <2>Y</2>our <3>O</3>wn <4>T</4>racker), đọc là "riot", có sẵn plugin cho giải trí và tập luyện. Bạn tạo được bảng theo dõi riêng cho bất kỳ thứ gì khác mà không cần viết code, và cài hoặc viết plugin để thêm kiểu theo dõi mới.
+
+E: Included Plugins
+V: Plugin có sẵn
+
+E: Media
+V: Giải trí
+
+E: Track movies, TV shows, anime, manga, books, comic books, audiobooks, podcasts, music, visual novels, video games, and videos
+V: Theo dõi phim, chương trình TV, anime, manga, sách, truyện tranh, sách nói, podcast, nhạc, visual novel, game và video
+
+E: Import existing data from services such as Goodreads, Trakt, MyAnimeList, and Audiobookshelf
+V: Nhập dữ liệu có sẵn từ các dịch vụ như Goodreads, Trakt, MyAnimeList và Audiobookshelf
+
+E: Automate tracking through integrations with services such as Jellyfin, Plex, Kodi, and Emby
+V: Tự động theo dõi nhờ tích hợp với Jellyfin, Plex, Kodi, Emby và các dịch vụ khác
+
+E: Organize collections, discover recommendations, write reviews, and monitor upcoming releases
+V: Sắp xếp bộ sưu tập, nhận gợi ý, viết đánh giá và theo dõi thứ sắp ra mắt
+
+E: Fitness
+V: Tập luyện
+
+E: Log workouts with a database of more than 800 exercises
+V: Ghi buổi tập với cơ sở dữ liệu hơn 800 bài tập
+
+E: Build workout routines with rest timers, supersets, and reusable templates
+V: Lập lịch tập có hẹn giờ nghỉ, superset và mẫu dùng lại được
+
+E: Track exercise progress and body measurements over time
+V: Theo dõi tiến bộ của từng bài và số đo cơ thể theo thời gian

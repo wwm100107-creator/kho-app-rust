@@ -1,0 +1,28 @@
+# Neovide | neovide/neovide
+
+E: This is a simple graphical user interface for <1>Neovim</1> (an aggressively refactored and updated Vim editor). Where possible there are some graphical improvements, but functionally it should act like the terminal UI.
+V: Đây là giao diện đồ họa đơn giản cho <1>Neovim</1> (bản Vim đã được viết lại và cập nhật rất mạnh tay). Chỗ nào làm được thì có thêm cải tiến về hình ảnh, còn cách dùng thì giống hệt giao diện trong terminal.
+
+E: To checkout all the <1>cool features</1>, <2>installation instructions</2>, <3>configuration settings</3> and much more, head on over to <4>neovide.dev</4>.
+V: Muốn xem hết <1>các tính năng hay</1>, <2>cách cài</2>, <3>cách cấu hình</3> và nhiều thứ khác, mời bạn vào <4>neovide.dev</4>.
+
+E: <1/> <2>Screenshot of Neovide running on Windows</2>
+V: <1/> <2>Ảnh chụp Neovide chạy trên Windows</2>
+
+E: Neovide requires Neovim <1>0.12+</1>
+V: Neovide cần Neovim <1>0.12+</1>
+
+E: Pre-built releases for macOS, Windows and Linux are published on the <1>GitHub Releases page</1> and each release includes signed installers or AppImage builds. For detailed package-manager commands, verification steps and build from source instructions, see the <2>installation guide on neovide.dev</2>
+V: Bản build sẵn cho macOS, Windows và Linux có ở <1>trang GitHub Releases</1>, mỗi bản gồm bộ cài đã ký số hoặc file AppImage. Lệnh cho từng trình quản lý gói, cách kiểm file và cách tự build từ mã nguồn có trong <2>hướng dẫn cài trên neovide.dev</2>
+
+E: Neovide is maintained in spare time, so please be patient when asking for support. Depending on your question:
+V: Neovide được duy trì trong thời gian rảnh, nên mong bạn kiên nhẫn khi cần hỗ trợ. Tùy câu hỏi của bạn:
+
+E: Use the <1>issue tracker</1> for reproducible bugs or crash reports.
+V: Dùng <1>trang báo lỗi</1> cho lỗi lặp lại được hoặc báo cáo app tự thoát.
+
+E: Open a thread in <1>GitHub Discussions</1> for general questions, tips, or feature ideas.
+V: Mở một chủ đề trong <1>GitHub Discussions</1> để hỏi chung, chia sẻ mẹo hoặc nêu ý tưởng tính năng.
+
+E: Chat in real time on <1>Discord</1> or on <2>Matrix</2> if you want help from other community members.
+V: Trò chuyện trực tiếp trên <1>Discord</1> hoặc <2>Matrix</2> nếu bạn muốn các thành viên khác giúp.

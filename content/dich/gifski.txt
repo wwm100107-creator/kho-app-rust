@@ -1,0 +1,37 @@
+# gifski | ImageOptim/gifski
+
+E: Highest-quality GIF encoder based on <1>pngquant</1>.
+V: Bộ tạo GIF chất lượng cao nhất, dựa trên <1>pngquant</1>.
+
+E: <1><2>gifski</2></1> converts video frames to GIF animations using pngquant's fancy features for efficient cross-frame palettes and temporal dithering. It produces animated GIFs that use thousands of colors per frame.
+V: <1><2>gifski</2></1> chuyển khung hình video thành ảnh động GIF, dùng các tính năng hay của pngquant để chọn bảng màu hiệu quả giữa các khung và trộn màu theo thời gian. Nó cho ra ảnh GIF dùng hàng nghìn màu mỗi khung.
+
+E: It's a CLI tool, but it can also be compiled <1>as a C library</1> for seamless use in other apps.
+V: Đây là công cụ dòng lệnh, nhưng cũng biên dịch được <1>thành thư viện C</1> để dùng trong app khác.
+
+E: Download and install
+V: Tải và cài
+
+E: See <1>releases</1> page for executables.
+V: File chạy có ở trang <1>phát hành</1>.
+
+E: If you have <1>Homebrew</1>, you can also get it with <2/>.
+V: Nếu có <1>Homebrew</1>, bạn cũng lấy được bằng <2/>.
+
+E: If you have <1>Rust from rustup</1> (1.63+), you can also build it from source with <2><3/></2>.
+V: Nếu có <1>Rust từ rustup</1> (1.63+), bạn cũng tự build được từ mã nguồn bằng <2><3/></2>.
+
+E: gifski is a command-line tool. If you're not comfortable with a terminal, try the GUI version for <1>Windows</1> or for <2>macOS</2>.
+V: gifski là công cụ dòng lệnh. Nếu không quen dùng terminal, hãy thử bản có giao diện cho <1>Windows</1> hoặc <2>macOS</2>.
+
+E: From ffmpeg video
+V: Từ video, dùng ffmpeg
+
+E: Tip: Instead of typing file paths, you can drag'n'drop files into the terminal window!
+V: Mẹo: thay vì gõ đường dẫn, bạn có thể kéo thả file vào cửa sổ terminal!
+
+E: If you have ffmpeg installed, you can use it to stream a video directly to the gifski command by adding <1/> to <2/>'s arguments:
+V: Nếu đã cài ffmpeg, bạn truyền thẳng video vào lệnh gifski bằng cách thêm <1/> vào tham số của <2/>:
+
+E: Replace "video.mp4" in the above code with actual path to your video.
+V: Thay "video.mp4" trong lệnh trên bằng đường dẫn thật tới video của bạn.

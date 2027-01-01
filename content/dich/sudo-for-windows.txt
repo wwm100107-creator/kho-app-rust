@@ -1,0 +1,22 @@
+# Sudo for Windows | microsoft/sudo
+
+E: Welcome to the repository for <1>Sudo for Windows</1> 🥪. Sudo for Windows allows users to run elevated commands directly from unelevated terminal windows.
+V: Chào mừng đến với repo của <1>Sudo for Windows</1> 🥪. Sudo for Windows cho bạn chạy lệnh với quyền quản trị ngay từ cửa sổ terminal thường.
+
+E: The "Inbox" version of sudo is available for Windows 11 builds 26045 and later. If you're on an Insiders build with sudo, you can enable it in the Windows Settings app, on the "Developer Features" page.
+V: Bản sudo có sẵn trong Windows dành cho Windows 11 build 26045 trở lên. Nếu dùng bản Insiders có sudo, bạn bật nó trong app Settings của Windows, ở trang "Developer Features".
+
+E: Here you can report issues and file feature requests.
+V: Ở đây bạn báo lỗi và đề nghị tính năng được.
+
+E: Relationship to <1/> on Unix/Linux
+V: Quan hệ với <1/> trên Unix/Linux
+
+E: Everything about permissions and the command line experience is different between Windows and Linux. This project is not a fork of the Unix/Linux <1/> project, nor is it a port of that <2/> project. Instead, Sudo for Windows is a Windows-specific implementation of the <3/> concept.
+V: Quyền hạn và cách dùng dòng lệnh trên Windows và Linux khác nhau hoàn toàn. Dự án này không tách ra từ dự án <1/> của Unix/Linux, cũng không phải bản chuyển của <2/> đó. Sudo for Windows là cách Windows tự làm ý tưởng <3/>.
+
+E: As the two are entirely different applications, you'll find that certain elements of the traditional <1/> experience are not present in Sudo for Windows, and vice versa. Scripts and documentation that are written for <2/> may not be able to be used directly with Sudo for Windows without some modification.
+V: Vì là hai app hoàn toàn khác nhau, vài phần quen thuộc của <1/> truyền thống sẽ không có trong Sudo for Windows, và ngược lại. Script và tài liệu viết cho <2/> có thể không dùng thẳng với Sudo for Windows được mà phải sửa đôi chút.
+
+E: All project documentation is located at <1>aka.ms/sudo-docs</1>. If you would like to contribute to the documentation, please submit a pull request on the <2>Sudo for Windows Documentation repo</2>.
+V: Mọi tài liệu của dự án nằm ở <1>aka.ms/sudo-docs</1>. Muốn góp phần viết tài liệu, mời bạn gửi pull request vào <2>repo tài liệu Sudo for Windows</2>.

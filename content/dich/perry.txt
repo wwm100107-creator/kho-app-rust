@@ -1,0 +1,25 @@
+# Perry | PerryTS/perry
+
+E: <1>Write TypeScript. Ship native.</1>
+V: <1>Viết TypeScript. Ra app chạy thẳng trên máy.</1>
+
+E: Perry compiles TypeScript and JavaScript to native programs for macOS, Windows, Linux, iOS, Android, watchOS, tvOS and the web. The result is one file that runs without Node.js, without a browser engine and without a JavaScript engine inside.
+V: Perry biên dịch TypeScript và JavaScript thành chương trình chạy thẳng trên macOS, Windows, Linux, iOS, Android, watchOS, tvOS và web. Kết quả là một file chạy được mà không cần Node.js, không cần engine trình duyệt, và bên trong cũng không có engine JavaScript.
+
+E: <1>Website</1> · <2>Documentation</2> · <3>Showcase</3> · <4>Examples</4>
+V: <1>Trang web</1> · <2>Tài liệu</2> · <3>Sản phẩm mẫu</3> · <4>Ví dụ</4>
+
+E: Save this as <1/>:
+V: Lưu đoạn này thành <1/>:
+
+E: The <1>installation guide</1> has the other ways to install Perry and what each system needs.
+V: <1>Hướng dẫn cài</1> có các cách cài Perry khác và những thứ từng hệ điều hành cần có.
+
+E: What works
+V: Những gì đã chạy được
+
+E: <1>TypeScript and JavaScript</1>: classes, generators, <2/>, modules, <3/>, <4/>, regular expressions. See <5>what works</5>.
+V: <1>TypeScript và JavaScript</1>: class, generator, <2/>, module, <3/>, <4/>, biểu thức chính quy. Xem <5>what works</5>.
+
+E: <1>Node.js</1>: every built-in module can be imported, among them <2/>, <3/>, <4/>, <5/>, <6/>, <7/> and <8/>. A few only have part of their functions. See <9>Node.js modules</9>.
+V: <1>Node.js</1>: import được mọi module có sẵn, trong đó có <2/>, <3/>, <4/>, <5/>, <6/>, <7/> và <8/>. Một vài module mới có một phần các hàm. Xem <9>Node.js modules</9>.

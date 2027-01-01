@@ -1,0 +1,37 @@
+# FalkorDB | FalkorDB/FalkorDB
+
+E: Ultra-fast, Multi-tenant Graph Database
+V: Cơ sở dữ liệu đồ thị cực nhanh, phục vụ nhiều khách cùng lúc
+
+E: Powering Generative AI, Agent Memory, Cloud Security, and Fraud Detection
+V: Dùng cho AI tạo sinh, trí nhớ của agent, bảo mật đám mây và phát hiện gian lận
+
+E: UNIQUE FEATURES
+V: TÍNH NĂNG RIÊNG CÓ
+
+E: Our goal is to build a high-performance Knowledge Graph tailored for Large Language Models (LLMs), prioritizing exceptionally low latency to ensure fast and efficient information delivery through our Graph Database.
+V: Mục tiêu của chúng tôi là xây một đồ thị tri thức hiệu năng cao cho mô hình ngôn ngữ lớn (LLM), ưu tiên độ trễ cực thấp để đưa thông tin nhanh và hiệu quả qua cơ sở dữ liệu đồ thị của mình.
+
+E: 🆕 <1>FalkorDB</1> is the first <2>queryable <3>Property Graph</3> database to leverage sparse matrices</2> for representing the <4>adjacency matrix</4> in graphs and <5>linear algebra</5> for querying.
+V: 🆕 <1>FalkorDB</1> là <2>cơ sở dữ liệu <3>Property Graph</3> truy vấn được đầu tiên dùng ma trận thưa</2> để biểu diễn <4>ma trận kề</4> của đồ thị, và dùng <5>đại số tuyến tính</5> để truy vấn.
+
+E: <1>Sparse Matrix Representation</1>: Utilizes sparse matrices to represent adjacency matrices, optimizing storage and performance.
+V: <1>Biểu diễn bằng ma trận thưa</1>: dùng ma trận thưa cho ma trận kề, tiết kiệm chỗ lưu và chạy nhanh hơn.
+
+E: <1>Linear Algebra Querying</1>: Employs linear algebra for query execution, enhancing computational efficiency.
+V: <1>Truy vấn bằng đại số tuyến tính</1>: dùng đại số tuyến tính để chạy truy vấn, tính toán hiệu quả hơn.
+
+E: <1>Property Graph Model Compliance</1>: Supports nodes and relationships with attributes, adhering to the Property Graph Model.
+V: <1>Đúng mô hình Property Graph</1>: hỗ trợ nút và quan hệ có thuộc tính, theo đúng mô hình Property Graph.
+
+E: <1>OpenCypher Support:</1> Compatible with <2>OpenCypher</2> query language, including proprietary extensions for advanced querying capabilities.
+V: <1>Hỗ trợ OpenCypher:</1> tương thích ngôn ngữ truy vấn <2>OpenCypher</2>, có thêm phần mở rộng riêng cho truy vấn nâng cao.
+
+E: Explore FalkorDB in action by visiting the <1>Demos</1>.
+V: Xem FalkorDB chạy thật trong phần <1>Demos</1>.
+
+E: <1>Official Docs</1> | <2>Clients</2> | <3>Commands</3> | 📊 <4>Latest Performance Benchmarks</4>
+V: <1>Tài liệu chính thức</1> | <2>Client</2> | <3>Lệnh</3> | 📊 <4>Kết quả đo hiệu năng mới nhất</4>
+
+E: ↗️ Graph, graph database, RAG, graphrag, Retrieval-Augmented Generation,Information Retrieval, Natural Language Processing, LLM, Embeddings, Semantic Search
+V: ↗️ Đồ thị, cơ sở dữ liệu đồ thị, RAG, graphrag, sinh nội dung có tra cứu, tra cứu thông tin, xử lý ngôn ngữ tự nhiên, LLM, embedding, tìm kiếm theo nghĩa

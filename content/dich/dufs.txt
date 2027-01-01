@@ -1,0 +1,43 @@
+# dufs | sigoden/dufs
+
+E: Dufs is a distinctive utility file server that supports static serving, uploading, searching, accessing control, webdav...
+V: Dufs là máy chủ file tiện dụng, cho xem file tĩnh, tải lên, tìm kiếm, phân quyền truy cập, webdav...
+
+E: Serve static files
+V: Chia sẻ file tĩnh
+
+E: Download folder as zip file
+V: Tải cả thư mục dưới dạng file zip
+
+E: Upload files and folders (Drag & Drop)
+V: Tải file và thư mục lên (kéo và thả)
+
+E: Create/Edit/Search files
+V: Tạo/sửa/tìm file
+
+E: Resumable/partial uploads/downloads
+V: Tải lên, tải xuống tiếp được khi bị ngắt giữa chừng
+
+E: Access control
+V: Phân quyền truy cập
+
+E: Support https
+V: Hỗ trợ https
+
+E: Support webdav
+V: Hỗ trợ webdav
+
+E: Easy to use with curl
+V: Dễ dùng với curl
+
+E: With docker
+V: Bằng docker
+
+E: With <1>Homebrew</1>
+V: Bằng <1>Homebrew</1>
+
+E: Binaries on macOS, Linux, Windows
+V: File chạy cho macOS, Linux, Windows
+
+E: Download from <1>Github Releases</1>, unzip and add dufs to your $PATH.
+V: Tải từ <1>Github Releases</1>, giải nén rồi thêm dufs vào $PATH.

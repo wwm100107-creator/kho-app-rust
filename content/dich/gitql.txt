@@ -1,0 +1,16 @@
+# GitQL | AmrDeveloper/GQL
+
+E: GitQL - Git Query Language
+V: GitQL - ngôn ngữ truy vấn Git
+
+E: GitQL is a tool that built using the GitQL SDk to perform SQL like query on your local .git files
+V: GitQL là công cụ xây bằng GitQL SDK, để chạy truy vấn kiểu SQL trên các file .git trong máy bạn
+
+E: GitQL SDK is an in memory query engine implemented from scratch as a set of libraries that allow you to perform high customization in types, schema, data provider, operators and functions, so you can build your own tool to run SQL like query on any kind of data.
+V: GitQL SDK là engine truy vấn trong bộ nhớ, viết từ đầu dưới dạng một bộ thư viện. Bạn tùy chỉnh sâu được kiểu dữ liệu, schema, nguồn dữ liệu, toán tử và hàm, nhờ đó tự làm công cụ chạy truy vấn kiểu SQL trên bất kỳ loại dữ liệu nào.
+
+E: Samples
+V: Ví dụ mẫu
+
+E: Note that all Keywords in GitQL are case-insensitive, similar to SQL.
+V: Lưu ý: mọi từ khóa trong GitQL không phân biệt hoa thường, giống SQL.

@@ -1,0 +1,28 @@
+# Fluvio | fluvio-community/fluvio
+
+E: <1> <2>Composable, Declarative, Stateful Data Streaming System</2> </1>
+V: <1> <2>Hệ thống truyền dữ liệu theo luồng: ghép được, kiểu khai báo, có lưu trạng thái</2> </1>
+
+E: <1>Fluvio</1> is a lean and mean distributed data streaming engine written in Rust. Combined with <2>Stateful DataFlow</2> distributed stream processing framework, Fluvio provides a <3>unified</3> <4>composable</4> <5>distributed streaming</5> and <6>stream processin</6>g paradigm for developers.
+V: <1>Fluvio</1> là engine truyền dữ liệu phân tán gọn và khỏe, viết bằng Rust. Kết hợp với <2>Stateful DataFlow</2>, bộ khung xử lý luồng phân tán, Fluvio cho lập trình viên một cách làm <3>thống nhất</3>, <4>ghép được</4> để <5>truyền dữ liệu phân tán</5> và <6>xử lý luồn</6>g.
+
+E: Quick Start - Get started with Fluvio in 2 minutes or less!
+V: Bắt đầu nhanh - dùng được Fluvio sau 2 phút hoặc ít hơn!
+
+E: Step 1. Download Fluvio Version Manager:
+V: Bước 1. Tải Fluvio Version Manager:
+
+E: Fluvio is installed via the <1>Fluvio Version Manager</1>, shortened to <2/>.
+V: Fluvio được cài bằng <1>Fluvio Version Manager</1>, viết tắt là <2/>.
+
+E: To install <1/>, run the following command:
+V: Để cài <1/>, chạy lệnh sau:
+
+E: <1>TEMPORARY NOTE</1>: While we are transitioning to a new fluvio-community hosted fluvio build and release, you should install the dev version of FVM:
+V: <1>LƯU Ý TẠM THỜI</1>: trong lúc chúng tôi chuyển việc build và phát hành sang fluvio-community, bạn nên cài bản dev của FVM:
+
+E: After we get the fluvio-community based released sorted again, it will return to:
+V: Khi việc phát hành ở fluvio-community ổn định lại, lệnh sẽ trở về như cũ:
+
+E: As part of the initial setup, <1/> will also install the Fluvio CLI available in the stable channel as of the moment of installation.
+V: Trong lần cài đầu, <1/> cũng cài luôn Fluvio CLI, lấy bản ổn định ở thời điểm cài.

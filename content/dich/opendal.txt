@@ -1,0 +1,25 @@
+# OpenDAL | apache/opendal
+
+E: Apache OpenDAL™: <1>One Layer, All Storage.</1>
+V: Apache OpenDAL™: <1>Một lớp, mọi nơi lưu trữ.</1>
+
+E: <1>Apache OpenDAL™</1> (<2/>, pronounced "OH-puhn-dal") is an Open Data Access Layer that keeps application storage code clean, from simple file reads and writes to streaming, byte-range reads, and concurrent uploads.
+V: <1>Apache OpenDAL™</1> (<2/>, đọc là "OH-puhn-dal") là lớp truy cập dữ liệu mở, giúp phần code lưu trữ của app gọn gàng, từ đọc ghi file đơn giản tới đọc theo luồng, đọc một khoảng byte và tải lên song song.
+
+E: Use OpenDAL when your application talks to a single S3 bucket or local directory and you want one API for everyday operations, large transfers, and retries. Keep the same operator model when you test in memory, develop on local disk, or connect to <1>50+ storage services</1> from Rust, Python, Node.js, Java, Go, and more.
+V: Dùng OpenDAL khi app của bạn làm việc với một bucket S3 hoặc thư mục trên máy, và bạn muốn một API cho cả việc hằng ngày, truyền file lớn và thử lại khi lỗi. Cách dùng vẫn như vậy khi bạn thử trong bộ nhớ, phát triển trên ổ đĩa, hay kết nối tới <1>hơn 50 dịch vụ lưu trữ</1> từ Rust, Python, Node.js, Java, Go và nhiều ngôn ngữ khác.
+
+E: Why OpenDAL
+V: Vì sao chọn OpenDAL
+
+E: <1>Clean code for a single backend</1>: read, write, stat, list, copy, and delete through one <2/>. Paths, metadata, and error kinds follow one model across operations.
+V: <1>Code gọn cho một nơi lưu trữ</1>: đọc, ghi, xem thông tin, liệt kê, chép và xóa qua một <2/>. Đường dẫn, thông tin đi kèm và loại lỗi theo cùng một cách ở mọi thao tác.
+
+E: <1>Built for demanding I/O</1>: stream large objects, read only the byte ranges you need, and upload parts concurrently on services with multipart or block writes. Add retries, timeouts, observability, and concurrency limits as layers.
+V: <1>Làm ra cho việc đọc ghi nặng</1>: truyền đối tượng lớn theo luồng, chỉ đọc khoảng byte cần thiết, và tải nhiều phần song song ở các dịch vụ có hỗ trợ. Thêm thử lại, giới hạn thời gian, theo dõi và giới hạn số việc đồng thời dưới dạng các lớp.
+
+E: <1>Portable across environments and backends</1>: use <2/> in tests, <3/> in local development, and object storage, file systems, databases, or key-value services in production. Capability checks show where services differ.
+V: <1>Đổi môi trường và nơi lưu trữ dễ dàng</1>: dùng <2/> khi kiểm thử, <3/> khi phát triển trên máy, và lưu trữ đối tượng, hệ thống file, cơ sở dữ liệu hoặc dịch vụ key-value khi chạy thật. Có phần kiểm tra khả năng để biết các dịch vụ khác nhau ở đâu.
+
+E: <1>Proven in data-intensive systems</1>: projects such as Dify, RAGFlow, LlamaIndex, Databend, RisingWave, GreptimeDB, and Lance build on OpenDAL. Read how <2>ScopeDB accesses object storage with OpenDAL</2>.
+V: <1>Đã chứng minh trong các hệ thống nhiều dữ liệu</1>: những dự án như Dify, RAGFlow, LlamaIndex, Databend, RisingWave, GreptimeDB và Lance đều xây trên OpenDAL. Đọc <2>cách ScopeDB dùng OpenDAL để truy cập lưu trữ đối tượng</2>.

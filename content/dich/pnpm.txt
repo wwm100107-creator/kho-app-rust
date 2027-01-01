@@ -1,0 +1,43 @@
+# pnpm | pnpm/pnpm
+
+E: <1>简体中文</1> | <2>日本語</2> | <3>한국어</3> | <4>Italiano</4> | <5>Português Brasileiro</5>
+V: <1>Tiếng Trung giản thể</1> | <2>Tiếng Nhật</2> | <3>Tiếng Hàn</3> | <4>Tiếng Ý</4> | <5>Tiếng Bồ Đào Nha (Brazil)</5>
+
+E: Fast, disk space efficient package manager:
+V: Trình quản lý gói nhanh, tiết kiệm ổ đĩa:
+
+E: <1>Fast.</1> Up to 2x faster than the alternatives (see <2>benchmark</2>).
+V: <1>Nhanh.</1> Nhanh tới gấp 2 lần các lựa chọn khác (xem <2>kết quả đo</2>).
+
+E: <1>Efficient.</1> Files inside <2/> are linked from a single content-addressable storage.
+V: <1>Tiết kiệm.</1> File trong <2/> được liên kết từ một kho chung duy nhất, lưu theo nội dung.
+
+E: <1><2>Great for monorepos</2>.</1>
+V: <1><2>Rất hợp cho monorepo</2>.</1>
+
+E: <1>Strict.</1> A package can access only dependencies that are specified in its <2/>.
+V: <1>Chặt chẽ.</1> Một gói chỉ dùng được các gói phụ thuộc khai báo trong <2/> của nó.
+
+E: <1>Deterministic.</1> Has a lockfile called <2/>.
+V: <1>Kết quả luôn giống nhau.</1> Có lockfile tên <2/>.
+
+E: <1>Manages your toolchain.</1> Installs the Node.js, Bun, Deno, and Rust versions a project declares, and <2>command-line tools</2> from their publishers' releases.
+V: <1>Quản lý cả bộ công cụ.</1> Cài đúng phiên bản Node.js, Bun, Deno và Rust mà dự án khai báo, và <2>công cụ dòng lệnh</2> lấy từ trang phát hành của tác giả.
+
+E: <1>Not only npm.</1> One <2/> can also install a repository's <3>Cargo</3> and <4>Python</4> dependencies (experimental).
+V: <1>Không chỉ npm.</1> Một lệnh <2/> cài được cả gói <3>Cargo</3> và <4>Python</4> của repo (thử nghiệm).
+
+E: <1>Works everywhere.</1> Supports Windows, Linux, and macOS.
+V: <1>Chạy ở mọi nơi.</1> Hỗ trợ Windows, Linux và macOS.
+
+E: <1>Battle-tested.</1> Used in production by teams of <2>all sizes</2> since 2016.
+V: <1>Đã qua thử thách.</1> Được các nhóm <2>lớn nhỏ đủ cỡ</2> dùng thật từ năm 2016.
+
+E: <1>See the full feature comparison with npm and Yarn</1>.
+V: <1>Xem bảng so sánh tính năng đầy đủ với npm và Yarn</1>.
+
+E: To quote the <1>Rush</1> team:
+V: Trích lời nhóm <1>Rush</1>:
+
+E: Microsoft uses pnpm in Rush repos with hundreds of projects and hundreds of PRs per day, and we've found it to be very fast and reliable.
+V: Microsoft dùng pnpm trong các repo Rush có hàng trăm dự án và hàng trăm PR mỗi ngày, và chúng tôi thấy nó rất nhanh và đáng tin.

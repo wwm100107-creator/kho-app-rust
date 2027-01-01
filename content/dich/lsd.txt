@@ -1,0 +1,31 @@
+# LSD | lsd-rs/lsd
+
+E: <1>Special thanks to:</1> <2/> <3>Maintained with ❤️ + 🤖 by Pochi</3> <4/> <5/> <6><7/></6>
+V: <1>Cảm ơn đặc biệt:</1> <2/> <3>Được Pochi duy trì bằng ❤️ + 🤖</3> <4/> <5/> <6><7/></6>
+
+E: <1>Pochi is an AI agent designed for software development.</1>
+V: <1>Pochi là AI agent làm ra cho việc phát triển phần mềm.</1>
+
+E: <1>It operates within your IDE, using a toolkit of commands to write and refactor code autonomously across your entire project.</1>
+V: <1>Nó chạy trong IDE của bạn, dùng bộ lệnh riêng để tự viết và sửa code trên toàn dự án.</1>
+
+E: This is the documentation for the development version of lsd. Please consult the documentation on <1>the Tags page</1> if you are looking for the documentation of individual releases.
+V: Đây là tài liệu cho bản lsd đang phát triển. Muốn xem tài liệu của từng bản đã phát hành, mời vào <1>trang Tags</1>.
+
+E: The current newest release is: <1>v1.2.0</1>
+V: Bản mới nhất hiện nay: <1>v1.2.0</1>
+
+E: LSD (LSDeluxe)
+V: LSD (LSDeluxe)
+
+E: This project is a rewrite of GNU <1/> with lots of added features like colors, icons, tree-view, more formatting options etc. The project is heavily inspired by the super <2>colorls</2> project.
+V: Dự án này viết lại lệnh <1/> của GNU, thêm nhiều tính năng như màu sắc, biểu tượng, xem dạng cây, nhiều cách hiển thị hơn… Nó lấy cảm hứng rất nhiều từ dự án tuyệt vời <2>colorls</2>.
+
+E: Have a look at the <1>Nerd Font README</1> for help with installing Nerd Fonts
+V: Cách cài Nerd Font xem ở <1>README của Nerd Font</1>
+
+E: In order for icons to work you need to have a patched font like <1>nerd-font</1> or <2>font-awesome</2> installed on your machine and your terminal needs to be configured to use the patched font of your choosing.
+V: Để hiện được biểu tượng, máy bạn cần có phông chữ đã vá như <1>nerd-font</1> hoặc <2>font-awesome</2>, và terminal phải được chỉnh để dùng phông đó.
+
+E: If you intend to install <1/> from source you need to have a working Rust toolchain (obviously) on your machine.
+V: Nếu định cài <1/> từ mã nguồn, máy bạn (dĩ nhiên) cần có sẵn bộ công cụ Rust chạy được.

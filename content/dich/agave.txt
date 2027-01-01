@@ -1,0 +1,16 @@
+# Agave | anza-xyz/agave
+
+E: Benchmarking
+V: Đo tốc độ
+
+E: First, install the nightly build of rustc. <1/> requires the use of the unstable features only available in the nightly build.
+V: Trước hết, cài bản nightly của rustc. <1/> cần các tính năng chưa ổn định, chỉ có trong bản nightly.
+
+E: Run the benchmarks:
+V: Chạy phép đo:
+
+E: Code coverage
+V: Độ bao phủ kiểm thử
+
+E: To generate code coverage statistics:
+V: Để tạo số liệu độ bao phủ kiểm thử:

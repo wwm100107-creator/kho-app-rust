@@ -1,0 +1,25 @@
+# Raspirus | Raspirus/Raspirus
+
+E: The project is currently facing a major front- and backend rewrite which takes place in the <1>experimental branch</1>. Please do not report issues on the main branch, as they will remain until the experimental branch reaches maturity and replaces main.
+V: Dự án đang được viết lại lớn cả giao diện lẫn phần xử lý, trên <1>nhánh experimental</1>. Xin đừng báo lỗi cho nhánh chính, vì các lỗi đó sẽ còn nguyên cho tới khi nhánh experimental đủ chín và thay thế nhánh chính.
+
+E: <1>Raspirus: Empowering Your Malware Protection</1>
+V: <1>Raspirus: thêm sức cho việc chống mã độc</1>
+
+E: Welcome to Raspirus, your lightweight rules-based malware scanner. Originally designed to scan attached USB drives using a Raspberry Pi, Raspirus has evolved into a versatile tool capable of scanning local files and folders as well. Some of its standout features include:
+V: Raspirus là trình quét mã độc gọn nhẹ, dựa trên bộ quy tắc. Ban đầu được làm để quét USB cắm vào Raspberry Pi, nay Raspirus đã thành công cụ đa năng, quét được cả file và thư mục trên máy. Vài điểm nổi bật:
+
+E: <1>Comprehensive File Scans:</1> Raspirus can efficiently scan compressed files, ensuring no threat goes undetected.
+V: <1>Quét kỹ:</1> Raspirus quét được cả file nén, để không bỏ sót mối nguy nào.
+
+E: <1>Privacy Prioritized:</1> Offering a privacy-friendly option, Raspirus keeps your personal information secure.
+V: <1>Ưu tiên riêng tư:</1> Raspirus có lựa chọn tôn trọng riêng tư, giữ thông tin cá nhân của bạn an toàn.
+
+E: <1>Cross-Platform Convenience:</1> Enjoy the benefits of Raspirus protection on a variety of operating systems.
+V: <1>Chạy ở nhiều nơi:</1> dùng Raspirus trên nhiều hệ điều hành.
+
+E: <1>Swift and Dependable:</1> Count on Raspirus for fast and reliable malware detection.
+V: <1>Nhanh và đáng tin:</1> phát hiện mã độc nhanh, ổn định.
+
+E: <1>Sleek Modern Interface:</1> With user-friendliness at its core, Raspirus boasts a beautiful and intuitive UI.
+V: <1>Giao diện hiện đại:</1> Raspirus đẹp, dễ hiểu, đặt sự dễ dùng lên đầu.

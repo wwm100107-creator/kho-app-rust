@@ -1,0 +1,16 @@
+# SoundCraft | storytold/soundcraft
+
+E: <1>Recording, editing and mixing audio; an open-source, modern digital audio workstation (DAW), built in pure Rust.</1>
+V: <1>Thu, dựng và trộn âm thanh: phần mềm làm nhạc (DAW) hiện đại, mã nguồn mở, viết hoàn toàn bằng Rust.</1>
+
+E: A complete digital audio workstation that runs natively on macOS, Windows, Linux and FreeBSD, and in the browser. Multitrack editing, a full mixer with plugins, sends and automation, MIDI, recording and bouncing, and every action scriptable from the command line or by an AI agent.
+V: Phần mềm làm nhạc đầy đủ, chạy thẳng trên macOS, Windows, Linux và FreeBSD, và trên trình duyệt. Dựng nhiều track, bàn trộn đầy đủ với plugin, đường gửi và automation, MIDI, thu âm và xuất trộn, và thao tác nào cũng viết script được từ dòng lệnh hoặc để AI agent làm.
+
+E: <1><2>SoundCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>SoundCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/> <3>The Edit window: tracks, waveforms, MIDI, rulers, markers and the transport, playing the built-in demo song (every sound in it is synthesised by SoundCraft itself).</3>
+V: <1/> <2/> <3>Cửa sổ Edit: các track, sóng âm, MIDI, thước, điểm đánh dấu và thanh phát, đang phát bài nhạc mẫu có sẵn (mọi âm thanh trong đó do chính SoundCraft tổng hợp).</3>
+
+E: SoundCraft follows the workflow audio engineers already know: an <1>Edit window</1> for arranging and editing, a <2>Mix window</2> for balancing, edit modes, tools, playlists, memory locations, AudioSuite processing and the rest. If you've spent years in that workflow, your hands should already know where things are.
+V: SoundCraft theo đúng cách làm việc mà kỹ sư âm thanh đã quen: <1>cửa sổ Edit</1> để sắp xếp và dựng, <2>cửa sổ Mix</2> để cân chỉnh, cùng các chế độ dựng, công cụ, playlist, memory location, xử lý AudioSuite và những thứ còn lại. Nếu bạn đã nhiều năm làm theo cách đó, tay bạn sẽ tự biết mọi thứ nằm ở đâu.

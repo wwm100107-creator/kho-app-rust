@@ -1,0 +1,46 @@
+# OP Studio | ZSeven-W/op-studio
+
+E: <1>Download Cloudspire · 云阙</1> · <2>Install</2> · <3>CLI / MCP</3>
+V: <1>Tải Cloudspire · 云阙</1> · <2>Cài đặt</2> · <3>CLI / MCP</3>
+
+E: <1>Design interfaces, prototype interactions and build 3D models you can edit part by part.</1><2/> <3>Rust · Jian · Native desktop and WebAssembly · Built-in MCP server</3>
+V: <1>Thiết kế giao diện, làm bản mẫu bấm được và dựng mô hình 3D sửa được từng phần.</1><2/> <3>Rust · Jian · App máy tính gốc và WebAssembly · Có sẵn MCP server</3>
+
+E: <1>OP Studio is the new name for OpenPencil.</1> Your existing <2/> files still open. A document can hold interface layouts, screen transitions, slides and editable 3D parts together. Save the source once and choose a different export for each use.
+V: <1>OP Studio là tên mới của OpenPencil.</1> Các file <2/> cũ của bạn vẫn mở được. Một tài liệu có thể chứa chung bố cục giao diện, hiệu ứng chuyển màn hình, trang trình chiếu và các khối 3D sửa được. Lưu một bản gốc rồi chọn kiểu xuất khác nhau cho từng mục đích.
+
+E: Why OP Studio
+V: Vì sao chọn OP Studio
+
+E: What you want to make
+V: Bạn muốn làm gì
+
+E: What you can hand off
+V: Bạn giao được gì
+
+E: An interface from a sketch or screenshot
+V: Giao diện từ bản phác hoặc ảnh chụp màn hình
+
+E: Attach the reference to an agent, then edit layers, components and variables
+V: Gửi ảnh mẫu cho agent, rồi sửa layer, thành phần và biến
+
+E: An <1/> file, assets or <2>frontend code</2>
+V: File <1/>, hình ảnh hoặc <2>mã giao diện</2>
+
+E: A clickable prototype
+V: Bản mẫu bấm được
+
+E: Connect a button to a destination screen, enter Preview and follow the flow
+V: Nối nút với màn hình đích, vào Preview và đi theo luồng
+
+E: A working prototype or an HTML export
+V: Bản mẫu chạy được hoặc bản xuất HTML
+
+E: A 3D asset
+V: Một khối 3D
+
+E: Open the <1>golden pavilion</1>, select the roof and rotate it
+V: Mở <1>golden pavilion</1>, chọn phần mái rồi xoay
+
+E: Copy/Cut/Paste/Duplicate
+V: Chép / cắt / dán / nhân đôi

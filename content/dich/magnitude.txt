@@ -1,0 +1,37 @@
+# Magnitude | magnitudedev/magnitude
+
+E: <1>Run powerful open models on the hardware you already own</1>
+V: <1>Chạy mô hình mở mạnh trên chính phần cứng bạn đang có</1>
+
+E: Magnitude is an open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. One click connects it to the agent you already use (Pi, OpenCode, Hermes, Codex, and more).
+V: Magnitude là engine chạy mô hình AI mã nguồn mở, chia mô hình ra GPU, RAM và SSD để chạy được trên máy Mac và PC thông thường. Dùng được với Apple Silicon, NVIDIA, AMD, Intel, hoặc chỉ có CPU. Một cú bấm là nối với agent bạn đang dùng (Pi, OpenCode, Hermes, Codex và nhiều thứ khác).
+
+E: ⭐ Help us reach more developers and grow the Magnitude community. Star this repo!
+V: ⭐ Giúp chúng tôi đến với nhiều lập trình viên hơn và xây cộng đồng Magnitude. Tặng repo này một sao nhé!
+
+E: Download the installer:
+V: Tải bộ cài:
+
+E: <1>macOS:</1> <2>Apple silicon</2> · <3>Intel</3>
+V: <1>macOS:</1> <2>Apple silicon</2> · <3>Intel</3>
+
+E: <1>Windows:</1> <2>x64</2> · <3>ARM</3>
+V: <1>Windows:</1> <2>x64</2> · <3>ARM</3>
+
+E: <1>Linux x64:</1> <2>.deb</2> · <3>.rpm</3> · <4>.pkg.tar.zst</4>
+V: <1>Linux x64:</1> <2>.deb</2> · <3>.rpm</3> · <4>.pkg.tar.zst</4>
+
+E: <1>Linux ARM64:</1> <2>.deb</2> · <3>.rpm</3>
+V: <1>Linux ARM64:</1> <2>.deb</2> · <3>.rpm</3>
+
+E: Setting up a server? Install the CLI only:
+V: Cài cho máy chủ? Chỉ cài bản dòng lệnh:
+
+E: For more info, see <1>CLI only</1>. For Docker container installs, see <2>Docker</2>.
+V: Xem thêm ở <1>CLI only</1>. Muốn cài bằng container Docker, xem <2>Docker</2>.
+
+E: Why Magnitude?
+V: Vì sao chọn Magnitude?
+
+E: <1>Use your whole machine:</1> streams experts from RAM and SSD, not just your GPU
+V: <1>Dùng hết sức cả máy:</1> nạp dần các "chuyên gia" của mô hình từ RAM và SSD, không chỉ từ GPU

@@ -1,0 +1,25 @@
+# dbt | dbt-labs/dbt
+
+E: <1>dbt v1 development has moved to the <2><3/></2> branch.</1> The <4/> branch now contains all the Apache 2.0 source code of dbt v2.0 — a ground-up rewrite of dbt in Rust. If you're looking for the v1 Python implementation of the dbt framework, switch to <5><6/></5>.
+V: <1>Việc phát triển dbt v1 đã chuyển sang nhánh <2><3/></2>.</1> Nhánh <4/> nay chứa toàn bộ mã nguồn Apache 2.0 của dbt v2.0, bản viết lại từ đầu bằng Rust. Nếu bạn tìm bản v1 viết bằng Python, hãy chuyển sang <5><6/></5>.
+
+E: <1><2>dbt</2></1> enables data analysts and engineers to transform their data using the same practices that software engineers use to build applications.
+V: <1><2>dbt</2></1> giúp người phân tích và kỹ sư dữ liệu biến đổi dữ liệu theo đúng cách mà kỹ sư phần mềm vẫn dùng để làm app.
+
+E: About dbt v2.0
+V: Về dbt v2.0
+
+E: dbt v2.0 is engineered for performance at scale. It parses, compiles, and runs projects in a fraction of the time compared to v1. The source code in this repository is available to everyone under the standard Apache 2.0 license. <1>dbt</1> is a distribution of the dbt repository with dbt-specific customizations released under a <2>dbt product license</2>.
+V: dbt v2.0 được làm ra cho hiệu năng ở quy mô lớn. Nó phân tích, biên dịch và chạy dự án chỉ trong một phần nhỏ thời gian so với v1. Mã nguồn trong repo này mở cho mọi người theo giấy phép Apache 2.0 chuẩn. <1>dbt</1> là bản phân phối của repo này kèm các tùy chỉnh riêng, phát hành theo <2>giấy phép sản phẩm dbt</2>.
+
+E: The big shifts from v1:
+V: Thay đổi lớn so với v1:
+
+E: <1>Faster</1> — parse and compile times are dramatically improved, especially on the largest dbt projects.
+V: <1>Nhanh hơn</1>: thời gian phân tích và biên dịch giảm mạnh, nhất là với các dự án dbt lớn nhất.
+
+E: <1>Stricter</1> — a tightly-defined language specification enforces correctness at parse time.
+V: <1>Chặt chẽ hơn</1>: ngôn ngữ được đặc tả rõ ràng, sai là báo ngay lúc phân tích.
+
+E: <1>More scalable artifacts</1> — v2.0 produces Parquet artifacts that can be easily queried, joined, and analyzed to understand your dbt project. The artifacts encompass everything in the JSON artifacts (e.g. <2/>), which continue to be produced for backwards compatibility.
+V: <1>File kết quả mở rộng tốt hơn</1>: v2.0 tạo ra file Parquet dễ truy vấn, nối bảng và phân tích để hiểu dự án dbt của bạn. Chúng chứa đủ mọi thứ có trong các file JSON (ví dụ <2/>); file JSON vẫn được tạo để tương thích với bản cũ.

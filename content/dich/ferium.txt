@@ -1,0 +1,40 @@
+# Ferium | gorilla-devs/ferium
+
+E: Check out ferium's sister projects <1>ferinth</1> and <2>furse</2>. They are Rust wrappers for the official Modrinth and CurseForge APIs respectively.
+V: Xem thêm hai dự án anh em của ferium là <1>ferinth</1> và <2>furse</2>: thư viện Rust để dùng API chính thức của Modrinth và CurseForge.
+
+E: Ferium is a fast and feature rich CLI program for downloading and updating Minecraft mods from <1>Modrinth</1>, <2>CurseForge</2>, and <3>GitHub Releases</3>, and modpacks from <4>Modrinth</4> and <5>CurseForge</5>. Simply specify the mods you use, and in just one command you can download the latest compatible version of all the mods you configured.
+V: Ferium là công cụ dòng lệnh nhanh, nhiều tính năng, để tải và cập nhật mod Minecraft từ <1>Modrinth</1>, <2>CurseForge</2> và <3>GitHub Releases</3>, và modpack từ <4>Modrinth</4> và <5>CurseForge</5>. Chỉ cần khai các mod bạn dùng, rồi một lệnh là tải về bản tương thích mới nhất của tất cả.
+
+E: Use the CLI to easily automate your modding experience
+V: Dùng dòng lệnh để tự động hóa việc chơi mod
+
+E: Download mods from multiple sources, namely <1>Modrinth</1>, <2>CurseForge</2>, and <3>GitHub Releases</3>
+V: Tải mod từ nhiều nguồn: <1>Modrinth</1>, <2>CurseForge</2> và <3>GitHub Releases</3>
+
+E: Download modpacks from multiple sources, namely <1>Modrinth</1> and <2>CurseForge</2>
+V: Tải modpack từ nhiều nguồn: <1>Modrinth</1> và <2>CurseForge</2>
+
+E: Beautiful and informative UI
+V: Giao diện đẹp, nhiều thông tin
+
+E: Profile info and listing mods
+V: Thông tin hồ sơ và danh sách mod
+
+E: Listing mods verbosely
+V: Danh sách mod chi tiết
+
+E: Upgrading mods/modpacks
+V: Nâng cấp mod/modpack
+
+E: It's super fast due to multithreading for network intensive tasks
+V: Cực nhanh nhờ chạy đa luồng cho phần tải mạng
+
+E: Your results may vary depending on your internet connection.
+V: Kết quả của bạn có thể khác, tùy vào mạng.
+
+E: It downloads my modpack <1>Kupfur</1> with 79 mods in 15 seconds:
+V: Nó tải modpack <1>Kupfur</1> của mình với 79 mod trong 15 giây:
+
+E: User Mods
+V: Mod tự thêm (user mods)

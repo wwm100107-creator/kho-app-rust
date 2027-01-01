@@ -1,0 +1,43 @@
+# broot | Canop/broot
+
+E: Broot is a better way to navigate directories, find files, and launch commands.
+V: Broot là cách tốt hơn để đi lại giữa các thư mục, tìm file và chạy lệnh.
+
+E: <1><2>Complete Documentation</2></1> - <3><4>Installation Instructions</4></3> - <5><6>Contributing or Getting Help</6></5>
+V: <1><2>Tài liệu đầy đủ</2></1> - <3><4>Hướng dẫn cài</4></3> - <5><6>Đóng góp hoặc nhờ giúp</6></5>
+
+E: Get an overview of a directory, even a big one
+V: Nhìn tổng quan một thư mục, kể cả thư mục lớn
+
+E: Hit <1/>
+V: Gõ <1/>
+
+E: Notice the <1>unlisted</1>?
+V: Bạn thấy chữ <1>unlisted</1> không?
+
+E: That's what makes it usable, where the old <1/> command would produce pages of output.
+V: Chính nó làm cho broot dùng được, trong khi lệnh <1/> cũ sẽ in ra hết trang này tới trang khác.
+
+E: <1/> files are properly dealt with to put unwanted files out of your way.
+V: File <1/> được xử lý đúng cách, để những file không cần thiết khỏi vướng mắt bạn.
+
+E: As you sometimes want to see gitignored files, or hidden ones, you'll soon get used to the <1/><2/> and <3/><4/> shortcuts to toggle those visibilities.
+V: Thỉnh thoảng bạn vẫn muốn xem file bị gitignore hoặc file ẩn; bạn sẽ sớm quen với phím tắt <1/><2/> và <3/><4/> để bật tắt chúng.
+
+E: (you can ignore them though, see <1>documentation</1>).
+V: (cũng có thể bỏ qua chúng, xem <1>tài liệu</1>).
+
+E: Find a directory, then <1/> to it
+V: Tìm một thư mục rồi <1/> tới đó
+
+E: type a few letters
+V: gõ vài chữ cái
+
+E: Hit <1/><2/> and you're back to the terminal in the desired location.
+V: Bấm <1/><2/> là bạn trở lại terminal, ở đúng chỗ muốn tới.
+
+E: This way, you can navigate to a directory with the minimum amount of keystrokes, even if you don't exactly remember where it is.
+V: Nhờ vậy, bạn tới một thư mục với số lần gõ ít nhất, kể cả khi không nhớ chính xác nó nằm đâu.
+
+E: Broot is fast and doesn't block (any keystroke interrupts the current search to start the next one).
+V: Broot nhanh và không bắt bạn chờ (phím nào gõ vào cũng dừng lượt tìm hiện tại để bắt đầu lượt mới).

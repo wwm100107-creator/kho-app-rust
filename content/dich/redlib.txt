@@ -1,0 +1,37 @@
+# Redlib | redlib-org/redlib
+
+E: An alternative private front-end to Reddit, with its origins in <1>Libreddit</1>.
+V: Giao diện riêng tư để xem Reddit, phát triển từ <1>Libreddit</1>.
+
+E: <1>10-second pitch:</1> Redlib is a private front-end like <2>Invidious</2> but for Reddit. Browse the coldest takes of <3>r/unpopularopinion</3> without being <4>tracked</4>.
+V: <1>Giới thiệu trong 10 giây:</1> Redlib là giao diện riêng tư giống <2>Invidious</2>, nhưng dành cho Reddit. Lướt những ý kiến ngược đời ở <3>r/unpopularopinion</3> mà không bị <4>theo dõi</4>.
+
+E: 🚀 Fast: written in Rust for blazing-fast speeds and memory safety
+V: 🚀 Nhanh: viết bằng Rust nên nhanh như chớp và an toàn bộ nhớ
+
+E: ☁️ Light: no JavaScript, no ads, no tracking, no bloat
+V: ☁️ Nhẹ: không JavaScript, không quảng cáo, không theo dõi, không cồng kềnh
+
+E: 🕵 Private: all requests are proxied through the server, including media
+V: 🕵 Riêng tư: mọi yêu cầu đều đi qua máy chủ trung gian, kể cả ảnh và video
+
+E: 🔒 Secure: strong <1>Content Security Policy</1> prevents browser requests to Reddit
+V: 🔒 An toàn: <1>Content Security Policy</1> chặt chẽ ngăn trình duyệt gửi yêu cầu tới Reddit
+
+E: Instances
+V: Các máy chủ đang chạy
+
+E: 🔗 <1>Want to automatically redirect Reddit links to Redlib? Use <2>LibRedirect</2> or <3>Privacy Redirect</3>!</1>
+V: 🔗 <1>Muốn link Reddit tự chuyển sang Redlib? Dùng <2>LibRedirect</2> hoặc <3>Privacy Redirect</3>!</1>
+
+E: An up-to-date table of instances is available in <1>Markdown</1> and <2>machine-readable JSON</2>.
+V: Bảng máy chủ mới nhất có ở dạng <1>Markdown</1> và <2>JSON cho máy đọc</2>.
+
+E: Both files are part of the <1>redlib-instances</1> repository. To contribute your <2>self-hosted instance</2> to the list, see the <3>redlib-instances README</3>.
+V: Cả hai file nằm trong repo <1>redlib-instances</1>. Muốn thêm <2>máy chủ bạn tự dựng</2> vào danh sách, xem <3>README của redlib-instances</3>.
+
+E: For information on instance uptime, see the <1>Uptime Robot status page</1>.
+V: Muốn biết máy chủ nào đang hoạt động, xem <1>trang trạng thái Uptime Robot</1>.
+
+E: Find Redlib on 💬 <1>Matrix</1>, 🐋 <2>Quay.io</2>, <3>GitHub</3>, and 🦊 <4>GitLab</4>.
+V: Tìm Redlib trên 💬 <1>Matrix</1>, 🐋 <2>Quay.io</2>, <3>GitHub</3> và 🦊 <4>GitLab</4>.

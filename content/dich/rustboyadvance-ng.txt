@@ -1,0 +1,43 @@
+# RustBoyAdvance-ng | michelhe/rustboyadvance-ng
+
+E: Nintendo GameBoy Advance ™ emulator and debugger, written in rust.
+V: Trình giả lập và gỡ lỗi Nintendo GameBoy Advance ™, viết bằng Rust.
+
+E: WebAssembly Demo: <1/>
+V: Bản chạy thử trên web (WebAssembly): <1/>
+
+E: Progress
+V: Tiến độ
+
+E: Emulation Todo:
+V: Việc cần làm cho phần giả lập:
+
+E: <1>CGB audio (4 wave generator channels)</1> Implemented (PSG channels 1-4)
+V: <1>Âm thanh CGB (4 kênh tạo sóng)</1> Đã làm xong (kênh PSG 1-4)
+
+E: Testing & Accuracy Suites
+V: Thử nghiệm và các bộ đo độ chính xác
+
+E: See <1>tests/README.md</1> for instructions on downloading pinned open-source test assets (<2/>, <3/>, <4/>) and running the headless accuracy suites (<5/>, <6/>, and <7/>) locally.
+V: Xem <1>tests/README.md</1> để biết cách tải các bộ thử mã nguồn mở đã cố định phiên bản (<2/>, <3/>, <4/>) và chạy các bộ đo độ chính xác không cần màn hình (<5/>, <6/> và <7/>) trên máy bạn.
+
+E: Android Application
+V: App Android
+
+E: The android project is placed inside <1/>. To build it, open it with Android Studio.
+V: Dự án Android nằm trong <1/>. Để build, hãy mở nó bằng Android Studio.
+
+E: You also need to set up rust to build android targets with NDK.
+V: Bạn cũng cần thiết lập Rust để build cho Android bằng NDK.
+
+E: TODO - instructions
+V: CHƯA XONG - sẽ viết hướng dẫn
+
+E: More Screenshots
+V: Thêm ảnh chụp màn hình
+
+E: Links and attribution
+V: Link và ghi công
+
+E: <1>ARM7TDMI Technical Reference Manual</1> Technical Reference Manuals are <2>fun</2>.
+V: <1>ARM7TDMI Technical Reference Manual</1> Tài liệu tham khảo kỹ thuật <2>vui</2> lắm.

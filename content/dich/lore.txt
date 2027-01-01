@@ -1,0 +1,37 @@
+# Lore | EpicGames/lore
+
+E: <1>Next-generation open source version control</1>
+V: <1>Hệ quản lý phiên bản mã nguồn mở thế hệ mới</1>
+
+E: <1>Download Lore</1> · <2>Quickstart</2> · <3>Read the docs</3> · <4>Join the conversation</4>
+V: <1>Tải Lore</1> · <2>Bắt đầu nhanh</2> · <3>Đọc tài liệu</3> · <4>Tham gia trò chuyện</4>
+
+E: About Lore
+V: Về Lore
+
+E: Lore is an open source version control system designed for unprecedented scalability of both data and teams. It is optimized for projects that combine code with large binary assets, including games and entertainment, and caters for the needs of developers and artists alike.
+V: Lore là hệ quản lý phiên bản mã nguồn mở, được thiết kế để mở rộng chưa từng có, cả về dữ liệu lẫn số người. Nó tối ưu cho các dự án vừa có code vừa có file nhị phân lớn, gồm game và giải trí, và phục vụ cả lập trình viên lẫn họa sĩ.
+
+E: Lore is pre-1.0 and under active development. Interfaces, on-disk formats, and APIs may change between releases.
+V: Lore chưa tới bản 1.0 và đang được phát triển tích cực. Giao diện, định dạng lưu trên đĩa và API có thể thay đổi giữa các bản.
+
+E: <1><2>(back to top)</2></1>
+V: <1><2>(về đầu trang)</2></1>
+
+E: Get started with Lore
+V: Bắt đầu với Lore
+
+E: <1>Quickstart</1> — install Lore and make your first commit by following the <2>quickstart guide</2>.
+V: <1>Bắt đầu nhanh</1>: cài Lore và tạo commit đầu tiên theo <2>hướng dẫn nhanh</2>.
+
+E: <1>Read the docs</1> — delve into Lore's ethos and architecture in the <2>Lore documentation</2>.
+V: <1>Đọc tài liệu</1>: tìm hiểu triết lý và kiến trúc của Lore trong <2>tài liệu Lore</2>.
+
+E: <1>Have questions?</1> — the <2>FAQ</2> covers licensing, supported platforms, production readiness, and how Lore compares to other version control systems.
+V: <1>Có câu hỏi?</1> <2>Câu hỏi thường gặp</2> nói về giấy phép, nền tảng hỗ trợ, đã dùng thật được chưa, và Lore so với các hệ quản lý phiên bản khác.
+
+E: <1>See where Lore is headed</1> — the <2>roadmap</2> lays out the big-rock features by time horizon, from scalable locking to an open source desktop client.
+V: <1>Xem Lore sẽ đi tới đâu</1>: <2>kế hoạch</2> nêu các tính năng lớn theo từng giai đoạn, từ khóa file mở rộng được tới app máy tính mã nguồn mở.
+
+E: <1>Join the conversation</1> — chat with us and our community on <2>Discord</2>.
+V: <1>Tham gia trò chuyện</1>: nói chuyện với chúng tôi và cộng đồng trên <2>Discord</2>.

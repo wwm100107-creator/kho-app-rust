@@ -1,0 +1,25 @@
+# code2prompt | mufeedvh/code2prompt
+
+E: Convert your codebase into a single LLM prompt.
+V: Biến cả mã nguồn của bạn thành một prompt cho LLM.
+
+E: <1><2>Website</2></1> • <3><4>Documentation</4></3> • <5><6>Discord</6></5>
+V: <1><2>Trang web</2></1> • <3><4>Tài liệu</4></3> • <5><6>Discord</6></5>
+
+E: <1>Code2Prompt</1> is a powerful context engineering tool designed to ingest codebases and format them for Large Language Models. Whether you are manually copying context for ChatGPT, building AI agents via Python, or running a MCP server, Code2Prompt streamlines the context preparation process.
+V: <1>Code2Prompt</1> là công cụ mạnh để chuẩn bị ngữ cảnh: đọc mã nguồn và sắp xếp lại cho mô hình ngôn ngữ lớn. Dù bạn tự chép ngữ cảnh cho ChatGPT, làm AI agent bằng Python hay chạy MCP server, Code2Prompt đều giúp việc này gọn hơn.
+
+E: To enable optional Wayland support (e.g., for clipboard integration on Wayland-based systems), use the <1/> feature flag:
+V: Để bật hỗ trợ Wayland (ví dụ để dùng clipboard trên hệ Wayland), dùng tính năng <1/>:
+
+E: Homebrew
+V: Homebrew
+
+E: SDK with pip 🐍
+V: SDK bằng pip 🐍
+
+E: Once installed, generating a prompt from your codebase is as simple as pointing the tool to your directory.
+V: Cài xong, muốn tạo prompt từ mã nguồn, bạn chỉ cần trỏ công cụ vào thư mục của mình.
+
+E: <1>Basic Usage</1>: Generate a prompt from the current directory. Output goes to stdout by default; use <2/> to copy it to the clipboard.
+V: <1>Cách dùng cơ bản</1>: tạo prompt từ thư mục hiện tại. Mặc định in ra stdout; dùng <2/> để chép vào clipboard.

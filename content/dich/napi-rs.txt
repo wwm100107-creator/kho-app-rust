@@ -1,0 +1,19 @@
+# NAPI-RS | napi-rs/napi-rs
+
+E: This project was initialized from <1>xray</1>
+V: Dự án này ban đầu tách ra từ <1>xray</1>
+
+E: A framework for building compiled <1/> add-ons in <2/> via Node-API. Website: <3/>
+V: Bộ khung để làm add-on <1/> đã biên dịch bằng <2/>, qua Node-API. Trang web: <3/>
+
+E: Taste
+V: Thử qua
+
+E: You can start from <1>package-template</1> to play with <2/>
+V: Bạn có thể bắt đầu từ <1>package-template</1> để thử <2/>
+
+E: Define JavaScript functions
+V: Khai báo hàm JavaScript
+
+E: more examples at <1>examples</1>
+V: thêm ví dụ trong <1>examples</1>

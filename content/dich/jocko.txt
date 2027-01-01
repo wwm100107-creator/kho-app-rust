@@ -1,0 +1,31 @@
+# Jocko | travisjeffery/jocko
+
+E: Kafka-compatible distributed commit log broker in Rust — single binary, zero ZooKeeper.
+V: Máy chủ sổ ghi phân tán tương thích Kafka, viết bằng Rust: một file chạy, không cần ZooKeeper.
+
+E: Implement a Kafka-compatible broker in Rust
+V: Làm một máy chủ tương thích Kafka bằng Rust
+
+E: Wire-protocol compatible with Apache Kafka so standard Kafka clients (<1/>, <2/>, <3/>, <4/>, <5/>, etc.) work out of the box
+V: Tương thích giao thức mạng của Apache Kafka, nên các client Kafka thông thường (<1/>, <2/>, <3/>, <4/>, <5/>…) chạy được ngay
+
+E: Distribute a single standalone binary with no JVM and no ZooKeeper
+V: Phát hành chỉ một file chạy độc lập, không cần JVM và không cần ZooKeeper
+
+E: Embedded Raft consensus (<1/>) for cluster metadata and automatic leader failover
+V: Có sẵn đồng thuận Raft (<1/>) cho thông tin của cụm và tự đổi máy dẫn đầu khi có sự cố
+
+E: Smarter operational defaults, including disk-percentage retention (<1/>) alongside time and byte retention
+V: Thiết lập vận hành mặc định thông minh hơn, gồm giữ dữ liệu theo phần trăm ổ đĩa (<1/>) bên cạnh theo thời gian và dung lượng
+
+E: Clean, modular workspace architecture that is easy to read, test, and extend
+V: Mã nguồn sạch, chia module, dễ đọc, dễ kiểm thử và mở rộng
+
+E: <1>51 Apache Kafka wire-protocol APIs</1> (<2/>, <3/>, <4/>, <5/>, <6/>, <7/>, Classic & KIP-848 Consumer Groups, EOS Transactions, Topic/Partition/Config/Quota/Reassignment Admin, SASL, ACLs, SCRAM, Quorum & Cluster introspection)
+V: <1>51 API theo giao thức mạng của Apache Kafka</1> (<2/>, <3/>, <4/>, <5/>, <6/>, <7/>, nhóm người nhận kiểu cũ và KIP-848, giao dịch EOS, quản trị topic/partition/cấu hình/hạn mức/chia lại, SASL, ACL, SCRAM, xem trạng thái quorum và cụm)
+
+E: <1>Durable commit log engine</1>: RecordBatch v2 (plus v0/v1 upconversion), CRC32C checks, zero-decompression passthrough, <2/>/<3/>/<4/>/<5/>/<6/>, sparse <7/>/<8/>, crash recovery, <9/>, <10/>, <11/>, and key-based log compaction
+V: <1>Engine sổ ghi bền</1>: RecordBatch v2 (kèm nâng từ v0/v1), kiểm CRC32C, chuyển thẳng không cần giải nén, <2/>/<3/>/<4/>/<5/>/<6/>, <7/>/<8/> thưa, phục hồi sau khi sập, <9/>, <10/>, <11/>, và dồn sổ theo khóa
+
+E: <1>Replication & failover</1>: Embedded Raft controller with KIP-590 request forwarding, dynamic node join (<2/>), leader/follower log replication, ISR tracking, <3/>, <4/>, and automatic leader failover
+V: <1>Nhân bản và chuyển dự phòng</1>: bộ điều khiển Raft có sẵn, chuyển tiếp yêu cầu theo KIP-590, thêm máy khi đang chạy (<2/>), nhân bản sổ giữa máy dẫn đầu và máy theo sau, theo dõi ISR, <3/>, <4/>, và tự đổi máy dẫn đầu

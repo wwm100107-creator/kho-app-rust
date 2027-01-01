@@ -1,0 +1,16 @@
+# Firecracker | firecracker-microvm/firecracker
+
+E: Our mission is to enable secure, multi-tenant, minimal-overhead execution of container and function workloads.
+V: Sứ mệnh của chúng tôi là giúp chạy container và function an toàn, nhiều khách dùng chung, tốn thêm ít tài nguyên nhất.
+
+E: Read more about the Firecracker Charter <1>here</1>.
+V: Đọc thêm về tôn chỉ của Firecracker <1>ở đây</1>.
+
+E: What is Firecracker?
+V: Firecracker là gì?
+
+E: Firecracker is an open source virtualization technology that is purpose-built for creating and managing secure, multi-tenant container and function-based services that provide serverless operational models. Firecracker runs workloads in lightweight virtual machines, called microVMs, which combine the security and isolation properties provided by hardware virtualization technology with the speed and flexibility of containers.
+V: Firecracker là công nghệ ảo hóa mã nguồn mở, làm riêng để tạo và quản lý các dịch vụ dạng container và function an toàn, nhiều khách dùng chung, theo kiểu không cần lo máy chủ. Firecracker chạy chương trình trong các máy ảo rất nhẹ gọi là microVM, kết hợp sự an toàn và cách ly của ảo hóa phần cứng với tốc độ và sự linh hoạt của container.
+
+E: The main component of Firecracker is a virtual machine monitor (VMM) that uses the Linux Kernel Virtual Machine (KVM) to create and run microVMs. Firecracker can also run a guest as a <1>Nitro Sandbox</1>, isolated by the AWS Nitro System instead of KVM. Firecracker has a minimalist design. It excludes unnecessary devices and guest-facing functionality to reduce the memory footprint and attack surface area of each microVM. This improves security, decreases the startup time, and increases hardware utilization. Firecracker has also been integrated in container runtimes, for example <2>Kata Containers</2> and <3>Flintlock</3>.
+V: Phần chính của Firecracker là trình giám sát máy ảo (VMM), dùng KVM của nhân Linux để tạo và chạy microVM. Firecracker cũng chạy được máy khách dưới dạng <1>Nitro Sandbox</1>, cách ly bằng AWS Nitro System thay cho KVM. Firecracker thiết kế tối giản: bỏ các thiết bị và chức năng không cần để mỗi microVM tốn ít bộ nhớ và ít chỗ có thể bị tấn công. Nhờ vậy an toàn hơn, khởi động nhanh hơn và tận dụng phần cứng tốt hơn. Firecracker cũng đã được gắn vào các trình chạy container, như <2>Kata Containers</2> và <3>Flintlock</3>.

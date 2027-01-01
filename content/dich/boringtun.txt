@@ -1,0 +1,34 @@
+# BoringTun | cloudflare/boringtun
+
+E: Warning
+V: Cảnh báo
+
+E: Boringtun is currently undergoing a restructuring. You should probably not rely on or link to the master branch right now. Instead you should use the crates.io page.
+V: Boringtun đang được sắp xếp lại. Lúc này bạn không nên dựa vào hay dẫn link tới nhánh master. Hãy dùng trang crates.io.
+
+E: boringtun:
+V: boringtun:
+
+E: boringtun-cli
+V: boringtun-cli
+
+E: <1>BoringTun</1> is an implementation of the <2>WireGuard<3>®</3></2> protocol designed for portability and speed.
+V: <1>BoringTun</1> là bản cài đặt giao thức <2>WireGuard<3>®</3></2>, làm ra để dễ mang đi nhiều nền tảng và chạy nhanh.
+
+E: <1>BoringTun</1> is successfully deployed on millions of <2>iOS</2> and <3>Android</3> consumer devices as well as thousands of Cloudflare Linux servers.
+V: <1>BoringTun</1> đang chạy tốt trên hàng triệu thiết bị <2>iOS</2> và <3>Android</3>, cùng hàng nghìn máy chủ Linux của Cloudflare.
+
+E: The project consists of two parts:
+V: Dự án gồm hai phần:
+
+E: The executable <1/>, a <2>userspace WireGuard</2> implementation for Linux and macOS.
+V: File chạy <1/>, một bản <2>WireGuard chạy ở tầng người dùng</2> cho Linux và macOS.
+
+E: The library <1/> that can be used to implement fast and efficient WireGuard client apps on various platforms, including iOS and Android. It implements the underlying WireGuard protocol, without the network or tunnel stacks, those can be implemented in a platform idiomatic way.
+V: Thư viện <1/> để làm app WireGuard nhanh, hiệu quả trên nhiều nền tảng, gồm iOS và Android. Nó làm phần giao thức WireGuard bên dưới, không gồm phần mạng hay đường hầm; các phần đó bạn làm theo cách riêng của từng nền tảng.
+
+E: You can install this project using <1/>:
+V: Cài dự án này bằng <1/>:
+
+E: As per the specification, to start a tunnel use:
+V: Theo đặc tả, để mở một đường hầm, dùng:

@@ -1,0 +1,55 @@
+# imessage-exporter | ReagentX/imessage-exporter
+
+E: This crate provides both a library to interact with iMessage data as well as a binary that can perform some useful read-only operations using that data. The aim of this project is to provide the most comprehensive and accurate representation of iMessage data available.
+V: Crate này gồm một thư viện để làm việc với dữ liệu iMessage, và một file chạy làm được vài việc hữu ích chỉ đọc trên dữ liệu đó. Mục tiêu của dự án là thể hiện dữ liệu iMessage đầy đủ và chính xác nhất có thể.
+
+E: This free and open-source software can:
+V: Phần mềm miễn phí, mã nguồn mở này có thể:
+
+E: Save, export, backup, and archive iMessage data to open, portable formats
+V: Lưu, xuất, sao lưu và cất giữ dữ liệu iMessage ở định dạng mở, dùng được ở nơi khác
+
+E: Preserve multimedia content (images, videos, audio) from conversations
+V: Giữ lại nội dung đa phương tiện (ảnh, video, âm thanh) trong cuộc trò chuyện
+
+E: Facilitate easy migration of message history between devices and platforms
+V: Giúp chuyển lịch sử tin nhắn giữa các thiết bị và nền tảng dễ dàng
+
+E: Run diagnostics on the iMessage database
+V: Chạy chẩn đoán trên cơ sở dữ liệu iMessage
+
+E: Give you full ownership and control over your communication history
+V: Cho bạn toàn quyền sở hữu và kiểm soát lịch sử liên lạc của mình
+
+E: Support compliance with data retention policies or legal requirements
+V: Giúp đáp ứng quy định lưu giữ dữ liệu hoặc yêu cầu pháp lý
+
+E: Run on macOS, Linux, and Windows
+V: Chạy trên macOS, Linux và Windows
+
+E: Example Export
+V: Ví dụ bản xuất
+
+E: Binary
+V: File chạy
+
+E: The <1/> binary exports iMessage data to <2/> or <3/> formats. It can also run diagnostics to find problems with the iMessage database.
+V: File chạy <1/> xuất dữ liệu iMessage ra định dạng <2/> hoặc <3/>. Nó cũng chạy chẩn đoán để tìm vấn đề trong cơ sở dữ liệu iMessage.
+
+E: Installation instructions for the binary are located <1>here</1>.
+V: Cách cài file chạy xem <1>ở đây</1>.
+
+E: Multi-part messages
+V: Tin nhắn gồm nhiều phần
+
+E: Replies/Threads
+V: Trả lời và chuỗi tin
+
+E: Expressives
+V: Hiệu ứng tin nhắn
+
+E: Tapbacks
+V: Thả cảm xúc (Tapback)
+
+E: Stickers
+V: Nhãn dán

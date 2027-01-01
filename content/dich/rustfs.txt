@@ -1,0 +1,28 @@
+# RustFS | rustfs/rustfs
+
+E: RustFS is a high-performance, distributed object storage system built in Rust.
+V: RustFS là hệ thống lưu trữ đối tượng phân tán, hiệu năng cao, viết bằng Rust.
+
+E: <1>Getting Started</1> · <2>Docs</2> · <3>Bug reports</3> · <4>Discussions</4>
+V: <1>Bắt đầu</1> · <2>Tài liệu</2> · <3>Báo lỗi</3> · <4>Thảo luận</4>
+
+E: English | <1>简体中文</1> | <2>Deutsch</2> | <3>Español</3> | <4>français</4> | <5>日本語</5> | <6>한국어</6> | <7>Portuguese</7> | <8>Русский</8>
+V: Tiếng Anh | <1>Tiếng Trung giản thể</1> | <2>Tiếng Đức</2> | <3>Tiếng Tây Ban Nha</3> | <4>Tiếng Pháp</4> | <5>Tiếng Nhật</5> | <6>Tiếng Hàn</6> | <7>Tiếng Bồ Đào Nha</7> | <8>Tiếng Nga</8>
+
+E: RustFS is a high-performance, distributed object storage system built in Rust—one of the most loved programming languages worldwide. RustFS combines the simplicity of MinIO with the memory safety and raw performance of Rust. It offers broad S3 API compatibility for supported features, is completely open-source, and is optimized for data lakes, AI, and big data workloads.
+V: RustFS là hệ thống lưu trữ đối tượng phân tán, hiệu năng cao, viết bằng Rust, một trong những ngôn ngữ được yêu thích nhất thế giới. RustFS kết hợp sự đơn giản của MinIO với sự an toàn bộ nhớ và tốc độ của Rust. Nó tương thích rộng với S3 API ở những tính năng đã hỗ trợ, mở mã nguồn hoàn toàn, và tối ưu cho hồ dữ liệu, AI và dữ liệu lớn.
+
+E: Unlike other storage systems, RustFS is released under the permissible Apache 2.0 license, avoiding the restrictions of AGPL. With Rust as its foundation, RustFS delivers superior speed and secure distributed features for next-generation object storage.
+V: Khác với nhiều hệ thống lưu trữ khác, RustFS dùng giấy phép thoáng Apache 2.0, không bị ràng buộc như AGPL. Trên nền Rust, RustFS cho tốc độ cao và các tính năng phân tán an toàn cho kiểu lưu trữ đối tượng thế hệ mới.
+
+E: Feature & Status
+V: Tính năng và tình trạng
+
+E: <1>High Performance</1>: Built with Rust to ensure maximum speed and resource efficiency.
+V: <1>Hiệu năng cao</1>: viết bằng Rust để nhanh nhất và tiết kiệm tài nguyên nhất.
+
+E: <1>Distributed Architecture</1>: Scalable and fault-tolerant design suitable for large-scale deployments.
+V: <1>Kiến trúc phân tán</1>: mở rộng được và chịu lỗi, hợp với hệ thống lớn.
+
+E: <1>S3 Compatibility</1>: Seamless integration with common S3-compatible applications and tools; current coverage is tracked in the <2>S3 compatibility matrix</2>.
+V: <1>Tương thích S3</1>: dùng được với các app và công cụ S3 thông dụng; mức hỗ trợ hiện tại ghi trong <2>bảng tương thích S3</2>.

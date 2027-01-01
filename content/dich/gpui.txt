@@ -1,0 +1,31 @@
+# GPUI | zed-industries/gpui
+
+E: What is GPUI?
+V: GPUI là gì?
+
+E: GPUI is a GPU-accelerated UI framework for Rust from the creators of <1>Zed</1> and <2>Delta</2>. It runs natively on macOS, Windows, Linux, and FreeBSD, and in the browser via WebAssembly. iOS support is experimental. GPUI is free and open source under Apache-2.0.
+V: GPUI là bộ khung giao diện cho Rust, tăng tốc bằng GPU, của nhóm làm ra <1>Zed</1> và <2>Delta</2>. Nó chạy thẳng trên macOS, Windows, Linux và FreeBSD, và chạy trong trình duyệt bằng WebAssembly. Bản iOS còn thử nghiệm. GPUI miễn phí, mã nguồn mở theo Apache-2.0.
+
+E: Pre-1.0 Status
+V: Chưa tới bản 1.0
+
+E: GPUI is pre-1.0 and evolves actively alongside Zed and Delta, so releases can include breaking API changes.
+V: GPUI chưa tới 1.0 và thay đổi liên tục cùng Zed và Delta, nên bản mới có thể đổi API khiến code cũ không chạy.
+
+E: <1>Rust version:</1> GPUI makes no guarantees about a minimum supported Rust version (MSRV) and tracks the latest stable release (<2/>). <3>Multithreaded web builds</3>, the default on web, require nightly Rust.
+V: <1>Phiên bản Rust:</1> GPUI không hứa phiên bản Rust tối thiểu (MSRV) mà đi theo bản ổn định mới nhất (<2/>). <3>Bản web nhiều luồng</3>, mặc định khi chạy web, cần Rust nightly.
+
+E: <1>Fast:</1> Draws directly on each platform's graphics API (<2/>, <3/>, <4/>, WebAssembly) at 120fps.
+V: <1>Nhanh:</1> vẽ thẳng bằng API đồ họa của từng nền tảng (<2/>, <3/>, <4/>, WebAssembly) ở 120fps.
+
+E: <1>Familiar layout & styling:</1> Flexbox layout alongside spacing, colors, borders, and hover states written as Rust method calls that read like Tailwind classes.
+V: <1>Bố cục và kiểu dáng quen thuộc:</1> bố cục Flexbox cùng khoảng cách, màu, viền và trạng thái rê chuột, viết bằng lời gọi hàm Rust đọc lên như class của Tailwind.
+
+E: <1>Declarative views, explicit state:</1> Views build element trees from state like React, without a Virtual DOM or hooks: update a plain Rust struct, call <2/>, and GPUI draws the next frame.
+V: <1>Giao diện kiểu khai báo, trạng thái rõ ràng:</1> phần hiển thị dựng cây phần tử từ trạng thái như React, nhưng không có Virtual DOM hay hook: sửa một struct Rust bình thường, gọi <2/>, GPUI vẽ khung hình tiếp theo.
+
+E: <1>Proven in production:</1> Powers <2>Zed</2> and <3>Delta</3> every millisecond across desktop and the web.
+V: <1>Đã dùng thật:</1> chạy <2>Zed</2> và <3>Delta</3> từng mili giây, trên máy tính lẫn web.
+
+E: Start a desktop app
+V: Bắt đầu một app máy tính

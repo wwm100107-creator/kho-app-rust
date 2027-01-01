@@ -1,0 +1,31 @@
+# Lemmy | LemmyNet/lemmy
+
+E: <1>Lemmy</1>
+V: <1>Lemmy</1>
+
+E: A link aggregator and forum for the fediverse. <1/> <2/> <3>Join Lemmy</3> · <4>Documentation</4> · <5>Matrix Chat</5> · <6>Report Bug</6> · <7>Request Feature</7> · <8>Releases</8> · <9>Code of Conduct</9>
+V: Nơi tổng hợp link và diễn đàn cho fediverse. <1/> <2/> <3>Tham gia Lemmy</3> · <4>Tài liệu</4> · <5>Trò chuyện trên Matrix</5> · <6>Báo lỗi</6> · <7>Đề nghị tính năng</7> · <8>Các bản phát hành</8> · <9>Quy tắc ứng xử</9>
+
+E: About The Project
+V: Về dự án
+
+E: Desktop
+V: Máy tính
+
+E: Mobile
+V: Điện thoại
+
+E: <1>Lemmy</1> is similar to sites like <2>Reddit</2>, <3>Lobste.rs</3>, or <4>Hacker News</4>: you subscribe to forums you're interested in, post links and discussions, then vote, and comment on them. Behind the scenes, it is very different; anyone can easily run a server, and all these servers are federated (think email), and connected to the same universe, called the <5>Fediverse</5>.
+V: <1>Lemmy</1> giống các trang như <2>Reddit</2>, <3>Lobste.rs</3> hay <4>Hacker News</4>: bạn theo dõi những diễn đàn mình thích, đăng link và bài thảo luận, rồi bình chọn và bình luận. Nhưng bên trong thì rất khác: ai cũng dễ dàng dựng được một máy chủ, và mọi máy chủ liên kết với nhau (như email) trong cùng một thế giới gọi là <5>Fediverse</5>.
+
+E: For a link aggregator, this means a user registered on one server can subscribe to forums on any other server, and can have discussions with users registered elsewhere.
+V: Với một trang tổng hợp link, điều này nghĩa là người đăng ký ở máy chủ này theo dõi được diễn đàn ở bất kỳ máy chủ nào khác, và trò chuyện được với người đăng ký ở nơi khác.
+
+E: It is an easily self-hostable, decentralized alternative to Reddit and other link aggregators, outside of their corporate control and meddling.
+V: Đây là lựa chọn phi tập trung, dễ tự dựng, thay cho Reddit và các trang tổng hợp link khác, nằm ngoài sự kiểm soát và can thiệp của các công ty.
+
+E: Each Lemmy server can set its own moderation policy; appointing site-wide admins, and community moderators to keep out the trolls, and foster a healthy, non-toxic environment where all can feel comfortable contributing.
+V: Mỗi máy chủ Lemmy tự đặt quy định kiểm duyệt: cử quản trị viên cho toàn trang và người điều hành từng cộng đồng, để chặn kẻ phá đám và giữ môi trường lành mạnh, nơi ai cũng thoải mái góp tiếng nói.
+
+E: <1>Matrix Space</1>
+V: <1>Không gian Matrix</1>

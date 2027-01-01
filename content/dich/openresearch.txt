@@ -1,0 +1,34 @@
+# OpenResearch | alphaXiv/OpenResearch
+
+E: The local-first harness & workspace for research agents.
+V: Bộ chạy và nơi làm việc cho agent nghiên cứu, ưu tiên chạy trên máy.
+
+E: <1>an <2><3/> alphaXiv</2> project</1>
+V: <1>một dự án của <2><3/> alphaXiv</2></1>
+
+E: Whether you’re looking for a copilot or an autoresearch tool, OpenResearch will accelerate your work. Launch research agents that can review literature, develop hypotheses, run experiments, and produce research artifacts.
+V: Dù bạn cần trợ lý hay công cụ tự nghiên cứu, OpenResearch đều giúp bạn làm nhanh hơn. Mở các agent nghiên cứu biết đọc tài liệu khoa học, đặt giả thuyết, chạy thí nghiệm và tạo ra kết quả nghiên cứu.
+
+E: <1>macOS 11+ · Windows beta requires <2>Git for Windows</2> · <3>Linux</3> app needs glibc 2.35+</1>
+V: <1>macOS 11+ · Bản beta cho Windows cần <2>Git for Windows</2> · App <3>Linux</3> cần glibc 2.35+</1>
+
+E: <1>We recommend using the OpenResearch desktop app.</1> Download it for your platform:
+V: <1>Chúng tôi khuyên dùng app OpenResearch cho máy tính.</1> Tải bản cho máy bạn:
+
+E: <1>Windows (Beta)</1>
+V: <1>Windows (Beta)</1>
+
+E: Linux: <1>x86_64</1> · <2>ARM64</2>
+V: Linux: <1>x86_64</1> · <2>ARM64</2>
+
+E: Prefer the standalone CLI? Install on macOS or Linux
+V: Thích dùng riêng dòng lệnh? Cài trên macOS hoặc Linux
+
+E: <1/> opens the local dashboard at <2/>.
+V: <1/> mở bảng điều khiển trên máy ở <2/>.
+
+E: You can also install <1/> for your terminal from the desktop app's Settings → Updates → <2>Install the <3/> command</2>.
+V: Bạn cũng có thể cài <1/> cho terminal từ app máy tính: Settings → Updates → <2>Install the <3/> command</2>.
+
+E: Create an account at <1>openresearch.sh</1> to receive email updates and use managed OpenResearch compute.
+V: Tạo tài khoản ở <1>openresearch.sh</1> để nhận tin qua email và dùng máy tính toán do OpenResearch quản lý.

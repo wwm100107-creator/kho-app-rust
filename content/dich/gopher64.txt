@@ -1,0 +1,73 @@
+# gopher64 | gopher64/gopher64
+
+E: Gopher64 is a cross-platform N64 emulator. Some notable features:
+V: Gopher64 là trình giả lập N64 chạy trên nhiều hệ điều hành. Vài tính năng đáng chú ý:
+
+E: Rollback netplay
+V: Chơi qua mạng kiểu rollback
+
+E: Homebrew support
+V: Chạy được game tự làm (homebrew)
+
+E: Upscaling
+V: Tăng độ phân giải hình
+
+E: CRT shader
+V: Shader giả màn hình CRT
+
+E: Emulate CPU overclocking
+V: Giả lập ép xung CPU
+
+E: Cheats
+V: Mã gian lận (cheat)
+
+E: Savestates
+V: Lưu nhanh trạng thái (savestate)
+
+E: Windows:
+V: Windows:
+
+E: Standalone executable: <1>gopher64-windows-x86_64.exe</1>
+V: File chạy không cần cài: <1>gopher64-windows-x86_64.exe</1>
+
+E: MacOS:
+V: MacOS:
+
+E: App Bundle: <1>gopher64-macos-aarch64.zip</1>
+V: Gói app: <1>gopher64-macos-aarch64.zip</1>
+
+E: Homebrew: <1/>
+V: Homebrew: <1/>
+
+E: Linux:
+V: Linux:
+
+E: Standalone executable: <1>gopher64-linux-x86_64</1>
+V: File chạy không cần cài: <1>gopher64-linux-x86_64</1>
+
+E: Flatpak: <1/>
+V: Flatpak: <1/>
+
+E: Android:
+V: Android:
+
+E: APK: <1>gopher64-android.apk</1>
+V: APK: <1>gopher64-android.apk</1>
+
+E: <1>Play Store</1>
+V: <1>Play Store</1>
+
+E: wiki
+V: wiki
+
+E: discord
+V: discord
+
+E: <1>Discord invite link</1>
+V: <1>Link mời vào Discord</1>
+
+E: controls
+V: cách điều khiển
+
+E: Keys are mapped according to <1>these defaults</1>. Xbox-style controllers also have a <2>default mapping applied</2>.
+V: Phím được gán theo <1>bảng mặc định này</1>. Tay cầm kiểu Xbox cũng có <2>cách gán mặc định</2>.

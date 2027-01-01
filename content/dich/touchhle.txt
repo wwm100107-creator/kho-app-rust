@@ -1,0 +1,25 @@
+# touchHLE | touchHLE/touchHLE
+
+E: touchHLE: high-level emulator for early iOS apps
+V: touchHLE: trình giả lập mức cao cho app iOS đời đầu
+
+E: <1>touchHLE</1> is a high-level emulator for early iOS apps. It runs on modern desktop operating systems and Android, and is written in Rust.
+V: <1>touchHLE</1> là trình giả lập mức cao cho app iOS đời đầu. Nó chạy trên hệ điều hành máy tính hiện nay và Android, viết bằng Rust.
+
+E: touchHLE's high-level emulation (HLE) approach differs from low-level emulation (LLE) in that it does not directly simulate the iPhone/iPod touch hardware. Instead of running iOS inside emulation, touchHLE <1>itself</1> takes the place of iOS and provides its own implementations of the system frameworks (Foundation, UIKit, OpenGL ES, OpenAL, etc). The only code the <2>emulated CPU</2> executes is the app binary and <3>a handful of libraries</3>.
+V: Cách giả lập mức cao (HLE) của touchHLE khác với giả lập mức thấp (LLE) ở chỗ nó không mô phỏng trực tiếp phần cứng iPhone/iPod touch. Thay vì chạy iOS bên trong trình giả lập, <1>chính</1> touchHLE đóng vai iOS và tự cung cấp các bộ khung hệ thống (Foundation, UIKit, OpenGL ES, OpenAL…). <2>CPU giả lập</2> chỉ chạy file của app và <3>một vài thư viện</3>.
+
+E: The goal of this project is to run games from the early days of iOS:
+V: Mục tiêu của dự án là chạy được game từ những ngày đầu của iOS:
+
+E: Currently: iPhone, iPod touch and iPad apps for iPhone OS 2.x, iPhone OS 3.x, and iOS 4.0.x.
+V: Hiện tại: app cho iPhone, iPod touch và iPad dùng iPhone OS 2.x, iPhone OS 3.x và iOS 4.0.x.
+
+E: Longer term: high-DPI (“Retina Display”) support, newer iOS 4 versions, iOS 5.x, iOS 6.x.
+V: Về lâu dài: màn hình độ nét cao ("Retina Display"), các bản iOS 4 mới hơn, iOS 5.x, iOS 6.x.
+
+E: <1>Never</1>: 64-bit iOS.
+V: <1>Không bao giờ</1>: iOS 64-bit.
+
+E: <1>This does not mean that all apps for these OS versions work.</1> The vast majority of iOS 2.x, 3.x and 4.x apps do not currently work in touchHLE, and the ones that do work are generally games (support for other apps is not prioritized as it is more complex and less fun). Compatibility will improve gradually over time with contributions from various developers. The <2>touchHLE app compatibility database</2> tracks which apps work in touchHLE; it is a crowdsourced effort to which anyone can contribute. <3>We don't take requests, so please do not ask us to support your favourite game.</3>
+V: <1>Điều này không có nghĩa là mọi app của các bản iOS đó đều chạy được.</1> Phần lớn app iOS 2.x, 3.x và 4.x hiện chưa chạy trong touchHLE, và những app chạy được thường là game (app khác không được ưu tiên vì phức tạp hơn và ít vui hơn). Độ tương thích sẽ tốt dần theo thời gian nhờ đóng góp của nhiều lập trình viên. <2>Danh sách app tương thích với touchHLE</2> ghi lại app nào chạy được; danh sách này do cộng đồng cùng làm, ai cũng góp được. <3>Chúng tôi không nhận yêu cầu, nên xin đừng nhờ chúng tôi hỗ trợ game bạn thích.</3>

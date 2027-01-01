@@ -1,0 +1,22 @@
+# Monty | pydantic/monty
+
+E: A secure Python sandbox, written in Rust, for code written by AI.
+V: Sandbox Python an toàn, viết bằng Rust, dành cho code do AI viết.
+
+E: Monty avoids the latency, complexity and cost of a container based sandbox for running LLM generated code. It comes in two forms: <1>OSS Monty</1>, the MIT licensed Python 3.15 sandbox you install as a package, and <2><3>Agent Sandboxes</3></2>, the same sandbox hosted in Pydantic Logfire.
+V: Monty giúp chạy code do LLM viết mà tránh được độ trễ, sự phức tạp và chi phí của sandbox dùng container. Nó có hai dạng: <1>OSS Monty</1>, sandbox Python 3.15 theo giấy phép MIT mà bạn cài như một gói, và <2><3>Agent Sandboxes</3></2>, cũng sandbox đó nhưng chạy sẵn trong Pydantic Logfire.
+
+E: A new OSS Monty sandbox takes under <1>1ms</1> from a running pool (Agent Sandboxes: about <2>20ms</2>, over the network) <3>compared to</3> around <4>1500ms</4> for a sandbox service.
+V: Mở một sandbox OSS Monty mới từ nhóm đang chạy sẵn mất chưa tới <1>1ms</1> (Agent Sandboxes: khoảng <2>20ms</2>, qua mạng), <3>so với</3> khoảng <4>1500ms</4> của một dịch vụ sandbox.
+
+E: Filesystem, environment variables and network do not exist inside the sandbox: it reaches the host only through the functions and mounts you pass in.
+V: Bên trong sandbox không có hệ thống file, biến môi trường hay mạng: nó chỉ chạm tới máy thật qua những hàm và thư mục bạn đưa vào.
+
+E: <1>Documentation: <2>pydantic.dev/docs/monty</2></1>
+V: <1>Tài liệu: <2>pydantic.dev/docs/monty</2></1>
+
+E: <1>Agent Sandboxes</1> runs the same workers in Pydantic Logfire, with every run traced.
+V: <1>Agent Sandboxes</1> chạy cũng những worker đó trong Pydantic Logfire, lượt chạy nào cũng được ghi lại.
+
+E: The <1/> string is what a model writes when asked how long a bar of chocolate could power a lightbulb:
+V: Chuỗi <1/> là thứ mô hình viết ra khi được hỏi một thanh sô cô la thắp sáng được bóng đèn bao lâu:

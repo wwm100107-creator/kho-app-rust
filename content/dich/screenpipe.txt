@@ -1,0 +1,40 @@
+# Screenpipe | screenpipe/screenpipe
+
+E: <1>DOWNLOAD SCREENPIPE</1>
+V: <1>TẢI SCREENPIPE</1>
+
+E: [ screenpipe | YC S26 ]
+V: [ screenpipe | YC S26 ]
+
+E: 24/7 screen recording for AI
+V: Ghi lại màn hình 24/7 cho AI
+
+E: Continuously record computer work locally, and hand the result to any agent you already use, so your AI can automate your business.
+V: Ghi liên tục công việc trên máy tính, lưu ngay tại máy, rồi đưa kết quả cho bất kỳ agent nào bạn đang dùng, để AI tự động hóa công việc của bạn.
+
+E: what is this?
+V: đây là gì?
+
+E: screenpipe records computer work locally and let your AI know what you're doing.
+V: screenpipe ghi lại công việc trên máy tính, lưu ngay tại máy, và cho AI biết bạn đang làm gì.
+
+E: <1>measure</1> - measure your work and business operations so you can allocate humans and agents optimally
+V: <1>đo lường</1> - đo công việc và hoạt động kinh doanh, để phân việc cho người và agent hợp lý nhất
+
+E: <1>discover workflows</1> - find repeated work, its steps, decisions and exceptions (instead of interviewing people or hiring consultants)
+V: <1>tìm ra quy trình</1> - tìm việc lặp lại, các bước, quyết định và ngoại lệ trong đó (thay vì phỏng vấn nhân viên hay thuê tư vấn)
+
+E: <1>turn human activity into agents</1> - hand a workflow to your existing agents and automation tools
+V: <1>biến việc của người thành agent</1> - giao một quy trình cho agent và công cụ tự động hóa sẵn có của bạn
+
+E: <1>remember everything</1> - never forget what you did, saw, heard
+V: <1>nhớ hết</1> - không bao giờ quên những gì bạn đã làm, thấy, nghe
+
+E: <1>search with ai</1> - find anything using natural language
+V: <1>tìm bằng AI</1> - tìm mọi thứ bằng lời nói thường ngày
+
+E: <1>local-first</1> - capture history stays on your device by default
+V: <1>ưu tiên lưu trên máy</1> - mặc định, lịch sử ghi lại nằm trên thiết bị của bạn
+
+E: <1>Download the desktop app</1> for macOS, Windows, or Linux. Available features depend on your <2>plan</2>.
+V: <1>Tải app máy tính</1> cho macOS, Windows hoặc Linux. Có những tính năng nào còn tùy <2>gói</2> bạn dùng.

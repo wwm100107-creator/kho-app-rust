@@ -1,0 +1,52 @@
+# Winc | DEEIX-AI/Winc
+
+E: A lighter, faster, more comfortable desktop editor.
+V: Trình soạn thảo cho máy tính, nhẹ hơn, nhanh hơn, dễ chịu hơn.
+
+E: winc is a desktop editor built with Rust and <1>CPUI</1>, our own UI toolkit. It starts in about a tenth of a second, stays light with large files open, and responds to every keystroke and scroll at once.
+V: winc là trình soạn thảo cho máy tính, làm bằng Rust và <1>CPUI</1>, bộ giao diện do chúng tôi tự viết. App mở trong khoảng một phần mười giây, vẫn nhẹ khi mở file lớn, và phản hồi tức thì mỗi lần gõ phím hay cuộn.
+
+E: Winc is pronounced /wɪŋk/, like <1>wink</1>.
+V: Winc đọc là /wɪŋk/, giống từ <1>wink</1> (nháy mắt).
+
+E: A blink takes 100–400 ms; Winc goes from a cold start to its first frame in 95 ms, ready in the wink of an eye.
+V: Một cái chớp mắt mất 100–400 ms; Winc từ lúc mở tới khung hình đầu tiên chỉ 95 ms, nhanh hơn cả một cái chớp mắt.
+
+E: Measure
+V: Phép đo
+
+E: Cold start to first frame
+V: Từ lúc mở tới khung hình đầu tiên
+
+E: 95 ms
+V: 95 ms
+
+E: Memory with a 100 MB file open
+V: Bộ nhớ khi mở file 100 MB
+
+E: 35 MB
+V: 35 MB
+
+E: Opening a 3.9 GB file with 41 million lines
+V: Mở file 3,9 GB có 41 triệu dòng
+
+E: 154 ms
+V: 154 ms
+
+E: Keystroke to frame
+V: Từ lúc gõ phím tới khi chữ hiện
+
+E: 1.0 ms
+V: 1.0 ms
+
+E: Frame time while scrolling
+V: Thời gian mỗi khung hình khi cuộn
+
+E: 0.6 ms
+V: 0.6 ms
+
+E: Measured on macOS; results vary with hardware and system load.
+V: Đo trên macOS; kết quả thay đổi tùy phần cứng và độ bận của máy.
+
+E: Area
+V: Mảng

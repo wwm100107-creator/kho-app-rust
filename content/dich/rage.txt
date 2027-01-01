@@ -1,0 +1,37 @@
+# rage | str4d/rage
+
+E: rage: Rust implementation of age
+V: rage: bản Rust của age
+
+E: rage is a simple, modern, and secure file encryption tool, using the <1>age</1> format. It features small explicit keys, post-quantum support, no config options, and UNIX-style composability.
+V: rage là công cụ mã hóa file đơn giản, hiện đại và an toàn, dùng định dạng <1>age</1>. Khóa ngắn gọn và rõ ràng, chống được máy tính lượng tử, không có tùy chọn cấu hình, và ghép được với các lệnh khác theo kiểu UNIX.
+
+E: The format specification is at <1>age-encryption.org/v1</1>. age was designed by <2>@Benjojo</2> and <3>@FiloSottile</3>.
+V: Đặc tả định dạng có ở <1>age-encryption.org/v1</1>. age do <2>@Benjojo</2> và <3>@FiloSottile</3> thiết kế.
+
+E: The reference interoperable Go implementation is available at <1>filippo.io/age</1>.
+V: Bản mẫu viết bằng Go, dùng qua lại được với rage, có ở <1>filippo.io/age</1>.
+
+E: Hardware PIV tokens such as YubiKeys are supported through the <1>age-plugin-yubikey</1> plugin.
+V: Khóa phần cứng PIV như YubiKey dùng được qua plugin <1>age-plugin-yubikey</1>.
+
+E: For more plugins, implementations, tools, and integrations, check out the <1>awesome age</1> list.
+V: Thêm plugin, bản cài đặt khác, công cụ và tích hợp, xem danh sách <1>awesome age</1>.
+
+E: Environment
+V: Môi trường
+
+E: CLI command
+V: Lệnh cài
+
+E: Cargo (Rust 1.87+)
+V: Cargo (Rust 1.87+)
+
+E: Homebrew (macOS or Linux)
+V: Homebrew (macOS hoặc Linux)
+
+E: Alpine Linux (edge)
+V: Alpine Linux (edge)
+
+E: Debian
+V: Debian

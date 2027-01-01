@@ -1,0 +1,28 @@
+# Pueue | Nukesor/pueue
+
+E: Pueue is a command-line task management tool for sequential and parallel execution of long-running tasks.
+V: Pueue là công cụ dòng lệnh quản lý việc, chạy các tác vụ dài lần lượt hoặc song song.
+
+E: Simply put, it's a tool that <1>p</1>rocesses a q<2>ueue</2> of shell commands. On top of that, there are a lot of convenient features and abstractions.
+V: Nói đơn giản, đây là công cụ xử lý (<1>p</1>rocess) một hàng đợi (q<2>ueue</2>) các lệnh shell, nên mới có tên Pueue. Trên nền đó còn có rất nhiều tính năng tiện lợi.
+
+E: Since Pueue is not bound to any terminal, you can control your tasks from any terminal on the same machine. The queue will be continuously processed, even if you no longer have any active ssh sessions.
+V: Pueue không gắn với terminal nào, nên bạn điều khiển việc của mình từ bất kỳ terminal nào trên cùng máy. Hàng đợi vẫn được xử lý liên tục, kể cả khi bạn không còn phiên ssh nào mở.
+
+E: <1>Pueue is considered feature-complete 🎉.</1> All features that were planned have been added and only minor improvements, bug-fixes and regular maintenance work will get merged.
+V: <1>Pueue được coi là đã đủ tính năng 🎉.</1> Mọi tính năng dự định đều đã có; từ giờ chỉ nhận cải tiến nhỏ, sửa lỗi và bảo trì định kỳ.
+
+E: Scheduling
+V: Lên lịch
+
+E: Add tasks as you go.
+V: Thêm việc bất cứ lúc nào.
+
+E: Run multiple tasks at once. You decide how many tasks should run concurrently.
+V: Chạy nhiều việc cùng lúc. Bạn quyết định số việc chạy đồng thời.
+
+E: Change the order of the scheduled tasks.
+V: Đổi thứ tự các việc đang chờ.
+
+E: Specify dependencies between tasks.
+V: Khai báo việc nào phải xong trước việc nào.

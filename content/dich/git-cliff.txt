@@ -1,0 +1,37 @@
+# git-cliff | orhun/git-cliff
+
+E: <1>Documentation</1> | <2>Website</2>
+V: <1>Tài liệu</1> | <2>Trang web</2>
+
+E: <1>git-cliff</1> can generate <2>changelog</2> files from the <3>Git</3> history by utilizing <4>conventional commits</4> as well as regex-powered <5>custom parsers</5>. The <6>changelog template</6> can be customized with a <7>configuration file</7> to match the desired format.
+V: <1>git-cliff</1> tạo file <2>lịch sử thay đổi</2> từ lịch sử <3>Git</3>, dựa vào <4>quy ước viết commit</4> và <5>bộ phân tích tự viết</5> bằng biểu thức chính quy. <6>Mẫu lịch sử thay đổi</6> chỉnh được bằng <7>file cấu hình</7> để ra đúng dạng bạn muốn.
+
+E: Learn how to use <1>git-cliff</1> from the <2>official documentation</2>.
+V: Cách dùng <1>git-cliff</1> xem ở <2>tài liệu chính thức</2>.
+
+E: <1>Templating</1>
+V: <1>Viết mẫu</1>
+
+E: You can also check out the blog posts written by the community:
+V: Bạn cũng có thể đọc các bài blog do cộng đồng viết:
+
+E: <1>An introduction to git-cliff for release management</1>: Learn how to automate your software releases
+V: <1>An introduction to git-cliff for release management</1>: cách tự động hóa việc phát hành phần mềm
+
+E: <1>Git-cliff and monorepos</1>: An introduction to the monorepo capabilities of git-cliff
+V: <1>Git-cliff and monorepos</1>: giới thiệu khả năng làm việc với monorepo của git-cliff
+
+E: <1>git-cliff: The Smart Way to Handle Changelogs</1>
+V: <1>git-cliff: The Smart Way to Handle Changelogs</1>
+
+E: In The Media
+V: Trên truyền thông
+
+E: <1>Turning Git commits into changelog with git-cliff</1> - RustLab 2023 (Talk)
+V: <1>Turning Git commits into changelog with git-cliff</1> - RustLab 2023 (bài nói)
+
+E: <1>An Interview with Orhun of git-cliff</1> - Console #141 (Newsletter)
+V: <1>An Interview with Orhun of git-cliff</1> - Console #141 (bản tin)
+
+E: <1>KaiCode Open Source Festival 2024</1> (Second place winner)
+V: <1>KaiCode Open Source Festival 2024</1> (giải nhì)

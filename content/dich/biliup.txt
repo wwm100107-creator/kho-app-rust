@@ -1,0 +1,49 @@
+# biliup | biliup/biliup
+
+E: 🛠️ 功能
+V: 🛠️ Tính năng
+
+E: <1>全天候录制与实时监控</1>：多主播 24×7 无人值守录制，同步保存 XML 弹幕；复用录制流实时预览，展示封面、弹幕与写盘码率，支持多路同屏监视。
+V: <1>Ghi hình suốt ngày đêm, xem trực tiếp</1>: tự ghi livestream của nhiều người 24×7 không cần ai trông, lưu kèm bình luận chạy (danmaku) dạng XML; xem trước ngay từ luồng đang ghi, hiện ảnh bìa, bình luận chạy và tốc độ ghi đĩa, theo dõi nhiều kênh trên cùng màn hình.
+
+E: <1>一体化剪辑台</1>：按场次回看、选段或导入本地素材，在同一工程中完成多轨剪辑、字幕、打码、弹幕叠加、转场与特效，支持工程管理、撤销重做和中英文切换。
+V: <1>Bàn dựng video trọn gói</1>: xem lại theo từng buổi, chọn đoạn hoặc nhập file trên máy, rồi cắt dựng nhiều track, thêm phụ đề, che mờ, chồng bình luận chạy, chuyển cảnh và hiệu ứng trong cùng một dự án. Có quản lý dự án, hoàn tác/làm lại và đổi tiếng Trung/Anh.
+
+E: <1>压制、导出与投稿</1>：集中查看自动转封装（remux）、压制和工程导出的任务进度，成片可直接投稿；支持自定义投稿元信息及边录边传、0 落盘。
+V: <1>Nén, xuất và đăng video</1>: xem tập trung tiến độ tự đóng gói lại (remux), nén và xuất dự án; video xong đăng thẳng được; tự đặt được thông tin bài đăng, và vừa ghi vừa tải lên mà không cần lưu xuống đĩa.
+
+E: <1>AI 与流程自动化</1>：大模型推荐高光片段，人工确认后切片；支持剪辑助手、命令行和 Agent skill，让你的 Agent 成为 up 主：<2/>。
+V: <1>AI và tự động hóa</1>: mô hình lớn gợi ý đoạn hay, người dùng duyệt rồi mới cắt; có trợ lý dựng phim, dòng lệnh và Agent skill, để agent của bạn trở thành người làm video: <2/>.
+
+E: <1>灵活部署与多机协作</1>：提供多种安装方式和可视化 WebUI；Fleet 控制面统一分派录制房间，节点凭票据加入，并支持多用户、三种角色分级权限。
+V: <1>Triển khai linh hoạt, nhiều máy phối hợp</1>: nhiều cách cài và giao diện web trực quan; bảng điều khiển Fleet phân phòng ghi cho các máy, máy tham gia bằng mã, hỗ trợ nhiều người dùng với ba mức quyền.
+
+E: 论坛：<1>BBS</1>
+V: Diễn đàn: <1>BBS</1>
+
+E: 🖥️ UI 展示
+V: 🖥️ Giao diện
+
+E: 📺 支持平台
+V: 📺 Nền tảng hỗ trợ
+
+E: 内置 19 个直播平台解析，未匹配的地址会交给通用适配器（依赖本机的 yt-dlp / Streamlink）尝试处理。
+V: Có sẵn cách lấy luồng cho 19 nền tảng livestream; địa chỉ không khớp sẽ được chuyển cho bộ xử lý chung (cần yt-dlp / Streamlink trên máy) để thử.
+
+E: 站点
+V: Trang
+
+E: 弹幕
+V: Bình luận chạy
+
+E: 哔哩哔哩
+V: Bilibili (哔哩哔哩)
+
+E: 抖音
+V: Douyin (抖音)
+
+E: 斗鱼
+V: Douyu (斗鱼)
+
+E: 虎牙
+V: Huya (虎牙)

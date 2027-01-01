@@ -1,0 +1,22 @@
+# Slint | slint-ui/slint
+
+E: <1>Slint</1> is an open-source declarative GUI toolkit to build native user interfaces for any device. Write your UI in <2/>, a simple markup language, and connect it to business logic written in Rust, C++, JavaScript/TypeScript, or Python. Slint scales from desktop apps to mobile apps on Android and iOS, and down to embedded Linux and microcontrollers such as STM32, ESP32, and RP2040.
+V: <1>Slint</1> là bộ công cụ làm giao diện theo kiểu khai báo, mã nguồn mở, để dựng giao diện gốc cho mọi thiết bị. Viết giao diện bằng <2/>, một ngôn ngữ đánh dấu đơn giản, rồi nối với phần xử lý viết bằng Rust, C++, JavaScript/TypeScript hoặc Python. Slint dùng được từ app máy tính tới app điện thoại Android và iOS, xuống tới Linux nhúng và vi điều khiển như STM32, ESP32 và RP2040.
+
+E: Why Slint?
+V: Vì sao chọn Slint?
+
+E: The name <1>Slint</1> is derived from our design goals:
+V: Tên <1>Slint</1> ghép từ các mục tiêu thiết kế của chúng tôi:
+
+E: <1>Scalable</1>: Slint should support responsive UI design, allow cross-platform usage across operating systems and processor architectures and support multiple programming languages.
+V: <1>Scalable (mở rộng được)</1>: Slint hỗ trợ giao diện tự điều chỉnh, chạy trên nhiều hệ điều hành và kiến trúc bộ xử lý, và dùng được với nhiều ngôn ngữ lập trình.
+
+E: <1>Lightweight</1>: Slint should require minimal resources, in terms of memory and processing power, and yet deliver a smooth, smartphone-like user experience on any device.
+V: <1>Lightweight (gọn nhẹ)</1>: Slint cần rất ít bộ nhớ và sức xử lý, mà vẫn mượt như điện thoại trên mọi thiết bị.
+
+E: <1>Intuitive</1>: Designers and developers should feel productive while enjoying the GUI design and development process. The design creation tools should be intuitive to use for the designers. Similarly for the developers, the APIs should be consistent and easy to use, no matter which programming language they choose.
+V: <1>Intuitive (dễ hiểu)</1>: nhà thiết kế và lập trình viên phải làm việc hiệu quả mà vẫn thấy thích. Công cụ thiết kế phải dễ hiểu với nhà thiết kế. Với lập trình viên, API phải nhất quán và dễ dùng, dù họ chọn ngôn ngữ nào.
+
+E: <1>Native</1>: GUI built with Slint should match the end users' expectations of a native application irrespective of the platform - desktop, mobile, web or embedded system. The UI design should be compiled to machine code and provide flexibility that only a native application can offer: Access full operating system APIs, utilize all CPU and GPU cores, connect to any peripheral.
+V: <1>Native (app gốc)</1>: giao diện làm bằng Slint phải đúng như người dùng mong đợi ở một app gốc, dù trên máy tính, điện thoại, web hay hệ thống nhúng. Giao diện được biên dịch thành mã máy và có sự linh hoạt mà chỉ app gốc mới có: dùng đủ API của hệ điều hành, mọi nhân CPU và GPU, kết nối với mọi thiết bị ngoại vi.

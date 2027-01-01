@@ -1,0 +1,34 @@
+# PgDog | pgdogdev/pgdog
+
+E: PgDog is an open source proxy for scaling PostgreSQL. It supports connection pooling, load balancing queries and sharding entire databases. Written in Rust, PgDog is fast, secure and can manage thousands of connections on commodity hardware.
+V: PgDog là proxy mã nguồn mở giúp mở rộng PostgreSQL. Nó gộp kết nối, chia tải truy vấn và phân mảnh cả cơ sở dữ liệu. Viết bằng Rust, PgDog nhanh, an toàn và quản được hàng nghìn kết nối trên phần cứng thông thường.
+
+E: 📘 PgDog documentation can be <1><2>found here</2></1>. Any questions? Chat with us on <3><4>Discord</4></3>.
+V: 📘 Tài liệu PgDog có <1><2>ở đây</2></1>. Có câu hỏi? Trò chuyện với chúng tôi trên <3><4>Discord</4></3>.
+
+E: Enterprise edition
+V: Bản doanh nghiệp
+
+E: 🏢 Enterprise edition (EE) documentation is available <1><2>here</2></1>. Changelog is available <3><4>here</4></3>.
+V: 🏢 Tài liệu bản doanh nghiệp (EE) có <1><2>ở đây</2></1>. Lịch sử thay đổi có <3><4>ở đây</4></3>.
+
+E: Kubernetes
+V: Kubernetes
+
+E: Helm chart is <1><2>here</2></1>. To install it, run:
+V: Helm chart có <1><2>ở đây</2></1>. Để cài, chạy:
+
+E: If you're using AWS RDS, you can deploy PgDog using one of two supported methods:
+V: Nếu dùng AWS RDS, bạn triển khai PgDog theo một trong hai cách được hỗ trợ:
+
+E: <1>Helm chart</1> with <2>EKS</2>, or a self-hosted Kubernetes cluster
+V: <1>Helm chart</1> với <2>EKS</2>, hoặc cụm Kubernetes tự dựng
+
+E: <1>Terraform module</1> to deploy PgDog on <2>ECS</2>
+V: <1>Module Terraform</1> để triển khai PgDog trên <2>ECS</2>
+
+E: Try in Docker
+V: Thử bằng Docker
+
+E: You can try PgDog quickly using Docker. Install <1>Docker Compose</1> and run:
+V: Bạn thử nhanh PgDog bằng Docker được. Cài <1>Docker Compose</1> rồi chạy:

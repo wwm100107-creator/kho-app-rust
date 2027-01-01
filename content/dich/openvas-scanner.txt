@@ -1,0 +1,25 @@
+# OpenVAS Scanner | greenbone/openvas-scanner
+
+E: This is the OpenVAS Scanner of the Greenbone Community Edition.
+V: Đây là OpenVAS Scanner của Greenbone Community Edition.
+
+E: It is used for the Greenbone Enterprise appliances and is a full-featured scan engine that executes a continuously updated and extended feed of Vulnerability Tests (VTs).
+V: Nó được dùng trong các thiết bị Greenbone Enterprise, là engine quét đầy đủ tính năng, chạy các bài kiểm lỗ hổng (VT) được cập nhật và bổ sung liên tục.
+
+E: All <1>release files</1> are signed with the <2>Greenbone Community Feed integrity key</2>. This gpg key can be downloaded at <3/> and the fingerprint is <4/>.
+V: Mọi <1>file phát hành</1> đều được ký bằng <2>khóa toàn vẹn Greenbone Community Feed</2>. Khóa gpg này tải ở <3/>, mã nhận dạng của khóa là <4/>.
+
+E: This module can be configured, built and installed with following commands:
+V: Cấu hình, build và cài module này bằng các lệnh sau:
+
+E: For detailed installation requirements and instructions, please see the file <1>INSTALL.md</1>. The file also contains instructions for setting up <2/> and for making the scanner available to other GVM modules.
+V: Yêu cầu và cách cài chi tiết xem file <1>INSTALL.md</1>. File đó còn hướng dẫn cài <2/> và cho các module GVM khác dùng được trình quét.
+
+E: If you are not familiar or comfortable building from source code, we recommend that you use the Greenbone Enterprise TRIAL, a prepared virtual machine with a readily available setup. Information regarding the virtual machine is available at <1/>.
+V: Nếu không quen hoặc ngại build từ mã nguồn, chúng tôi khuyên bạn dùng Greenbone Enterprise TRIAL, một máy ảo đã cài sẵn. Thông tin về máy ảo này có ở <1/>.
+
+E: Rust Implementation
+V: Bản viết bằng Rust
+
+E: This repository also consists of a <1>rust project</1> aiming to replace the current scanner stack (openvas-scanner, ospd-openvas, notus-scanner). It simplifies the use of the scanner and centralizes everything needed for scanning. Currently it uses the openvas-scanner as scan engine.
+V: Repo này còn có một <1>dự án Rust</1> nhằm thay cho bộ quét hiện tại (openvas-scanner, ospd-openvas, notus-scanner). Nó giúp dùng trình quét đơn giản hơn và gom mọi thứ cần cho việc quét về một chỗ. Hiện nó vẫn dùng openvas-scanner làm engine quét.

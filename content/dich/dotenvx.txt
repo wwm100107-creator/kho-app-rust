@@ -1,0 +1,28 @@
+# dotenvx | dotenvx/dotenvx
+
+E: <1>Secure Dotenv</1>–from the creator of <2>dotenv</2>.
+V: <1>Dotenv an toàn</1>, của chính người làm ra <2>dotenv</2>.
+
+E: <1>Install</1> · <2>Quickstart</2> · <3>Docs</3> · <4>Pricing</4>
+V: <1>Cài đặt</1> · <2>Bắt đầu nhanh</2> · <3>Tài liệu</3> · <4>Bảng giá</4>
+
+E: Or with
+V: Hoặc bằng
+
+E: npm
+V: npm
+
+E: Brew
+V: Brew
+
+E: Docker
+V: Docker
+
+E: <1>More ways to install →</1>
+V: <1>Xem thêm cách cài →</1>
+
+E: <1>Encrypt</1> your .env file. The values become ciphertext and only your private key can unlock them. The key goes in your OS keyring.
+V: <1>Mã hóa</1> file .env của bạn. Các giá trị biến thành dạng mã hóa và chỉ khóa riêng của bạn mới mở được. Khóa nằm trong kho khóa của hệ điều hành.
+
+E: <1>Commit</1> it with your code. It's safe. Now you can securely share secrets through git.
+V: <1>Commit</1> nó cùng code. An toàn. Giờ bạn có thể chia sẻ khóa bí mật qua git mà không lo lộ.

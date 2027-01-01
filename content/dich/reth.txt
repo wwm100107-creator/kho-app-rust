@@ -1,0 +1,25 @@
+# Reth | paradigmxyz/reth
+
+E: <1>Modular, contributor-friendly and blazing-fast implementation of the Ethereum protocol</1>
+V: <1>Bản cài đặt giao thức Ethereum chia module, dễ đóng góp và nhanh như chớp</1>
+
+E: <1><2>Install</2></1> | <3>User Docs</3> | <4>Developer Docs</4> | <5>Crate Docs</5>
+V: <1><2>Cài đặt</2></1> | <3>Tài liệu người dùng</3> | <4>Tài liệu lập trình viên</4> | <5>Tài liệu crate</5>
+
+E: What is Reth?
+V: Reth là gì?
+
+E: Reth (short for Rust Ethereum, <1>pronunciation</1>) is a production-ready Ethereum execution layer client focused on modularity, performance, and user-friendliness. Reth is compatible with all Ethereum Consensus Layer (CL) implementations that support the <2>Engine API</2>. It is built and driven forward by <3>Paradigm</3>, and is licensed under the Apache and MIT licenses.
+V: Reth (viết tắt của Rust Ethereum, <1>cách đọc</1>) là phần mềm lớp thực thi Ethereum đã sẵn sàng chạy thật, chú trọng chia module, hiệu năng và dễ dùng. Reth tương thích với mọi phần mềm lớp đồng thuận (CL) hỗ trợ <2>Engine API</2>. Dự án do <3>Paradigm</3> xây dựng và dẫn dắt, theo giấy phép Apache và MIT.
+
+E: <1>Note:</1> OP-Reth has moved to <2>ethereum-optimism/optimism</2>. Git history has been preserved.
+V: <1>Lưu ý:</1> OP-Reth đã chuyển sang <2>ethereum-optimism/optimism</2>. Lịch sử git vẫn được giữ.
+
+E: <1>Modularity</1>: Every component is built to be used as a library: well-tested, documented and benchmarked. Import crates, mix and match, and innovate on top of them. Learn more about the project's components <2>here</2>.
+V: <1>Chia module</1>: thành phần nào cũng được làm để dùng như thư viện: có kiểm thử, tài liệu và phép đo đầy đủ. Lấy crate về, ghép theo ý bạn và sáng tạo trên đó. Xem thêm về các thành phần của dự án <2>ở đây</2>.
+
+E: <1>Performance</1>: Built with Rust, <2>Alloy</2>, evm2, and <3>Foundry</3> — battle-tested and optimized for speed. Check the <4>ethPandaOps Lab Dashboard</4> for a third-party comparison against other Ethereum clients. Here's what that looks like in practice on Ethereum Mainnet:
+V: <1>Hiệu năng</1>: làm bằng Rust, <2>Alloy</2>, evm2 và <3>Foundry</3>, đã qua thử thách và được tối ưu tốc độ. Xem <4>ethPandaOps Lab Dashboard</4> để có so sánh của bên thứ ba với các phần mềm Ethereum khác. Trên Ethereum Mainnet, thực tế trông như sau:
+
+E: <1>Free for anyone to use any way they want</1>: Apache/MIT licensed, no business license restrictions.
+V: <1>Ai cũng dùng được miễn phí, theo cách mình muốn</1>: giấy phép Apache/MIT, không có giấy phép kinh doanh hạn chế.

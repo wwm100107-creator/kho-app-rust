@@ -1,0 +1,19 @@
+# Asterinas | asterinas/asterinas
+
+E: <1/><2/> Toward a production-grade Linux alternative—memory safe, high-performance, and more<3/>
+V: <1/><2/> Hướng tới một lựa chọn thay Linux đủ chuẩn chạy thật: an toàn bộ nhớ, hiệu năng cao và hơn thế nữa<3/>
+
+E: 2026-10-13: Asterinas 0.19.0 is released, adding a DRM graphics subsystem, AArch64 as the fourth supported architecture, a Rust-native device model (<1/>), better guest-kernel support for secure containers, and the first self-hosted build of Asterinas on Asterinas NixOS. Read the <2>announcement</2>.
+V: 13/10/2026: Asterinas 0.19.0 đã phát hành, thêm hệ thống đồ họa DRM, AArch64 là kiến trúc thứ tư được hỗ trợ, mô hình thiết bị viết theo kiểu Rust (<1/>), hỗ trợ tốt hơn cho nhân khách trong container an toàn, và lần đầu Asterinas tự build chính nó trên Asterinas NixOS. Đọc <2>thông báo</2>.
+
+E: Introducing Asterinas
+V: Giới thiệu Asterinas
+
+E: The future of operating systems (OSes) belongs to Rust—a modern systems programming language (PL) that delivers safety, efficiency, and productivity at once. The open question is not whether OS kernels should transition from C to Rust, but how we get there.
+V: Tương lai của hệ điều hành thuộc về Rust, ngôn ngữ lập trình hệ thống hiện đại vừa an toàn, vừa hiệu quả, vừa năng suất. Câu hỏi không phải là nhân hệ điều hành có nên chuyển từ C sang Rust hay không, mà là đi tới đó bằng cách nào.
+
+E: Linux follows an <1>incremental</1> path. While the Rust for Linux project has successfully integrated Rust as an official second PL, this approach faces inherent friction. As a newcomer within a massive C codebase, Rust must often compromise on safety, efficiency, clarity, and ergonomics to maintain compatibility with legacy structures. And while new Rust code can improve what it touches, it cannot retroactively eliminate vulnerabilities in decades of existing C code.
+V: Linux đi theo con đường <1>từng bước</1>. Dự án Rust for Linux đã đưa được Rust thành ngôn ngữ chính thức thứ hai, nhưng cách này có những vướng mắc vốn có. Là người mới trong một bộ mã nguồn C khổng lồ, Rust thường phải nhượng bộ về an toàn, hiệu quả, sự rõ ràng và tiện dụng để giữ tương thích với cấu trúc cũ. Và tuy code Rust mới cải thiện được phần nó chạm tới, nó không thể xóa các lỗ hổng trong hàng chục năm code C đã có.
+
+E: Asterinas takes a <1>clean-slate</1> approach. By building a Linux-compatible, general-purpose OS kernel from the ground up in Rust, we are liberated from the constraints of a legacy C codebase—its interfaces, designs, and assumptions—and from the need to preserve historical compatibility for outdated platforms. <2>Languages—including PLs—shape our way of thinking</2>. Through the lens of a modern PL, Asterinas rethinks and modernizes the construction of OS kernels:
+V: Asterinas chọn <1>làm lại từ đầu</1>. Xây từ con số không một nhân hệ điều hành đa dụng, tương thích Linux, bằng Rust, chúng tôi thoát khỏi ràng buộc của bộ mã C cũ (cách giao tiếp, thiết kế và những giả định của nó) và khỏi việc phải giữ tương thích với những nền tảng đã lỗi thời. <2>Ngôn ngữ, kể cả ngôn ngữ lập trình, định hình cách ta suy nghĩ</2>. Qua lăng kính của một ngôn ngữ hiện đại, Asterinas nghĩ lại và làm mới cách xây nhân hệ điều hành:

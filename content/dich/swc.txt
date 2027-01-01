@@ -1,0 +1,40 @@
+# SWC | swc-project/swc
+
+E: Make the web (development) faster.
+V: Để việc phát triển web nhanh hơn.
+
+E: Also, SWC tries to ensure that
+V: Ngoài ra, SWC cố gắng bảo đảm rằng
+
+E: If you select the latest version of each crates, it will work
+V: chọn bản mới nhất của từng crate thì mọi thứ sẽ chạy được
+
+E: for rust users.
+V: cho người dùng Rust.
+
+E: MSRV of crates is currently <1/>.
+V: Phiên bản Rust tối thiểu của các crate hiện là <1/>.
+
+E: To update all SWC crates you use, you can run <1/>. This script will update all dependencies to the latest version and run <2/> to ensure that everything works. Note that you need
+V: Để cập nhật mọi crate SWC bạn đang dùng, chạy <1/>. Script này cập nhật mọi gói phụ thuộc lên bản mới nhất rồi chạy <2/> để chắc rằng mọi thứ vẫn hoạt động. Lưu ý bạn cần có
+
+E: command to run the script.
+V: để chạy script.
+
+E: Supported Node Versions:
+V: Phiên bản Node được hỗ trợ:
+
+E: Node v10+ for usage
+V: Node v10 trở lên để sử dụng
+
+E: Node v20+ for development
+V: Node v20 trở lên để phát triển
+
+E: If you are using SWC from JavaScript, please refer to <1>docs on the website</1>.
+V: Nếu bạn dùng SWC từ JavaScript, xem <1>tài liệu trên trang web</1>.
+
+E: Check out the documentation <1>in the website</1>.
+V: Đọc tài liệu <1>trên trang web</1>.
+
+E: Native npm packages use self-loading compressed addons on x64 and arm64 macOS, Windows MSVC, and Linux GNU/musl. The first load materializes the verified original addon; package names and JavaScript APIs stay the same. See <1>native addon carriers</1> for the supported-target boundary and <2/>.
+V: Các gói npm gốc dùng file nén tự nạp trên macOS x64 và arm64, Windows MSVC, và Linux GNU/musl. Lần nạp đầu sẽ bung ra file gốc đã được kiểm chứng; tên gói và API JavaScript không đổi. Xem <1>native addon carriers</1> để biết phạm vi hỗ trợ và <2/>.

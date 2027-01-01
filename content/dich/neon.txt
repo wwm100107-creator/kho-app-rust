@@ -1,0 +1,28 @@
+# Neon | neondatabase/neon
+
+E: Neon is an open-source serverless Postgres database platform. It separates storage and compute and substitutes the PostgreSQL storage layer by redistributing data across a cluster of nodes.
+V: Neon là nền tảng cơ sở dữ liệu Postgres mã nguồn mở, không phải tự quản máy chủ. Nó tách phần lưu trữ khỏi phần tính toán, và thay lớp lưu trữ của PostgreSQL bằng cách rải dữ liệu lên một cụm máy.
+
+E: Try the <1>Neon Free Tier</1> to create a serverless Postgres instance. Then connect to it with your preferred Postgres client (psql, dbeaver, etc) or use the online <2>SQL Editor</2>. See <3>Connect from any application</3> for connection instructions.
+V: Dùng thử <1>gói miễn phí của Neon</1> để tạo một Postgres không cần máy chủ. Rồi kết nối bằng app Postgres bạn quen (psql, dbeaver…) hoặc dùng <2>SQL Editor</2> trên web. Cách kết nối xem ở <3>Connect from any application</3>.
+
+E: Alternatively, compile and run the project <1>locally</1>.
+V: Hoặc tự biên dịch và chạy dự án <1>trên máy</1>.
+
+E: A Neon installation consists of compute nodes and the Neon storage engine. Compute nodes are stateless PostgreSQL nodes backed by the Neon storage engine.
+V: Một bộ Neon gồm các máy tính toán và engine lưu trữ Neon. Máy tính toán là các máy PostgreSQL không giữ trạng thái, dựa vào engine lưu trữ Neon.
+
+E: The Neon storage engine consists of two major components:
+V: Engine lưu trữ Neon có hai phần chính:
+
+E: Pageserver: Scalable storage backend for the compute nodes.
+V: Pageserver: phần lưu trữ mở rộng được cho các máy tính toán.
+
+E: Safekeepers: The safekeepers form a redundant WAL service that received WAL from the compute node, and stores it durably until it has been processed by the pageserver and uploaded to cloud storage.
+V: Safekeeper: nhóm dịch vụ WAL có dự phòng, nhận WAL từ máy tính toán và lưu chắc chắn cho tới khi pageserver xử lý xong và tải lên kho đám mây.
+
+E: See developer documentation in <1>SUMMARY.md</1> for more information.
+V: Xem thêm tài liệu cho lập trình viên trong <1>SUMMARY.md</1>.
+
+E: Running a local development environment
+V: Chạy môi trường phát triển trên máy

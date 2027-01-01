@@ -1,0 +1,67 @@
+# Destructive Command Guard | Dicklesworthstone/destructive_command_guard
+
+E: dcg (Destructive Command Guard)
+V: dcg (Destructive Command Guard)
+
+E: A high-performance hook for AI coding agents that blocks destructive commands before they execute, protecting your work from accidental deletion across Claude Code, Codex CLI, Gemini CLI, Copilot CLI, VS Code Copilot Chat, Cursor, Hermes Agent, Grok (xAI), Posit Assistant, Oh My Pi, Factory Droid's Execute tool, and related tools.
+V: Hook hiệu năng cao cho agent viết code, chặn lệnh phá hoại trước khi chúng chạy, giúp công sức của bạn không bị xóa nhầm khi dùng Claude Code, Codex CLI, Gemini CLI, Copilot CLI, VS Code Copilot Chat, Cursor, Hermes Agent, Grok (xAI), Posit Assistant, Oh My Pi, công cụ Execute của Factory Droid và các công cụ liên quan.
+
+E: <1>Supported:</1> <2>Claude Code</2>, <3>Codex CLI 0.125.0+</3>, <4>Gemini CLI</4>, <5>GitHub Copilot CLI</5>, <6>VS Code Copilot Chat</6>, <7>Cursor IDE</7>, <8>Hermes Agent</8>, <9>Posit Assistant</9> (Positron/RStudio extension, standalone server, and <10/> terminal client), <11>Grok (xAI)</11> (native <12/> plus Claude compatibility layer), <13>Antigravity CLI (<14/>)</13> (native <15/> via <16/>), <17>OpenCode</17> (native <18/> plugin via <19/> — see <20>docs/opencode-integration.md</20>), <21>Oh My Pi (<22/>)</21> (native <23/> extension via <24/>), <25>Crush</25> (native <26/> entry in <27/> via <28/> — see <29>docs/crush-integration.md</29>), <30>Reasonix</30> (native <31/> entry in <32/> via <33/> — see <34>docs/reasonix-integration.md</34>), <35>Muse Code</35> (native <36/> matcher group in <37/> via <38/> — see <39>docs/muse-integration.md</39>), <40>Amp</40> (native <41/> plugin via <42/> — see <43>docs/amp-integration.md</43>), <44>Pi</44> (via <45>extension recipe</45>), <46>Aider</46> (limited—git hooks only), <47>Continue</47> (detection only)
+V: <1>Hỗ trợ:</1> <2>Claude Code</2>, <3>Codex CLI 0.125.0+</3>, <4>Gemini CLI</4>, <5>GitHub Copilot CLI</5>, <6>VS Code Copilot Chat</6>, <7>Cursor IDE</7>, <8>Hermes Agent</8>, <9>Posit Assistant</9> (tiện ích cho Positron/RStudio, máy chủ riêng và bản terminal <10/>), <11>Grok (xAI)</11> (<12/> có sẵn, cộng lớp tương thích Claude), <13>Antigravity CLI (<14/>)</13> (<15/> có sẵn qua <16/>), <17>OpenCode</17> (plugin <18/> có sẵn qua <19/>, xem <20>docs/opencode-integration.md</20>), <21>Oh My Pi (<22/>)</21> (tiện ích <23/> có sẵn qua <24/>), <25>Crush</25> (mục <26/> trong <27/> qua <28/>, xem <29>docs/crush-integration.md</29>), <30>Reasonix</30> (mục <31/> trong <32/> qua <33/>, xem <34>docs/reasonix-integration.md</34>), <35>Muse Code</35> (nhóm điều kiện <36/> trong <37/> qua <38/>, xem <39>docs/muse-integration.md</39>), <40>Amp</40> (plugin <41/> có sẵn qua <42/>, xem <43>docs/amp-integration.md</43>), <44>Pi</44> (qua <45>công thức tiện ích</45>), <46>Aider</46> (hạn chế, chỉ có git hook), <47>Continue</47> (chỉ phát hiện)
+
+E: Factory Droid's <1/> tool is supported through <2/>; see <3>coverage and Script-mode limitations</3>.
+V: Công cụ <1/> của Factory Droid được hỗ trợ qua <2/>; xem <3>phạm vi hỗ trợ và hạn chế của chế độ Script</3>.
+
+E: <1>Install a verified release on Linux, macOS, or WSL</1>. The copyable recipe authenticates the pinned installer before running it and supports normal, easy-mode, and system-wide installation.
+V: <1>Cài bản phát hành đã kiểm chứng trên Linux, macOS hoặc WSL</1>. Đoạn lệnh để chép sẽ xác thực bộ cài cố định phiên bản trước khi chạy, và hỗ trợ cài thường, cài dễ và cài cho cả máy.
+
+E: <1>Amp:</1> First-party plugin support (#577). <2>Amp</2> does not ask before running tools, and its documented control point is a plugin whose <3/> handler runs before every tool call. <4/> writes a marker-owned plugin to <5/> (a system plugin for every project; add <6/> for <7/>), and <8/> removes it. For each shell call (Amp's <9/> helper, plus the raw <10/>/<11/> inputs) the plugin runs <12/> with an explicit-verdict request and returns <13/> with dcg's reason on a deny. A review (<14/>) opens Amp's confirmation dialog, and declining it, or a session without a UI, rejects. When dcg gives no verdict (missing, killed, timed out, non-zero exit, unreadable output), the call is rejected unless <15/>. The handler never throws, and the plugin refuses to load on an Amp without <16/>. <17/> selects <18/>. <19/> reports an <20/> check. Reload Amp's plugins after installing. See <21>docs/amp-integration.md</21>.
+V: <1>Amp:</1> Có plugin chính thức (#577). <2>Amp</2> không hỏi trước khi chạy công cụ; theo tài liệu, muốn kiểm soát thì dùng plugin có hàm xử lý <3/>, hàm này chạy trước mỗi lần gọi công cụ. <4/> ghi plugin (có đánh dấu là của dcg) vào <5/> (plugin hệ thống, dùng cho mọi dự án; thêm <6/> để ghi vào <7/>), còn <8/> thì gỡ ra. Với mỗi lệnh shell (hàm hỗ trợ <9/> của Amp, cùng dữ liệu thô <10/>/<11/>), plugin chạy <12/>, yêu cầu trả lời dứt khoát, và trả về <13/> kèm lý do của dcg khi lệnh bị từ chối. Nếu cần xem lại (<14/>), Amp mở hộp thoại xác nhận; bạn không đồng ý, hoặc phiên không có giao diện, thì lệnh bị từ chối. Khi dcg không đưa ra kết luận (không tìm thấy, bị dừng ngang, quá thời gian, mã thoát khác 0, kết quả không đọc được), lệnh cũng bị từ chối, trừ khi có <15/>. Hàm xử lý không bao giờ ném lỗi, và plugin không chịu chạy trên bản Amp không có <16/>. <17/> chọn <18/>. <19/> báo kết quả kiểm tra <20/>. Cài xong hãy tải lại plugin của Amp. Xem <21>docs/amp-integration.md</21>.
+
+E: Storage Packs
+V: Bộ gói lưu trữ
+
+E: Remote Packs
+V: Bộ gói máy từ xa
+
+E: Database Packs
+V: Bộ gói cơ sở dữ liệu
+
+E: DNS Packs
+V: Bộ gói DNS
+
+E: Email Packs
+V: Bộ gói email
+
+E: Feature Flag Packs
+V: Bộ gói feature flag
+
+E: Load Balancer Packs
+V: Bộ gói cân bằng tải
+
+E: Messaging Packs
+V: Bộ gói hàng đợi tin nhắn
+
+E: Monitoring Packs
+V: Bộ gói giám sát
+
+E: Payment Packs
+V: Bộ gói thanh toán
+
+E: Search Engine Packs
+V: Bộ gói công cụ tìm kiếm
+
+E: Backup Packs
+V: Bộ gói sao lưu
+
+E: Windows Packs
+V: Bộ gói Windows
+
+E: Careful Company (Windows) Preset
+V: Mẫu Careful Company (Windows)
+
+E: Other Packs
+V: Bộ gói khác
+
+E: Custom Packs
+V: Bộ gói tự viết

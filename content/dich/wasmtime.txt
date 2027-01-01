@@ -1,0 +1,34 @@
+# Wasmtime | bytecodealliance/wasmtime
+
+E: <1>A standalone runtime for <2>WebAssembly</2></1>
+V: <1>Môi trường chạy <2>WebAssembly</2> độc lập</1>
+
+E: <1>A <2>Bytecode Alliance</2> project</1>
+V: <1>Một dự án của <2>Bytecode Alliance</2></1>
+
+E: The Wasmtime CLI can be installed on Linux and macOS (locally) with a small install script:
+V: Cài Wasmtime CLI trên Linux và macOS (cho riêng người dùng) bằng một script nhỏ:
+
+E: This script installs into <1/> (defaults to <2/>), and executable is placed in <3/>.
+V: Script này cài vào <1/> (mặc định là <2/>), file chạy nằm trong <3/>.
+
+E: After running the install script above, follow the on-screen instructions.
+V: Chạy script trên xong, làm theo hướng dẫn hiện trên màn hình.
+
+E: Windows or otherwise interested users can download installers and binaries directly from the <1>GitHub Releases</1> page.
+V: Người dùng Windows hoặc ai cần đều có thể tải bộ cài và file chạy từ trang <1>GitHub Releases</1>.
+
+E: For additional installation options, refer to the <1>online book CLI installation page</1>.
+V: Các cách cài khác có ở <1>trang cài CLI trong sách trực tuyến</1>.
+
+E: Documentation on Wasmtime's currently supported versions can be found <1>in the online book documentation</1>.
+V: Các phiên bản Wasmtime đang được hỗ trợ ghi <1>trong tài liệu của sách trực tuyến</1>.
+
+E: If you've got the <1>Rust compiler installed</1> then you can take some Rust source code:
+V: Nếu bạn đã <1>cài trình biên dịch Rust</1> thì lấy một đoạn mã Rust:
+
+E: and compile it into a WebAssembly component with:
+V: rồi biên dịch thành component WebAssembly bằng:
+
+E: Once compiled, you can run your component:
+V: Biên dịch xong, chạy component của bạn:

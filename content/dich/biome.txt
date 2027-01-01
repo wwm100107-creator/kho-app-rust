@@ -1,0 +1,16 @@
+# Biome | biomejs/biome
+
+E: <1>Biome</1> is a performant toolchain for web projects, it aims to provide developer tools to maintain the health of said projects.
+V: <1>Biome</1> là bộ công cụ nhanh cho dự án web, giúp lập trình viên giữ cho dự án luôn khỏe mạnh.
+
+E: <1>Biome is a <2>fast formatter</2></1> for <3>JavaScript</3>, <4>TypeScript</4>, <5>JSX</5>, <6>JSON</6>, <7>CSS</7>, <8>GraphQL</8>, <9>HTML</9>, <10>Markdown</10>, <11>YAML</11>, and <12>SCSS</12> that scores <13><14>97% compatibility with <15>Prettier</15></14></13>.
+V: <1>Biome là <2>công cụ định dạng code nhanh</2></1> cho <3>JavaScript</3>, <4>TypeScript</4>, <5>JSX</5>, <6>JSON</6>, <7>CSS</7>, <8>GraphQL</8>, <9>HTML</9>, <10>Markdown</10>, <11>YAML</11> và <12>SCSS</12>, <13><14>tương thích 97% với <15>Prettier</15></14></13>.
+
+E: <1>Biome is a <2>performant linter</2></1> for <3>JavaScript</3>, <4>TypeScript</4>, <5>JSX</5>, <6>JSON</6>, <7>CSS</7>, <8>GraphQL</8>, <9>HTML</9>, <10>Markdown</10>, <11>YAML</11>, and <12>SCSS</12> that features <13><14>more than 750 rules</14></13> from ESLint, typescript-eslint, and <15>other sources</15>. It <16>outputs detailed and contextualized diagnostics</16> that help you to improve your code and become a better programmer!
+V: <1>Biome là <2>công cụ soi lỗi nhanh</2></1> cho <3>JavaScript</3>, <4>TypeScript</4>, <5>JSX</5>, <6>JSON</6>, <7>CSS</7>, <8>GraphQL</8>, <9>HTML</9>, <10>Markdown</10>, <11>YAML</11> và <12>SCSS</12>, có <13><14>hơn 750 quy tắc</14></13> từ ESLint, typescript-eslint và <15>các nguồn khác</15>. Nó <16>báo lỗi chi tiết, kèm ngữ cảnh</16>, giúp code tốt hơn và bạn giỏi nghề hơn!
+
+E: <1>Biome</1> is designed from the start to be used <2>interactively within an editor</2>. It can format and lint malformed code as you are writing it.
+V: <1>Biome</1> được thiết kế từ đầu để dùng <2>trực tiếp trong trình soạn code</2>. Nó định dạng và soi lỗi được cả khi bạn đang viết dở, code còn sai cú pháp.
+
+E: If you want to give Biome a run without installing it, use the <1>online playground</1>, compiled to WebAssembly.
+V: Muốn thử Biome mà không cần cài, dùng <1>trang chạy thử trên mạng</1>, biên dịch sang WebAssembly.

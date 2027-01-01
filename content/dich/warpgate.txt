@@ -1,0 +1,43 @@
+# Warpgate | warp-tech/warpgate
+
+E: Warpgate is a smart & fully transparent SSH, HTTPS, Kubernetes, MySQL, PostgreSQL, RDP and VNC bastion host that doesn't require a client app or an SSH wrapper.
+V: Warpgate là máy chủ trung gian (bastion) thông minh, hoàn toàn trong suốt cho SSH, HTTPS, Kubernetes, MySQL, PostgreSQL, RDP và VNC, không cần cài app hay bọc lệnh SSH ở máy người dùng.
+
+E: Set it up in your DMZ, add user accounts and easily assign them to specific hosts and URLs within the network.
+V: Đặt nó trong vùng DMZ, thêm tài khoản người dùng rồi dễ dàng cấp quyền tới từng máy và URL trong mạng.
+
+E: Warpgate will record every session for you to view (live) and replay later through a built-in admin web UI.
+V: Warpgate ghi lại mọi phiên để bạn xem trực tiếp hoặc phát lại sau, trong trang quản trị web có sẵn.
+
+E: Browser-based SSH, RDP and VNC access is built in; native clients continue to work.
+V: Có sẵn SSH, RDP và VNC ngay trong trình duyệt; các app quen dùng vẫn chạy bình thường.
+
+E: Not a jump host - forwards connection straight to the target in a way that's fully transparent to the client.
+V: Không phải máy nhảy: nó chuyển kết nối thẳng tới đích, app ở máy người dùng không hề hay biết.
+
+E: Native 2FA and SSO support (TOTP & OpenID Connect)
+V: Hỗ trợ sẵn xác thực hai lớp và đăng nhập một lần (TOTP và OpenID Connect)
+
+E: Built-in brute-force protection with IP blocking and user lockout
+V: Có sẵn chống dò mật khẩu, chặn IP và khóa tài khoản
+
+E: Single binary with no dependencies.
+V: Một file chạy duy nhất, không phụ thuộc gì.
+
+E: Written in 100% safe Rust.
+V: Viết 100% bằng Rust an toàn (không có code unsafe).
+
+E: Supported by:
+V: Được tài trợ bởi:
+
+E: Getting started & downloads
+V: Bắt đầu và tải về
+
+E: See the <1>Getting started</1> docs page (or <2>Getting started on Docker</2>).
+V: Xem trang <1>Getting started</1> trong tài liệu (hoặc <2>Getting started on Docker</2>).
+
+E: <1>Release / beta binaries</1>
+V: <1>File chạy bản chính thức / beta</1>
+
+E: <1>Nightly builds</1>
+V: <1>Bản build hằng đêm</1>

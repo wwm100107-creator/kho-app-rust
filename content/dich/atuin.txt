@@ -1,0 +1,22 @@
+# Atuin | atuinsh/atuin
+
+E: <1>Search your shell history and coding agent sessions across machines</1>
+V: <1>Tìm lịch sử lệnh và phiên làm việc của agent viết code trên mọi máy của bạn</1>
+
+E: <1>Shell history:</1> Press <2/>+<3/> to search past commands. Filter by directory, host or exit code, and see how long each command took.
+V: <1>Lịch sử lệnh:</1> Bấm <2/>+<3/> để tìm lệnh cũ. Lọc theo thư mục, máy hoặc mã kết thúc, và xem mỗi lệnh chạy mất bao lâu.
+
+E: <1>Atuin Threads:</1> You and your coding agents can search the same session history. Run <2/> to pick up where you left off, or ask your agent to look up past work through Atuin’s MCP server.
+V: <1>Atuin Threads:</1> Bạn và agent viết code cùng tìm được trong một lịch sử phiên. Chạy <2/> để làm tiếp chỗ đang dở, hoặc nhờ agent tra việc cũ qua MCP server của Atuin.
+
+E: Atuin stores shell history and Threads locally in SQLite. Both work offline without an account. Sync is optional and end-to-end encrypted.
+V: Atuin lưu lịch sử lệnh và Threads ngay trên máy, trong SQLite. Cả hai dùng được khi không có mạng, không cần tài khoản. Đồng bộ là tùy chọn và được mã hóa đầu cuối.
+
+E: The installer runs <1/>. Choose what to record and whether to import existing history. If you enable shell history, <2>restart your shell</2>.
+V: Bộ cài chạy <1/>. Bạn chọn ghi lại những gì và có nhập lịch sử cũ hay không. Nếu bật lịch sử lệnh, hãy <2>mở lại shell</2>.
+
+E: Alongside each command, Atuin records the time it ran, how long it took, its exit code, working directory, hostname, username and terminal session ID. When available, it records the shell, who wrote the command (a person or an agent) and their stated reason for running it. You can also <1>save command output</1>.
+V: Bên cạnh mỗi lệnh, Atuin ghi lúc chạy, chạy mất bao lâu, mã kết thúc, thư mục, tên máy, tên người dùng và mã phiên terminal. Nếu có, nó ghi cả shell, ai viết lệnh (người hay agent) và lý do chạy. Bạn cũng có thể <1>lưu kết quả của lệnh</1>.
+
+E: Press <1/>+<2/> and type part of a command. Press <3/> to edit the selected command or <4/> to run it.
+V: Bấm <1/>+<2/> rồi gõ một phần của lệnh. Bấm <3/> để sửa lệnh đang chọn hoặc <4/> để chạy.

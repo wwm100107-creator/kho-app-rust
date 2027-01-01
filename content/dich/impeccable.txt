@@ -1,0 +1,28 @@
+# Impeccable | pbakaus/impeccable
+
+E: The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with <1/> and <2/>.
+V: Chuẩn chất lượng cho những gì bạn làm cùng AI agent. Ngay trong agent của bạn, Impeccable bỏ phần cẩu thả, cải thiện thứ đang có, tạo thứ mới, và kiểm kết quả bằng <1/> và <2/>.
+
+E: From your project root:
+V: Từ thư mục gốc của dự án:
+
+E: It installs the skills for your coding tools. No account needed.
+V: Lệnh này cài skill cho các công cụ viết code của bạn. Không cần tài khoản.
+
+E: Reload your coding tool, then run <1/> in your agent (<2/> on Codex).
+V: Mở lại công cụ viết code, rồi chạy <1/> trong agent (<2/> với Codex).
+
+E: Works with Claude Code, Grok Build, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness, Veto, and Muse. Full docs live at <1>impeccable.style/docs</1>.
+V: Dùng được với Claude Code, Grok Build, Codex CLI, GitHub Copilot, Devin, Replit Agent, Gemini CLI, OpenCode, Google Antigravity, Kiro, Trae, Rovo Dev, Qoder, Mistral Vibe, Pi, Hermes Agent, DeepSeek Harness, Veto và Muse. Tài liệu đầy đủ ở <1>impeccable.style/docs</1>.
+
+E: Without Impeccable
+V: Khi không có Impeccable
+
+E: With Impeccable
+V: Khi có Impeccable
+
+E: Same model (Fable 5.1), same brief: a fourteen-room family guesthouse on the Ligurian coast. Without Impeccable, it builds the tasteful default: cream page, thin serif, italic accent, pill buttons. With it, the page is built around one picture: the house at night, seen from the water.
+V: Cùng mô hình (Fable 5.1), cùng đề bài: một nhà nghỉ gia đình mười bốn phòng ven biển Liguria. Không có Impeccable, mô hình làm ra kiểu mặc định tươm tất: nền kem, chữ có chân mảnh, chữ nghiêng nhấn nhá, nút hình viên thuốc. Có Impeccable, trang được dựng quanh một bức hình duy nhất: ngôi nhà về đêm, nhìn từ mặt nước.
+
+E: For a full project, see the <1>Neo Mirai case study</1>: a conference site taken from mockup to shipped page.
+V: Xem một dự án trọn vẹn ở <1>ví dụ Neo Mirai</1>: trang web hội nghị đi từ bản phác tới trang đã phát hành.

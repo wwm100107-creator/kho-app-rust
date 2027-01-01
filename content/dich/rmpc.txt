@@ -1,0 +1,46 @@
+# rmpc | mierak/rmpc
+
+E: Rusty Music Player Client
+V: Rusty Music Player Client
+
+E: Rmpc is a beautiful, modern and configurable terminal based Music Player Daemon client. It is heavily inspired by <1>ncmpcpp</1> and <2>ranger</2>/<3>lf</3> file managers.
+V: Rmpc là client đẹp, hiện đại và tùy chỉnh được cho Music Player Daemon, chạy trong terminal. Nó lấy cảm hứng nhiều từ <1>ncmpcpp</1> và các trình quản lý file <2>ranger</2>/<3>lf</3>.
+
+E: Description, configuration and installation methods can be found on <1>the rmpc website</1>
+V: Giới thiệu, cấu hình và cách cài có trên <1>trang web rmpc</1>
+
+E: Album cover art display if your terminal supports either of Kitty, Sixel, Iterm2 protocols, or via ueberzuggpp
+V: Hiện ảnh bìa album nếu terminal hỗ trợ Kitty, Sixel hoặc Iterm2, hoặc qua ueberzuggpp
+
+E: Cava integration for music visualisation
+V: Tích hợp Cava để hiện sóng nhạc
+
+E: Support for <1>synchronized lyrics</1>
+V: Hỗ trợ <1>lời bài hát chạy theo nhạc</1>
+
+E: Ability to play music from YouTube
+V: Phát được nhạc từ YouTube
+
+E: Configurable (T)UI
+V: Giao diện tùy chỉnh được
+
+E: Configure what information(if any!) is displayed in the header
+V: Chọn thông tin nào hiện ở đầu màn hình (hoặc không hiện gì!)
+
+E: Configure what columns are displayed on the queue screen
+V: Chọn cột nào hiện trong hàng đợi phát
+
+E: Create any color theme you want
+V: Tạo bất kỳ bảng màu nào bạn muốn
+
+E: Every keybind can be changed, vim-like by default
+V: Phím tắt nào cũng đổi được, mặc định giống vim
+
+E: Ranger/LF-like three-column browser through your music library
+V: Duyệt thư viện nhạc theo ba cột kiểu Ranger/LF
+
+E: Basic playlist management
+V: Quản lý danh sách phát cơ bản
+
+E: Support scripting through basic CLI mode and script hooks
+V: Viết script được qua chế độ dòng lệnh cơ bản và các điểm móc script

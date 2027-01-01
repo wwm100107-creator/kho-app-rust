@@ -1,0 +1,46 @@
+# Pyrefly | pyrefly-org/pyrefly
+
+E: Pyrefly: A fast type checker and language server for Python with powerful IDE features
+V: Pyrefly: công cụ kiểm tra kiểu và máy chủ ngôn ngữ nhanh cho Python, có tính năng IDE mạnh
+
+E: Pyrefly is a type checker and language server for Python, written in Rust. It provides fast type checking along with IDE features such as code navigation, semantic highlighting, and code completion.
+V: Pyrefly là công cụ kiểm tra kiểu và máy chủ ngôn ngữ cho Python, viết bằng Rust. Nó kiểm tra kiểu nhanh, kèm các tính năng IDE như nhảy tới chỗ khai báo, tô màu theo ngữ nghĩa và gợi ý khi gõ.
+
+E: Who Uses Pyrefly
+V: Ai đang dùng Pyrefly
+
+E: <1><2>Google</2></1>: the Python type checker for Google's monorepo, replacing Pytype (<3>blog post</3>).
+V: <1><2>Google</2></1>: công cụ kiểm tra kiểu Python cho monorepo của Google, thay cho Pytype (<3>bài blog</3>).
+
+E: <1><2>Microsoft Pylance</2></1>: can use Pyrefly for type checking through the <3>Type Server Protocol (TSP)</3> (<4>announcement</4>).
+V: <1><2>Microsoft Pylance</2></1>: dùng được Pyrefly để kiểm tra kiểu qua <3>Type Server Protocol (TSP)</3> (<4>thông báo</4>).
+
+E: <1><2>Instagram</2></1>: the default type checker for 20 million lines of Python at Meta.
+V: <1><2>Instagram</2></1>: công cụ kiểm tra kiểu mặc định cho 20 triệu dòng Python ở Meta.
+
+E: Open source projects type checked with Pyrefly:
+V: Dự án mã nguồn mở kiểm tra kiểu bằng Pyrefly:
+
+E: <1>SciPy</1> and <2>scipy-stubs</2>
+V: <1>SciPy</1> và <2>scipy-stubs</2>
+
+E: <1>scikit-learn</1>
+V: <1>scikit-learn</1>
+
+E: <1>Polars</1>
+V: <1>Polars</1>
+
+E: <1>pandas-stubs</1>
+V: <1>pandas-stubs</1>
+
+E: <1>Narwhals</1>
+V: <1>Narwhals</1>
+
+E: <1>napari</1> (<2>blog post</2>)
+V: <1>napari</1> (<2>bài blog</2>)
+
+E: <1>Nilearn</1>
+V: <1>Nilearn</1>
+
+E: <1><2>Dify</2></1>: Pyrefly reports type coverage in CI (<3>case study</3>).
+V: <1><2>Dify</2></1>: Pyrefly báo mức phủ kiểu trong CI (<3>bài kể thực tế</3>).

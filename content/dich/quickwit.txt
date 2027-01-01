@@ -1,0 +1,52 @@
+# Quickwit | quickwit-oss/quickwit
+
+E: Open-source search engine for observability (logs, traces, and soon metrics!).
+V: Công cụ tìm kiếm mã nguồn mở để theo dõi hệ thống (log, trace, và sắp có số liệu!).
+
+E: <1>Quickstart</1> | <2>Docs</2> | <3>Tutorials</3> | <4>Chat</4> | <5>Download</5>
+V: <1>Bắt đầu nhanh</1> | <2>Tài liệu</2> | <3>Bài hướng dẫn</3> | <4>Trò chuyện</4> | <5>Tải về</5>
+
+E: <1>We just released Quickwit 0.8! Read the <2>blog post</2> to learn about the latest powerful features!</1>
+V: <1>Chúng tôi vừa phát hành Quickwit 0.8! Đọc <2>bài blog</2> để biết các tính năng mạnh mới nhất!</1>
+
+E: <1>Quickwit is the fastest search engine on cloud storage. It's the perfect fit for observability use cases</1>
+V: <1>Quickwit là công cụ tìm kiếm nhanh nhất trên lưu trữ đám mây. Rất hợp cho việc theo dõi hệ thống</1>
+
+E: <1>Log management</1>
+V: <1>Quản lý log</1>
+
+E: <1>Distributed tracing</1>
+V: <1>Trace phân tán</1>
+
+E: Metrics support is on the roadmap
+V: Hỗ trợ số liệu đang nằm trong kế hoạch
+
+E: <1>Search and analytics on Stack Overflow dataset</1>
+V: <1>Tìm kiếm và phân tích trên dữ liệu Stack Overflow</1>
+
+E: <1>Trace analytics with Grafana</1>
+V: <1>Phân tích trace với Grafana</1>
+
+E: <1>Distributed tracing with Jaeger</1>
+V: <1>Trace phân tán với Jaeger</1>
+
+E: Full-text search and aggregation queries
+V: Tìm kiếm toàn văn và truy vấn tổng hợp
+
+E: Elasticsearch-compatible API, use Quickwit with any Elasticsearch or OpenSearch client
+V: API tương thích Elasticsearch, dùng Quickwit được với mọi client của Elasticsearch hoặc OpenSearch
+
+E: <1>Jaeger-native</1>
+V: <1>Hỗ trợ sẵn Jaeger</1>
+
+E: OTEL-native for <1>logs</1> and <2>traces</2>
+V: Hỗ trợ sẵn OTEL cho <1>log</1> và <2>trace</2>
+
+E: <1>Schemaless</1> or strict schema indexing
+V: Lập chỉ mục <1>không cần khai báo cấu trúc</1> hoặc theo cấu trúc chặt chẽ
+
+E: Schemaless analytics
+V: Phân tích không cần khai báo cấu trúc
+
+E: <1>Distributed traces</1>
+V: <1>Trace phân tán</1>

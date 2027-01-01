@@ -1,0 +1,7 @@
+# rustlings | rust-lang/rustlings
+
+E: Small exercises to get you used to reading and writing <1>Rust</1> code - <2>Recommended in parallel to reading <3>the official Rust book</3> 📚️</2>
+V: Các bài tập nhỏ giúp bạn quen đọc và viết <1>Rust</1> - <2>Nên làm song song với việc đọc <3>sách Rust chính thức</3> 📚️</2>
+
+E: Visit the <1>website</1> for a demo, info about setup and more:
+V: Vào <1>trang web</1> để xem thử, biết cách cài và nhiều thứ khác:

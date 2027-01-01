@@ -1,0 +1,46 @@
+# rainfrog | achristmascarl/rainfrog
+
+E: a database tool for the terminal
+V: công cụ cơ sở dữ liệu cho terminal
+
+E: the goal for rainfrog is to provide a lightweight, terminal-based tool for interacting with databases.
+V: mục tiêu của rainfrog là một công cụ gọn nhẹ trong terminal để làm việc với cơ sở dữ liệu.
+
+E: efficient navigation via vim-like keybindings and mouse controls
+V: di chuyển hiệu quả bằng phím tắt kiểu vim và chuột
+
+E: query editor with keyword highlighting, session history, and favorites
+V: ô viết truy vấn có tô màu từ khóa, lịch sử phiên và mục yêu thích
+
+E: quickly copy data, filter tables, and switch between schemas
+V: chép dữ liệu nhanh, lọc bảng và đổi schema
+
+E: shortcuts to view table metadata and properties
+V: phím tắt xem thông tin và thuộc tính của bảng
+
+E: cross-platform (macOS, linux, windows, android via termux)
+V: chạy trên nhiều hệ điều hành (macOS, linux, windows, android qua termux)
+
+E: why "rainfrog"?
+V: vì sao tên là "rainfrog"?
+
+E: <1>frogs find refuge in elephant tracks</1>
+V: <1>ếch tìm chỗ trú trong dấu chân voi</1>
+
+E: supported databases
+V: cơ sở dữ liệu hỗ trợ
+
+E: the levels of support for different databases can be split into 4 tiers:
+V: mức hỗ trợ cho từng cơ sở dữ liệu chia thành 4 hạng:
+
+E: <1>tier 1</1>: most frequently tested, bugs will be addressed as soon as possible.
+V: <1>hạng 1</1>: được thử thường xuyên nhất, lỗi được xử lý sớm nhất có thể.
+
+E: <1>tier 2</1>: often tested, fixed when necessary.
+V: <1>hạng 2</1>: hay được thử, sửa khi cần.
+
+E: <1>tier 3</1>: community supported; contributions are welcome, but otherwise development is minimal.
+V: <1>hạng 3</1>: cộng đồng hỗ trợ; mời bạn đóng góp, ngoài ra ít được phát triển.
+
+E: <1>tier 4</1>: new or experimental; should be treated as unstable, and behavior is subject to change.
+V: <1>hạng 4</1>: mới hoặc thử nghiệm; nên coi là chưa ổn định, cách hoạt động có thể thay đổi.

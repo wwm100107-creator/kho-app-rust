@@ -1,0 +1,37 @@
+# Sniffnet | GyulyVGC/sniffnet
+
+E: Application to comfortably monitor your network traffic.<1/> Cross-platform. Intuitive. Reliable.
+V: App giúp bạn theo dõi lưu lượng mạng của máy một cách thoải mái.<1/> Chạy trên nhiều hệ điều hành. Dễ hiểu. Đáng tin cậy.
+
+E: Translated in:<1/> 🇨🇳 🇩🇪 🇫🇷 🇷🇺 🇵🇹 🇪🇦 🇮🇹 🇵🇱 <2>+ 20 more languages</2>
+V: Đã dịch sang:<1/> 🇨🇳 🇩🇪 🇫🇷 🇷🇺 🇵🇹 🇪🇦 🇮🇹 🇵🇱 <2>và thêm 20 ngôn ngữ nữa</2>
+
+E: <1>Support Sniffnet's development</1> 💖
+V: <1>Ủng hộ việc phát triển Sniffnet</1> 💖
+
+E: <1>Sniffnet is completely free, open-source software which needs lots of effort and time to develop and maintain.</1>
+V: <1>Sniffnet là phần mềm mã nguồn mở, hoàn toàn miễn phí, và cần rất nhiều công sức, thời gian để phát triển và duy trì.</1>
+
+E: If you appreciate Sniffnet, <1>sponsor the project</1> to support its <2>growth</2>.
+V: Nếu bạn thích Sniffnet, hãy <1>tài trợ cho dự án</1> để giúp nó <2>lớn mạnh</2>.
+
+E: For sponsorship inquiries, feel free to reach out at <1/>.
+V: Cần hỏi về việc tài trợ, bạn cứ liên hệ qua <1/>.
+
+E: <1>A special shout-out to these awesome organizations and folks who are sponsoring Sniffnet:</1>
+V: <1>Cảm ơn đặc biệt các tổ chức và cá nhân tuyệt vời đang tài trợ cho Sniffnet:</1>
+
+E: <1>Processing over 3TB/s of video at peak load, <2>now hiring in SF</2></1>
+V: <1>Xử lý hơn 3TB/s video lúc cao điểm, <2>đang tuyển người ở San Francisco</2></1>
+
+E: <1>x64</1> | <2>arm64</2> | <3>x86</3>
+V: <1>x64</1> | <2>arm64</2> | <3>x86</3>
+
+E: <1>Apple silicon</1> | <2>Intel</2>
+V: <1>Apple silicon</1> | <2>Intel</2>
+
+E: DEB: <1>amd64</1> | <2>arm64</2> | <3>i386</3> | <4>armhf</4><5/> RPM: <6>x86_64</6> | <7>aarch64</7><8/> AppImage: <9>amd64</9> | <10>arm64</10> | <11>i386</11> | <12>armhf</12>
+V: DEB: <1>amd64</1> | <2>arm64</2> | <3>i386</3> | <4>armhf</4><5/> RPM: <6>x86_64</6> | <7>aarch64</7><8/> AppImage: <9>amd64</9> | <10>arm64</10> | <11>i386</11> | <12>armhf</12>
+
+E: Links in the table above will download the latest version of Sniffnet directly from <1>GitHub releases</1>. <2/> Not what you're looking for? Check out <3>alternative installation methods</3>.
+V: Link trong bảng trên tải thẳng bản Sniffnet mới nhất từ <1>GitHub releases</1>. <2/> Chưa đúng thứ bạn cần? Xem <3>các cách cài khác</3>.

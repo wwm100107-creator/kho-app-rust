@@ -1,0 +1,22 @@
+# Codex CLI | openai/codex
+
+E: <1>Codex CLI</1> is a coding agent from OpenAI that runs locally on your computer.
+V: <1>Codex CLI</1> là agent viết code của OpenAI, chạy ngay trên máy bạn.
+
+E: If you want Codex in your code editor (VS Code, Cursor, Windsurf), <2>install in your IDE.</2> <3/>If you want the desktop app experience, run <4/> or visit <5>the Codex App page</5>. <6/>If you are looking for the <7>cloud-based agent</7> from OpenAI, <8>Codex Web</8>, go to <9>chatgpt.com/codex</9>.
+V: Muốn dùng Codex trong trình soạn code (VS Code, Cursor, Windsurf), <2>hãy cài vào IDE.</2> <3/>Muốn dùng app máy tính, chạy <4/> hoặc vào <5>trang Codex App</5>. <6/>Nếu bạn tìm <7>agent chạy trên đám mây</7> của OpenAI, <8>Codex Web</8>, hãy vào <9>chatgpt.com/codex</9>.
+
+E: Installing and running Codex CLI
+V: Cài và chạy Codex CLI
+
+E: Run the following on Mac or Linux to install Codex CLI:
+V: Chạy lệnh sau trên Mac hoặc Linux để cài Codex CLI:
+
+E: Run the following on Windows to install Codex CLI:
+V: Chạy lệnh sau trên Windows để cài Codex CLI:
+
+E: The standalone installers download from <1/> by default and fall back to GitHub Releases if a metadata or asset download is unavailable. To force GitHub Releases, set <2/> to <3/> (<4/> and <5/> are also accepted):
+V: Bộ cài mặc định tải từ <1/>, và chuyển sang GitHub Releases nếu không tải được thông tin hoặc file. Muốn buộc dùng GitHub Releases, đặt <2/> thành <3/> (<4/> và <5/> cũng được):
+
+E: Codex CLI can also be installed via the following package managers:
+V: Codex CLI cũng cài được qua các trình quản lý gói sau:

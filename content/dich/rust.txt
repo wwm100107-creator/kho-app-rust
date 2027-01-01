@@ -1,0 +1,31 @@
+# Rust | rust-lang/rust
+
+E: <1>Website</1> | <2>Getting started</2> | <3>Learn</3> | <4>Documentation</4> | <5>Contributing</5>
+V: <1>Trang web</1> | <2>Bắt đầu</2> | <3>Học</3> | <4>Tài liệu</4> | <5>Đóng góp</5>
+
+E: This is the main source code repository for <1>Rust</1>. It contains the compiler, standard library, and documentation.
+V: Đây là repo mã nguồn chính của <1>Rust</1>, chứa trình biên dịch, thư viện chuẩn và tài liệu.
+
+E: Why Rust?
+V: Vì sao chọn Rust?
+
+E: <1>Performance:</1> Fast and memory-efficient, suitable for critical services, embedded devices, and easily integrated with other languages.
+V: <1>Hiệu năng:</1> nhanh và ít tốn bộ nhớ, hợp với dịch vụ quan trọng và thiết bị nhúng, dễ kết hợp với ngôn ngữ khác.
+
+E: <1>Reliability:</1> Our rich type system and ownership model ensure memory and thread safety, reducing bugs at compile-time.
+V: <1>Đáng tin:</1> hệ thống kiểu phong phú và cơ chế sở hữu giúp an toàn bộ nhớ và an toàn đa luồng, bớt lỗi ngay từ lúc biên dịch.
+
+E: <1>Productivity:</1> Comprehensive documentation, a compiler committed to providing great diagnostics, and advanced tooling including package manager and build tool (<2>Cargo</2>), auto-formatter (<3>rustfmt</3>), linter (<4>Clippy</4>) and editor support (<5>rust-analyzer</5>).
+V: <1>Năng suất:</1> tài liệu đầy đủ, trình biên dịch báo lỗi rất rõ, và bộ công cụ tốt gồm trình quản lý gói kiêm build (<2>Cargo</2>), tự định dạng code (<3>rustfmt</3>), soi lỗi (<4>Clippy</4>) và hỗ trợ trình soạn code (<5>rust-analyzer</5>).
+
+E: Read <1>"Installation"</1> from <2>The Book</2>.
+V: Đọc phần <1>"Installation"</1> trong <2>sách Rust</2>.
+
+E: Installing from Source
+V: Cài từ mã nguồn
+
+E: If you really want to install from source (though this is not recommended), see <1>INSTALL.md</1>.
+V: Nếu bạn thật sự muốn cài từ mã nguồn (dù không khuyến khích), xem <1>INSTALL.md</1>.
+
+E: See <1/> for a list of chat platforms and forums.
+V: Xem <1/> để biết các kênh trò chuyện và diễn đàn.

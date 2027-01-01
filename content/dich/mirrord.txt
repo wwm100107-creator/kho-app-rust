@@ -1,0 +1,28 @@
+# mirrord | metalbear-co/mirrord
+
+E: <1>mirrord runs your local process inside a live Kubernetes cluster</1>. It works the same way for developers and for AI coding agents (Claude Code, Cursor, Codex, Copilot, Windsurf): your code runs on your machine, but mirrord routes its traffic, files, and environment variables through a target pod in the cluster.
+V: <1>mirrord chạy tiến trình trên máy bạn như đang nằm trong một cụm Kubernetes thật</1>. Lập trình viên hay agent viết code (Claude Code, Cursor, Codex, Copilot, Windsurf) đều dùng như nhau: code chạy trên máy bạn, còn lưu lượng, file và biến môi trường đi qua một pod đích trong cụm.
+
+E: That covers both halves of the software development loop. Read live cluster context while writing the code (real env vars, real service responses, real queue contents) so the change is grounded in what's actually deployed. Then run the code against those same services and data to confirm it works end-to-end.
+V: Như vậy là đủ cả hai nửa của vòng làm phần mềm. Khi viết code, bạn đọc được ngữ cảnh thật của cụm (biến môi trường thật, phản hồi thật của dịch vụ, nội dung thật trong hàng đợi) để thay đổi dựa trên những gì đang chạy. Rồi chạy code với chính các dịch vụ và dữ liệu đó để chắc rằng mọi thứ hoạt động từ đầu tới cuối.
+
+E: You get the feedback of a deploy in seconds, without the deploy, and without disrupting the cluster for anyone else. mirrord ships as a VS Code extension, IntelliJ plugin, and CLI tool. <1>Read more</1>.
+V: Bạn có phản hồi như khi triển khai chỉ sau vài giây, mà không phải triển khai và không làm phiền ai khác trong cụm. mirrord có dạng tiện ích cho VS Code, plugin cho IntelliJ và công cụ dòng lệnh. <1>Đọc thêm</1>.
+
+E: <1>Adopted by</1>: monday.com, SurveyMonkey, Cadence, CoLab, Daylight Security, Zooplus, and <2>others</2>.
+V: <1>Đang được dùng ở</1>: monday.com, SurveyMonkey, Cadence, CoLab, Daylight Security, Zooplus và <2>nhiều nơi khác</2>.
+
+E: Or maybe you're just looking for the <1>KubeCon Salt Lake City raffle password</1>.
+V: Hoặc có thể bạn chỉ đang tìm <1>mật khẩu rút thăm ở KubeCon Salt Lake City</1>.
+
+E: mirrord uses your machine's default kubeconfig for access to the Kubernetes API.
+V: mirrord dùng kubeconfig mặc định trên máy bạn để truy cập API của Kubernetes.
+
+E: VS Code Extension
+V: Tiện ích cho VS Code
+
+E: IntelliJ Plugin
+V: Plugin cho IntelliJ
+
+E: CLI Tool
+V: Công cụ dòng lệnh

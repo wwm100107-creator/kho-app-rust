@@ -1,0 +1,22 @@
+# Stream Tube | Avaneesh-Inamdar/Stream-Tube-Desktop
+
+E: A native YouTube client for Windows, Linux, and Android.<1/> No browser, no ads, no tracking. SponsorBlock, DeArrow and Return YouTube Dislike built in.
+V: App xem YouTube chạy thẳng trên Windows, Linux và Android.<1/> Không trình duyệt, không quảng cáo, không theo dõi. Có sẵn SponsorBlock, DeArrow và Return YouTube Dislike.
+
+E: 📱 Stream Tube for Android is out!
+V: 📱 Stream Tube cho Android đã ra mắt!
+
+E: The same ad-free, private YouTube experience on your phone, with your Home, subscriptions and history synced from your Google account.<1/> <2><3>Download StreamTube-Android-1.2.5.apk</3></2> · <4>See what it can do</4>
+V: Xem YouTube không quảng cáo, riêng tư như vậy trên điện thoại, với trang chủ, kênh đăng ký và lịch sử đồng bộ từ tài khoản Google của bạn.<1/> <2><3>Tải StreamTube-Android-1.2.5.apk</3></2> · <4>Xem app làm được gì</4>
+
+E: <1>Not affiliated with Google or YouTube.</1> Stream Tube is an independent, unofficial project. It isn't affiliated with, endorsed by or connected to Google LLC or YouTube in any way. "Google" and "YouTube" are trademarks of Google LLC and are used here only to say what the app works with.
+V: <1>Không liên quan tới Google hay YouTube.</1> Stream Tube là dự án độc lập, không chính thức. Dự án không trực thuộc, không được Google LLC hay YouTube bảo trợ hoặc có liên hệ nào. "Google" và "YouTube" là nhãn hiệu của Google LLC, ở đây chỉ dùng để nói app hoạt động với dịch vụ nào.
+
+E: I wanted YouTube on my desktop without keeping a browser tab open, and without the ads, autoplaying junk and sponsor reads. The existing options were either Electron apps or web frontends that break every other week. Stream Tube is a single native app: the UI is drawn on the GPU with <1>GPUI</1>, and video goes through libmpv, so it starts fast and scrolls smoothly even with big feeds.
+V: Mình muốn xem YouTube trên máy tính mà không phải mở một tab trình duyệt, không có quảng cáo, không có video tự chạy và đoạn đọc quảng cáo tài trợ. Các lựa chọn có sẵn thì hoặc là app Electron, hoặc là trang web thay thế cứ vài tuần lại hỏng. Stream Tube là một app gốc duy nhất: giao diện vẽ bằng GPU với <1>GPUI</1>, video chạy qua libmpv, nên mở nhanh và cuộn mượt cả khi danh sách dài.
+
+E: <1>No ads, anywhere</1>
+V: <1>Không quảng cáo ở bất cứ đâu</1>
+
+E: No pre-roll, mid-roll or overlay ads: the app plays the video stream directly, so YouTube's ads are never loaded
+V: Không có quảng cáo đầu video, giữa video hay đè lên video: app phát thẳng luồng video nên quảng cáo của YouTube không bao giờ được tải

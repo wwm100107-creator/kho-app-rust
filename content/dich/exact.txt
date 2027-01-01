@@ -1,0 +1,16 @@
+# Exact | expo/exact
+
+E: <1>Exact is an agent-native, high-performance way to build apps for every platform.</1>
+V: <1>Exact là cách làm app cho mọi nền tảng, hiệu năng cao, sinh ra để dùng cùng agent.</1>
+
+E: Paste this into your coding agent to try it:
+V: Dán đoạn này vào agent viết code để thử:
+
+E: Written in Rust and built around a single retained scene, Exact targets <1>the web, iOS, macOS, Android, Windows, Linux, games, and terminals</1> from one source.
+V: Viết bằng Rust và xoay quanh một cảnh duy nhất được giữ lại, Exact làm app cho <1>web, iOS, macOS, Android, Windows, Linux, game và terminal</1> từ một mã nguồn.
+
+E: Softwear
+V: Softwear
+
+E: <1>Softwear</1> is Exact’s official e-commerce showcase. Browse 46 styles, share a filtered collection, zoom in on a color, and take a bag through checkout. The sample store checks stock and prices each order locally. Nothing is charged or shipped.
+V: <1>Softwear</1> là cửa hàng trưng bày chính thức của Exact. Xem 46 mẫu, chia sẻ bộ sưu tập đã lọc, phóng to một màu, và đưa giỏ hàng qua bước thanh toán. Cửa hàng mẫu kiểm tồn kho và tính giá từng đơn ngay trên máy. Không có gì bị tính tiền hay giao đi.

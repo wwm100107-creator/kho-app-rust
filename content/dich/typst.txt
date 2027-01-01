@@ -1,0 +1,34 @@
+# Typst | typst/typst
+
+E: Typst is a new markup-based typesetting system that is designed to be as powerful as LaTeX while being much easier to learn and use. Typst has:
+V: Typst là hệ thống soạn tài liệu mới dựa trên đánh dấu, mạnh như LaTeX nhưng dễ học và dễ dùng hơn nhiều. Typst có:
+
+E: Built-in markup for the most common formatting tasks
+V: Cú pháp có sẵn cho các việc định dạng hay gặp nhất
+
+E: Flexible functions for everything else
+V: Các hàm linh hoạt cho mọi việc còn lại
+
+E: A tightly integrated scripting system
+V: Ngôn ngữ script gắn liền bên trong
+
+E: Math typesetting, bibliography management, and more
+V: Gõ công thức toán, quản lý tài liệu tham khảo và nhiều thứ khác
+
+E: Fast compile times thanks to incremental compilation
+V: Biên dịch nhanh vì chỉ dịch lại phần thay đổi
+
+E: Friendly error messages in case something goes wrong
+V: Thông báo lỗi dễ hiểu khi có gì sai
+
+E: This repository contains the Typst compiler and its CLI, which is everything you need to compile Typst documents locally. For the best writing experience, consider signing up to our <1>collaborative online editor</1> for free.
+V: Repo này chứa trình biên dịch Typst và công cụ dòng lệnh, đủ để bạn biên dịch tài liệu Typst ngay trên máy. Muốn viết thoải mái nhất, bạn có thể đăng ký miễn phí <1>trình soạn thảo trực tuyến</1> của chúng tôi, nhiều người cùng viết được.
+
+E: A <1>gentle introduction</1> to Typst is available in our documentation. However, if you want to see the power of Typst encapsulated in one image, here it is:
+V: Tài liệu của chúng tôi có phần <1>nhập môn nhẹ nhàng</1> về Typst. Còn nếu muốn thấy sức mạnh của Typst gói gọn trong một hình thì đây:
+
+E: Let's dissect what's going on:
+V: Cùng xem từng phần:
+
+E: We use <1>set rules</1> to configure element properties like the size of pages or the numbering of headings. By setting the page height to <2/>, it scales to fit the content. Set rules accommodate the most common configurations. If you need full control, you can also use <3>show rules</3> to completely redefine the appearance of an element.
+V: Chúng tôi dùng <1>quy tắc set</1> để chỉnh thuộc tính như cỡ trang hoặc cách đánh số tiêu đề. Khi đặt chiều cao trang là <2/>, trang tự co giãn theo nội dung. Quy tắc set đáp ứng những cấu hình hay gặp nhất. Nếu cần kiểm soát hoàn toàn, bạn có thể dùng <3>quy tắc show</3> để định nghĩa lại hẳn cách hiển thị của một phần tử.

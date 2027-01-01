@@ -1,0 +1,34 @@
+# Sapling | meta/sapling
+
+E: Sapling SCM
+V: Sapling SCM
+
+E: Sapling SCM is a cross-platform, highly scalable, Git-compatible source control system.
+V: Sapling SCM là hệ quản lý mã nguồn chạy trên nhiều hệ điều hành, mở rộng rất tốt và tương thích Git.
+
+E: It aims to provide both user-friendly and powerful interfaces for users, as well as extreme scalability to deal with repositories containing many millions of files and many millions of commits.
+V: Nó muốn vừa dễ dùng vừa mạnh, và mở rộng cực lớn để xử lý những repo có nhiều triệu file và nhiều triệu commit.
+
+E: Using Sapling
+V: Dùng Sapling
+
+E: To start using Sapling, see the <1>Getting Started</1> page for how to clone your existing Git repositories. Checkout the <2>Overview</2> for a peek at the various features. Coming from Git? Checkout the <3>Git Cheat Sheet</3>.
+V: Để bắt đầu dùng Sapling, xem trang <1>Getting Started</1> để biết cách tải các repo Git sẵn có về. Xem <2>Overview</2> để lướt qua các tính năng. Bạn từ Git sang? Xem <3>Git Cheat Sheet</3>.
+
+E: Sapling also comes with an <1>Interactive Smartlog (ISL)</1> web UI for seeing and interacting with your repository, as well as a VS Code integrated Interactive Smartlog.
+V: Sapling còn có giao diện web <1>Interactive Smartlog (ISL)</1> để xem và thao tác với repo, và một bản tích hợp vào VS Code.
+
+E: The Sapling Ecosystem
+V: Hệ sinh thái Sapling
+
+E: Sapling SCM is comprised of three main components:
+V: Sapling SCM có ba phần chính:
+
+E: The Sapling client: The client-side <1/> command line and web interface for users to interact with Sapling SCM.
+V: Phần phía người dùng: lệnh <1/> và giao diện web để làm việc với Sapling SCM.
+
+E: Mononoke: A highly scalable distributed source control server. Not yet supported publicly, OSS is buildable for unsupported experimentation.
+V: Mononoke: máy chủ quản lý mã nguồn phân tán, mở rộng rất tốt. Chưa hỗ trợ chính thức cho bên ngoài, nhưng build được để tự thử nghiệm.
+
+E: EdenFS: A virtual filesystem for efficiently checking out large repositories. Not yet supported publicly, OSS is buildable for unsupported experimentation.
+V: EdenFS: hệ thống file ảo để lấy các repo lớn về hiệu quả. Chưa hỗ trợ chính thức cho bên ngoài, nhưng build được để tự thử nghiệm.

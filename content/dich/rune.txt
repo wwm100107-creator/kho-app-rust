@@ -1,0 +1,16 @@
+# Rune | anomalyco/rune
+
+E: A native GPU-rendered Rust UI framework for macOS, Windows, Linux, iOS, Android and the web, with its own renderer, text, layout and springs.
+V: Bộ khung giao diện bằng Rust, chạy thẳng trên máy và vẽ bằng GPU, cho macOS, Windows, Linux, iOS, Android và web, có bộ vẽ, chữ, bố cục và chuyển động lò xo của riêng nó.
+
+E: Every app can run headless, so an agent can render to PNG, dump the element tree and drive it with scripted input.
+V: App nào cũng chạy được mà không cần mở cửa sổ, nên agent có thể xuất ra PNG, in ra cây phần tử và điều khiển app bằng thao tác viết sẵn.
+
+E: Use it with your agent
+V: Dùng với agent của bạn
+
+E: Give your coding agent this repo (or load <1><2/></1>). Have it start from <3><4/></3>, the <5>examples index</5>, and <6><7/></6>, then check its own work headlessly by rendering PNGs and inspecting the element tree.
+V: Đưa repo này cho agent viết code (hoặc nạp <1><2/></1>). Cho nó bắt đầu từ <3><4/></3>, <5>danh mục ví dụ</5> và <6><7/></6>, rồi tự kiểm kết quả mà không cần mở cửa sổ, bằng cách xuất PNG và xem cây phần tử.
+
+E: <1>Docs</1> · <2>API Index</2> · <3>Architecture</3> · <4>Components</4> · <5>Component Gallery</5> · <6>CLI</6> · <7>Web</7> · <8>iOS</8> · <9>Android</9> · <10>Migrating from React</10> · <11>Moving from Electron</11> · <12>Examples</12> · <13>Changelog</13>
+V: <1>Tài liệu</1> · <2>Danh mục API</2> · <3>Kiến trúc</3> · <4>Component</4> · <5>Thư viện component mẫu</5> · <6>Dòng lệnh</6> · <7>Web</7> · <8>iOS</8> · <9>Android</9> · <10>Chuyển từ React</10> · <11>Chuyển từ Electron</11> · <12>Ví dụ</12> · <13>Lịch sử thay đổi</13>

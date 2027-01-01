@@ -1,0 +1,13 @@
+# genact | svenstaro/genact
+
+E: genact - a nonsense activity generator
+V: genact - máy giả vờ bận rộn
+
+E: <1>Pretend to be busy or waiting for your computer when you should actually be doing real work!</1> Impress people with your insane multitasking skills. Just open a few instances of <2/> and watch the show. <3/> has multiple scenes that pretend to be doing something exciting or useful when in reality nothing is happening at all.
+V: <1>Giả vờ bận hoặc đang chờ máy chạy, trong khi đáng ra bạn phải làm việc thật!</1> Khiến mọi người nể phục khả năng làm nhiều việc cùng lúc của bạn. Chỉ cần mở vài cửa sổ <2/> rồi ngồi xem. <3/> có nhiều màn diễn giả vờ làm gì đó thú vị hoặc hữu ích, trong khi thật ra chẳng có gì xảy ra cả.
+
+E: Modules
+V: Các màn diễn
+
+E: You don't have to install anything! For your convenience, prebuilt binaries for Linux, OSX and Windows are provided <1>here</1> that should run without any dependencies. <2>Additionally, there is a web version at <3/></2>
+V: Bạn không cần cài gì cả! Cho tiện, file chạy sẵn cho Linux, OSX và Windows có <1>ở đây</1>, chạy được mà không cần gói nào khác. <2>Ngoài ra còn có bản web ở <3/></2>

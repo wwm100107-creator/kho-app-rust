@@ -1,0 +1,37 @@
+# FluxDown | zerx-lab/FluxDown
+
+E: Downloads, Supercharged.
+V: Tải file, nhanh hết cỡ.
+
+E: <1>A blazing fast, multi-protocol download manager — the free & open-source IDM alternative.</1>
+V: <1>Trình quản lý tải xuống nhiều giao thức, nhanh như chớp: lựa chọn miễn phí, mã nguồn mở thay cho IDM.</1>
+
+E: <1><2>Website</2></1> · <3><4>Download</4></3> · <5><6>Changelog</6></5> · <7><8>FAQ</8></7> · <9><10>Feedback</10></9>
+V: <1><2>Trang web</2></1> · <3><4>Tải về</4></3> · <5><6>Lịch sử thay đổi</6></5> · <7><8>Câu hỏi thường gặp</8></7> · <9><10>Góp ý</10></9>
+
+E: <1>Dynamic download acceleration</1> — Rust + Tokio engine with adaptive segmentation and slow-segment rescue
+V: <1>Tăng tốc tải linh hoạt</1>: engine Rust + Tokio tự chia đoạn theo tình hình và cứu các đoạn bị chậm
+
+E: <1>Multi-protocol</1> — HTTP/HTTPS, FTP, BitTorrent, eD2K, HLS & DASH streaming
+V: <1>Nhiều giao thức</1>: HTTP/HTTPS, FTP, BitTorrent, eD2K, luồng video HLS và DASH
+
+E: <1>One engine, multiple clients</1> — native GPUI desktop, Kotlin Android and SwiftUI iOS apps, React Web UI and CLI
+V: <1>Một engine, nhiều app</1>: app máy tính GPUI, app Android viết bằng Kotlin, app iOS viết bằng SwiftUI, giao diện web React và dòng lệnh
+
+E: <1>Browser integration</1> — Chrome / Edge / Firefox extension with a 3-layer interception engine, plus a userscript
+V: <1>Gắn với trình duyệt</1>: tiện ích cho Chrome / Edge / Firefox có 3 lớp bắt link tải, kèm một userscript
+
+E: <1>AI-agent ready</1> — built-in MCP (Model Context Protocol) server: let Claude, Cursor & other AI clients manage your downloads
+V: <1>Sẵn sàng cho AI agent</1>: có sẵn MCP server (Model Context Protocol), để Claude, Cursor và các app AI khác quản lý việc tải giúp bạn
+
+E: <1>Automation & remote management</1> — RSS subscriptions, scheduled queues, webhooks, plugins and optional FluxCloud device collaboration
+V: <1>Tự động hóa và quản lý từ xa</1>: theo dõi RSS, hàng đợi hẹn giờ, webhook, plugin và FluxCloud để phối hợp nhiều thiết bị (không bắt buộc)
+
+E: <1>Local-first</1> — free and open source, no ads, no account required for local downloads; resumable state stored locally by default
+V: <1>Ưu tiên chạy trên máy</1>: miễn phí, mã nguồn mở, không quảng cáo, tải về máy không cần tài khoản; trạng thái để tải tiếp mặc định lưu ngay trên máy
+
+E: In Desktop or Web, group downloads by <1>Series title</1> to fold individual episodes together without moving files. Names like <2/> and <3/> are recognised. A trailing <4/> also works for extensionless names, videos, common subtitle files and <5/> files. Release suffixes like <6/>, <7/> and <8/> are supported. Subtitles can include language tags, flags and the video extension, as in <9/>. Existing task groups and torrent bundles keep their own structure.
+V: Trong bản máy tính hoặc bản web, nhóm các file tải theo <1>Series title</1> để gom từng tập của một bộ phim lại mà không phải di chuyển file. App nhận ra các tên như <2/> và <3/>. Tên kết thúc bằng <4/> cũng được nhận, với tên không có đuôi, file video, các file phụ đề thông dụng và file <5/>. Các hậu tố bản phát hành như <6/>, <7/> và <8/> được hỗ trợ. Phụ đề có thể kèm mã ngôn ngữ, cờ hiệu và đuôi video, như <9/>. Nhóm tải sẵn có và gói torrent vẫn giữ cấu trúc riêng.
+
+E: REST management API
+V: API quản lý kiểu REST

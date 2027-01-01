@@ -1,0 +1,28 @@
+# Daft | Eventual-Inc/Daft
+
+E: Daft: High-Performance Data Engine for AI and Multimodal Workloads
+V: Daft: engine dữ liệu hiệu năng cao cho AI và dữ liệu đa phương thức
+
+E: <1>Daft</1> is a high-performance data engine for AI and multimodal workloads. Process images, audio, video, and structured data at any scale.
+V: <1>Daft</1> là engine dữ liệu hiệu năng cao cho AI và dữ liệu đa phương thức. Xử lý ảnh, âm thanh, video và dữ liệu có cấu trúc ở mọi quy mô.
+
+E: <1>Native multimodal processing:</1> Process images, audio, video, and embeddings alongside structured data in a single framework
+V: <1>Xử lý sẵn đa phương thức:</1> xử lý ảnh, âm thanh, video và embedding cùng với dữ liệu có cấu trúc trong một bộ khung duy nhất
+
+E: <1>Built-in AI operations:</1> Run LLM prompts, generate embeddings, and classify data at scale using OpenAI, Transformers, or custom models
+V: <1>Có sẵn thao tác AI:</1> chạy prompt LLM, tạo embedding và phân loại dữ liệu ở quy mô lớn bằng OpenAI, Transformers hoặc mô hình riêng
+
+E: <1>Python-native, Rust-powered:</1> Skip the JVM complexity with Python at its core and Rust under the hood for blazing performance
+V: <1>Dùng bằng Python, chạy bằng Rust:</1> khỏi lo sự phức tạp của JVM, lõi là Python, bên dưới là Rust nên nhanh như chớp
+
+E: <1>Universal connectivity:</1> Access data anywhere (S3, GCS, Iceberg, Delta Lake, Hugging Face, Unity Catalog)
+V: <1>Kết nối khắp nơi:</1> lấy dữ liệu từ bất kỳ đâu (S3, GCS, Iceberg, Delta Lake, Hugging Face, Unity Catalog)
+
+E: <1>Out-of-box reliability:</1> Intelligent memory management and sensible defaults eliminate configuration headaches
+V: <1>Ổn định ngay khi cài:</1> quản lý bộ nhớ thông minh và thiết lập mặc định hợp lý, khỏi đau đầu cấu hình
+
+E: Install Daft with <1/>. Requires Python 3.10 or higher.
+V: Cài Daft bằng <1/>. Cần Python 3.10 trở lên.
+
+E: For more advanced installations (e.g. installing from source or with extra dependencies such as Ray and AWS utilities), please see our <1>Installation Guide</1>
+V: Muốn cài nâng cao hơn (ví dụ từ mã nguồn hoặc kèm gói thêm như Ray và tiện ích AWS), mời xem <1>Installation Guide</1>

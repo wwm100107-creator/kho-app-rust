@@ -1,0 +1,22 @@
+# jscpd | kucherenko/jscpd
+
+E: Duplicate code detector for 220+ languages — plus dead code, complexity hotspots, duplication and health trends over git history, and one health score for the whole codebase. Rust engine, self-contained binary, AI-ready with an MCP server and a token-efficient reporter.
+V: Công cụ tìm code trùng lặp cho hơn 220 ngôn ngữ, kèm tìm code thừa, chỗ phức tạp, xu hướng trùng lặp và "sức khỏe" theo lịch sử git, và một điểm sức khỏe chung cho cả bộ mã nguồn. Engine viết bằng Rust, chỉ một file chạy, sẵn sàng cho AI với MCP server và kiểu báo cáo ít tốn token.
+
+E: jscpd tokenizes each of its 225 supported formats the way that language defines it — its own comment and string rules, not generic text — then finds duplicated token sequences across files with a rolling <1>Rabin-Karp</1> hash. Opt-in passes catch copies that differ only in names or values (Type-2) or that have a few edited lines (Type-3), and an experimental one uses a code embedding model for functions that do the same thing written differently (Type-4). See <2>How detection works</2> for the full mechanism, and <3>Supported formats</3> for the full list.
+V: jscpd tách token cho từng định dạng trong 225 định dạng hỗ trợ theo đúng quy tắc của ngôn ngữ đó (cách viết chú thích và chuỗi riêng, chứ không coi như chữ thường), rồi tìm các dãy token trùng nhau giữa các file bằng phép băm cuộn <1>Rabin-Karp</1>. Bật thêm thì bắt được cả bản sao chỉ khác tên hoặc giá trị (loại 2) hay bị sửa vài dòng (loại 3), và một chế độ thử nghiệm dùng mô hình embedding cho code để tìm những hàm làm cùng một việc nhưng viết khác (loại 4). Xem <2>How detection works</2> để hiểu toàn bộ cách làm, và <3>Supported formats</3> để xem danh sách đầy đủ.
+
+E: Beyond duplicates, jscpd also finds dead code (<1/>), ranks files by complexity (<2/>), tracks duplication and health over git history (<3/>), and rolls it all into one health score (<4/>) — see <5>Features</5> below.
+V: Ngoài code trùng, jscpd còn tìm code thừa (<1/>), xếp file theo độ phức tạp (<2/>), theo dõi trùng lặp và sức khỏe qua lịch sử git (<3/>), rồi gộp tất cả thành một điểm sức khỏe (<4/>). Xem phần <5>Features</5> bên dưới.
+
+E: <1>AI-Ready</1>
+V: <1>Sẵn sàng cho AI</1>
+
+E: <1>Editors</1>
+V: <1>Trình soạn code</1>
+
+E: Editors
+V: Trình soạn code
+
+E: <1>Programming API</1>
+V: <1>API lập trình</1>

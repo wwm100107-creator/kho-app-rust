@@ -1,0 +1,31 @@
+# pyWhat | bee-san/pyWhat
+
+E: ➡️ <1>Discord</1> ⬅️<2/> <3>The easiest way to identify anything</3><4/> <5/>
+V: ➡️ <1>Discord</1> ⬅️<2/> <3>Cách dễ nhất để nhận ra một thứ là gì</3><4/> <5/>
+
+E: 🤔 <1/> is this?
+V: 🤔 <1/> là gì?
+
+E: Imagine this: You come across some mysterious text 🧙‍♂️ <1/> or <2/> and you wonder what it is. What do you do?
+V: Thử tưởng tượng: bạn bắt gặp một đoạn chữ bí ẩn 🧙‍♂️ <1/> hoặc <2/> và thắc mắc nó là gì. Bạn sẽ làm gì?
+
+E: Well, with <1/> all you have to do is ask <2/> and <3/> will tell you!
+V: Với <1/>, bạn chỉ cần hỏi <2/> là <3/> sẽ cho bạn biết!
+
+E: <1/>'s job is to <2>identify <3>what</3> something is.</2> Whether it be a file or text! Or even the hex of a file! What about text <4>within</4> files? We have that too! <5/> is recursive, it will identify <6>everything</6> in text and more! It knows 504 formats, from API keys to crypto wallets.
+V: Việc của <1/> là <2>nhận ra <3>cái gì</3> là cái gì.</2> Dù là file hay chữ! Cả mã hex của file! Còn chữ <4>bên trong</4> file? Cũng được luôn! <5/> đi sâu từng lớp, nhận ra <6>mọi thứ</6> trong đoạn chữ! Nó biết 504 định dạng, từ API key tới ví tiền mã hóa.
+
+E: 🔨 Using pip
+V: 🔨 Dùng pip
+
+E: From pyWhat 6, <1/> is written in Rust, and the <2/> crate installs the same <3/> and <4/> commands without Python:
+V: Từ pyWhat 6, <1/> được viết bằng Rust, và crate <2/> cài cùng các lệnh <3/> và <4/> mà không cần Python:
+
+E: pyWhat 6 is in alpha: try it with <1/> (<2>crates.io</2>). <3/> will get it once it is on PyPI too.
+V: pyWhat 6 đang ở bản alpha: thử bằng <1/> (<2>crates.io</2>). <3/> sẽ có bản này khi nó lên PyPI.
+
+E: 🔨 On Mac?
+V: 🔨 Dùng Mac?
+
+E: Or for our MacPorts fans:
+V: Hoặc cho ai thích MacPorts:

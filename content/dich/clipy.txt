@@ -1,0 +1,28 @@
+# Clipy | clipy-recorder/clipy
+
+E: The open-source, AI-native screen recorder. Let any AI agent, from ChatGPT and Claude to Claude Code, Codex and Cursor, watch any video and see your screen.
+V: App quay màn hình mã nguồn mở, làm ra cho AI. Cho bất kỳ AI agent nào, từ ChatGPT, Claude tới Claude Code, Codex và Cursor, xem video và thấy màn hình của bạn.
+
+E: <1>Quick start</1> | <2>Clipy Local docs</2> | <3>AREC format</3> | <4>Discussions</4> | <5>Contribute</5> | <6>Website</6>
+V: <1>Bắt đầu nhanh</1> | <2>Tài liệu Clipy Local</2> | <3>Định dạng AREC</3> | <4>Thảo luận</4> | <5>Đóng góp</5> | <6>Trang web</6>
+
+E: Set up everything with one command
+V: Cài đủ mọi thứ bằng một lệnh
+
+E: Then show your AI agent how it's done: record your screen, talk it through, press Enter, and Claude Code opens with the recording and gets to work. No account needed.
+V: Rồi cho AI agent xem cách làm: quay màn hình, vừa làm vừa nói, bấm Enter, Claude Code mở ra cùng bản quay và bắt tay vào việc. Không cần tài khoản.
+
+E: <1>Show and tell.</1> Rename one invoice while you say <2>"this is how I name these, do the rest of the folder the same way."</2> Claude reads what you said, what you clicked and a screenshot of each step, then does the rest.
+V: <1>Làm mẫu rồi giao việc.</1> Đổi tên một hóa đơn trong khi nói <2>"mình đặt tên như thế này, làm phần còn lại của thư mục y như vậy nhé."</2> Claude đọc những gì bạn nói, những gì bạn bấm và ảnh chụp từng bước, rồi làm nốt phần còn lại.
+
+E: It says what it will install, waits for your Enter, and sets up the Clipy app, the <1/> command, ffmpeg, on-device speech, and the agents it finds on your computer: <2/>, <3/> and a Record button in Claude Code, and the Clipy skill in Codex, Cursor, Windsurf and OpenCode. Run it again any time, and take it all out with <4/>. <5>What it does on each system</5>.
+V: Lệnh này nói rõ sẽ cài gì, chờ bạn bấm Enter, rồi cài app Clipy, lệnh <1/>, ffmpeg, nhận giọng nói trên máy, và gắn vào các agent tìm thấy trên máy: <2/>, <3/> và nút Record trong Claude Code, cùng skill Clipy trong Codex, Cursor, Windsurf và OpenCode. Chạy lại lúc nào cũng được, và gỡ sạch bằng <4/>. <5>Lệnh làm gì trên từng hệ điều hành</5>.
+
+E: Want less than everything?
+V: Không muốn cài hết?
+
+E: What it installs
+V: Lệnh cài những gì
+
+E: Account
+V: Tài khoản

@@ -1,0 +1,49 @@
+# ParadeDB | paradedb/paradedb
+
+E: <1>Just use Postgres</1><2/> One Postgres for your application data, full-text search, vector retrieval, and aggregations.
+V: <1>Cứ dùng Postgres</1><2/> Một Postgres cho cả dữ liệu app, tìm kiếm toàn văn, tìm theo vector và tổng hợp số liệu.
+
+E: To run ParadeDB locally with Docker and open a <1/> session:
+V: Để chạy ParadeDB trên máy bằng Docker và mở phiên <1/>:
+
+E: When you're ready to deploy, get started on <1>ParadeDB Cloud</1> for a fully managed experience, or explore our <2>self-hosted deployment options</2>.
+V: Khi sẵn sàng triển khai, bắt đầu với <1>ParadeDB Cloud</1> để có người lo hết, hoặc xem <2>các cách tự triển khai</2>.
+
+E: What is ParadeDB?
+V: ParadeDB là gì?
+
+E: <1>ParadeDB</1> upgrades Postgres with a custom index for fast full-text and vector search, BM25 scoring, filters, facets, aggregations, and joins. Built as a Postgres extension, it keeps your application data and search engine in one database with standard SQL and ACID transactions.
+V: <1>ParadeDB</1> nâng cấp Postgres bằng một chỉ mục riêng, để tìm toàn văn và tìm vector nhanh, chấm điểm BM25, lọc, chia nhóm, tổng hợp và nối bảng. Nó là phần mở rộng của Postgres, nên dữ liệu app và công cụ tìm kiếm nằm chung một cơ sở dữ liệu, dùng SQL chuẩn và giao dịch ACID.
+
+E: ☑ <1>Full-Text Search</1>
+V: ☑ <1>Tìm kiếm toàn văn</1>
+
+E: ☑ <1>BM25 Scoring</1>
+V: ☑ <1>Chấm điểm BM25</1>
+
+E: ☑ <1>Top K</1>
+V: ☑ <1>Top K</1>
+
+E: ☑ <1>Highlighting</1>
+V: ☑ <1>Tô nổi kết quả</1>
+
+E: ☑ <1>Tokenizers & Token Filters</1>
+V: ☑ <1>Bộ tách từ và bộ lọc từ</1>
+
+E: ☑ <1>Vector Search</1>
+V: ☑ <1>Tìm theo vector</1>
+
+E: ☑ <1>Filtered Vector Search</1>
+V: ☑ <1>Tìm vector có lọc</1>
+
+E: ☑ <1>Distance Metrics</1>
+V: ☑ <1>Cách đo khoảng cách</1>
+
+E: ☑ <1>Recall Tuning</1>
+V: ☑ <1>Chỉnh độ phủ kết quả</1>
+
+E: ☑ <1>Quantization</1>
+V: ☑ <1>Lượng tử hóa</1>
+
+E: ☑ <1>pgvector Compatibility</1>
+V: ☑ <1>Tương thích pgvector</1>

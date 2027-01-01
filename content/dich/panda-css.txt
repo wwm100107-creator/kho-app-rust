@@ -1,0 +1,40 @@
+# Panda CSS | chakra-ui/panda
+
+E: <2>Panda</2> is a universal styling solution for the modern web — <3/> build time, type safe, and scalable CSS-in-JS
+V: <2>Panda</2> là giải pháp tạo kiểu dáng dùng chung cho web hiện đại: CSS-in-JS xử lý lúc <3/> build, an toàn kiểu, mở rộng được
+
+E: ⚡️ Write style objects or style props, extract them at build time
+V: ⚡️ Viết kiểu dáng thành object hoặc prop, tự trích ra lúc build
+
+E: ✨ Modern CSS output — cascade layers <1/>, css variables and more
+V: ✨ Xuất CSS hiện đại: cascade layer <1/>, biến CSS và nhiều thứ khác
+
+E: 🦄 Works with most JavaScript frameworks
+V: 🦄 Dùng được với hầu hết framework JavaScript
+
+E: 🚀 Recipes and Variants - Just like Stitches™️ ✨
+V: 🚀 Recipe và Variant, giống hệt Stitches™️ ✨
+
+E: 🎨 High-level design tokens support for simultaneous themes
+V: 🎨 Hỗ trợ design token ở mức cao, dùng nhiều giao diện màu cùng lúc
+
+E: 💪 Type-safe styles and autocomplete (via codegen)
+V: 💪 Kiểu dáng có kiểm tra kiểu và gợi ý khi gõ (nhờ sinh code)
+
+E: <1> 🐼 Get a taste of Panda. Try it out for yourself in <2>StackBlitz</2> </1>
+V: <1> 🐼 Nếm thử Panda. Tự thử ngay trong <2>StackBlitz</2> </1>
+
+E: 🐼 Panda v2
+V: 🐼 Panda v2
+
+E: Panda v2 rewrites the compiler in Rust on the Oxc engine. Upgrading from v1? Follow the <1><2>upgrade guide</2></1>.
+V: Panda v2 viết lại trình biên dịch bằng Rust trên engine Oxc. Nâng cấp từ v1? Làm theo <1><2>hướng dẫn nâng cấp</2></1>.
+
+E: Visit our <1>official documentation</1>.
+V: Mời vào <1>tài liệu chính thức</1>.
+
+E: The <1>recommended</1> way to install the latest version of Panda is by running the command below:
+V: Cách <1>nên dùng</1> để cài bản Panda mới nhất là chạy lệnh dưới đây:
+
+E: To scaffold the panda config and postcss
+V: Để tạo sẵn cấu hình panda và postcss

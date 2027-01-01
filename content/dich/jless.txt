@@ -1,0 +1,34 @@
+# jless | PaulJuliusMartinez/jless
+
+E: <1><2/></1> is a command-line JSON viewer. Use it as a replacement for whatever combination of <3/>, <4/>, <5/> and your editor you currently use for viewing JSON files. It is written in Rust and can be installed as a single standalone binary.
+V: <1><2/></1> là trình xem JSON trong dòng lệnh. Dùng nó thay cho tổ hợp <3/>, <4/>, <5/> và trình soạn thảo mà bạn đang dùng để xem file JSON. Nó viết bằng Rust, cài chỉ một file chạy độc lập.
+
+E: Clean syntax highlighted display of JSON data, omitting quotes around object keys, closing object and array delimiters, and trailing commas.
+V: Hiện JSON gọn gàng có tô màu, bỏ dấu nháy quanh tên khóa, dấu đóng object và mảng, dấu phẩy cuối.
+
+E: Expand and collapse objects and arrays so you can see both the high- and low-level structure of the data.
+V: Mở ra và thu gọn object, mảng để thấy cả cấu trúc tổng quát lẫn chi tiết.
+
+E: A wealth of vim-inspired movement commands for efficiently moving around and viewing data.
+V: Rất nhiều lệnh di chuyển kiểu vim để đi lại và xem dữ liệu hiệu quả.
+
+E: Full regex-based search for finding exactly the data you're looking for.
+V: Tìm bằng biểu thức chính quy đầy đủ để ra đúng dữ liệu bạn cần.
+
+E: <1/> currently supports macOS and Linux. Windows support is planned.
+V: <1/> hiện hỗ trợ macOS và Linux. Windows nằm trong kế hoạch.
+
+E: You can install <1/> using various package managers:
+V: Cài <1/> bằng nhiều trình quản lý gói:
+
+E: Operating System / Package Manager
+V: Hệ điều hành / trình quản lý gói
+
+E: macOS - <1>HomeBrew</1>
+V: macOS - <1>HomeBrew</1>
+
+E: macOS - <1>MacPorts</1>
+V: macOS - <1>MacPorts</1>
+
+E: Linux - <1>HomeBrew</1>
+V: Linux - <1>HomeBrew</1>

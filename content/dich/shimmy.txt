@@ -1,0 +1,22 @@
+# Shimmy | Michael-A-Kuykendall/shimmy
+
+E: Shimmy 2.7.0
+V: Shimmy 2.7.0
+
+E: Shimmy is a local GGUF inference server and CLI. This version uses <1>Airframe 0.4.7</1> and <2>shimmyjinja 0.6.0</2>. It fixes Qwen3 chat rendering. Unsupported response formats return HTTP 400. Unsupported template constructs return HTTP 422 with the construct name. The server accepts tool lists without passing them to the model. Tool calling is not implemented. See <3>release notes</3> and <4>client guidance</4>.
+V: Shimmy là máy chủ chạy mô hình GGUF trên máy, kèm công cụ dòng lệnh. Bản này dùng <1>Airframe 0.4.7</1> và <2>shimmyjinja 0.6.0</2>, sửa cách dựng khung trò chuyện của Qwen3. Định dạng trả lời không hỗ trợ sẽ trả về HTTP 400. Cấu trúc mẫu không hỗ trợ sẽ trả về HTTP 422 kèm tên cấu trúc đó. Máy chủ nhận danh sách công cụ nhưng không chuyển cho mô hình: chưa có phần gọi công cụ. Xem <3>ghi chú phát hành</3> và <4>hướng dẫn cho app kết nối</4>.
+
+E: <1>Default dependency licensing:</1> Shimmy → Airframe → libfse. Shimmy is Apache-2.0; Airframe and airframe-observe are MIT; ShimmyTok is MIT OR Apache-2.0. The <2>libfse 0.1.4 additional Apache-2.0 grant</2> permits commercial use, modification, redistribution and incorporation into products without separate commercial permission. The original crates.io archive and metadata remain unchanged. Preserve component and third-party notices; see <3>stack licensing</3>.
+V: <1>Giấy phép của các gói mặc định:</1> Shimmy → Airframe → libfse. Shimmy dùng Apache-2.0; Airframe và airframe-observe dùng MIT; ShimmyTok dùng MIT hoặc Apache-2.0. <2>Quyền Apache-2.0 bổ sung cho libfse 0.1.4</2> cho phép dùng thương mại, sửa đổi, phát hành lại và đưa vào sản phẩm mà không cần xin phép riêng. Gói gốc và thông tin trên crates.io giữ nguyên. Hãy giữ lại thông báo bản quyền của từng thành phần và bên thứ ba; xem <3>giấy phép của cả bộ</3>.
+
+E: Install and run
+V: Cài và chạy
+
+E: See <1>native downloads and checksum instructions</1>.
+V: Xem <1>cách tải bản chạy thẳng và kiểm checksum</1>.
+
+E: Install the versioned crate with a Rust toolchain:
+V: Cài crate đúng phiên bản bằng bộ công cụ Rust:
+
+E: Use a verified admitted fixture in place of the path. A working Rust toolchain and GPU driver are required. The fast profile does not provide inference. For containers, use the <1>versioned image</1>. Verify the installed version.
+V: Thay đường dẫn bằng một file mẫu đã được kiểm chứng và chấp nhận. Máy cần có bộ công cụ Rust chạy được và driver GPU. Cấu hình fast không chạy được mô hình. Với container, dùng <1>image đúng phiên bản</1>. Nhớ kiểm phiên bản đã cài.

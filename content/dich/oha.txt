@@ -1,0 +1,28 @@
+# oha | hatoo/oha
+
+E: oha (おはよう)
+V: oha (おはよう)
+
+E: oha is a tiny program that sends some load to a web application and show realtime tui inspired by <1>rakyll/hey</1>.
+V: oha là chương trình nhỏ gửi tải tới một trang web và hiện kết quả trực tiếp trong terminal, lấy cảm hứng từ <1>rakyll/hey</1>.
+
+E: This program is written in Rust and powered by <1>tokio</1> and beautiful tui by <2>ratatui</2>.
+V: Chương trình viết bằng Rust, chạy bằng <1>tokio</1> và có giao diện terminal đẹp nhờ <2>ratatui</2>.
+
+E: This program is built on stable Rust, with both <1/> and <2/> prerequisites to install via cargo.
+V: Chương trình build bằng Rust bản ổn định, cần có <1/> và <2/> để cài qua cargo.
+
+E: You can optionally build oha against <1>native-tls</1> instead of <2>rustls</2>.
+V: Bạn có thể build oha với <1>native-tls</1> thay cho <2>rustls</2>.
+
+E: You can enable VSOCK support by enabling <1/> feature.
+V: Bật hỗ trợ VSOCK bằng tính năng <1/>.
+
+E: You can enable experimental HTTP3 support by enabling the <1/> feature. This uses the <2>H3</2> library by the developers of Hyper. It will remain experimental as long as H3 is experimental. It currently depends on using <3/> for TLS.
+V: Bật hỗ trợ HTTP3 thử nghiệm bằng tính năng <1/>. Phần này dùng thư viện <2>H3</2> của nhóm làm Hyper. Nó còn là thử nghiệm chừng nào H3 còn là thử nghiệm. Hiện nó cần dùng <3/> cho TLS.
+
+E: Download pre-built binary
+V: Tải file chạy sẵn
+
+E: You can download pre-built binary from <1>Release page</1> for each version and from <2>Publish workflow</2> and <3>Publish PGO workflow</3> for each commit.
+V: Tải file chạy sẵn của từng phiên bản ở <1>trang phát hành</1>, và của từng commit ở <2>Publish workflow</2> và <3>Publish PGO workflow</3>.

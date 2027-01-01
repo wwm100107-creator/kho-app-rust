@@ -1,0 +1,19 @@
+# Onefetch | o2sh/onefetch
+
+E: Onefetch - Command-line Git information tool
+V: Onefetch - Công cụ dòng lệnh xem thông tin Git
+
+E: <1>Homepage</1> | <2>Installation</2> | <3>Documentation</3>
+V: <1>Trang chủ</1> | <2>Cài đặt</2> | <3>Tài liệu</3>
+
+E: Onefetch is a command-line Git information tool that displays project information and code statistics for a local Git repository directly in your terminal. The tool works completely offline with a focus on performance and customizability.
+V: Onefetch là công cụ dòng lệnh hiện thông tin dự án và số liệu mã nguồn của một repo Git trên máy, ngay trong terminal. Nó chạy hoàn toàn không cần mạng, chú trọng tốc độ và khả năng tùy chỉnh.
+
+E: Onefetch is available on Linux, macOS, and Windows platforms. Binaries for Linux, Windows, and macOS are available on the <1>release page</1>.
+V: Onefetch có cho Linux, macOS và Windows. File chạy cho cả ba hệ nằm ở <1>trang phát hành</1>.
+
+E: Ubuntu
+V: Ubuntu
+
+E: Arch Linux
+V: Arch Linux

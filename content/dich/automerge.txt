@@ -1,0 +1,19 @@
+# Automerge | automerge/automerge
+
+E: Automerge is a library which provides fast implementations of several different CRDTs, a compact compression format for these CRDTs, and a sync protocol for efficiently transmitting those changes over the network. The objective of the project is to support <1>local-first</1> applications in the same way that relational databases support server applications - by providing mechanisms for persistence which allow application developers to avoid thinking about hard distributed computing problems. Automerge aims to be PostgreSQL for your local-first app.
+V: Automerge là thư viện có sẵn nhiều loại CRDT chạy nhanh, một định dạng nén gọn cho chúng, và giao thức đồng bộ để truyền thay đổi qua mạng hiệu quả. Mục tiêu của dự án là phục vụ app <1>ưu tiên chạy trên máy</1> giống như cơ sở dữ liệu quan hệ phục vụ app máy chủ: lo phần lưu trữ, để người làm app khỏi phải nghĩ tới những bài toán phân tán khó nhằn. Automerge muốn là PostgreSQL cho app ưu tiên chạy trên máy của bạn.
+
+E: On our website you'll find <1>documentation for JavaScript</1>, complete with tutorials and an API reference. This repository also contains the core Rust library which is compiled to WebAssembly and exposed in JavaScript, the docs for which can be found on <2>docs.rs</2>. Finally, there is a C library in <3/> — take a look at the README there for more details.
+V: Trên trang web có <1>tài liệu cho JavaScript</1>, đủ bài hướng dẫn và tra cứu API. Repo này còn chứa thư viện lõi viết bằng Rust, được biên dịch sang WebAssembly và dùng từ JavaScript; tài liệu của nó nằm trên <2>docs.rs</2>. Ngoài ra còn có thư viện C trong <3/>, chi tiết xem README ở đó.
+
+E: If you're familiar with CRDTs and interested in the design of Automerge in particular take a look at <1>the binary format spec</1>.
+V: Nếu bạn đã quen với CRDT và quan tâm tới cách thiết kế Automerge, mời xem <1>đặc tả định dạng nhị phân</1>.
+
+E: Finally, if you want to talk to us about this project please <1>join our Discord server</1>!
+V: Cuối cùng, muốn trò chuyện với chúng tôi về dự án, mời bạn <1>vào Discord</1>!
+
+E: This project is formed of a core Rust implementation which is exposed via FFI in javascript+WASM, C, and soon other languages. Alex (<1>@alexjg</1>) and Orion (<2>@orionz</2>) are working full time on maintaining automerge, other members of Ink & Switch are also contributing time and there are several other maintainers. We recently released <3>Automerge 3</3> which achieved around a 10x reduction in memory usage.
+V: Dự án gồm phần lõi Rust, dùng được qua FFI từ javascript+WASM, C, và sắp tới là ngôn ngữ khác. Alex (<1>@alexjg</1>) và Orion (<2>@orionz</2>) làm toàn thời gian để duy trì automerge, các thành viên khác của Ink & Switch cũng góp thời gian, và còn vài người bảo trì nữa. Gần đây chúng tôi phát hành <3>Automerge 3</3>, giảm lượng bộ nhớ dùng khoảng 10 lần.
+
+E: Rust crates
+V: Các crate Rust

@@ -1,0 +1,25 @@
+# Fast Anything | EL4CTEO/fast-anything
+
+E: Fast Anything 4.5
+V: Fast Anything 4.5
+
+E: <1>Fast Anything is an open-source profiler and code optimizer for developers and AI coding agents.</1>
+V: <1>Fast Anything là công cụ mã nguồn mở để tìm chỗ chậm và tối ưu code, cho lập trình viên và AI agent viết code.</1>
+
+E: Give it a command you already run. Fast Anything finds bottlenecks and tests changes in a copy of your project. Compare runtime, memory and output side by side, then review the diff and choose what to apply.
+V: Đưa cho nó một lệnh bạn vẫn chạy. Fast Anything tìm chỗ nghẽn và thử thay đổi trên bản sao của dự án. So thời gian chạy, bộ nhớ và kết quả cạnh nhau, rồi xem các thay đổi và chọn áp dụng cái nào.
+
+E: <1>Recorded in the 4.5 terminal menu with waiting time shortened. <2>Run the invoice example</2>.</1>
+V: <1>Quay trong menu terminal của bản 4.5, đã cắt bớt thời gian chờ. <2>Chạy ví dụ hóa đơn</2>.</1>
+
+E: With Node.js 24.14+, npm and Git, install the current public release and open the menu from your project directory.
+V: Khi máy có Node.js 24.14+, npm và Git, cài bản phát hành hiện tại rồi mở menu từ thư mục dự án.
+
+E: Choose <1>Try an example</1> to explore the CLI or <2>Make it faster</2> to test a command from your project. Check your version with <3/>.
+V: Chọn <1>Try an example</1> để khám phá công cụ, hoặc <2>Make it faster</2> để thử một lệnh trong dự án của bạn. Xem phiên bản bằng <3/>.
+
+E: The examples below use the <1/> alias included in 4.5. If npm installs 4.0.1, use the source build below to try 4.5.
+V: Các ví dụ dưới đây dùng lệnh tắt <1/> có trong bản 4.5. Nếu npm cài bản 4.0.1, hãy build từ mã nguồn như bên dưới để thử 4.5.
+
+E: Run trusted commands on disposable data. Even in a project copy, commands have your permissions and can reach external services. <1>Safety guide</1>
+V: Chỉ chạy lệnh bạn tin tưởng, trên dữ liệu bỏ đi được. Dù chạy trong bản sao của dự án, lệnh vẫn có quyền như bạn và vẫn gọi được dịch vụ bên ngoài. <1>Hướng dẫn an toàn</1>

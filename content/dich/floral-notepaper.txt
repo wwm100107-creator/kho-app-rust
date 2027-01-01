@@ -1,0 +1,67 @@
+# Floral Notepaper | Achilng/floral-notepaper
+
+E: 花笺 Floral Notepaper
+V: 花笺 Floral Notepaper (Giấy Hoa)
+
+E: 轻量、优雅、现代化的本地便签工具<1/> 基于 Tauri 2 + React 构建
+V: Giấy nhớ gọn nhẹ, tinh tế, hiện đại, lưu ngay trên máy<1/> Làm bằng Tauri 2 + React
+
+E: <1>反馈问题</1> · <2>更新日志</2> <3/> <4>快速开始</4> · <5>FAQ</5> · <6>构建指南</6>
+V: <1>Báo lỗi, góp ý</1> · <2>Lịch sử thay đổi</2> <3/> <4>Bắt đầu nhanh</4> · <5>Câu hỏi thường gặp</5> · <6>Hướng dẫn build</6>
+
+E: 为什么选择花笺
+V: Vì sao chọn Floral Notepaper
+
+E: 市面上现有的笔记或便签软件，要么功能繁重、上手门槛高，要么界面陈旧、久未更新。花笺因此而生，其特点是轻便、随呼随用，同时提供现代化的界面与舒适的编辑体验。
+V: Các app ghi chú hiện có hoặc quá nhiều tính năng và khó làm quen, hoặc giao diện cũ kỹ, lâu không cập nhật. Floral Notepaper ra đời vì vậy: gọn nhẹ, gọi là có ngay, lại có giao diện hiện đại và soạn thảo dễ chịu.
+
+E: 功能特点
+V: Tính năng
+
+E: <1>Markdown 编辑与预览</1> — 支持 GitHub Flavored Markdown 语法，实时切换编辑和预览模式
+V: <1>Soạn và xem trước Markdown</1>: hỗ trợ cú pháp GitHub Flavored Markdown, đổi ngay giữa soạn và xem trước
+
+E: <1>磁贴模式</1> — 将笔记固定在桌面某处，以便快速查阅和复制
+V: <1>Chế độ ghim</1>: ghim ghi chú ở một chỗ trên desktop để xem và sao chép nhanh
+
+E: <1>导入导出</1> — 支持 <2/> 文件的导入和导出
+V: <1>Nhập và xuất</1>: nhập, xuất file <2/>
+
+E: 应用场景
+V: Dùng khi nào
+
+E: 当作随时可见的剪贴板，快速暂存和复制文本
+V: Làm clipboard luôn thấy được, cất tạm và sao chép chữ thật nhanh
+
+E: 游戏、看视频时随手记点东西
+V: Ghi vội vài thứ khi chơi game, xem video
+
+E: 临时记录思路或灵感
+V: Ghi lại ý nghĩ hoặc cảm hứng thoáng qua
+
+E: 桌面待办清单
+V: Danh sách việc cần làm trên desktop
+
+E: 快速开始
+V: Bắt đầu nhanh
+
+E: 下载安装
+V: Tải về và cài đặt
+
+E: 通过Mirror酱下载
+V: Tải qua Mirror酱
+
+E: 如您的网络不便访问 GitHub，或下载速度过慢，您可以尝试通过Mirror酱下载花笺<1/> 此外，您也可以通过使用Mirror酱下载花笺来赞助花笺的开发者，详见<2>Mirror酱官网</2>
+V: Nếu mạng của bạn khó vào GitHub hoặc tải quá chậm, bạn có thể thử tải qua Mirror酱<1/> Tải qua Mirror酱 cũng là một cách ủng hộ tác giả, xem thêm ở <2>trang web Mirror酱</2>
+
+E: 系统
+V: Hệ điều hành
+
+E: 架构
+V: Kiến trúc
+
+E: 下载链接
+V: Link tải
+
+E: <1>快捷便签</1> — 通过托盘或全局快捷键（默认 <2/>）随时唤出便签窗口
+V: <1>Giấy nhớ nhanh</1>: gọi cửa sổ giấy nhớ bất cứ lúc nào từ khay hệ thống hoặc phím tắt toàn máy (mặc định <2/>)

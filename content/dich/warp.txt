@@ -1,0 +1,37 @@
+# Warp | warpdotdev/warp
+
+E: <1>Website</1> · <2>Code</2> · <3>Agents</3> · <4>Terminal</4> · <5>Drive</5> · <6>Docs</6> · <7>How Warp Works</7>
+V: <1>Trang web</1> · <2>Code</2> · <3>Agents</3> · <4>Terminal</4> · <5>Drive</5> · <6>Tài liệu</6> · <7>Warp hoạt động thế nào</7>
+
+E: OpenAI is the founding sponsor of the new, open-source Warp repository, and the new agentic management workflows are powered by GPT models.
+V: OpenAI là nhà tài trợ sáng lập của repo Warp mã nguồn mở vừa ra mắt. Các quy trình quản lý bằng agent mới chạy bằng mô hình GPT.
+
+E: <1>Warp</1> is an agentic development environment, born out of the terminal. Use Warp's built-in coding agent, or bring your own CLI agent (Claude Code, Codex, Gemini CLI, and others).
+V: <1>Warp</1> là môi trường phát triển phần mềm cùng AI agent, đi lên từ terminal. Bạn dùng agent viết code có sẵn của Warp, hoặc mang agent dòng lệnh của mình vào (Claude Code, Codex, Gemini CLI…).
+
+E: You can <1>download Warp</1> and <2>read our docs</2> for platform-specific instructions.
+V: Bạn có thể <1>tải Warp</1> và <2>đọc tài liệu</2> để xem hướng dẫn cho từng hệ điều hành.
+
+E: Warp Contributions Overview Dashboard
+V: Bảng tổng quan đóng góp cho Warp
+
+E: Explore <1>build.warp.dev</1> to:
+V: Vào <1>build.warp.dev</1> để:
+
+E: Watch thousands of <1>Warp Factory</1> agents triage issues, write specs, implement changes, and review PRs
+V: Xem hàng nghìn agent của <1>Warp Factory</1> phân loại lỗi, viết bản đặc tả, thực hiện thay đổi và duyệt PR
+
+E: View top contributors and in-flight features
+V: Xem những người đóng góp nhiều nhất và các tính năng đang làm
+
+E: Track your own issues with GitHub sign-in
+V: Theo dõi các issue của bạn khi đăng nhập bằng GitHub
+
+E: Click into active agent sessions in a web-compiled Warp terminal
+V: Bấm vào phiên làm việc đang chạy của agent, mở trong terminal Warp bản web
+
+E: Automate development with Warp Factories
+V: Tự động hóa việc phát triển với Warp Factories
+
+E: This repository is driven by <1>Warp Factories</1>: open, flexible infrastructure for teams to build cloud software factories of their own.
+V: Repo này vận hành bằng <1>Warp Factories</1>: hạ tầng mở, linh hoạt để các nhóm tự dựng "nhà máy phần mềm" trên đám mây của mình.

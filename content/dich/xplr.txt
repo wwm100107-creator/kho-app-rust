@@ -1,0 +1,28 @@
+# xplr | sayanarijit/xplr
+
+E: A hackable, minimal, fast TUI file explorer
+V: Trình duyệt file trong terminal: nhanh, tối giản, dễ tùy biến
+
+E: [<1>Install</1>] [<2>Documentation</2>] [<3>Hacks</3>] [<4>Plugins</4>] [<5>Integrations</5>]
+V: [<1>Cài đặt</1>] [<2>Tài liệu</2>] [<3>Mẹo tùy biến</3>] [<4>Plugin</4>] [<5>Tích hợp</5>]
+
+E: xplr is a terminal UI based file explorer that aims to increase our terminal productivity by being a flexible, interactive orchestrator for the ever growing awesome command-line utilities that work with the file-system.
+V: xplr là trình duyệt file trong terminal, giúp bạn làm việc trong terminal hiệu quả hơn bằng cách đứng ra điều phối linh hoạt, tương tác những công cụ dòng lệnh hay ho, ngày càng nhiều, làm việc với hệ thống file.
+
+E: To achieve its goal, xplr strives to be a fast, minimal and more importantly, hackable file explorer.
+V: Để đạt mục tiêu đó, xplr cố gắng nhanh, tối giản, và quan trọng hơn là dễ tùy biến.
+
+E: xplr is not meant to be a replacement for the standard shell commands or the GUI file managers. Rather, it aims to <1>integrate them all</1> and expose an intuitive, scriptable, <2>keyboard controlled</2>, <3>real-time visual interface</3>, also being an ideal candidate for <4>further integration</4>, enabling you to achieve insane terminal productivity.
+V: xplr không nhằm thay các lệnh shell quen thuộc hay app quản lý file có giao diện. Nó muốn <1>kết hợp tất cả lại</1>, cho bạn một <3>giao diện trực quan, phản hồi ngay</3>, dễ hiểu, viết script được, <2>điều khiển bằng bàn phím</2>, và rất hợp để <4>tích hợp thêm</4>, giúp bạn làm việc trong terminal cực kỳ năng suất.
+
+E: Introductions & Reviews
+V: Giới thiệu và đánh giá
+
+E: <1>[VIDEO] XPLR: Insanely Hackable Lua File Manager ~ Brodie Robertson</1>
+V: <1>[VIDEO] XPLR: Insanely Hackable Lua File Manager ~ Brodie Robertson</1>
+
+E: <1>[Article] What is a TUI file explorer & why would you need one? ~ xplr.stck.me</1>
+V: <1>[Bài viết] What is a TUI file explorer & why would you need one? ~ xplr.stck.me</1>
+
+E: Package maintainers please refer to the <1>RELEASE.md</1>.
+V: Người bảo trì gói vui lòng xem <1>RELEASE.md</1>.

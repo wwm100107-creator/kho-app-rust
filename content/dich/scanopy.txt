@@ -1,0 +1,22 @@
+# Scanopy | scanopy/scanopy
+
+E: <1>Never maintain another network diagram.</1> Scanopy scans your network on a schedule and draws it as four views: L2, L3, workloads and applications.
+V: <1>Không bao giờ phải tự vẽ lại sơ đồ mạng nữa.</1> Scanopy quét mạng theo lịch và vẽ thành bốn góc nhìn: L2, L3, máy chạy gì và ứng dụng.
+
+E: Open <1/> and create your account. The first discovery starts on its own.
+V: Mở <1/> và tạo tài khoản. Lần dò đầu tiên tự bắt đầu.
+
+E: <1>Running Scanopy at work?</1> The <2>Commercial Edition</2> adds a commercial license, more networks and seats, Confluence export, and support, all on your own infrastructure.
+V: <1>Dùng Scanopy ở công ty?</1> <2>Commercial Edition</2> thêm giấy phép thương mại, nhiều mạng và người dùng hơn, xuất ra Confluence và hỗ trợ, tất cả vẫn trên hạ tầng của bạn.
+
+E: Prefer a hosted version? Try <1><2>Scanopy Cloud</2></1>. Full setup options are in the <3><4>docs</4></3>.
+V: Thích bản có sẵn trên mạng? Thử <1><2>Scanopy Cloud</2></1>. Mọi cách cài có trong <3><4>tài liệu</4></3>.
+
+E: Scanopy replaces manual network diagrams with a continuously maintained model of what's actually running. A single daemon scans on a schedule and produces four views from each scan: L2 (physical), L3 (logical), workloads, and applications. Unlike diagrams drawn in draw.io that go stale the week they're saved, or IaC state that misses drift and resources provisioned outside the pipeline, Scanopy reflects the current state of your infrastructure. Export as SVG, Mermaid, or Confluence; embed live maps; or feed the model into your existing source of truth.
+V: Scanopy thay sơ đồ mạng vẽ tay bằng một mô hình luôn cập nhật về những gì đang thật sự chạy. Chỉ một dịch vụ nền quét theo lịch và cho ra bốn góc nhìn từ mỗi lần quét: L2 (vật lý), L3 (logic), máy chạy gì và ứng dụng. Khác với sơ đồ draw.io cũ ngay trong tuần vừa lưu, hay trạng thái IaC bỏ sót những thay đổi và tài nguyên tạo ngoài quy trình, Scanopy phản ánh đúng hiện trạng hạ tầng. Xuất ra SVG, Mermaid hoặc Confluence; nhúng bản đồ sống; hoặc đưa mô hình vào hệ thống dữ liệu gốc bạn đang có.
+
+E: <1>L2 (Physical)</1><2/><3>Every switch, every port, every link.</3>
+V: <1>L2 (vật lý)</1><2/><3>Mọi switch, mọi cổng, mọi đường nối.</3>
+
+E: <1>Discussions</1>: <2>GitHub Discussions</2>
+V: <1>Thảo luận</1>: <2>GitHub Discussions</2>

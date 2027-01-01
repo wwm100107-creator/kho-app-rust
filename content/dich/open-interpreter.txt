@@ -1,0 +1,31 @@
+# Open Interpreter | openinterpreter/openinterpreter
+
+E: A coding agent optimized for low-cost models. <1><2>Blog post ↗</2></1>
+V: Agent viết code, tối ưu cho các mô hình giá rẻ. <1><2>Bài viết ↗</2></1>
+
+E: <1>English</1>
+V: <1>Tiếng Anh</1>
+
+E: <1>Today: Kimi K3 is here.</1> We have reimplemented the provider-recommended <2>Kimi Code</2> harness in Rust, giving you maximum K3 performance with a Codex-like interface. <3><4>Kimi Docs →</4></3>
+V: <1>Hôm nay: Kimi K3 đã có.</1> Chúng tôi viết lại bằng Rust bộ điều khiển <2>Kimi Code</2> do chính nhà cung cấp khuyên dùng, để K3 chạy hết sức trong giao diện giống Codex. <3><4>Tài liệu Kimi →</4></3>
+
+E: Then type <1/> or <2/> in your terminal to start a session.
+V: Rồi gõ <1/> hoặc <2/> trong terminal để bắt đầu một phiên.
+
+E: Harness Emulation
+V: Giả lập bộ điều khiển
+
+E: Open Interpreter is a fork of OpenAI's Codex, with a focus on emulating the agent harness that gets the best performance out of low-cost models.
+V: Open Interpreter là bản tách từ Codex của OpenAI, tập trung giả lập đúng bộ điều khiển agent giúp mô hình giá rẻ chạy tốt nhất.
+
+E: Use <1/> to switch the active harness:
+V: Dùng <1/> để đổi bộ điều khiển đang dùng:
+
+E: Read more in the <1>harness docs</1> and <2>provider setup guides</2>.
+V: Đọc thêm trong <1>tài liệu về bộ điều khiển</1> và <2>hướng dẫn cài nhà cung cấp</2>.
+
+E: ACP compatible, Codex compatible
+V: Tương thích ACP, tương thích Codex
+
+E: Open Interpreter works in <1>ACP-compatible editors and clients</1>. Configure the client to launch <2/>; see the <3>ACP guide</3> for examples.
+V: Open Interpreter chạy được trong <1>các trình soạn code và app hỗ trợ ACP</1>. Cấu hình để app đó chạy <2/>; xem ví dụ trong <3>hướng dẫn ACP</3>.

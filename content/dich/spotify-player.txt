@@ -1,0 +1,58 @@
+# spotify-player | aome510/spotify-player
+
+E: <1/> is a fast, easy to use, and configurable terminal music player.
+V: <1/> là trình nghe nhạc trong terminal nhanh, dễ dùng, cấu hình được.
+
+E: Minimalist UI with an intuitive paging and popup system.
+V: Giao diện tối giản, chia trang và cửa sổ nổi dễ hiểu.
+
+E: Highly <1>configurable</1>
+V: <1>Cấu hình</1> được rất nhiều
+
+E: Feature parity with the official Spotify application.
+V: Đủ tính năng như app Spotify chính thức.
+
+E: Support remote control with <1>Spotify Connect</1>.
+V: Điều khiển từ xa bằng <1>Spotify Connect</1>.
+
+E: Support <1>streaming</1> songs directly from the terminal.
+V: <1>Phát nhạc</1> ngay từ terminal.
+
+E: Support <1>audio visualization</1>.
+V: Có <1>hiệu ứng theo nhạc</1>.
+
+E: Support synced lyrics.
+V: Có lời bài hát chạy theo nhạc.
+
+E: Support <1>cross-platform media control</1>.
+V: <1>Điều khiển nhạc bằng phím media</1> trên nhiều hệ điều hành.
+
+E: Support <1>image rendering</1>.
+V: <1>Hiện được ảnh</1>.
+
+E: Support <1>desktop notification</1>.
+V: Có <1>thông báo trên máy tính</1>.
+
+E: Support running the application as <1>a daemon</1>
+V: Chạy được app ở <1>chế độ nền</1>
+
+E: Offer a wide range of <1>CLI commands</1>
+V: Có rất nhiều <1>lệnh</1>
+
+E: A demo of <1/> <2/> on <3>youtube</3> or on <4>asciicast</4>:
+V: Xem thử <1/> <2/> trên <3>youtube</3> hoặc <4>asciicast</4>:
+
+E: Checkout <1>examples/README.md</1> for more examples.
+V: Xem thêm ví dụ trong <1>examples/README.md</1>.
+
+E: By default, the application's installed binary is <1/>.
+V: Mặc định, file chạy được cài có tên <1/>.
+
+E: To configure one, <1>register an application</1> on the Spotify developer dashboard, add your <2/> (default <3/>) to the app's allowed redirect URIs, then set <4/> (or <5/>) in <6/>. See the <7>Client id command</7> section of the configuration docs for details.
+V: Cách đặt: <1>đăng ký một ứng dụng</1> trên trang dành cho lập trình viên của Spotify, thêm <2/> của bạn (mặc định là <3/>) vào danh sách địa chỉ chuyển hướng được phép của ứng dụng đó, rồi khai <4/> (hoặc <5/>) trong <6/>. Xem chi tiết ở mục <7>Client id command</7> trong tài liệu cấu hình.
+
+E: Binaries
+V: File chạy sẵn
+
+E: Scripting
+V: Viết script

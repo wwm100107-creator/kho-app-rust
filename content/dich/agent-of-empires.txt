@@ -1,0 +1,28 @@
+# Agent of Empires | agent-of-empires/agent-of-empires
+
+E: Agent of Empires (AoE)
+V: Agent of Empires (AoE)
+
+E: <1>An AI coding agent orchestrator with the building blocks for your own software factory.</1> aoe runs and coordinates agents on your machine, each in a persistent session, optionally on its own branch and in a container. Assemble the pieces once, steer from the terminal or a browser, and the agents keep building while you are away.
+V: <1>Công cụ điều phối agent viết code, có đủ mảnh ghép để bạn dựng "nhà máy phần mềm" của riêng mình.</1> aoe chạy và phối hợp các agent trên máy bạn, mỗi agent một phiên bền, có thể ở nhánh riêng và trong container riêng. Ghép một lần, điều khiển từ terminal hoặc trình duyệt, và agent cứ làm tiếp khi bạn đi vắng.
+
+E: The factory is yours. It runs locally, drives the agent CLIs you already use, and needs no account or hosted service: no platform can reprice it or lock you in.
+V: Nhà máy là của bạn. Nó chạy trên máy, dùng những CLI agent bạn đã có, không cần tài khoản hay dịch vụ trên mạng: không nền tảng nào đổi giá hay trói được bạn.
+
+E: Requires <1>tmux</1> on Linux or macOS. <2>Docker</2> is optional, for sandboxing.
+V: Cần <1>tmux</1> trên Linux hoặc macOS. <2>Docker</2> không bắt buộc, dùng khi muốn sandbox.
+
+E: Then run <1/> for the terminal UI, or <2/> for the web UI. Nix, source builds and the nightly channel are covered in <3>Installation</3>.
+V: Rồi chạy <1/> để mở giao diện terminal, hoặc <2/> để mở giao diện web. Nix, tự build và kênh bản hằng đêm xem ở <3>Installation</3>.
+
+E: <1/> <2/> <3>Watch the getting started video</3>
+V: <1/> <2/> <3>Xem video hướng dẫn bắt đầu</3>
+
+E: <1>The same agents, from any browser:</1>
+V: <1>Vẫn những agent đó, từ bất kỳ trình duyệt nào:</1>
+
+E: <1/> <2/><3><4>Desktop</4>: full dashboard, terminal, and diffs</3>
+V: <1/> <2/><3><4>Máy tính</4>: đủ bảng điều khiển, terminal và phần so sánh thay đổi</3>
+
+E: <1/> <2/><3><4>Phone</4>: Claude Code in the terminal view</3>
+V: <1/> <2/><3><4>Điện thoại</4>: Claude Code trong khung terminal</3>

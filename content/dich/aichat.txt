@@ -1,0 +1,40 @@
+# AIChat | sigoden/aichat
+
+E: AIChat: All-in-one LLM CLI Tool
+V: AIChat: công cụ LLM tất cả trong một cho dòng lệnh
+
+E: AIChat is an all-in-one LLM CLI tool featuring Shell Assistant, CMD & REPL Mode, RAG, AI Tools & Agents, and More.
+V: AIChat là công cụ dòng lệnh tất cả trong một cho LLM, có trợ lý shell, chế độ CMD và REPL, RAG, công cụ và agent AI, cùng nhiều thứ khác.
+
+E: <1>Rust Developers:</1> <2/>
+V: <1>Lập trình viên Rust:</1> <2/>
+
+E: <1>Homebrew/Linuxbrew Users:</1> <2/>
+V: <1>Người dùng Homebrew/Linuxbrew:</1> <2/>
+
+E: <1>Pacman Users</1>: <2/>
+V: <1>Người dùng Pacman</1>: <2/>
+
+E: <1>Windows Scoop Users:</1> <2/>
+V: <1>Người dùng Scoop trên Windows:</1> <2/>
+
+E: <1>Android Termux Users:</1> <2/>
+V: <1>Người dùng Termux trên Android:</1> <2/>
+
+E: Download pre-built binaries for macOS, Linux, and Windows from <1>GitHub Releases</1>, extract them, and add the <2/> binary to your <3/>.
+V: Tải file chạy sẵn cho macOS, Linux và Windows từ <1>GitHub Releases</1>, giải nén rồi thêm file <2/> vào <3/>.
+
+E: Integrate seamlessly with over 20 leading LLM providers through a unified interface. Supported providers include OpenAI, Claude, Gemini (Google AI Studio), Ollama, Groq, Azure-OpenAI, VertexAI, Bedrock, Github Models, Mistral, Deepseek, AI21, XAI Grok, Cohere, Perplexity, Cloudflare, OpenRouter, Ernie, Qianwen, Moonshot, ZhipuAI, MiniMax, Deepinfra, VoyageAI, any OpenAI-Compatible API provider.
+V: Dùng hơn 20 nhà cung cấp LLM hàng đầu qua một giao diện thống nhất. Các nhà cung cấp được hỗ trợ gồm OpenAI, Claude, Gemini (Google AI Studio), Ollama, Groq, Azure-OpenAI, VertexAI, Bedrock, Github Models, Mistral, Deepseek, AI21, XAI Grok, Cohere, Perplexity, Cloudflare, OpenRouter, Ernie, Qianwen, Moonshot, ZhipuAI, MiniMax, Deepinfra, VoyageAI, và mọi nơi có API tương thích OpenAI.
+
+E: CMD Mode
+V: Chế độ CMD
+
+E: Explore powerful command-line functionalities with AIChat's CMD mode.
+V: Khám phá các khả năng mạnh ở dòng lệnh với chế độ CMD của AIChat.
+
+E: Multi-Providers
+V: Nhiều nhà cung cấp
+
+E: Function Calling
+V: Gọi hàm (function calling)

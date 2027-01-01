@@ -1,0 +1,37 @@
+# BabelDOC | funstory-ai/BabelDOC
+
+E: PDF scientific paper translation and bilingual comparison library.
+V: Thư viện dịch bài báo khoa học PDF và so song ngữ.
+
+E: <1>Online Service</1>: Beta version launched <2>Immersive Translate - BabelDOC</2> Free usage quota is available; please refer to the FAQ section on the page for details.
+V: <1>Dịch vụ trên mạng</1>: bản beta đã mở tại <2>Immersive Translate - BabelDOC</2>. Có lượng dùng miễn phí; chi tiết xem mục câu hỏi thường gặp trên trang đó.
+
+E: <1>Self-deployment</1>: <2>PDFMathTranslate-next</2> support for BabelDOC, available for self-deployment + WebUI with more translation services.
+V: <1>Tự triển khai</1>: <2>PDFMathTranslate-next</2> hỗ trợ BabelDOC, tự cài được, có giao diện web với nhiều dịch vụ dịch hơn.
+
+E: Provides a simple <1>command line interface</1>.
+V: Có <1>công cụ dòng lệnh</1> đơn giản.
+
+E: Provides a <1>Python API</1>.
+V: Có <1>API Python</1>.
+
+E: Mainly designed to be embedded into other programs, but can also be used directly for simple translation tasks.
+V: Chủ yếu được thiết kế để nhúng vào chương trình khác, nhưng cũng dùng trực tiếp được cho việc dịch đơn giản.
+
+E: <1>Contributing & Bug Reports</1>: See <2>How to Contribute</2> and <3>docs/CONTRIBUTING.md</3> to report a PDF translation issue or prepare a PoC patch.
+V: <1>Đóng góp và báo lỗi</1>: xem <2>How to Contribute</2> và <3>docs/CONTRIBUTING.md</3> để báo lỗi dịch PDF hoặc gửi bản vá thử.
+
+E: How to use BabelDOC in Zotero
+V: Cách dùng BabelDOC trong Zotero
+
+E: Immersive Translate Pro members can use the <1>immersive-translate/zotero-immersivetranslate</1> plugin
+V: Thành viên Immersive Translate Pro dùng được plugin <1>immersive-translate/zotero-immersivetranslate</1>
+
+E: PDFMathTranslate self-deployed users can use the <1>guaguastandup/zotero-pdf2zh</1> plugin
+V: Người tự cài PDFMathTranslate dùng được plugin <1>guaguastandup/zotero-pdf2zh</1>
+
+E: <1>Supported Language</1>
+V: <1>Ngôn ngữ hỗ trợ</1>
+
+E: We are hiring
+V: Chúng tôi đang tuyển người

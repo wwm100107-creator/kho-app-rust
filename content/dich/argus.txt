@@ -1,0 +1,76 @@
+# Argus | Ray-lea/Argus
+
+E: <1>快速、现代、信息丰富的 Windows 任务管理器</1>
+V: <1>Trình quản lý tác vụ nhanh, hiện đại, nhiều thông tin cho Windows</1>
+
+E: <1>赞助商</1> · <2>成为赞助商</2>
+V: <1>Nhà tài trợ</1> · <2>Trở thành nhà tài trợ</2>
+
+E: Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+V: Argus dùng Rust gọi thẳng các API gốc của Windows, giao diện dựng bằng các thành phần gốc của GPUI Kit, đường biểu đồ chạy mượt theo tần số quét của màn hình. Tên dự án lấy từ Argus Panoptes, người khổng lồ trăm mắt trong thần thoại Hy Lạp.
+
+E: ⚡ 与系统任务管理器对比
+V: ⚡ So với Task Manager của Windows
+
+E: Argus
+V: Argus
+
+E: 系统任务管理器
+V: Task Manager của Windows
+
+E: 页面切换与排序
+V: Chuyển trang và sắp xếp
+
+E: 28–52 ms
+V: 28–52 ms
+
+E: 127–871 ms
+V: 127–871 ms
+
+E: 冷启动
+V: Khởi động lần đầu
+
+E: 739 ms
+V: 739 ms
+
+E: 2970 ms
+V: 2970 ms
+
+E: 资源占用的历史
+V: Lịch sử dùng tài nguyên
+
+E: 默认保留 30 天，可回看任一时刻最忙的进程
+V: Mặc định giữ 30 ngày, xem lại được tiến trình nào bận nhất ở bất kỳ thời điểm nào
+
+E: 性能页曲线显示最近 60 秒
+V: Biểu đồ ở trang hiệu năng chỉ hiện 60 giây gần nhất
+
+E: 硬件读数
+V: Số đo phần cứng
+
+E: CPU 温度（需开启内核传感器）与功耗、磁盘健康与 SMART 属性
+V: Nhiệt độ CPU (cần bật cảm biến qua kernel) và điện năng tiêu thụ, tình trạng ổ đĩa và các thông số SMART
+
+E: 不显示 CPU 温度与磁盘健康
+V: Không hiện nhiệt độ CPU và tình trạng ổ đĩa
+
+E: 排查
+V: Tìm nguyên nhân
+
+E: 文件占用、端口与连接、资源泄漏提示
+V: File đang bị chiếm, cổng và kết nối, cảnh báo rò rỉ tài nguyên
+
+E: 无；连接与文件句柄需借助资源监视器
+V: Không có; muốn xem kết nối và file đang mở phải nhờ Resource Monitor
+
+E: 表中耗时为空闲电脑上从单击（冷启动从启动程序）到窗口完整显示目标画面的中位数。电脑繁忙时差距更大：系统任务管理器排序要等 2.5 秒，Argus 仍在 100 ms 以内。完整对比与测量条件见<1>与系统任务管理器对比</1>。
+V: Thời gian trong bảng là trung vị, đo trên máy đang rảnh, từ lúc bấm (với khởi động lần đầu là từ lúc mở chương trình) tới khi cửa sổ hiện đủ nội dung. Máy càng bận, khoảng cách càng lớn: Task Manager của Windows phải chờ 2,5 giây mới sắp xếp xong, còn Argus vẫn dưới 100 ms. So sánh đầy đủ và điều kiện đo có ở <1>trang so sánh với Task Manager</1>.
+
+E: ✨ 特性
+V: ✨ Tính năng
+
+E: <1>托盘与监控</1><2/>托盘图标可显示 CPU、内存、GPU、显存、磁盘活动时间或 NPU。桌面监控与任务栏监控可在预览上拖动读数分组，并更换样式、图形、颜色与间距。<3/>+<4/>+<5/> 随时显示或隐藏窗口
+V: <1>Khay hệ thống và theo dõi</1><2/>Biểu tượng ở khay có thể hiện mức hoạt động của CPU, RAM, GPU, VRAM, ổ đĩa hoặc NPU. Với khung theo dõi trên desktop và trên taskbar, bạn kéo để xếp nhóm chỉ số ngay trên bản xem trước, rồi đổi kiểu, hình biểu diễn, màu và khoảng cách. <3/>+<4/>+<5/> để hiện hoặc ẩn cửa sổ bất cứ lúc nào
+
+E: 欢迎提交问题与拉取请求，参与前请先阅读<1>贡献指南</1>。安全漏洞请按<2>安全策略</2>私下报告。
+V: Bạn cứ báo lỗi và gửi pull request, trước khi bắt đầu hãy đọc <1>hướng dẫn đóng góp</1>. Lỗ hổng bảo mật thì báo riêng theo <2>chính sách bảo mật</2>.

@@ -1,0 +1,28 @@
+# Joshuto | kamiyaa/joshuto
+
+E: <1>ranger</1>-like terminal file manager written in Rust.
+V: Trình quản lý file trong terminal giống <1>ranger</1>, viết bằng Rust.
+
+E: For single user
+V: Cho một người dùng
+
+E: For single user with cargo
+V: Cho một người dùng, bằng cargo
+
+E: System wide
+V: Cho cả máy
+
+E: From pre-compiled binary
+V: Từ file chạy sẵn
+
+E: openssl
+V: openssl
+
+E: Installs the latest version using the default installation path (<1>$HOME/.local/bin/</1>).
+V: Cài bản mới nhất vào đường dẫn mặc định (<1>$HOME/.local/bin/</1>).
+
+E: Custom Installation path
+V: Đường dẫn cài tùy chọn
+
+E: Allows you to install Joshuto to a custom directory by setting the INSTALL_PREFIX variable.
+V: Cho phép cài Joshuto vào thư mục bạn chọn bằng cách đặt biến INSTALL_PREFIX.

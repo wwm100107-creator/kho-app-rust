@@ -1,0 +1,19 @@
+# Readyset | readysettech/readyset
+
+E: Readyset is a transparent database cache for Postgres & MySQL that gives you the performance and scalability of an in-memory key-value store without requiring that you rewrite your app or manually handle cache invalidation. Readyset sits between your application and database and turns even the most complex SQL reads into lightning-fast lookups. Unlike other caching solutions, it keeps cached query results in sync with your database automatically by utilizing your database’s replication stream. It is wire-compatible with Postgres and MySQL and can be used along with your current ORM or database client.
+V: Readyset là bộ nhớ đệm trong suốt cho Postgres và MySQL, cho bạn hiệu năng và khả năng mở rộng của một kho key-value trong bộ nhớ mà không phải viết lại app hay tự xử lý việc bỏ dữ liệu cũ. Readyset nằm giữa app và cơ sở dữ liệu, biến cả những câu đọc SQL phức tạp nhất thành tra cứu nhanh như chớp. Khác với các bộ nhớ đệm khác, nó tự giữ kết quả luôn khớp với cơ sở dữ liệu bằng cách đọc luồng sao chép của cơ sở dữ liệu đó. Nó tương thích giao thức của Postgres và MySQL, dùng được với ORM hoặc app kết nối bạn đang có.
+
+E: ⭐ If you find Readyset useful, please consider giving us a star on GitHub! Your support helps us continue to innovate and deliver exciting new features.
+V: ⭐ Nếu thấy Readyset có ích, hãy tặng chúng tôi một sao trên GitHub nhé! Sự ủng hộ của bạn giúp chúng tôi tiếp tục cải tiến và làm thêm tính năng hay.
+
+E: To get started in five minutes or less, run:
+V: Để bắt đầu trong năm phút hoặc ít hơn, chạy:
+
+E: Readyset Cloud is a managed service that scales your database with ease. If you're interested in trying out Readyset Cloud, <1>try it today</1>!
+V: Readyset Cloud là dịch vụ có người lo sẵn, giúp mở rộng cơ sở dữ liệu dễ dàng. Nếu quan tâm, <1>dùng thử Readyset Cloud ngay hôm nay</1>!
+
+E: <1><2>Interactive demo</2></1>: interactive walk through of Readyset’s features.
+V: <1><2>Bản thử tương tác</2></1>: đi qua từng tính năng của Readyset.
+
+E: <1><2>Getting started guide</2></1>: instructions for how to connect Readyset to your database and start caching queries.
+V: <1><2>Hướng dẫn bắt đầu</2></1>: cách nối Readyset với cơ sở dữ liệu và bắt đầu lưu đệm truy vấn.

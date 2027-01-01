@@ -1,0 +1,25 @@
+# Concat | jub0t/Concat
+
+E: The free, open-source video editor for Windows, Mac, Linux and Android.
+V: Trình dựng video miễn phí, mã nguồn mở cho Windows, Mac, Linux và Android.
+
+E: Concat is a free, open-source video editor for Windows, macOS, Linux and Android. Cut your video by editing its transcript, turn a long recording into shorts, add captions that follow every word, remove backgrounds, and export in 4K. No watermark, no account, no subscription.
+V: Concat là trình dựng video miễn phí, mã nguồn mở cho Windows, macOS, Linux và Android. Cắt video bằng cách sửa bản chép lời, biến video dài thành các clip ngắn, thêm phụ đề chạy theo từng chữ, xóa nền và xuất 4K. Không watermark, không cần tài khoản, không thu phí tháng.
+
+E: Everything runs on your own computer or phone, the AI included. Install it, drop in your footage and start editing. Captions, voices and background removal download once, then work offline. Your footage stays with you.
+V: Mọi thứ, kể cả AI, đều chạy trên máy tính hoặc điện thoại của bạn. Cài app, kéo cảnh quay vào và bắt đầu dựng. Phần phụ đề, giọng đọc và xóa nền chỉ tải về một lần, sau đó dùng không cần mạng. Cảnh quay luôn ở lại với bạn.
+
+E: <1>Made for:</1> TikTok videos, Instagram Reels, YouTube Shorts and full-length YouTube videos, tutorials, screen recordings, podcast clips and memes.
+V: <1>Hợp để làm:</1> video TikTok, Instagram Reels, YouTube Shorts và video YouTube dài, video hướng dẫn, quay màn hình, clip podcast và meme.
+
+E: <1>Ready for AI agents:</1> a built-in MCP server lets Claude and other agents edit video with Concat (<2/>, <3>set up</3>), and a JSON-RPC API does the same for your scripts.
+V: <1>Sẵn sàng cho AI agent:</1> có sẵn MCP server để Claude và các agent khác dựng video bằng Concat (<2/>, <3>cách thiết lập</3>), và API JSON-RPC để script của bạn làm điều tương tự.
+
+E: <1>Free and yours</1>
+V: <1>Miễn phí và là của bạn</1>
+
+E: 🚫 <1>No watermark. No account. No paywall.</1> Ever.
+V: 🚫 <1>Không watermark. Không tài khoản. Không khóa tính năng để thu tiền.</1> Mãi mãi như vậy.
+
+E: 🔒 <1>Private by design.</1> Your footage stays on your device, and editing works offline.
+V: 🔒 <1>Riêng tư ngay từ thiết kế.</1> Cảnh quay ở lại trên máy bạn, và dựng video không cần mạng.

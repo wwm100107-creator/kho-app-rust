@@ -1,0 +1,43 @@
+# rav1e | xiph/rav1e
+
+E: The fastest and safest AV1 encoder.
+V: Bộ nén AV1 nhanh nhất và an toàn nhất.
+
+E: rav1e is an AV1 video encoder. It is designed to eventually cover all use cases, though in its current form it is most suitable for cases where libaom (the reference encoder) is too slow.
+V: rav1e là bộ nén video AV1. Nó được thiết kế để về sau đáp ứng mọi nhu cầu, còn hiện giờ hợp nhất khi libaom (bộ nén mẫu) quá chậm.
+
+E: Intra, inter, and switch frames
+V: Khung intra, inter và switch
+
+E: 64x64 superblocks
+V: Siêu khối 64x64
+
+E: 4x4 to 64x64 RDO-selected square and rectangular blocks
+V: Khối vuông và chữ nhật từ 4x4 tới 64x64, chọn theo RDO
+
+E: DC, H, V, Paeth, smooth, and all directional prediction modes
+V: Các chế độ dự đoán DC, H, V, Paeth, smooth và mọi hướng
+
+E: DCT, (FLIP-)ADST and identity transforms (up to 64x64, 16x16 and 32x32 respectively)
+V: Biến đổi DCT, (FLIP-)ADST và identity (lần lượt tới 64x64, 16x16 và 32x32)
+
+E: 8-, 10- and 12-bit depth color
+V: Màu sâu 8, 10 và 12 bit
+
+E: 4:2:0, 4:2:2 and 4:4:4 chroma sampling
+V: Lấy mẫu màu 4:2:0, 4:2:2 và 4:4:4
+
+E: 11 speed settings (0-10, exhaustive to near real-time)
+V: 11 mức tốc độ (0-10, từ kỹ nhất tới gần thời gian thực)
+
+E: Constant quantizer and target bitrate (single- and multi-pass) encoding modes
+V: Chế độ nén theo lượng tử cố định và theo bitrate đích (một lượt hoặc nhiều lượt)
+
+E: Still picture mode
+V: Chế độ ảnh tĩnh
+
+E: Find the documentation in <1><2/></1>
+V: Tài liệu nằm trong <1><2/></1>
+
+E: For the foreseeable future, a weekly pre-release of rav1e will be <1>published</1> every Tuesday.
+V: Trong thời gian tới, mỗi thứ ba hằng tuần sẽ có một bản phát hành sớm của rav1e được <1>đăng lên</1>.

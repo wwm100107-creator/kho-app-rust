@@ -1,0 +1,25 @@
+# Fyrox | FyroxEngine/Fyrox
+
+E: Fyrox - a modern Rust game engine
+V: Fyrox - game engine hiện đại viết bằng Rust
+
+E: A feature-rich, production-ready, general purpose 2D/3D game engine written in Rust with a scene editor.
+V: Game engine 2D/3D đa dụng viết bằng Rust, nhiều tính năng, sẵn sàng dùng thật, có trình chỉnh sửa cảnh.
+
+E: <1>Important</1>: This engine was written by humans for humans. No AI/LLM was (and never will be) used in development.
+V: <1>Quan trọng</1>: engine này do con người viết cho con người. Không dùng AI/LLM trong quá trình phát triển (và sẽ không bao giờ dùng).
+
+E: <1>Learning materials</1>
+V: <1>Tài liệu học</1>
+
+E: <1>Read the official Fyrox book here.</1> It contains comprehensive information about many aspects of the engine, starting by "how to build" and ending by various tutorials.
+V: <1>Đọc sách Fyrox chính thức ở đây.</1> Sách nói đầy đủ về nhiều mặt của engine, từ cách build tới các bài thực hành.
+
+E: You can always ask your question in Discord server - <1>Join the Discord server</1>, or directly in <2>Discussions</2>.
+V: Bạn luôn có thể đặt câu hỏi trên Discord - <1>Vào máy chủ Discord</1>, hoặc ngay trong <2>Discussions</2>.
+
+E: You can run examples directly in your web browser, the full list of demo projects is <1>available here</1>. Source code for each demo project <2>can be found here</2>.
+V: Bạn chạy được các ví dụ ngay trong trình duyệt, danh sách đầy đủ <1>có ở đây</1>. Mã nguồn của từng dự án mẫu <2>nằm ở đây</2>.
+
+E: If you want to support the development of the project, click the link below. Preferrable way is to use <1>Boosty</1> - this way the money will be available for the development immediately. Alternatively you can can use <2>Patreon</2>, but in this case the money will be on-hold for unknown period of time (<3>details are here</3>).
+V: Muốn ủng hộ dự án, bấm vào link bên dưới. Nên dùng <1>Boosty</1>, vì tiền sẽ tới tay người phát triển ngay. Bạn cũng có thể dùng <2>Patreon</2>, nhưng khi đó tiền bị giữ lại không biết tới bao giờ (<3>chi tiết ở đây</3>).

@@ -1,0 +1,31 @@
+# OpenWorker | andrewyng/openworker
+
+E: <1>A Desktop App for everyday work.<2/>OpenWorker agent harness SDK to power your AI ideas.</1>
+V: <1>App máy tính cho công việc hằng ngày.<2/>Bộ SDK chạy agent OpenWorker cho các ý tưởng AI của bạn.</1>
+
+E: <1><2>openworker.com</2></1> · <3>Desktop App</3> · <4>OpenWorker harness SDK</4> · <5>Issues</5>
+V: <1><2>openworker.com</2></1> · <3>App máy tính</3> · <4>OpenWorker harness SDK</4> · <5>Báo lỗi</5>
+
+E: Use the <1>OpenWorker Desktop App</1> to research, write, review code, and carry out tasks across the tools you already use. Or build your own agentic desktop and web apps with the <2>OpenWorker harness SDK</2>.
+V: Dùng <1>app máy tính OpenWorker</1> để tìm hiểu, viết, duyệt code và làm việc trên các công cụ bạn đang dùng. Hoặc tự làm app máy tính, app web có agent với <2>OpenWorker harness SDK</2>.
+
+E: Bring your choice of cloud or local models. Set permissions for your agents and decide which actions need your approval.
+V: Chọn mô hình trên đám mây hay chạy trên máy đều được. Đặt quyền cho agent và quyết định việc nào phải chờ bạn duyệt.
+
+E: This README mainly covers the <1>OpenWorker Desktop App</1>. For SDK setup, examples and architecture, see the <2><3>OpenWorker harness SDK README</3></2>.
+V: README này chủ yếu nói về <1>app máy tính OpenWorker</1>. Về cách cài SDK, ví dụ và kiến trúc, xem <2><3>README của OpenWorker harness SDK</3></2>.
+
+E: WorkerBots terminal
+V: WorkerBots trong terminal
+
+E: Start a project team with <1/>, or use <2/> for a direct coding chat. See the <3>WorkerBots setup and commands</3>.
+V: Lập nhóm làm dự án bằng <1/>, hoặc dùng <2/> để trò chuyện viết code trực tiếp. Xem <3>cách cài và các lệnh của WorkerBots</3>.
+
+E: Use the OpenWorker Desktop App
+V: Dùng app máy tính OpenWorker
+
+E: An AI coworker for your everyday work. Go from a request to a prepared brief, an organized folder, or a reviewed pull request.
+V: Một đồng nghiệp AI cho công việc hằng ngày. Từ một lời nhờ, bạn nhận về bản tóm tắt chuẩn bị sẵn, một thư mục ngăn nắp, hoặc một pull request đã duyệt.
+
+E: It runs on your machine. Bring your own model key or run locally with Ollama, and choose which integrations it can access. Commands can run inside an <1>NVIDIA OpenShell</1> sandbox. See <2>Governed by design</2> for its approval and safety controls.
+V: App chạy trên máy bạn. Dùng key mô hình của bạn hoặc chạy trên máy với Ollama, và chọn các kết nối mà app được phép dùng. Lệnh có thể chạy trong sandbox <1>NVIDIA OpenShell</1>. Xem <2>Governed by design</2> để biết các bước duyệt và kiểm soát an toàn.

@@ -1,0 +1,10 @@
+# delta | dandavison/delta
+
+E: <1>Install it</1> (the package is called "git-delta" in most package managers, but the executable is just <2/>) and add this to your <3/>:
+V: <1>Cài đặt</1> (gói có tên "git-delta" ở hầu hết trình quản lý gói, nhưng file chạy chỉ là <2/>) rồi thêm đoạn này vào <3/>:
+
+E: Commands to write the config
+V: Các lệnh để ghi cấu hình
+
+E: Alternatively, delta can be used as a TUI based on <1>gitu</1>, with many keybindings for exploring <2/>, <3/>, and <4/> views, the ability to stage directly from delta-rendered diffs (including side-by-side), reorder and fixup commits in your native log view, and all of gitu's other git operations (commit, push, pull, rebase, etc). You can also write comment threads to review your own or a coding agent's changes, discuss them with the agent, and review GitHub PRs, and search the repository and find files with live pipelines: shell pipelines such as <5/> that run again as you edit them, with a preview of each result. This is a much more powerful way to use delta:
+V: Ngoài ra, delta có thể chạy như một app trong terminal dựa trên <1>gitu</1>, có nhiều phím để xem <2/>, <3/> và <4/>, đưa thay đổi vào stage ngay từ diff do delta hiển thị (cả kiểu hai cột), đổi thứ tự và sửa commit trong màn hình log bạn quen, cùng mọi thao tác git khác của gitu (commit, push, pull, rebase…). Bạn cũng viết được chuỗi nhận xét để duyệt thay đổi của mình hoặc của agent viết code, trao đổi với agent, duyệt PR trên GitHub, và tìm trong repo, tìm file bằng chuỗi lệnh trực tiếp: những lệnh shell như <5/> tự chạy lại mỗi khi bạn sửa, có xem trước từng kết quả. Đây là cách dùng delta mạnh hơn nhiều:

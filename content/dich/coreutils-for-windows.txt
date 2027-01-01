@@ -1,0 +1,37 @@
+# Coreutils for Windows | microsoft/coreutils
+
+E: UNIX-style core utilities for Windows. The same commands and pipelines you use on Linux, macOS, and WSL - natively.
+V: Bộ lệnh cơ bản kiểu UNIX cho Windows. Vẫn những lệnh và cách nối lệnh bạn dùng trên Linux, macOS và WSL, nhưng chạy thẳng trên Windows.
+
+E: A Microsoft-maintained build of <1>uutils/coreutils</1>, <2>findutils</2>, and <3>grep</3> packaged as a single multi-call binary for Windows. The goal is to make moving between Linux, macOS, WSL, containers, and Windows frictionless: the same commands, flags, and pipelines work the same way, so existing scripts carry over without translation.
+V: Bản do Microsoft duy trì, gồm <1>uutils/coreutils</1>, <2>findutils</2> và <3>grep</3>, gói thành một file chạy chứa nhiều lệnh cho Windows. Mục tiêu là đi lại giữa Linux, macOS, WSL, container và Windows thật trơn tru: cùng lệnh, cùng tham số, cùng cách nối lệnh, nên script sẵn có dùng lại được mà không phải viết lại.
+
+E: Each command supports the standard <1/> flag for full syntax and options.
+V: Lệnh nào cũng có tham số <1/> quen thuộc để xem đầy đủ cú pháp và tùy chọn.
+
+E: <1>This project is in preview.</1>
+V: <1>Dự án này đang ở giai đoạn xem trước.</1>
+
+E: Install Coreutils for Windows with WinGet:
+V: Cài Coreutils for Windows bằng WinGet:
+
+E: Or grab the latest build from our <1>Release Page</1>.
+V: Hoặc lấy bản mới nhất ở <1>trang phát hành</1>.
+
+E: Creating custom alias
+V: Tạo lệnh tắt riêng
+
+E: PowerShell: Set-Alias ll 'ls' or a function in your $PROFILE for arguments, e.g. <1/>
+V: PowerShell: Set-Alias ll 'ls', hoặc viết một hàm trong $PROFILE nếu cần tham số, ví dụ <1/>
+
+E: CMD: doskey ll=ls -la $*
+V: CMD: doskey ll=ls -la $*
+
+E: Using PowerShell aliases will cause binary stream compatibility. Some utilities will not work when piped (e.g. xargs, find, ...)
+V: Dùng lệnh tắt của PowerShell sẽ gây vấn đề với luồng dữ liệu nhị phân. Vài lệnh sẽ không chạy khi nối ống (ví dụ xargs, find, ...)
+
+E: Shell conflicts
+V: Xung đột với lệnh của shell
+
+E: Any command not mentioned is included in this suite. The following only lists conflicts.
+V: Lệnh nào không nhắc tới thì đều có trong bộ này. Dưới đây chỉ liệt kê các lệnh bị trùng.

@@ -1,0 +1,22 @@
+# mise | jdx/mise
+
+E: <1> <2/> <3/> mise-en-place </1>
+V: <1> <2/> <3/> mise-en-place </1>
+
+E: <1>Dev tools, env vars, and tasks in one CLI</1>
+V: <1>Công cụ lập trình, biến môi trường và tác vụ trong một lệnh</1>
+
+E: <1>Getting started</1> • <2>Docs</2> • <3>Dev tools</3> • <4>Environments</4> • <5>Tasks</5> • <6>Bootstrap</6>
+V: <1>Bắt đầu</1> • <2>Tài liệu</2> • <3>Công cụ</3> • <4>Môi trường</4> • <5>Tác vụ</5> • <6>Bootstrap</6>
+
+E: Sponsored by
+V: Được tài trợ bởi
+
+E: <3>View all sponsors</3>
+V: <3>Xem tất cả nhà tài trợ</3>
+
+E: What is mise?
+V: mise là gì?
+
+E: mise (pronounced "meez", short for <1>mise-en-place</1>) manages a project's dev tools, environment variables, and tasks from one <2/> that works across your shell, editor, and CI:
+V: mise (đọc là "miz", viết tắt của <1>mise-en-place</1>, tiếng Pháp nghĩa là bày sẵn mọi thứ trước khi nấu) quản lý công cụ lập trình, biến môi trường và tác vụ của dự án từ một file <2/>, dùng được trong shell, trình soạn code và CI:

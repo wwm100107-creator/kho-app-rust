@@ -1,0 +1,22 @@
+# IronClaw | nearai/ironclaw
+
+E: <1>Your secure personal AI assistant, always on your side</1>
+V: <1>Trợ lý AI cá nhân an toàn, luôn đứng về phía bạn</1>
+
+E: Choose an <1/> tag from the <2>Releases page</2>, then install it on macOS, Linux, or Windows/WSL. Replace <3/> with the selected version, including any prerelease suffix:
+V: Chọn một thẻ <1/> ở <2>trang phát hành</2>, rồi cài trên macOS, Linux hoặc Windows/WSL. Thay <3/> bằng phiên bản đã chọn, gồm cả đuôi của bản phát hành sớm nếu có:
+
+E: Then run the guided setup:
+V: Rồi chạy phần cài đặt có hướng dẫn:
+
+E: Choose an LLM provider, enter its API key in the hidden prompt, and accept the default model or enter another one. IronClaw provisions its local configuration, encrypted credential store, and WebUI login token. On macOS and Linux it also installs and starts the background service, then prints a link that opens the WebUI.
+V: Chọn nhà cung cấp LLM, nhập API key vào ô ẩn, rồi dùng mô hình mặc định hoặc nhập mô hình khác. IronClaw tự tạo cấu hình trên máy, kho thông tin đăng nhập có mã hóa và mã đăng nhập cho giao diện web. Trên macOS và Linux, nó còn cài và chạy dịch vụ nền, rồi in ra link mở giao diện web.
+
+E: Use <1/> to check the service and print the login link again. Windows users can start the WebUI in the foreground with <2/>. See <3>Installation</3> for Windows installers and source builds.
+V: Dùng <1/> để xem trạng thái dịch vụ và in lại link đăng nhập. Người dùng Windows mở giao diện web trực tiếp bằng <2/>. Xem <3>Installation</3> để biết bộ cài cho Windows và cách tự build.
+
+E: IronClaw is built on a simple principle: <1>your AI assistant should work for you, not against you</1>.
+V: IronClaw xây trên một nguyên tắc đơn giản: <1>trợ lý AI phải làm việc cho bạn, không phải chống lại bạn</1>.
+
+E: Self-Expanding
+V: Tự mở rộng

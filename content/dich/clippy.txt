@@ -1,0 +1,37 @@
+# Clippy | rust-lang/rust-clippy
+
+E: A collection of lints to catch common mistakes and improve your <1>Rust</1> code.
+V: Bộ quy tắc giúp bắt lỗi hay gặp và cải thiện code <1>Rust</1> của bạn.
+
+E: <1>There are over 800 lints included in this crate!</1>
+V: <1>Crate này có hơn 800 quy tắc!</1>
+
+E: Lints are divided into categories, each with a default <1>lint level</1>. You can choose how much Clippy is supposed to <2>annoy</2> help you by changing the lint level by category.
+V: Các quy tắc chia theo nhóm, mỗi nhóm có <1>mức báo</1> mặc định. Bạn chọn được mức độ Clippy <2>làm phiền</2> giúp đỡ mình bằng cách đổi mức báo theo nhóm.
+
+E: Default level
+V: Mức mặc định
+
+E: all lints that are on by default (correctness, suspicious, style, complexity, perf)
+V: mọi quy tắc bật sẵn (correctness, suspicious, style, complexity, perf)
+
+E: code that is outright wrong or useless
+V: code sai hẳn hoặc vô ích
+
+E: <1>deny</1>
+V: <1>deny</1>
+
+E: code that is most likely wrong or useless
+V: code rất có thể sai hoặc vô ích
+
+E: <1>warn</1>
+V: <1>warn</1>
+
+E: code that should be written in a more idiomatic way
+V: code nên viết theo cách quen thuộc hơn của Rust
+
+E: code that does something simple but in a complex way
+V: code làm việc đơn giản nhưng theo cách phức tạp
+
+E: code that can be written to run faster
+V: code có thể viết lại để chạy nhanh hơn

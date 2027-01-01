@@ -1,0 +1,43 @@
+# Pingora | cloudflare/pingora
+
+E: What is Pingora
+V: Pingora là gì
+
+E: Pingora is a Rust framework to <1>build fast, reliable and programmable networked systems</1>.
+V: Pingora là bộ khung Rust để <1>xây các hệ thống mạng nhanh, đáng tin và lập trình được</1>.
+
+E: Pingora is battle tested as it has been serving more than 40 million Internet requests per second for <1>more than a few years</1>.
+V: Pingora đã qua thử thách thực tế: nó phục vụ hơn 40 triệu yêu cầu Internet mỗi giây trong <1>nhiều năm</1>.
+
+E: Async Rust: fast and reliable
+V: Rust bất đồng bộ: nhanh và đáng tin
+
+E: HTTP 1/2 end to end proxy
+V: Proxy HTTP 1/2 từ đầu tới cuối
+
+E: TLS over OpenSSL, BoringSSL, s2n-tls, or rustls(experimental).
+V: TLS qua OpenSSL, BoringSSL, s2n-tls hoặc rustls (thử nghiệm).
+
+E: gRPC and websocket proxying
+V: Proxy gRPC và websocket
+
+E: Graceful reload
+V: Nạp lại êm, không làm rớt kết nối
+
+E: Customizable load balancing and failover strategies
+V: Tùy chỉnh được cách chia tải và chuyển sang máy dự phòng
+
+E: Support for a variety of observability tools
+V: Hỗ trợ nhiều công cụ theo dõi
+
+E: Reasons to use Pingora
+V: Nên dùng Pingora khi
+
+E: <1>Security</1> is your top priority: Pingora is a more memory safe alternative for services that are written in C/C++
+V: <1>Bảo mật</1> là ưu tiên số một: Pingora an toàn bộ nhớ hơn so với dịch vụ viết bằng C/C++
+
+E: Your service is <1>performance-sensitive</1>: Pingora is fast and efficient
+V: Dịch vụ của bạn <1>cần tốc độ</1>: Pingora nhanh và hiệu quả
+
+E: Your service requires extensive <1>customization</1>: The APIs Pingora proxy framework provides are highly programmable
+V: Dịch vụ của bạn cần <1>tùy biến nhiều</1>: các API của Pingora lập trình được rất sâu

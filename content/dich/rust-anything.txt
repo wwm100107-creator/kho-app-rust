@@ -1,0 +1,28 @@
+# Rust Anything | erkamyaman/rust-anything
+
+E: <1>Check a Rust port against the program it replaces.</1>
+V: <1>Kiểm bản chuyển sang Rust với chính chương trình mà nó thay thế.</1>
+
+E: <1><2>rustanything.ai</2></1> · <3><4>Docs</4></3> · <5><6>Blog</6></5> · <7><8>Pro</8></7> · <9><10>Discord</10></9>
+V: <1><2>rustanything.ai</2></1> · <3><4>Tài liệu</4></3> · <5><6>Blog</6></5> · <7><8>Pro</8></7> · <9><10>Discord</10></9>
+
+E: Rust Anything records what a program does, replays the same inputs against Rust and shows you where the two differ. Run it locally with or without a coding agent. No account or telemetry.
+V: Rust Anything ghi lại việc một chương trình làm, chạy lại đúng những đầu vào đó với bản Rust, rồi chỉ ra chỗ hai bên khác nhau. Chạy ngay trên máy, có hoặc không có agent viết code. Không cần tài khoản, không thu thập dữ liệu.
+
+E: Also free: <1><2>How much faster would your program get?</2></1> · <3><4>244 programs rewritten in Rust, and how it went</4></3>
+V: Cũng miễn phí: <1><2>Chương trình của bạn sẽ nhanh hơn bao nhiêu?</2></1> · <3><4>244 chương trình đã viết lại bằng Rust, và kết quả ra sao</4></3>
+
+E: <1/><2/> <3>Rust Anything</3><4/> The free, open source CLI. Record the original, replay it against Rust, gate the result.<5/> <6>Install</6>
+V: <1/><2/> <3>Rust Anything</3><4/> Công cụ dòng lệnh miễn phí, mã nguồn mở. Ghi lại bản gốc, chạy lại với bản Rust, chặn nếu kết quả sai.<5/> <6>Cài đặt</6>
+
+E: <1/><2/> <3>Rust Anything Pro</3><4/> Is Rust worth it for your code? See a realistic speedup range and the token cost first, plus 52 migration skills. $9 a month, or $27 once for 90 days.<5/> <6>See Pro</6> · <7>Free calculator</7>
+V: <1/><2/> <3>Rust Anything Pro</3><4/> Code của bạn có đáng viết lại bằng Rust? Xem trước mức nhanh hơn thực tế và chi phí token, kèm 52 skill chuyển đổi. 9 USD mỗi tháng, hoặc trả một lần 27 USD cho 90 ngày.<5/> <6>Xem bản Pro</6> · <7>Công cụ tính miễn phí</7>
+
+E: <1><2/></1><3/> <4>Rustify</4><5/> The Mac app. Assess a project, then port a function, CLI or HTTP server.<6/> <7>Download for Mac</7>
+V: <1><2/></1><3/> <4>Rustify</4><5/> App cho Mac. Đánh giá dự án, rồi chuyển một hàm, một công cụ dòng lệnh hoặc máy chủ HTTP.<6/> <7>Tải cho Mac</7>
+
+E: <1>Install</1> · <2>Is Rust worth it?</2> · <3>Try it</3> · <4>Results</4> · <5>Languages</5> · <6>Commands</6> · <7>Privacy</7> · <8>Docs</8> · <9>Translations</9>
+V: <1>Cài đặt</1> · <2>Có đáng chuyển sang Rust?</2> · <3>Dùng thử</3> · <4>Kết quả</4> · <5>Ngôn ngữ</5> · <6>Các lệnh</6> · <7>Quyền riêng tư</7> · <8>Tài liệu</8> · <9>Bản dịch</9>
+
+E: With Cargo installed, run these commands one at a time in a project you trust.
+V: Khi đã cài Cargo, chạy lần lượt từng lệnh này trong một dự án bạn tin tưởng.

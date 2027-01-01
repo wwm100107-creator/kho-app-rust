@@ -1,0 +1,43 @@
+# Wasmer | wasmerio/wasmer
+
+E: Lightweight sandboxes for your apps and AI agents
+V: Sandbox gọn nhẹ cho app và AI agent của bạn
+
+E: <1>Run with the CLI</1> · <2>Embed with the SDK</2> · <3>Try in your browser</3>
+V: <1>Chạy bằng dòng lệnh</1> · <2>Nhúng bằng SDK</2> · <3>Thử trên trình duyệt</3>
+
+E: Wasmer runs your apps in <1>fast</1>, <2>secure</2>, and <3>lightweight sandboxes</3>: locally, in the cloud, or in your browser.
+V: Wasmer chạy app của bạn trong <3>sandbox gọn nhẹ</3>, <1>nhanh</1> và <2>an toàn</2>: trên máy, trên đám mây, hoặc trong trình duyệt.
+
+E: <1>Secure</1> by default. You control file, network, and environment access.
+V: Mặc định <1>an toàn</1>. Bạn kiểm soát quyền dùng file, mạng và biến môi trường.
+
+E: <1>Lightweight</1>. Fast startup with a small memory footprint.
+V: <1>Gọn nhẹ</1>. Khởi động nhanh, ít tốn bộ nhớ.
+
+E: <1>Ready to run</1>. Python, JavaScript, Bash, and more from the <2>registry</2>.
+V: <1>Chạy được ngay</1>. Python, JavaScript, Bash và nhiều thứ khác từ <2>kho gói</2>.
+
+E: <1>Embeddable</1>. Add sandboxes to your app with the <2>Wasmer SDK</2>.
+V: <1>Nhúng được</1>. Thêm sandbox vào app bằng <2>Wasmer SDK</2>.
+
+E: Run your first sandbox
+V: Chạy sandbox đầu tiên
+
+E: Install the CLI on macOS or Linux:
+V: Cài công cụ dòng lệnh trên macOS hoặc Linux:
+
+E: Windows and other installation options
+V: Windows và các cách cài khác
+
+E: <1>Windows (PowerShell)</1>
+V: <1>Windows (PowerShell)</1>
+
+E: <1>Homebrew (macOS / Linux)</1>
+V: <1>Homebrew (macOS / Linux)</1>
+
+E: See the <1>installation guide</1> for more options.
+V: Xem thêm các cách khác trong <1>hướng dẫn cài</1>.
+
+E: Run Python in a sandbox:
+V: Chạy Python trong sandbox:

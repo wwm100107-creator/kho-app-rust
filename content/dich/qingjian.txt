@@ -1,0 +1,64 @@
+# Qingjian | qingjian-team/qingjian
+
+E: 青简 Qingjian
+V: 青简 Qingjian (Thanh Giản)
+
+E: <1>本地智能，精准成句。</1>
+V: <1>Thông minh ngay trên máy, gõ ra câu chính xác.</1>
+
+E: 视频演示了青简在 macOS 上用本地整句模型输入长句。
+V: Video cho thấy Qingjian trên macOS gõ câu dài bằng mô hình ghép câu chạy trên máy.
+
+E: 特色
+V: Điểm nổi bật
+
+E: <1>记住你的习惯</1>：选过的词、自己造的词与常用的搭配会排到前面，见<2>输入习惯</2>。
+V: <1>Nhớ thói quen của bạn</1>: từ đã chọn, từ tự tạo và cụm hay dùng sẽ được đưa lên trước, xem <2>thói quen gõ</2>.
+
+E: <1>候选旁的译词</1>：候选右侧附一条英语、日语、西班牙语、越南语或德语的译词，也可以选不显示，见<2>候选旁的译词</2>。
+V: <1>Nghĩa bên cạnh từ gợi ý</1>: bên phải mỗi gợi ý có kèm nghĩa tiếng Anh, Nhật, Tây Ban Nha, Việt hoặc Đức, cũng có thể chọn không hiện, xem <2>nghĩa bên cạnh từ gợi ý</2>.
+
+E: 下载与开始使用
+V: Tải về và bắt đầu dùng
+
+E: 平台
+V: Nền tảng
+
+E: 安装
+V: Cài đặt
+
+E: macOS 13+、Windows 10 / 11
+V: macOS 13+、Windows 10 / 11
+
+E: <1>下载安装包</1>，安装步骤见<2>安装</2>
+V: <1>Tải bộ cài</1>, các bước cài xem ở <2>phần cài đặt</2>
+
+E: Linux
+V: Linux
+
+E: deb / rpm 包、AppImage 或源码安装，候选使用 Fcitx5、IBus 或 Fcitx4 的候选面板，见 <1>Linux</1>
+V: Cài bằng gói deb / rpm, AppImage hoặc từ mã nguồn; gợi ý hiện trong khung của Fcitx5, IBus hoặc Fcitx4, xem <1>Linux</1>
+
+E: Android 8.0+
+V: Android 8.0+
+
+E: 预览版，arm64 的 APK 在 <1>GitHub Releases</1> 下载，启用步骤见 <2>Android</2>，从源码构建见 <3>apps/android</3>
+V: Bản xem trước, file APK cho arm64 tải ở <1>GitHub Releases</1>, cách bật xem ở <2>Android</2>, tự build từ mã nguồn xem ở <3>apps/android</3>
+
+E: 青简是一款开源、跨平台的智能拼音输入法。整句、纠错与学习都在你的设备上完成，没有账号，不上传你的输入。
+V: Qingjian là bộ gõ bính âm (pinyin) thông minh, mã nguồn mở, chạy trên nhiều hệ điều hành. Ghép câu, sửa lỗi gõ và học thói quen đều diễn ra trên máy bạn, không cần tài khoản, không gửi đi những gì bạn gõ.
+
+E: <1>端侧整句模型</1>：两款模型全程离线运行，可在设置的「实验功能」里下载。知意由<2>知意输入法</2>的作者训练并授权，结合光标前的文字挑选首选；含章·通变由青简自己训练，按拼音直接生成整句。见<3>本地整句模型</3>。
+V: <1>Mô hình ghép câu chạy trên máy</1>: có hai mô hình, chạy hoàn toàn không cần mạng, tải trong mục 「实验功能」 (tính năng thử nghiệm) của phần cài đặt. Zhiyi (知意) do tác giả <2>bộ gõ Zhiyi</2> huấn luyện và cho phép dùng, dựa vào chữ trước con trỏ để chọn từ đầu tiên; Hanzhang·Tongbian (含章·通变) do chính Qingjian huấn luyện, tạo thẳng cả câu từ bính âm. Xem <3>mô hình ghép câu trên máy</3>.
+
+E: <1>整句与纠错</1>：整句输入、简拼、拼写纠错与模糊音，见<2>整句、简拼与纠错</2>。
+V: <1>Gõ cả câu và sửa lỗi</1>: gõ cả câu, gõ tắt chữ cái đầu, sửa lỗi gõ và chấp nhận âm gần giống, xem <2>gõ cả câu, gõ tắt và sửa lỗi</2>.
+
+E: <1>多种打法</1>：全拼、九套双拼、大千注音、五笔与辅码，见<2>拼音方案与模糊音</2>、<3>五笔与混输</3>。
+V: <1>Nhiều kiểu gõ</1>: bính âm đầy đủ, chín kiểu song bính, chú âm Dai Chien (大千), ngũ bút và mã phụ, xem <2>các kiểu bính âm và âm gần giống</2>, <3>ngũ bút và gõ lẫn</3>.
+
+E: <1>电脑与手机互传</1>：同一网络的设备之间同步复制的文字和图片，不经过服务器，见<2>局域网同步剪贴板</2>。
+V: <1>Chuyển qua lại giữa máy tính và điện thoại</1>: các thiết bị cùng mạng đồng bộ chữ và ảnh đã sao chép, không qua máy chủ nào, xem <2>đồng bộ clipboard trong mạng LAN</2>.
+
+E: 各平台有哪些功能见<1>平台差异</1>。装好后在系统的输入法里选中青简就能打字，第一次使用可从<2>第一次输入</2>读起。
+V: Nền tảng nào có tính năng gì, xem <1>khác biệt giữa các nền tảng</1>. Cài xong, chọn Qingjian trong mục bộ gõ của hệ thống là gõ được; lần đầu dùng, bạn có thể đọc từ <2>lần gõ đầu tiên</2>.

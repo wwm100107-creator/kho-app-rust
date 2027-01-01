@@ -1,0 +1,22 @@
+# jcode | 1jehuang/jcode
+
+E: <1>High-performance coding agents.</1><2/> Run agents in parallel with one shared background process.
+V: <1>Agent viết code hiệu năng cao.</1><2/> Chạy nhiều agent song song với một tiến trình nền dùng chung.
+
+E: <1>jcode performance demonstration (1x speed)</1>
+V: <1>Xem tốc độ thật của jcode (phát 1x)</1>
+
+E: <1>Windows:</1> Open PowerShell (not Git Bash) and run:
+V: <1>Windows:</1> Mở PowerShell (không phải Git Bash) rồi chạy:
+
+E: The installer picks x64 or ARM64 automatically. You can use your existing terminal. See <1>Windows setup and troubleshooting</1> if <2/> is not found.
+V: Bộ cài tự chọn bản x64 hoặc ARM64. Bạn dùng terminal sẵn có được. Nếu báo không tìm thấy <2/>, xem <1>Windows setup and troubleshooting</1>.
+
+E: Want to switch to prereleases (Linux x86_64) and live-update running sessions? Run:
+V: Muốn chuyển sang bản phát hành sớm (Linux x86_64) và cập nhật ngay các phiên đang chạy? Chạy:
+
+E: Already on a recent build? You can also run <1/> (or <2/> inside jcode), and switch back anytime with <3/> (or <4/>). See <5>Update channels</5> and <6>Linux self-dev prereleases</6>.
+V: Đang dùng bản gần đây? Bạn cũng có thể chạy <1/> (hoặc <2/> trong jcode), và quay lại bất cứ lúc nào bằng <3/> (hoặc <4/>). Xem <5>Update channels</5> và <6>Linux self-dev prereleases</6>.
+
+E: <1>Video input:</1> Drop a clip into the terminal or run <2/>. GPT-6.3 Astra with an OpenAI API key can request frames and audio. A ChatGPT/Codex sign-in gets timestamped frames <3>without audio</3>. See <4>video attachments</4> for setup, other models and limits.
+V: <1>Đưa video vào:</1> Thả một đoạn video vào terminal hoặc chạy <2/>. GPT-6.3 Astra dùng API key của OpenAI lấy được cả hình lẫn tiếng. Đăng nhập bằng ChatGPT/Codex thì chỉ có khung hình kèm mốc thời gian, <3>không có tiếng</3>. Xem <4>video attachments</4> để biết cách cài, mô hình khác và giới hạn.

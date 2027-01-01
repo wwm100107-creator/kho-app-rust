@@ -1,0 +1,22 @@
+# electrs | romanz/electrs
+
+E: Electrum Server in Rust
+V: Electrum Server viết bằng Rust
+
+E: An efficient re-implementation of Electrum Server, inspired by <1>ElectrumX</1>, <2>Electrum Personal Server</2> and <3>bitcoincore-indexd</3>.
+V: Bản viết lại hiệu quả của Electrum Server, lấy cảm hứng từ <1>ElectrumX</1>, <2>Electrum Personal Server</2> và <3>bitcoincore-indexd</3>.
+
+E: The motivation behind this project is to enable a user to self host an Electrum server, with required hardware resources not much beyond those of a <1>full node</1>. The server indexes the entire Bitcoin blockchain, and the resulting index enables fast queries for any given user wallet, allowing the user to keep real-time track of balances and transaction history using the <2>Electrum wallet</2>. Since it runs on the user's own machine, there is no need for the wallet to communicate with external Electrum servers, thus preserving the privacy of the user's addresses and balances.
+V: Lý do làm dự án này là để người dùng tự dựng được máy chủ Electrum, với phần cứng không cần hơn nhiều so với một <1>full node</1>. Máy chủ lập chỉ mục toàn bộ blockchain Bitcoin; nhờ chỉ mục đó, tra cứu cho bất kỳ ví nào cũng nhanh, và người dùng theo dõi số dư, lịch sử giao dịch theo thời gian thực bằng <2>ví Electrum</2>. Vì chạy trên máy của chính người dùng, ví không cần liên lạc với máy chủ Electrum bên ngoài, nên địa chỉ và số dư được giữ riêng tư.
+
+E: <1>BTC Prague 2024 dev/hack/day</1> slides are here: <2/>
+V: Slide ở <1>BTC Prague 2024 dev/hack/day</1> nằm ở đây: <2/>
+
+E: <1>Please prefer to use OUR usage guide!</1>
+V: <1>Hãy ưu tiên dùng hướng dẫn của CHÚNG TÔI!</1>
+
+E: External guides can be out-of-date and have various problems. At least double-check that the guide you're using is actively maintained. If you can't use our guide, please ask about what you don't understand or consider using automated deployments.
+V: Hướng dẫn bên ngoài có thể đã cũ và có nhiều vấn đề. Ít nhất hãy kiểm lại xem hướng dẫn bạn dùng có còn được bảo trì không. Nếu không dùng được hướng dẫn của chúng tôi, hãy hỏi chỗ bạn chưa hiểu, hoặc cân nhắc dùng cách triển khai tự động.
+
+E: Note that this implementation of Electrum server is optimized for <1>personal/small-scale (family/friends) usage</1>. It's a bad idea to run it publicly as it'd expose you to DoS and maybe also other attacks. If you want to run a public server you may be interested in the <2>Blockstream fork of electrs</2> which is better optimized for public usage at the cost of consuming <3>significantly</3> more resources.
+V: Lưu ý: bản máy chủ Electrum này được tối ưu cho <1>dùng cá nhân hoặc quy mô nhỏ (gia đình, bạn bè)</1>. Mở nó công khai là ý tưởng dở, vì bạn sẽ dễ bị tấn công từ chối dịch vụ (DoS) và có thể cả kiểu tấn công khác. Nếu muốn dựng máy chủ công khai, bạn có thể xem <2>bản electrs tách ra của Blockstream</2>, tối ưu hơn cho việc đó, đổi lại tốn <3>nhiều</3> tài nguyên hơn hẳn.

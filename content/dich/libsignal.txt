@@ -1,0 +1,28 @@
+# libsignal | signalapp/libsignal
+
+E: libsignal contains platform-agnostic APIs used by the official Signal clients and servers, exposed as a Java, Swift, or TypeScript library. The underlying implementations are written in Rust:
+V: libsignal chứa các API không phụ thuộc nền tảng mà app và máy chủ Signal chính thức đang dùng, mở ra dưới dạng thư viện Java, Swift hoặc TypeScript. Phần bên dưới viết bằng Rust:
+
+E: libsignal-protocol: Implements the Signal protocol, including the <1>Double Ratchet algorithm</1>. A replacement for <2>libsignal-protocol-java</2> and <3>libsignal-metadata-java</3>.
+V: libsignal-protocol: làm giao thức Signal, gồm cả <1>thuật toán Double Ratchet</1>. Thay cho <2>libsignal-protocol-java</2> và <3>libsignal-metadata-java</3>.
+
+E: signal-crypto: Cryptographic primitives such as AES-GCM. We use <1>RustCrypto</1>'s where we can but sometimes have differing needs.
+V: signal-crypto: các hàm mật mã cơ bản như AES-GCM. Chúng tôi dùng của <1>RustCrypto</1> khi có thể, nhưng đôi khi có nhu cầu khác.
+
+E: device-transfer: Support logic for Signal's device-to-device transfer feature.
+V: device-transfer: phần hỗ trợ cho tính năng chuyển dữ liệu từ máy này sang máy khác của Signal.
+
+E: attest: Functionality for remote attestation of <1>SGX enclaves</1> and server-side <2>HSMs</2>.
+V: attest: xác thực từ xa cho <1>vùng an toàn SGX</1> và <2>HSM</2> phía máy chủ.
+
+E: zkgroup: Functionality for <1>zero-knowledge groups</1> and related features available in Signal.
+V: zkgroup: phần làm <1>nhóm không để lộ thông tin (zero-knowledge)</1> và các tính năng liên quan trong Signal.
+
+E: zkcredential: An abstraction for the sort of zero-knowledge credentials used by zkgroup, based on the paper "<1>The Signal Private Group System</1>" by Chase, Perrin, and Zaverucha.
+V: zkcredential: lớp trừu tượng cho loại chứng thực zero-knowledge mà zkgroup dùng, dựa trên bài báo "<1>The Signal Private Group System</1>" của Chase, Perrin và Zaverucha.
+
+E: poksho: Utilities for implementing zero-knowledge proofs (such as those used by zkgroup); stands for "proof-of-knowledge, stateful-hash-object".
+V: poksho: tiện ích để làm chứng minh zero-knowledge (như loại zkgroup dùng); viết tắt của "proof-of-knowledge, stateful-hash-object".
+
+E: account-keys: Functionality for consistently using <1>PINs</1> as passwords in Signal's Secure Value Recovery system, as well as other account-wide key operations.
+V: account-keys: phần dùng nhất quán <1>mã PIN</1> làm mật khẩu trong hệ thống Secure Value Recovery của Signal, và các thao tác khóa khác cho cả tài khoản.

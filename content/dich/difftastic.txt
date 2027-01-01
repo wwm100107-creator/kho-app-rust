@@ -1,0 +1,31 @@
+# Difftastic | Wilfred/difftastic
+
+E: Difftastic is a structural diff tool that compares files based on their syntax.
+V: Difftastic so sánh file theo cú pháp của code.
+
+E: <1>For installation instructions, see <2>Installation</2> in <3>the manual</3>.</1>
+V: <1>Cách cài xem phần <2>Installation</2> trong <3>sách hướng dẫn</3>.</1>
+
+E: ^ Difftastic understands exactly which pieces of syntax have changed, and can highlight them in context.
+V: ^ Difftastic hiểu chính xác phần cú pháp nào đã đổi, và tô nổi ngay trong ngữ cảnh.
+
+E: ^ Difftastic understands when whitespace matters, and when it's just an indentation change.
+V: ^ Difftastic biết khi nào khoảng trắng có ý nghĩa, khi nào chỉ là đổi thụt dòng.
+
+E: ^ Difftastic is not line-oriented. If you reformat your code and it's now split over multiple lines, difftastic will show you what's actually changed.
+V: ^ Difftastic không so theo dòng. Nếu bạn định dạng lại khiến code tách ra nhiều dòng, difftastic vẫn chỉ ra đúng chỗ thật sự thay đổi.
+
+E: ^ Difftastic is compatible with git (see <1>the configuration instructions</1>), as well as many other version control systems.
+V: ^ Difftastic dùng được với git (xem <1>cách cấu hình</1>) và nhiều hệ thống quản lý phiên bản khác.
+
+E: Languages Supported
+V: Ngôn ngữ được hỗ trợ
+
+E: Difftastic supports over 30 programming languages, see <1>the manual</1> for the full list.
+V: Difftastic hỗ trợ hơn 30 ngôn ngữ lập trình, xem danh sách đầy đủ trong <1>sách hướng dẫn</1>.
+
+E: If a file has an unrecognised extension, difftastic uses a line-oriented diff with word highlighting.
+V: Với file có đuôi lạ, difftastic so theo dòng và tô nổi từng từ.
+
+E: Performance. Difftastic scales relatively poorly on files with a large number of changes, and can use a lot of memory.
+V: Hiệu năng. Difftastic chạy khá chậm với file có rất nhiều thay đổi, và có thể tốn nhiều bộ nhớ.

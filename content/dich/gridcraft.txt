@@ -1,0 +1,22 @@
+# GridCraft | storytold/gridcraft
+
+E: <1>Spreadsheets and data; an open-source, high-performance modern spreadsheet application, built in pure Rust.</1>
+V: <1>Bảng tính và dữ liệu: app bảng tính hiện đại, mạnh, mã nguồn mở, viết hoàn toàn bằng Rust.</1>
+
+E: A fast, open-source, clean-room take on modern spreadsheet workflows. It runs natively on macOS, Windows, Linux and BSD, and in the browser via WebAssembly.<1/> <2>By the ArtCraft team.</2>
+V: App bảng tính nhanh, mã nguồn mở, viết mới từ đầu theo cách làm việc quen thuộc của bảng tính ngày nay. Chạy thẳng trên macOS, Windows, Linux và BSD, và trên trình duyệt nhờ WebAssembly.<1/> <2>Do nhóm ArtCraft làm.</2>
+
+E: <1><2>GridCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>GridCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/><3><4>Quarterly Sales Dashboard</4>: a table with a totals row, conditional formatting, sparklines and two live charts — built entirely from GridCraft commands (<5/>).</3>
+V: <1/> <2/><3><4>Quarterly Sales Dashboard</4>: bảng có dòng tổng, định dạng theo điều kiện, biểu đồ nhỏ trong ô và hai biểu đồ tự cập nhật, tất cả dựng bằng lệnh của GridCraft (<5/>).</3>
+
+E: <1><2>Formatting.</2> Accounting formats, cell styles, conditional rules and colour scales, frozen headers and a bar chart.</1>
+V: <1><2>Định dạng.</2> Định dạng kế toán, kiểu ô, quy tắc theo điều kiện và thang màu, cố định tiêu đề và biểu đồ cột.</1>
+
+E: <1><2>Formulas.</2> 500+ functions, dynamic arrays, LET and LAMBDA, structured table references.</1>
+V: <1><2>Công thức.</2> Hơn 500 hàm, mảng động, LET và LAMBDA, tham chiếu theo tên bảng.</1>
+
+E: <1><2>Dark mode</2> and the Insert tab: tables, charts, sparklines, pictures, shapes, links and comments.</1>
+V: <1><2>Chế độ tối</2> và tab Insert: bảng, biểu đồ, biểu đồ nhỏ, ảnh, hình khối, link và bình luận.</1>

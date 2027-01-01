@@ -1,0 +1,34 @@
+# Bevy | bevyengine/bevy
+
+E: What is Bevy?
+V: Bevy là gì?
+
+E: Bevy is a refreshingly simple data-driven game engine built in Rust. It is free and open-source forever!
+V: Bevy là game engine hướng dữ liệu, đơn giản tới mức dễ chịu, viết bằng Rust. Miễn phí và mã nguồn mở mãi mãi!
+
+E: Bevy is still in the early stages of development. Important features are missing. Documentation is sparse. A new version of Bevy containing breaking changes to the API is released <1>approximately once every 3 months</1>. We provide <2>migration guides</2>, but we can't guarantee migrations will always be easy. Use only if you are willing to work in this environment.
+V: Bevy vẫn đang ở giai đoạn đầu. Còn thiếu những tính năng quan trọng. Tài liệu còn ít. <1>Cứ khoảng 3 tháng</1> lại có một bản mới thay đổi API, khiến code cũ phải sửa. Chúng tôi có <2>hướng dẫn chuyển bản</2>, nhưng không hứa lần nào cũng dễ. Chỉ nên dùng nếu bạn chấp nhận được điều đó.
+
+E: <1>MSRV:</1> Bevy relies heavily on improvements in the Rust language and compiler. As a result, the Minimum Supported Rust Version (MSRV) is generally close to "the latest stable release" of Rust.
+V: <1>Phiên bản Rust tối thiểu:</1> Bevy dựa nhiều vào những cải tiến của ngôn ngữ và trình biên dịch Rust, nên phiên bản Rust tối thiểu thường gần với "bản ổn định mới nhất".
+
+E: <1>Capable</1>: Offer a complete 2D and 3D feature set
+V: <1>Đủ sức</1>: có trọn bộ tính năng 2D và 3D
+
+E: <1>Simple</1>: Easy for newbies to pick up, but infinitely flexible for power users
+V: <1>Đơn giản</1>: người mới dễ làm quen, mà người giỏi vẫn tùy biến được vô hạn
+
+E: <1>Data Focused</1>: Data-oriented architecture using the Entity Component System paradigm
+V: <1>Lấy dữ liệu làm trung tâm</1>: kiến trúc hướng dữ liệu theo mô hình Entity Component System
+
+E: <1>Modular</1>: Use only what you need. Replace what you don't like
+V: <1>Tháo lắp được</1>: chỉ dùng phần bạn cần. Thay phần bạn không thích
+
+E: <1>Fast</1>: App logic should run quickly, and when possible, in parallel
+V: <1>Nhanh</1>: phần xử lý của app phải chạy nhanh, và chạy song song khi có thể
+
+E: <1>Productive</1>: Changes should compile quickly ... waiting isn't fun
+V: <1>Năng suất</1>: sửa xong phải biên dịch nhanh... chờ đợi chẳng vui gì
+
+E: WARNING
+V: CẢNH BÁO

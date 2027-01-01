@@ -1,0 +1,28 @@
+# abtop | graykode/abtop
+
+E: <1>Like <2>btop</2>, but for your AI coding agents.</1>
+V: <1>Giống <2>btop</2>, nhưng dành cho AI agent viết code.</1>
+
+E: See every Claude Code, Codex CLI, and OpenCode session at a glance — token usage, context window %, rate limits, child processes, open ports, and more. Claude Code, Codex CLI, and OpenCode sessions are discovered from local process/file state, so multiple active profiles are supported across macOS, Linux, and Windows.
+V: Nhìn một lần thấy hết các phiên Claude Code, Codex CLI và OpenCode: số token đã dùng, % cửa sổ ngữ cảnh, giới hạn lượt gọi, tiến trình con, cổng đang mở và nhiều thứ khác. Các phiên được nhận ra từ tiến trình và file trên máy, nên dùng nhiều hồ sơ cùng lúc trên macOS, Linux và Windows đều được.
+
+E: Running 3+ agents across projects? See them all in one screen.
+V: Chạy từ 3 agent trở lên ở nhiều dự án? Xem hết trên một màn hình.
+
+E: Hitting rate limits? Watch your quota in real-time.
+V: Hay chạm giới hạn lượt gọi? Theo dõi hạn mức ngay lúc dùng.
+
+E: Agent spawned a server and forgot to kill it? Orphan port detection.
+V: Agent mở máy chủ rồi quên tắt? Có phần phát hiện cổng bị bỏ quên.
+
+E: Context window filling up? Per-session % bars with warnings.
+V: Cửa sổ ngữ cảnh sắp đầy? Có thanh % cho từng phiên kèm cảnh báo.
+
+E: All read-only. No API keys. No auth.
+V: Chỉ đọc, không sửa gì. Không cần khóa API. Không cần đăng nhập.
+
+E: macOS / Linux
+V: macOS / Linux
+
+E: On Linux, ensure <1/> is installed to enable monitoring for OpenCode sessions.
+V: Trên Linux, nhớ cài <1/> để theo dõi được phiên OpenCode.

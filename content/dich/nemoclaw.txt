@@ -1,0 +1,25 @@
+# NemoClaw | NVIDIA/NemoClaw
+
+E: With Agent Configs, describe an agent deployment in YAML, then preview and apply it through the CLI. <1>Understand Agent Configs</1> or <2>try the first-deployment tutorial</2>. If you use <3>NemoClaw v0</3>, <4>evaluate NemoClaw Agent Configs in a separate deployment</4> without changing the original.
+V: Với Agent Configs, bạn mô tả cách triển khai agent bằng YAML, rồi xem trước và áp dụng bằng dòng lệnh. <1>Tìm hiểu Agent Configs</1> hoặc <2>làm theo bài hướng dẫn triển khai đầu tiên</2>. Nếu bạn đang dùng <3>NemoClaw v0</3>, hãy <4>thử NemoClaw Agent Configs ở một bản triển khai riêng</4>, không đụng tới bản cũ.
+
+E: NemoClaw Agent Configs
+V: NemoClaw Agent Configs
+
+E: Configure and deploy sandboxed AI agents from a YAML file. Choose agents, models, tools, and network access, then preview and apply deployment changes through the CLI or Rust SDK.
+V: Cấu hình và triển khai AI agent trong sandbox từ một file YAML. Chọn agent, mô hình, công cụ và quyền mạng, rồi xem trước và áp dụng thay đổi bằng dòng lệnh hoặc SDK Rust.
+
+E: <1>Install the v0.1.2 or later CLI</1> and follow the <2>first-deployment tutorial</2> to verify an OpenClaw or Hermes reply. Starting with v0.1.2, releases also attach a <3>one-command installer</3> for Linux and Apple silicon macOS that starts onboarding.
+V: <1>Cài CLI bản v0.1.2 trở lên</1> và làm theo <2>bài hướng dẫn triển khai đầu tiên</2> để kiểm tra rằng OpenClaw hoặc Hermes đã trả lời. Từ v0.1.2, mỗi bản phát hành còn kèm <3>bộ cài một lệnh</3> cho Linux và macOS Apple silicon, mở luôn phần thiết lập ban đầu.
+
+E: On any Windows host, <1>prepare Ubuntu under WSL2</1> and use the Linux installer or bundle there. The native Windows installer installs the CLI, but it doesn't reach a first reply on local Docker: OpenShell has no Windows CLI to send the request, and no Windows host has run a local Docker deployment.
+V: Trên mọi máy Windows, hãy <1>chuẩn bị Ubuntu trong WSL2</1> rồi dùng bộ cài hoặc gói Linux trong đó. Bộ cài cho Windows chỉ cài được CLI, chưa tới được câu trả lời đầu tiên trên Docker của máy: OpenShell không có CLI cho Windows để gửi yêu cầu, và chưa có máy Windows nào chạy được bản triển khai Docker trên máy.
+
+E: Use NemoClaw Agent Configs to configure and operate sandboxed agents:
+V: Dùng NemoClaw Agent Configs để cấu hình và vận hành agent trong sandbox:
+
+E: Outcome
+V: Kết quả
+
+E: How
+V: Cách làm

@@ -1,0 +1,40 @@
+# Rnote | flxzt/rnote
+
+E: Sketch and take handwritten notes.
+V: Vẽ phác và ghi chú bằng tay.
+
+E: Rnote is an open-source vector-based drawing app for sketching, handwritten notes and to annotate documents and pictures. It is targeted at students, teachers and those who own a drawing tablet and provides features like Pdf and picture import and export, an infinite canvas and an adaptive UI for big and small screens.
+V: Rnote là app vẽ vector mã nguồn mở để vẽ phác, viết tay và ghi chú lên tài liệu, hình ảnh. App dành cho học sinh, sinh viên, giáo viên và người có bảng vẽ, với các tính năng như nhập và xuất PDF, hình ảnh, trang vẽ vô hạn và giao diện tự hợp với màn hình lớn nhỏ.
+
+E: Written in Rust and GTK4.
+V: Viết bằng Rust và GTK4.
+
+E: Adaptive UI focused on stylus input
+V: Giao diện tự điều chỉnh, tập trung vào bút cảm ứng
+
+E: Pressure-sensitive stylus input with different and configurable stroke styles
+V: Nhận lực nhấn của bút, có nhiều kiểu nét chỉnh được
+
+E: Create many different shapes with the shape tool
+V: Vẽ nhiều loại hình bằng công cụ vẽ hình
+
+E: Move, rotate, resize and modify existing content with the selection tool
+V: Di chuyển, xoay, đổi cỡ và sửa nội dung có sẵn bằng công cụ chọn
+
+E: Different document expansion layouts ( fixed pages, continuous vertical, infinite in every direction, .. )
+V: Nhiều cách mở rộng trang (trang cố định, kéo dài theo chiều dọc, vô hạn theo mọi hướng…)
+
+E: Customizable background colors, patterns, sizes
+V: Đổi được màu nền, họa tiết và kích thước
+
+E: Customizable page format
+V: Đổi được khổ giấy
+
+E: (Optional) pen sounds
+V: Tiếng bút viết (bật tắt được)
+
+E: Reconfigurable stylus button shortcuts
+V: Đổi được chức năng của các nút trên bút
+
+E: An integrated workspace browser for quick access to related files
+V: Có sẵn khung duyệt thư mục làm việc để mở nhanh các file liên quan

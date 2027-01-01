@@ -1,0 +1,19 @@
+# Leptos | leptos-rs/leptos
+
+E: <1>Website</1> | <2>Book</2> | <3>Docs.rs</3> | <4>Playground</4> | <5>Discord</5>
+V: <1>Trang web</1> | <2>Sách</2> | <3>Docs.rs</3> | <4>Chạy thử</4> | <5>Discord</5>
+
+E: You can find a list of useful libraries and example projects at <1><2/></1>.
+V: Danh sách thư viện hữu ích và dự án mẫu có ở <1><2/></1>.
+
+E: About the Framework
+V: Về bộ khung này
+
+E: Leptos is a full-stack, isomorphic Rust web framework leveraging fine-grained reactivity to build declarative user interfaces.
+V: Leptos là framework web trọn gói cho Rust, chạy chung code ở cả máy chủ lẫn trình duyệt, dựng giao diện kiểu khai báo bằng cơ chế phản ứng chi tiết tới từng phần nhỏ.
+
+E: What does that mean?
+V: Nghĩa là gì?
+
+E: <1>Isomorphic</1>: Leptos provides primitives to write isomorphic <2>server functions</2>, i.e., functions that can be called with the “same shape” on the client or server, but only run on the server. This means you can write your server-only logic (database requests, authentication etc.) alongside the client-side components that will consume it, and call server functions as if they were running in the browser, without needing to create and maintain a separate REST or other API.
+V: <1>Chung code (isomorphic)</1>: Leptos cho bạn viết <2>server function</2>, tức là hàm gọi được y như nhau ở trình duyệt hay máy chủ, nhưng chỉ chạy trên máy chủ. Nhờ vậy, phần chỉ dành cho máy chủ (truy vấn cơ sở dữ liệu, xác thực…) được viết ngay cạnh thành phần giao diện dùng tới nó, và gọi như đang chạy trong trình duyệt, không phải tạo và bảo trì một API REST riêng.

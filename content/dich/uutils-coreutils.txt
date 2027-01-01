@@ -1,0 +1,28 @@
+# uutils coreutils | uutils/coreutils
+
+E: uutils coreutils is a cross-platform reimplementation of the GNU coreutils in <1>Rust</1>. While all programs have been implemented, some options might be missing or different behavior might be experienced.
+V: uutils coreutils là bản viết lại GNU coreutils bằng <1>Rust</1>, chạy trên nhiều hệ điều hành. Mọi chương trình đều đã có, nhưng vài tùy chọn có thể còn thiếu hoặc hoạt động hơi khác.
+
+E: We provide prebuilt binaries, manpages, and shell completions at <1/> . Bug reporters should build and test the latest commit on the <2/> branch.
+V: Chúng tôi có file chạy sẵn, trang hướng dẫn (man) và gợi ý lệnh tại <1/>. Người báo lỗi nên build và thử commit mới nhất trên nhánh <2/>.
+
+E: Minimal compatible glibc version is same with ubuntu-latest runner. Use <1/> if <2/> is not compatible with your system.
+V: Phiên bản glibc tối thiểu bằng với máy chạy ubuntu-latest. Dùng <1/> nếu <2/> không hợp với hệ của bạn.
+
+E: uutils coreutils aims to be a drop-in replacement for the GNU utils. Differences with GNU are treated as bugs.
+V: uutils coreutils muốn thay thẳng cho bộ lệnh GNU. Khác với GNU chỗ nào thì coi là lỗi chỗ đó.
+
+E: Our key objectives include:
+V: Các mục tiêu chính:
+
+E: uutils aims to work on as many platforms as possible, to be able to use the same utils on Linux, macOS, *BSD, Windows, WASI and other platforms. This ensures, for example, that scripts can be easily transferred between platforms.
+V: uutils muốn chạy trên càng nhiều nền tảng càng tốt, để bạn dùng cùng bộ lệnh trên Linux, macOS, *BSD, Windows, WASI và nơi khác. Nhờ vậy, script chuyển qua lại giữa các nền tảng dễ dàng.
+
+E: uutils coreutils ships by default on Ubuntu since version 25.10.
+V: uutils coreutils có sẵn mặc định trên Ubuntu từ bản 25.10.
+
+E: uutils has both user and developer documentation available:
+V: uutils có tài liệu cho cả người dùng lẫn lập trình viên:
+
+E: <1>Developer Documentation</1>
+V: <1>Tài liệu cho lập trình viên</1>

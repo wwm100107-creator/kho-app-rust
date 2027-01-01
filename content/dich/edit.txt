@@ -1,0 +1,37 @@
+# Edit | microsoft/edit
+
+E: A simple editor for simple needs.
+V: Trình soạn thảo đơn giản cho nhu cầu đơn giản.
+
+E: This editor pays homage to the classic <1>MS-DOS Editor</1>, but with a modern interface and input controls similar to VS Code. The goal is to provide an accessible editor that even users largely unfamiliar with terminals can easily use.
+V: Trình soạn thảo này tỏ lòng kính trọng <1>MS-DOS Editor</1> ngày xưa, nhưng có giao diện hiện đại và cách nhập giống VS Code. Mục tiêu là một trình soạn thảo mà cả người gần như chưa quen terminal cũng dùng được dễ dàng.
+
+E: You can also download binaries from <1>our Releases page</1>.
+V: Bạn cũng có thể tải file chạy ở <1>trang phát hành</1>.
+
+E: You can install the latest version with WinGet:
+V: Cài bản mới nhất bằng WinGet:
+
+E: Linux (build from source)
+V: Linux (tự build từ mã nguồn)
+
+E: If your distribution does not provide binaries, or if you'd like to build your own, you can use our install script, provided you have installed:
+V: Nếu bản Linux của bạn không có file chạy sẵn, hoặc bạn muốn tự build, dùng script cài của chúng tôi, miễn là máy đã có:
+
+E: Rust (via <1/> or similar)
+V: Rust (qua <1/> hoặc tương tự)
+
+E: A C compiler (e.g. <1/>)
+V: Một trình biên dịch C (ví dụ <1/>)
+
+E: ICU (e.g. libicu78, libicu, icu)
+V: ICU (ví dụ libicu78, libicu, icu)
+
+E: curl/wget and tar
+V: curl/wget và tar
+
+E: The following command will then install <1/> into <2/>:
+V: Lệnh sau sẽ cài <1/> vào <2/>:
+
+E: Additional flags are <1/>, to build directly from the main branch, and <2/> to install into <3/>. For instance:
+V: Có thêm hai tham số: <1/> để build thẳng từ nhánh main, và <2/> để cài vào <3/>. Ví dụ:

@@ -1,0 +1,34 @@
+# Deno | denoland/deno
+
+E: <1>Deno</1> (<2>/ˈdiːnoʊ/</2>, pronounced <3/>) is a JavaScript, TypeScript, and WebAssembly runtime with secure defaults and a great developer experience. It's built on <4>V8</4>, <5>Rust</5>, and <6>Tokio</6>.
+V: <1>Deno</1> (<2>/ˈdiːnoʊ/</2>, đọc là <3/>) là môi trường chạy JavaScript, TypeScript và WebAssembly, mặc định an toàn và rất dễ chịu cho lập trình viên. Deno xây trên <4>V8</4>, <5>Rust</5> và <6>Tokio</6>.
+
+E: Learn more about the Deno runtime <1>in the documentation</1>.
+V: Tìm hiểu thêm về Deno <1>trong tài liệu</1>.
+
+E: Install the Deno runtime on your system using one of the commands below. Note that there are a number of ways to install Deno - a comprehensive list of installation options can be found <1>here</1>.
+V: Cài Deno trên máy bằng một trong các lệnh dưới đây. Có nhiều cách cài Deno, danh sách đầy đủ <1>ở đây</1>.
+
+E: Shell (Mac, Linux):
+V: Shell (Mac, Linux):
+
+E: PowerShell (Windows):
+V: PowerShell (Windows):
+
+E: <1>Homebrew</1> (Mac):
+V: <1>Homebrew</1> (Mac):
+
+E: <1>Chocolatey</1> (Windows):
+V: <1>Chocolatey</1> (Windows):
+
+E: <1>WinGet</1> (Windows):
+V: <1>WinGet</1> (Windows):
+
+E: <1>Scoop</1> (Windows):
+V: <1>Scoop</1> (Windows):
+
+E: Your first Deno program
+V: Chương trình Deno đầu tiên của bạn
+
+E: Deno can be used for many different applications, but is most commonly used to build web servers. Create a file called <1/> and include the following TypeScript code:
+V: Deno dùng được cho nhiều loại app, nhưng hay dùng nhất là làm máy chủ web. Tạo file tên <1/> với đoạn TypeScript sau:

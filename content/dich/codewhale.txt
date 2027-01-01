@@ -1,0 +1,40 @@
+# CodeWhale | codewhale-hq/Codewhale
+
+E: <1>Codewhale is an open-source coding agent, written in Rust, that you can use in a desktop app or in your terminal. Choose a hosted or local model, split a task across agents, and review their work.</1>
+V: <1>Codewhale là agent viết code mã nguồn mở, viết bằng Rust, dùng trong app máy tính hoặc trong terminal. Chọn mô hình trên mạng hoặc trên máy, chia một việc cho nhiều agent, rồi duyệt kết quả của chúng.</1>
+
+E: Download the <1>desktop app</1> for macOS (Apple silicon or Intel) or Linux x64, or install the terminal app on macOS or Linux with this command (on Windows x64, use winget; see <2>Install</2>):
+V: Tải <1>app máy tính</1> cho macOS (Apple silicon hoặc Intel) hoặc Linux x64, hoặc cài bản terminal trên macOS hay Linux bằng lệnh này (Windows x64 thì dùng winget; xem <2>Install</2>):
+
+E: <1>Website</1> · <2>Documentation</2> · <3>Changelog</3> · <4>Contributing</4>
+V: <1>Trang web</1> · <2>Tài liệu</2> · <3>Lịch sử thay đổi</3> · <4>Đóng góp</4>
+
+E: <1>Real session on published Codewhale v0.10.5 (fbfb04730783) running step-5 on StepFun in Accept Edits mode.</1>
+V: <1>Phiên làm việc thật trên Codewhale v0.10.5 (fbfb04730783), chạy step-5 của StepFun ở chế độ Accept Edits.</1>
+
+E: What’s new in the 0.10.6 terminal app
+V: Có gì mới trong bản terminal 0.10.6
+
+E: <1>Search models offline</1> — <2/>
+V: <1>Tìm mô hình khi không có mạng</1>: <2/>
+
+E: <1>View conversations and workers</1> — <2/> · <3/>
+V: <1>Xem các cuộc trò chuyện và agent phụ</1>: <2/> · <3/>
+
+E: <1>Save a worker’s model to its role</1> — <2/> → <3/>
+V: <1>Lưu mô hình của agent phụ vào vai trò của nó</1>: <2/> → <3/>
+
+E: <1>Review compaction costs and tool failures</1> — <2/>
+V: <1>Xem chi phí rút gọn ngữ cảnh và lỗi công cụ</1>: <2/>
+
+E: <1>Turn Computer Use on or off</1> — <2/> → <3>Computer Use</3>
+V: <1>Bật hoặc tắt Computer Use</1>: <2/> → <3>Computer Use</3>
+
+E: <1>Switch ChatGPT accounts</1> — <2/>
+V: <1>Đổi tài khoản ChatGPT</1>: <2/>
+
+E: <1>Upgrade notes and known issues</1> · <2/>
+V: <1>Ghi chú nâng cấp và các lỗi đã biết</1> · <2/>
+
+E: Desktop app
+V: App máy tính

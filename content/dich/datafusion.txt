@@ -1,0 +1,52 @@
+# DataFusion | apache/datafusion
+
+E: Apache DataFusion
+V: Apache DataFusion
+
+E: <1>Website</1> | <2>API Docs</2> | <3>Roadmap</3> | <4>Chat</4>
+V: <1>Trang web</1> | <2>Tài liệu API</2> | <3>Kế hoạch</3> | <4>Trò chuyện</4>
+
+E: DataFusion is an extensible query engine written in <1>Rust</1> that uses <2>Apache Arrow</2> as its in-memory format.
+V: DataFusion là engine truy vấn mở rộng được, viết bằng <1>Rust</1>, dùng <2>Apache Arrow</2> làm định dạng trong bộ nhớ.
+
+E: This crate provides libraries and binaries for developers building fast and feature-rich database and analytic systems, customized for particular workloads. See <1>use cases</1> for examples. The following related subprojects target end users:
+V: Crate này có thư viện và file chạy cho lập trình viên xây cơ sở dữ liệu và hệ thống phân tích nhanh, nhiều tính năng, chỉnh theo từng loại công việc. Ví dụ xem ở <1>các trường hợp dùng</1>. Các dự án con sau đây dành cho người dùng cuối:
+
+E: <1>DataFusion Python</1> offers a Python interface for SQL and DataFrame queries.
+V: <1>DataFusion Python</1> cho truy vấn SQL và DataFrame từ Python.
+
+E: <1>DataFusion Java</1> offers a Java interface for SQL and DataFrame queries.
+V: <1>DataFusion Java</1> cho truy vấn SQL và DataFrame từ Java.
+
+E: <1>DataFusion Comet</1> is an accelerator for Apache Spark based on DataFusion.
+V: <1>DataFusion Comet</1> là bộ tăng tốc cho Apache Spark, dựa trên DataFusion.
+
+E: <1>DataFusion Spark</1> provides Apache Spark-compatible scalar, aggregate, and table functions for DataFusion.
+V: <1>DataFusion Spark</1> thêm cho DataFusion các hàm đơn, hàm gộp và hàm bảng tương thích Apache Spark.
+
+E: <1>DataFusion Ballista</1> is a distributed query execution engine that scales DataFusion across a cluster of nodes.
+V: <1>DataFusion Ballista</1> là engine truy vấn phân tán, chạy DataFusion trên cả cụm máy.
+
+E: "Out of the box," DataFusion offers <1>SQL</1> and <2>DataFrame</2> APIs, excellent <3>performance</3>, built-in support for CSV, Parquet, JSON, and Avro, extensive customization, and a great community.
+V: Ngay khi cài, DataFusion đã có API <1>SQL</1> và <2>DataFrame</2>, <3>hiệu năng</3> xuất sắc, hỗ trợ sẵn CSV, Parquet, JSON và Avro, tùy biến được rất nhiều, và một cộng đồng tuyệt vời.
+
+E: DataFusion features a full query planner, a columnar, streaming, multi-threaded, vectorized execution engine, and partitioned data sources. You can customize DataFusion at almost all points including additional data sources, query languages, functions, custom operators and more. See the <1>Architecture</1> section for more details.
+V: DataFusion có bộ lập kế hoạch truy vấn đầy đủ, engine chạy theo cột, nối tiếp, đa luồng, theo vector, và nguồn dữ liệu chia phần. Bạn tùy biến được gần như mọi chỗ: thêm nguồn dữ liệu, ngôn ngữ truy vấn, hàm, toán tử riêng và nhiều thứ khác. Chi tiết xem phần <1>Architecture</1>.
+
+E: <1>Project Site</1>
+V: <1>Trang dự án</1>
+
+E: <1>Rust Getting Started</1>
+V: <1>Bắt đầu với Rust</1>
+
+E: <1>Rust DataFrame API</1>
+V: <1>API DataFrame cho Rust</1>
+
+E: <1>Rust API docs</1>
+V: <1>Tài liệu API cho Rust</1>
+
+E: <1>Rust Examples</1>
+V: <1>Ví dụ Rust</1>
+
+E: <1>Python DataFrame API</1>
+V: <1>API DataFrame cho Python</1>

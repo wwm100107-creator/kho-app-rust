@@ -1,0 +1,16 @@
+# TiKV | tikv/tikv
+
+E: <1>Website</1> | <2>Documentation</2> | <3>Community Chat</3>
+V: <1>Trang web</1> | <2>Tài liệu</2> | <3>Trò chuyện cộng đồng</3>
+
+E: TiKV is an open-source, distributed, and transactional key-value database. Unlike other traditional NoSQL systems, TiKV not only provides classical key-value APIs, but also transactional APIs with ACID compliance. Built in Rust and powered by Raft, TiKV was originally created by <1>PingCAP</1> to complement <2>TiDB</2>, a distributed HTAP database compatible with the MySQL protocol.
+V: TiKV là cơ sở dữ liệu key-value phân tán, có giao dịch, mã nguồn mở. Khác với các hệ NoSQL truyền thống, TiKV không chỉ có API key-value quen thuộc mà còn có API giao dịch đúng chuẩn ACID. Viết bằng Rust và dựa trên Raft, TiKV ban đầu do <1>PingCAP</1> làm ra để đi cùng <2>TiDB</2>, cơ sở dữ liệu HTAP phân tán tương thích giao thức MySQL.
+
+E: The design of TiKV ('Ti' stands for titanium) is inspired by some great distributed systems from Google, such as BigTable, Spanner, and Percolator, and some of the latest achievements in academia in recent years, such as the Raft consensus algorithm.
+V: Thiết kế của TiKV ("Ti" là titanium) lấy cảm hứng từ những hệ thống phân tán xuất sắc của Google như BigTable, Spanner và Percolator, cùng các thành tựu nghiên cứu những năm gần đây như thuật toán đồng thuận Raft.
+
+E: If you're interested in contributing to TiKV, or want to build it from source, see <1>CONTRIBUTING.md</1>. For maintainership-oriented code reading and review context, see <2>doc/maintenance-guides/README.md</2>.
+V: Nếu muốn đóng góp cho TiKV hoặc tự build từ mã nguồn, xem <1>CONTRIBUTING.md</1>. Muốn đọc code và duyệt thay đổi theo góc nhìn người bảo trì, xem <2>doc/maintenance-guides/README.md</2>.
+
+E: TiKV is a graduated project of the <1>Cloud Native Computing Foundation</1> (CNCF). If you are an organization that wants to help shape the evolution of technologies that are container-packaged, dynamically-scheduled and microservices-oriented, consider joining the CNCF. For details about who's involved and how TiKV plays a role, read the CNCF <2>announcement</2>.
+V: TiKV là dự án đã "tốt nghiệp" của <1>Cloud Native Computing Foundation</1> (CNCF). Nếu tổ chức của bạn muốn góp phần định hình các công nghệ đóng gói bằng container, điều phối linh hoạt và theo kiểu microservice, hãy cân nhắc tham gia CNCF. Ai đang tham gia và TiKV đóng vai trò gì, xem <2>thông báo</2> của CNCF.

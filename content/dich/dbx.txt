@@ -1,0 +1,25 @@
+# DBX | t8y2/dbx
+
+E: <1>100+ databases in 25 MB. Desktop, Docker, CLI, built-in AI assistant, and MCP Server.</1>
+V: <1>Hơn 100 loại cơ sở dữ liệu trong 25 MB. Có app máy tính, Docker, dòng lệnh, trợ lý AI có sẵn và MCP Server.</1>
+
+E: 🤝 Partners
+V: 🤝 Đối tác
+
+E: JumpServer is an Open-source Privileged Access Management (PAM) platform with AI-powered capabilities, providing DevOps and IT teams a unified workspace to securely access SSH, RDP, Kubernetes, databases, websites, RemoteApp, VirtualApp, and more. <1>Visit JumpServer</1>
+V: JumpServer là nền tảng quản lý truy cập đặc quyền (PAM) mã nguồn mở có AI, cho nhóm DevOps và IT một nơi chung để truy cập an toàn vào SSH, RDP, Kubernetes, cơ sở dữ liệu, trang web, RemoteApp, VirtualApp và nhiều thứ khác. <1>Xem JumpServer</1>
+
+E: 1Panel is a modern open-source Linux server management panel and lightweight AI management platform, offering an intuitive web interface for one-stop management of AI agents, local LLMs, websites, databases, containers, files, and more. <1>Visit 1Panel</1>
+V: 1Panel là bảng quản lý máy chủ Linux mã nguồn mở, hiện đại, kiêm nền tảng quản lý AI gọn nhẹ, có giao diện web dễ dùng để quản lý một chỗ AI agent, LLM chạy trên máy, trang web, cơ sở dữ liệu, container, file và nhiều thứ khác. <1>Xem 1Panel</1>
+
+E: Easysearch is an enterprise-grade distributed search engine compatible with Elasticsearch APIs, combining full-text, vector, geospatial search, real-time analytics, and AI capabilities in one platform. <1>Visit Easysearch</1>
+V: Easysearch là công cụ tìm kiếm phân tán cho doanh nghiệp, tương thích API của Elasticsearch, gộp tìm toàn văn, tìm theo vector, tìm theo địa lý, phân tích tức thời và AI vào một nền tảng. <1>Xem Easysearch</1>
+
+E: Why DBX?
+V: Vì sao nên dùng DBX?
+
+E: 🪶 25 MB, zero runtime bloat
+V: 🪶 25 MB, không kéo theo thứ gì cồng kềnh
+
+E: No Java JRE. No Python venv. No bundled Chromium. DBX ships as a single small binary — download, install, connect. DBeaver needs Java; TablePlus is Freemium. DBX runs everywhere with nothing extra.
+V: Không cần Java JRE. Không cần Python venv. Không kèm Chromium. DBX chỉ là một file chạy nhỏ: tải, cài, kết nối. DBeaver cần Java; TablePlus miễn phí nhưng có giới hạn. DBX chạy ở mọi nơi, không cần thêm gì.

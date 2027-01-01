@@ -1,0 +1,19 @@
+# Chroma | chroma-core/chroma
+
+E: <1>Chroma - the open-source data infrastructure for AI</1>.
+V: <1>Chroma - hạ tầng dữ liệu mã nguồn mở cho AI</1>.
+
+E: | | <1> Docs </1> | <2> Homepage </2>
+V: | | <1> Tài liệu </1> | <2> Trang chủ </2>
+
+E: Chroma Cloud
+V: Chroma Cloud
+
+E: Our hosted service, Chroma Cloud, powers serverless vector, hybrid, and full-text search. It's extremely fast, cost-effective, scalable and painless. Create a DB and try it out in under 30 seconds with $5 of free credits.
+V: Dịch vụ chạy sẵn của chúng tôi, Chroma Cloud, lo việc tìm theo vector, tìm kết hợp và tìm toàn văn mà bạn không phải quản máy chủ. Rất nhanh, tiết kiệm, mở rộng được và nhẹ đầu. Tạo một cơ sở dữ liệu và thử trong chưa tới 30 giây, có sẵn 5 USD dùng miễn phí.
+
+E: <1>Get started with Chroma Cloud</1>
+V: <1>Bắt đầu với Chroma Cloud</1>
+
+E: The core API is only 4 functions (run our <1>💡 Google Colab</1>):
+V: API chính chỉ có 4 hàm (chạy thử trên <1>💡 Google Colab</1>):

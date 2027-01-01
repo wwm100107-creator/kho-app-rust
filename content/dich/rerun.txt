@@ -1,0 +1,31 @@
+# Rerun | rerun-io/rerun
+
+E: Build on robotics native foundations
+V: Xây trên nền tảng sinh ra cho robot
+
+E: Log, query, visualize, and stream to training on shared columnar storage built for multimodal data.
+V: Ghi, truy vấn, xem và đưa thẳng vào huấn luyện, trên cùng một kho lưu dạng cột dành cho dữ liệu nhiều loại.
+
+E: <1>What it does:</1> Rerun ingests multi-rate, multimodal data (images, point clouds, transforms, time series, joint states, video) from many sources and formats (robot logs, human-data rigs, sim, web video; MCAP, rrd, LeRobot). The built-in viewer renders everything in sync, in realtime: scrub episodes, compare sensors side-by-side, watch CV pipelines run live. The same data is queryable with <2>dataframes</2> or SQL, and streams directly into training. Built in Rust on column-chunk storage purpose-built for multi-rate physical data. SDKs in Python, Rust, and C++.
+V: <1>Rerun làm gì:</1> nhận dữ liệu nhiều loại, nhiều tần số (ảnh, đám mây điểm, phép biến đổi, chuỗi thời gian, trạng thái khớp, video) từ nhiều nguồn và định dạng (log robot, thiết bị ghi dữ liệu của người, mô phỏng, video trên web; MCAP, rrd, LeRobot). Trình xem có sẵn hiển thị mọi thứ đồng bộ, tức thời: tua từng lượt chạy, so các cảm biến cạnh nhau, xem quy trình thị giác máy tính chạy trực tiếp. Cũng dữ liệu đó truy vấn được bằng <2>dataframe</2> hoặc SQL, và đưa thẳng vào huấn luyện. Viết bằng Rust, trên kiểu lưu cột chia khối làm riêng cho dữ liệu vật lý nhiều tần số. Có SDK cho Python, Rust và C++.
+
+E: <1>Quickstart:</1> <2/> — log your first multimodal data and see it in the viewer in under 2 minutes.
+V: <1>Bắt đầu nhanh:</1> <2/> — ghi dữ liệu nhiều loại đầu tiên và xem nó trong trình xem chưa tới 2 phút.
+
+E: <1>Run the Rerun Viewer in your browser</1>
+V: <1>Chạy Rerun Viewer ngay trên trình duyệt</1>
+
+E: <1>Get started with the docs</1>
+V: <1>Bắt đầu với tài liệu</1>
+
+E: Ingest robot logs, egocentric/UMI rigs, sim, and web video into one substrate
+V: Gom log robot, thiết bị ghi góc nhìn người/UMI, mô phỏng và video trên web vào một nền chung
+
+E: Run CV pipelines (SLAM, hand tracking, motion retargeting) as table edits
+V: Chạy các quy trình thị giác máy tính (SLAM, theo dõi bàn tay, chuyển động tác sang robot) như sửa bảng dữ liệu
+
+E: Query raw, intermediate, and derived data with dataframes or SQL
+V: Truy vấn dữ liệu thô, trung gian và đã xử lý bằng dataframe hoặc SQL
+
+E: Visualize multi-rate, multimodal sequences across the pipeline
+V: Xem các chuỗi dữ liệu nhiều loại, nhiều tần số trong suốt quy trình

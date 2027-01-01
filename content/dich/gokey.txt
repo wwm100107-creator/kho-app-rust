@@ -1,0 +1,40 @@
+# Gõkey | huytd/goxkey
+
+E: <1>Gõkey</1> - A Vietnamese input method editor.
+V: <1>Gõkey</1> - Bộ gõ tiếng Việt.
+
+E: ⚡ Excellent performance (Gen Z translation: Blazing fast!)
+V: ⚡ Hiệu năng tuyệt vời (nói kiểu Gen Z: nhanh vãi chưởng!)
+
+E: 🦀 Written completely in Rust.
+V: 🦀 Viết hoàn toàn bằng Rust.
+
+E: ⌨️ Supported both Telex and VNI input method.
+V: ⌨️ Hỗ trợ cả Telex lẫn VNI.
+
+E: ✨ Focused on typing experience and features that you will use.
+V: ✨ Tập trung vào trải nghiệm gõ và những tính năng bạn thật sự dùng.
+
+E: Why another Vietnamese IME?
+V: Sao lại thêm một bộ gõ tiếng Việt nữa?
+
+E: technical curiosity
+V: tò mò về kỹ thuật
+
+E: This is my attempt to build an input method editor using only Rust. It's not the first, and definitely not the last.
+V: Mình thử làm một bộ gõ chỉ bằng Rust. Đây không phải cái đầu tiên, và chắc chắn cũng không phải cái cuối cùng.
+
+E: The goal is to create an input method editor that enable users to type Vietnamese text on the computer using either VNI or TELEX method. Other than that, no other features are planned.
+V: Mục tiêu là làm ra một bộ gõ để gõ tiếng Việt trên máy tính theo kiểu VNI hoặc Telex. Ngoài ra không định thêm tính năng nào khác.
+
+E: There are 2 options to download GõKey at this moment: Build from source or Download the Nightly build.
+V: Hiện có 2 cách lấy GõKey: tự build từ mã nguồn hoặc tải bản Nightly.
+
+E: Option 1: Download the Nightly Build
+V: Cách 1: Tải bản Nightly
+
+E: Nightly build is the prebuilt binary that automatically bundled everytime we merged the code to the <1/> branch.
+V: Bản Nightly là bản build sẵn, tự tạo ra mỗi khi chúng tôi gộp mã vào nhánh <1/>.
+
+E: You can download it at the Release page here: <1/>
+V: Bạn tải ở trang phát hành tại đây: <1/>

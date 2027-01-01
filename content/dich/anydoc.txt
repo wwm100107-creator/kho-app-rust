@@ -1,0 +1,22 @@
+# AnyDoc | firecrawl/anydoc
+
+E: Built by <1>Firecrawl</1> to turn any office document into LLM-ready Markdown in single-digit milliseconds, with one consistent output no matter which format goes in. It powers <2>Firecrawl Parse</2>, so if you'd rather not run it yourself, the hosted API gives you the same conversion plus our OCR models for the scanned pages anydoc can't read on its own.
+V: Do <1>Firecrawl</1> làm, để biến mọi tài liệu văn phòng thành Markdown cho LLM chỉ trong vài mili giây, định dạng nào đưa vào cũng cho kết quả thống nhất. Nó đứng sau <2>Firecrawl Parse</2>, nên nếu không muốn tự chạy, bạn có API trên mạng chuyển đổi y như vậy, kèm mô hình đọc chữ trong ảnh cho các trang scan mà anydoc không tự đọc được.
+
+E: <1><2>Try it in your browser</2></1>: the demo page runs the library as WebAssembly, so files are converted locally and never leave your machine.
+V: <1><2>Thử ngay trên trình duyệt</2></1>: trang thử chạy thư viện bằng WebAssembly, nên file được chuyển ngay trên máy và không bao giờ rời máy bạn.
+
+E: Agent skill
+V: Skill cho agent
+
+E: anydoc ships as an <1>Agent Skill</1>, so your agent can read any document it runs into:
+V: anydoc có sẵn <1>Agent Skill</1>, để agent của bạn đọc được mọi tài liệu nó gặp:
+
+E: The <1>skill</1> teaches the agent to convert documents with the anydoc CLI. Works with <2>Claude Code</2>, <3>Codex</3>, <4>Cursor</4>, <5>OpenCode</5>, and any other <6>compatible agent</6>.
+V: <1>Skill</1> này dạy agent chuyển đổi tài liệu bằng công cụ dòng lệnh anydoc. Dùng được với <2>Claude Code</2>, <3>Codex</3>, <4>Cursor</4>, <5>OpenCode</5> và các <6>agent tương thích</6> khác.
+
+E: <1/> downloads the prebuilt binary for your platform on first run. For a permanent <2/> command, install globally with <3/>. Run <4/> for all options.
+V: Lần chạy đầu, <1/> tải file build sẵn cho máy bạn. Muốn có lệnh <2/> lâu dài, cài toàn máy bằng <3/>. Chạy <4/> để xem mọi tùy chọn.
+
+E: median ms
+V: trung vị (ms)

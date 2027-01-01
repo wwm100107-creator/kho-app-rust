@@ -1,0 +1,22 @@
+# Cube | cube-js/cube
+
+E: <1>Website</1> • <2>Docs</2> • <3>Examples</3> • <4>Blog</4> • <5>Slack</5> • <6>X</6>
+V: <1>Trang web</1> • <2>Tài liệu</2> • <3>Ví dụ</3> • <4>Blog</4> • <5>Slack</5> • <6>X</6>
+
+E: <1>Cube Core is the open-source semantic layer.</1> Define metrics, dimensions, joins, and access rules once in code, then expose them through SQL, REST, and GraphQL APIs to anything downstream — BI tools, custom applications, or AI agents. Cube Core is headless: it doesn't ship a UI, so you can build the analytics experience that fits your product.
+V: <1>Cube Core là lớp ngữ nghĩa mã nguồn mở cho dữ liệu.</1> Khai báo số đo, chiều phân tích, cách nối bảng và quy tắc truy cập một lần bằng code, rồi đưa ra qua API SQL, REST và GraphQL cho mọi thứ phía sau: công cụ báo cáo, app tự làm hay AI agent. Cube Core không có giao diện, nên bạn tự dựng trải nghiệm phân tích hợp với sản phẩm của mình.
+
+E: Cube Core works with all SQL data sources, including cloud data warehouses like Snowflake, Databricks, and BigQuery; query engines like Presto and Amazon Athena; and application databases like Postgres. It has a built-in relational caching engine to provide sub-second latency and high concurrency for API requests.
+V: Cube Core dùng được với mọi nguồn dữ liệu SQL, gồm kho dữ liệu đám mây như Snowflake, Databricks và BigQuery; engine truy vấn như Presto và Amazon Athena; và cơ sở dữ liệu của app như Postgres. Nó có sẵn bộ nhớ đệm kiểu bảng để trả lời chưa tới một giây và chịu được nhiều yêu cầu API cùng lúc.
+
+E: <1>Learn more about connecting Cube to <2>data sources</2> and <3>analytics & visualization tools</3>.</1>
+V: <1>Tìm hiểu thêm về cách nối Cube với <2>nguồn dữ liệu</2> và <3>công cụ phân tích, biểu đồ</3>.</1>
+
+E: Why Cube Core?
+V: Vì sao chọn Cube Core?
+
+E: Every BI tool relies on a semantic layer as its core engine — the component that defines metrics, dimensions, and business logic and hides the complexity of the underlying data sources. Most semantic layers are proprietary, tightly coupled to a single BI platform, and can't be reused across other tools.
+V: Công cụ báo cáo nào cũng dựa vào một lớp ngữ nghĩa làm lõi: phần khai báo số đo, chiều phân tích và quy tắc nghiệp vụ, che đi sự phức tạp của nguồn dữ liệu bên dưới. Hầu hết lớp này là sản phẩm đóng, gắn chặt với một nền tảng báo cáo và không dùng lại được ở công cụ khác.
+
+E: Cube Core is an open, standalone semantic layer that any analytics application or AI agent can consume through standard APIs. Define your metrics once and use them everywhere — internal BI, embedded analytics, AI agents — without re-implementing the model in each place.
+V: Cube Core là lớp ngữ nghĩa mở, đứng riêng, mà mọi app phân tích hay AI agent đều dùng được qua API chuẩn. Khai báo số đo một lần rồi dùng ở mọi nơi (báo cáo nội bộ, phân tích nhúng trong app, AI agent) mà không phải làm lại ở từng chỗ.

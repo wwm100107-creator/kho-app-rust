@@ -1,0 +1,25 @@
+# Loco | loco-rs/loco
+
+E: What's Loco?
+V: Loco là gì?
+
+E: <1/> is strongly inspired by Rails. If you know Rails and Rust, you'll feel at home. If you only know Rails and new to Rust, you'll find Loco refreshing. We do not assume you know Rails.
+V: <1/> lấy cảm hứng rất nhiều từ Rails. Nếu biết Rails và Rust, bạn sẽ thấy như ở nhà. Nếu chỉ biết Rails và mới học Rust, bạn sẽ thấy Loco rất dễ chịu. Chúng tôi không đòi hỏi bạn phải biết Rails.
+
+E: For a deeper dive into how Loco works, including detailed guides, examples, and API references, check out our <1>documentation website</1>.
+V: Muốn hiểu sâu cách Loco hoạt động, kèm hướng dẫn chi tiết, ví dụ và tra cứu API, mời vào <1>trang tài liệu</1>.
+
+E: Features of Loco
+V: Tính năng của Loco
+
+E: <1/> Similar to Ruby on Rails, Loco emphasizes simplicity and productivity by reducing the need for boilerplate code. It uses sensible defaults, allowing developers to focus on writing business logic rather than spending time on configuration.
+V: <1/> Giống Ruby on Rails, Loco đề cao sự đơn giản và năng suất, bớt phần code lặp đi lặp lại. Nó có thiết lập mặc định hợp lý, để bạn tập trung viết phần nghiệp vụ thay vì mất thời gian cấu hình.
+
+E: <1/> Aim for high developer productivity, Loco’s design focuses on reducing boilerplate code and providing intuitive APIs, allowing developers to iterate quickly and build prototypes with minimal effort.
+V: <1/> Nhắm tới năng suất cao, Loco giảm phần code lặp và có API dễ hiểu, giúp bạn thử nhanh và làm bản mẫu mà ít tốn công.
+
+E: <1/> Model your business with robust entities, eliminating the need to write SQL. Define relationships, validation, and custom logic directly on your entities for enhanced maintainability and scalability.
+V: <1/> Mô tả nghiệp vụ bằng các thực thể chắc chắn, không cần viết SQL. Khai báo quan hệ, kiểm tra dữ liệu và xử lý riêng ngay trên thực thể, để dễ bảo trì và mở rộng.
+
+E: <1/>: Handle web requests parameters, body, validation, and render a response that is content-aware. We use Axum for the best performance, simplicity, and extensibility. Controllers also allow you to easily build middlewares, which can be used to add logic such as authentication, logging, or error handling before passing requests to the main controller actions.
+V: <1/>: xử lý tham số, nội dung yêu cầu web, kiểm tra dữ liệu và trả về phản hồi đúng loại nội dung. Chúng tôi dùng Axum vì nhanh, đơn giản và mở rộng được. Controller cũng giúp bạn làm middleware dễ dàng, để thêm xác thực, ghi log hoặc xử lý lỗi trước khi yêu cầu tới phần xử lý chính.

@@ -1,0 +1,25 @@
+# oxipng | oxipng/oxipng
+
+E: Oxipng is a multithreaded lossless PNG/APNG compression optimizer. It can be used via a command-line interface or as a library in other Rust programs. It is fast and highly effective.
+V: Oxipng là công cụ tối ưu nén PNG/APNG không mất chất lượng, chạy nhiều luồng. Dùng qua dòng lệnh hoặc làm thư viện trong chương trình Rust khác. Nó nhanh và rất hiệu quả.
+
+E: Oxipng for Windows can be downloaded via the <1>Releases</1> section on its GitHub page. Recently, however, Oxipng has also been made available through package managers. Check the list below for up-to-date options.
+V: Oxipng cho Windows tải được ở mục <1>phát hành</1> trên trang GitHub. Gần đây Oxipng cũng có trong các trình quản lý gói. Các lựa chọn mới nhất xem trong danh sách bên dưới.
+
+E: For MacOS or Linux, it is recommended to install from your distro's package repository, provided Oxipng is available there in a not too outdated version for your use case.
+V: Với macOS hoặc Linux, nên cài từ kho gói của hệ điều hành, miễn là ở đó có Oxipng và phiên bản không quá cũ so với nhu cầu của bạn.
+
+E: Oxipng is known to be packaged for the environments listed below.
+V: Oxipng có gói cho các môi trường liệt kê dưới đây.
+
+E: Alternatively, Oxipng can be installed from Cargo, via the following command:
+V: Ngoài ra, bạn có thể cài Oxipng từ Cargo bằng lệnh sau:
+
+E: Oxipng can also be built from source using the latest stable or nightly Rust. This is primarily useful for developing on Oxipng.
+V: Oxipng cũng build được từ mã nguồn bằng Rust ổn định hoặc nightly mới nhất. Cách này chủ yếu dành cho người phát triển Oxipng.
+
+E: The current minimum supported Rust version is <1>1.88.0</1>.
+V: Phiên bản Rust tối thiểu hiện nay là <1>1.88.0</1>.
+
+E: Oxipng follows Semantic Versioning.
+V: Oxipng đánh số phiên bản theo Semantic Versioning.

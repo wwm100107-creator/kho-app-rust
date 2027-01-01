@@ -1,0 +1,22 @@
+# zoxide | ajeetdsouza/zoxide
+
+E: <1><2>Warp, built for coding with multiple AI agents.</2></1>
+V: <1><2>Warp, làm ra để viết code cùng nhiều AI agent.</2></1>
+
+E: <1>Available for macOS, Linux, and Windows.</1>
+V: <1>Có cho macOS, Linux và Windows.</1>
+
+E: <1> Visit <2><3>warp.dev</3></2> to learn more. </1>
+V: <1> Xem thêm ở <2><3>warp.dev</3></2>. </1>
+
+E: <1>Processing over 3TB/s of video at peak load,</1>
+V: <1>Xử lý hơn 3TB/s video lúc cao điểm,</1>
+
+E: <1>now <2>hiring in SF.</2></1>
+V: <1>đang <2>tuyển người ở San Francisco.</2></1>
+
+E: zoxide is a <1>smarter cd command</1>, inspired by z and autojump.
+V: zoxide là <1>lệnh cd thông minh hơn</1>, lấy cảm hứng từ z và autojump.
+
+E: It remembers which directories you use most frequently, so you can "jump" to them in just a few keystrokes.<1/> zoxide works on all major shells.
+V: Nó nhớ những thư mục bạn hay vào nhất, để bạn "nhảy" tới chỉ bằng vài phím.<1/> zoxide chạy trên mọi shell thông dụng.

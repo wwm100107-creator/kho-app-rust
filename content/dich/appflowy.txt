@@ -1,0 +1,52 @@
+# AppFlowy | AppFlowy-IO/AppFlowy
+
+E: <1> <2>AppFlowy</2><3/> </1> ⭐️ The Open Source Alternative To Notion ⭐️
+V: <1> <2>AppFlowy</2><3/> </1> ⭐️ App mã nguồn mở thay cho Notion ⭐️
+
+E: AppFlowy is the AI workspace where you achieve more without losing control of your data
+V: AppFlowy là không gian làm việc có AI, giúp bạn làm được nhiều hơn mà vẫn nắm quyền kiểm soát dữ liệu
+
+E: <1><2>Website</2></1> • <3><4>Forum</4></3> • <5><6>Discord</6></5> • <7><8>Reddit</8></7> • <9><10>Twitter</10></9>
+V: <1><2>Trang web</2></1> • <3><4>Diễn đàn</4></3> • <5><6>Discord</6></5> • <7><8>Reddit</8></7> • <9><10>Twitter</10></9>
+
+E: User Installation
+V: Cài đặt cho người dùng
+
+E: <1>Download AppFlowy Desktop (macOS, Windows, and Linux)</1>
+V: <1>Tải AppFlowy cho máy tính (macOS, Windows và Linux)</1>
+
+E: Other channels: <1>FlatHub</1>, <2>Snapcraft</2>, <3>Sourceforge</3>
+V: Nơi tải khác: <1>FlatHub</1>, <2>Snapcraft</2>, <3>Sourceforge</3>
+
+E: Available on
+V: Có trên
+
+E: <1>App Store</1>: iPhone
+V: <1>App Store</1>: iPhone
+
+E: <1>Play Store</1>: Android 10 or above; ARMv7 is not supported
+V: <1>Play Store</1>: Android 10 trở lên; không hỗ trợ ARMv7
+
+E: <1>Self-hosting AppFlowy</1>
+V: <1>Tự cài AppFlowy trên máy chủ của bạn</1>
+
+E: <1>Source</1>
+V: <1>Mã nguồn</1>
+
+E: Built With
+V: Làm bằng
+
+E: <1>Flutter</1>
+V: <1>Flutter</1>
+
+E: <1>Rust</1>
+V: <1>Rust</1>
+
+E: Stay Up-to-Date
+V: Theo dõi tin mới
+
+E: Getting Started with development
+V: Bắt đầu phát triển
+
+E: Please view the <1>documentation</1> for OS specific development instructions
+V: Xem <1>tài liệu</1> để biết cách phát triển trên từng hệ điều hành

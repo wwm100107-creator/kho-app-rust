@@ -1,0 +1,31 @@
+# RisingWave | risingwavelabs/risingwave
+
+E: 🌊 Event Streaming for Agentic AI
+V: 🌊 Xử lý luồng sự kiện cho AI agent
+
+E: <1>Docs</1> | <2>Benchmarks</2> | <3>Demos</3> | <4>Case Studies</4>
+V: <1>Tài liệu</1> | <2>Kết quả đo</2> | <3>Bản thử</3> | <4>Chuyện khách hàng</4>
+
+E: RisingWave is an event streaming platform for agentic AI. It continuously ingests data from databases, event streams, and webhooks, processes it incrementally, and serves fresh results at low latency, replacing the traditional event streaming stack (e.g., Debezium + Kafka + Flink + serving DB) with a single system.
+V: RisingWave là nền tảng xử lý luồng sự kiện cho AI agent. Nó liên tục lấy dữ liệu từ cơ sở dữ liệu, luồng sự kiện và webhook, xử lý từng phần, rồi trả kết quả mới với độ trễ thấp, thay cả bộ công cụ quen thuộc (ví dụ Debezium + Kafka + Flink + cơ sở dữ liệu phục vụ) bằng một hệ thống duy nhất.
+
+E: Try it out in 60 seconds
+V: Thử trong 60 giây
+
+E: For Docker, Kubernetes, and other options, see the <1>quick start guide</1>.
+V: Với Docker, Kubernetes và cách khác, xem <1>hướng dẫn nhanh</1>.
+
+E: The problem
+V: Vấn đề
+
+E: Agents and real-time applications need data that is always fresh and queryable at low latency. The standard approach chains together Debezium for CDC, Kafka for transport, Flink for processing, and a database for serving. Each hop adds latency and each system adds operational overhead.
+V: Agent và app thời gian thực cần dữ liệu luôn mới và truy vấn được với độ trễ thấp. Cách làm thông thường là nối Debezium để bắt thay đổi, Kafka để vận chuyển, Flink để xử lý và một cơ sở dữ liệu để phục vụ. Mỗi chặng thêm độ trễ, mỗi hệ thống thêm việc vận hành.
+
+E: RisingWave replaces the whole stack: ingest, process, serve, store.
+V: RisingWave thay cả bộ đó: nạp, xử lý, phục vụ, lưu trữ.
+
+E: Ingest from any source
+V: Nạp từ mọi nguồn
+
+E: RisingWave ingests across the full data spectrum:
+V: RisingWave nạp được đủ loại dữ liệu:

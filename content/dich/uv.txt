@@ -1,0 +1,46 @@
+# uv | astral-sh/uv
+
+E: An extremely fast Python package and project manager, written in Rust.
+V: Trình quản lý gói và dự án Python cực nhanh, viết bằng Rust.
+
+E: <1>Installing <2>Trio</2>'s dependencies with a warm cache.</1>
+V: <1>Cài các gói phụ thuộc của <2>Trio</2> khi bộ nhớ đệm đã sẵn.</1>
+
+E: A single tool to replace <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/>, and more.
+V: Một công cụ thay cho <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/> và nhiều thứ khác.
+
+E: <1>10-100x faster</1> than <2/>.
+V: <1>Nhanh hơn 10-100 lần</1> so với <2/>.
+
+E: Provides <1>comprehensive project management</1>, with a <2>universal lockfile</2>.
+V: <1>Quản lý dự án đầy đủ</1>, với <2>lockfile dùng chung cho mọi nền tảng</2>.
+
+E: <1>Runs scripts</1>, with support for <2>inline dependency metadata</2>.
+V: <1>Chạy script</1>, hỗ trợ <2>khai báo gói phụ thuộc ngay trong file</2>.
+
+E: <1>Installs and manages</1> Python versions.
+V: <1>Cài và quản lý</1> các phiên bản Python.
+
+E: <1>Runs and installs</1> tools published as Python packages.
+V: <1>Chạy và cài</1> các công cụ phát hành dưới dạng gói Python.
+
+E: Includes a <1>pip-compatible interface</1> for a performance boost with a familiar CLI.
+V: Có <1>giao diện tương thích pip</1>: nhanh hơn mà dòng lệnh vẫn quen thuộc.
+
+E: Supports Cargo-style <1>workspaces</1> for scalable projects.
+V: Hỗ trợ <1>workspace</1> kiểu Cargo cho dự án lớn.
+
+E: Disk-space efficient, with a <1>global cache</1> for dependency deduplication.
+V: Tiết kiệm ổ đĩa nhờ <1>bộ nhớ đệm chung</1>, không lưu trùng gói phụ thuộc.
+
+E: Installable without Rust or Python via <1/> or <2/>.
+V: Cài được mà không cần Rust hay Python, qua <1/> hoặc <2/>.
+
+E: Supports macOS, Linux, and Windows.
+V: Hỗ trợ macOS, Linux và Windows.
+
+E: uv is backed by <1>Astral</1>, the creators of <2>Ruff</2> and <3>ty</3>.
+V: uv do <1>Astral</1> hậu thuẫn, nhóm làm ra <2>Ruff</2> và <3>ty</3>.
+
+E: Install uv with our standalone installers:
+V: Cài uv bằng bộ cài riêng của chúng tôi:

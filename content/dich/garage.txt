@@ -1,0 +1,22 @@
+# Garage | deuxfleurs-org/garage
+
+E: [ <1><2>Website and documentation</2></1> | <3>Binary releases</3> | <4>Git repository</4> | <5>Matrix channel</5> ]
+V: [ <1><2>Trang web và tài liệu</2></1> | <3>File chạy sẵn</3> | <4>Repo Git</4> | <5>Kênh Matrix</5> ]
+
+E: Garage is an S3-compatible distributed object storage service designed for self-hosting at a small-to-medium scale.
+V: Garage là dịch vụ lưu trữ đối tượng phân tán, tương thích S3, làm ra để tự dựng ở quy mô nhỏ tới vừa.
+
+E: Garage is designed for storage clusters composed of nodes running at different physical locations, in order to easily provide a storage service that replicates data at these different locations and stays available even when some servers are unreachable. Garage also focuses on being lightweight, easy to operate, and highly resilient to machine failures.
+V: Garage được thiết kế cho cụm lưu trữ gồm các máy đặt ở nhiều nơi khác nhau, để dễ dàng có dịch vụ lưu trữ tự nhân bản dữ liệu giữa các nơi và vẫn dùng được khi vài máy chủ mất kết nối. Garage cũng chú trọng gọn nhẹ, dễ vận hành và rất bền khi máy hỏng.
+
+E: Garage is built by <1>Deuxfleurs</1>, an experimental small-scale self hosted service provider, which has been using it in production since its first release in 2020.
+V: Garage do <1>Deuxfleurs</1> làm, một nhóm thử nghiệm cung cấp dịch vụ tự dựng quy mô nhỏ, và họ đã dùng thật từ bản đầu tiên năm 2020.
+
+E: Learn more on our dedicated documentation pages:
+V: Tìm hiểu thêm trên các trang tài liệu:
+
+E: <1>Goals and use cases</1>
+V: <1>Mục tiêu và các trường hợp dùng</1>
+
+E: Garage is entirely free software released under the terms of the AGPLv3.
+V: Garage là phần mềm tự do hoàn toàn, phát hành theo giấy phép AGPLv3.

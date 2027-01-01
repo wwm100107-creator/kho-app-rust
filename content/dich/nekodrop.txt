@@ -1,0 +1,43 @@
+# NekoDrop | zheznanohana/nekodrop
+
+E: <1>Native AirDrop on Windows using your built-in Wi-Fi card while staying online —<2/>plus OPPO Share, Xiaomi Share, Google Quick Share, Huawei Share, LocalSend, and rule-based cross-ecosystem relay.</1><3/> No USB dongle, no disabling Secure Boot, no Linux VM, and no Mac required.
+V: <1>AirDrop thật trên Windows bằng chính card Wi-Fi có sẵn của máy mà vẫn giữ mạng,<2/>cùng OPPO Share, Xiaomi Share, Google Quick Share, Huawei Share, LocalSend, và chuyển tiếp theo quy tắc giữa các hệ.</1><3/> Không cần USB rời, không phải tắt Secure Boot, không cần máy ảo Linux, không cần máy Mac.
+
+E: <1>Website</1> · <2>Download</2> · <3>Architecture</3> · <4>Code Wiki</4> · <5>Card compatibility</5> · <6>Adapt your Wi-Fi card</6> · <7>Hardware Subsidy</7> · <8>AI Assistant · MCP</8> · <9>Changelog</9>
+V: <1>Trang web</1> · <2>Tải về</2> · <3>Kiến trúc</3> · <4>Code Wiki</4> · <5>Card dùng được</5> · <6>Giúp card Wi-Fi của bạn chạy được</6> · <7>Hỗ trợ phần cứng</7> · <8>Trợ lý AI · MCP</8> · <9>Lịch sử thay đổi</9>
+
+E: <1>Malware / Trojan Warning</1>: The <2>ONLY</2> official download sources for NekoDrop are this repository's <3>GitHub Releases</3> and the official website <4><5>nekodrop.studiozhe.com</5></4> — there are <6>NO other official websites or third-party mirrors</6>. <7><8/> is a malicious fake site distributing malware/trojans</7> (its 67 MB <9/> is a tampered payload that tricks users into bypassing SmartScreen and granting Administrator privileges) — <10>DO NOT download or run anything from it!</10>
+V: <1>Cảnh báo mã độc</1>: Nơi tải NekoDrop chính thức <2>DUY NHẤT</2> là <3>GitHub Releases</3> của repo này và trang web <4><5>nekodrop.studiozhe.com</5></4>; <6>KHÔNG có trang chính thức hay bản sao nào khác</6>. <7><8/> là trang giả mạo phát tán mã độc</7> (file <9/> 67 MB ở đó đã bị cài thêm mã độc, dụ người dùng bỏ qua SmartScreen và cấp quyền quản trị). <10>TUYỆT ĐỐI không tải hay chạy thứ gì từ trang đó!</10>
+
+E: <1>Beware of Malicious Commands in Issues</1>: Attackers have been repeatedly posting poisoned commands/scripts in the Issues section disguised as troubleshooting fixes. Although we run an automated GitHub Action to delete them, please stay alert — <2>never copy or run untrusted commands or download links posted by random accounts in Issues</2>!
+V: <1>Cẩn thận lệnh độc trong mục Issues</1>: Kẻ xấu liên tục đăng lệnh và script độc trong mục Issues, giả làm cách sửa lỗi. Dù chúng tôi có GitHub Action tự động xóa, bạn vẫn nên cảnh giác: <2>đừng bao giờ sao chép, chạy lệnh lạ hay mở link tải do tài khoản lạ đăng trong Issues</2>!
+
+E: <1/> <2/> <3>Real hardware: stock iPhone (no app installed) ↔ Windows 11 with a built-in Intel AX201, Wi-Fi online throughout.</3>
+V: <1/> <2/> <3>Máy thật: iPhone nguyên bản (không cài app) ↔ Windows 11 với card Intel AX201 có sẵn, Wi-Fi vẫn có mạng suốt quá trình.</3>
+
+E: <1>Using nekodrop</1>
+V: <1>Cách dùng nekodrop</1>
+
+E: More screenshots and every feature: <1>Using nekodrop</1>.
+V: Xem thêm ảnh và mọi tính năng ở <1>Cách dùng nekodrop</1>.
+
+E: <1>Card compatibility</1> · <2>Card status</2>
+V: <1>Card tương thích</1> · <2>Tình trạng từng card</2>
+
+E: <1>Supported file types</1>
+V: <1>Loại file gửi được</1>
+
+E: <1>Architecture overview</1> · <2>How it works</2>
+V: <1>Tổng quan kiến trúc</1> · <2>Cách hoạt động</2>
+
+E: <1>Hardware Subsidy Program & Transparency Log</1>
+V: <1>Chương trình hỗ trợ phần cứng và sổ thu chi công khai</1>
+
+E: <1>Module guide</1> · <2>Module reference</2>
+V: <1>Hướng dẫn viết module</1> · <2>Tra cứu module</2>
+
+E: On demand 🧪
+V: On demand 🧪
+
+E: Stable two-way AirDrop in On-demand mode and clean Wi-Fi hand-back to Windows
+V: AirDrop hai chiều ổn định ở chế độ On demand (chỉ bật khi cần), dùng xong trả Wi-Fi lại cho Windows êm xuôi

@@ -1,0 +1,121 @@
+# Seelen UI | eythaann/Seelen-UI
+
+E: Fully Customizable Desktop Environment for Windows <1/> Available in 70+ Languages
+V: Môi trường làm việc tùy chỉnh hoàn toàn cho Windows <1/> Có hơn 70 ngôn ngữ
+
+E: What is Seelen UI?
+V: Seelen UI là gì?
+
+E: <1>Seelen UI</1> is a full desktop environment replacement for Windows — not a theme pack, not a skin, but a complete rethink of how your desktop looks and works. Every element you interact with daily — the taskbar, the dock, the app launcher, the window manager, the notification flyouts, the virtual desktops — can be replaced, restyled, and extended to exactly match your vision and workflow.
+V: <1>Seelen UI</1> thay toàn bộ giao diện desktop của Windows: không phải gói theme, không phải lớp vỏ, mà là nghĩ lại hoàn toàn cách desktop trông và hoạt động. Mọi thứ bạn dùng hằng ngày (taskbar, dock, trình mở app, trình quản lý cửa sổ, khung thông báo, desktop ảo) đều thay được, đổi kiểu được và mở rộng được cho đúng ý và cách làm việc của bạn.
+
+E: Whether you want a minimal, distraction-free setup or a feature-rich power-user environment, Seelen UI gives you the primitives to build it. With a CSS/JSON-based theming engine, a plugin widget system, and deep Windows integration, the only limit is your imagination.
+V: Bạn muốn một góc làm việc tối giản, không phân tâm, hay một môi trường nhiều tính năng cho người dùng chuyên sâu, Seelen UI đều có đủ viên gạch để dựng. Với theme viết bằng CSS/JSON, hệ thống widget dạng plugin và khả năng gắn sâu vào Windows, giới hạn duy nhất là trí tưởng tượng của bạn.
+
+E: Feature Showcase
+V: Giới thiệu tính năng
+
+E: Themes & Visual Identity
+V: Theme và diện mạo
+
+E: Make Windows look the way you always wanted. Seelen UI ships with a powerful theming engine that lets you craft or install community themes covering every surface of the shell — colors, fonts, borders, animations, and more.
+V: Cho Windows trông đúng như bạn vẫn muốn. Seelen UI có sẵn hệ thống theme mạnh, để bạn tự làm hoặc cài theme của cộng đồng cho mọi phần của giao diện: màu, phông chữ, viền, hiệu ứng chuyển động và nhiều thứ khác.
+
+E: Dynamic Accent Color
+V: Màu nhấn tự đổi
+
+E: Desktop Widgets
+V: Widget trên desktop
+
+E: <1>Desktop Widgets</1>
+V: <1>Widget trên desktop</1>
+
+E: App Launcher
+V: Trình mở app
+
+E: <1>App Launcher</1>
+V: <1>Trình mở app</1>
+
+E: <1>Custom Toolbar</1>
+V: <1>Thanh taskbar tùy chỉnh</1>
+
+E: <1>Custom Dock</1>
+V: <1>Dock tùy chỉnh</1>
+
+E: <1>Custom Flyouts</1>
+V: <1>Bảng bật lên tùy chỉnh</1>
+
+E: <1>Start Menu Replacement</1>
+V: <1>Thay menu Start</1>
+
+E: Tiling Window Manager
+V: Tự sắp xếp cửa sổ
+
+E: <1>Tiling Window Manager</1>
+V: <1>Tự sắp xếp cửa sổ</1>
+
+E: <1>Custom Alt + Tab</1>
+V: <1>Alt + Tab tùy chỉnh</1>
+
+E: <1>Per-App Rules</1>
+V: <1>Quy tắc cho từng app</1>
+
+E: <1>Floating Mode</1>
+V: <1>Chế độ cửa sổ nổi</1>
+
+E: <1>Gaps & Padding</1>
+V: <1>Khoảng cách và lề</1>
+
+E: <1>Custom Virtual Desktops</1>
+V: <1>Desktop ảo tùy chỉnh</1>
+
+E: <1>Workspaces Viewer</1>
+V: <1>Xem mọi workspace</1>
+
+E: <1>Wallpaper per Workspace</1>
+V: <1>Hình nền cho từng workspace</1>
+
+E: <1>Workspace Rules</1>
+V: <1>Quy tắc cho workspace</1>
+
+E: <1>Named Workspaces</1>
+V: <1>Đặt tên workspace</1>
+
+E: <1>CSS/JSON Theming Engine</1>
+V: <1>Làm theme bằng CSS/JSON</1>
+
+E: <1>Dynamic Accent Color</1>
+V: <1>Màu nhấn tự đổi</1>
+
+E: <1>Community Themes</1>
+V: <1>Theme của cộng đồng</1>
+
+E: <1>Per-Widget Theming</1>
+V: <1>Theme riêng cho từng widget</1>
+
+E: <1>Dark / Light Mode</1>
+V: <1>Chế độ tối và sáng</1>
+
+E: Full support for Windows dark and light mode, themeable per-variant
+V: Theo đúng chế độ tối và sáng của Windows, mỗi chế độ chỉnh theme riêng được
+
+E: <1>Keyboard-First Design</1>
+V: <1>Ưu tiên bàn phím</1>
+
+E: <1>Media Module</1>
+V: <1>Điều khiển nhạc và video</1>
+
+E: <1>Multi-Monitor Support</1>
+V: <1>Hỗ trợ nhiều màn hình</1>
+
+E: <1>i18n — 70+ Languages</1>
+V: <1>i18n — hơn 70 ngôn ngữ</1>
+
+E: Fully localized interface covering major world languages
+V: Giao diện dịch trọn vẹn, có đủ các ngôn ngữ lớn trên thế giới
+
+E: <1>Widget SDK</1>
+V: <1>SDK làm widget</1>
+
+E: <1>Portable Config</1>
+V: <1>Cấu hình dễ mang theo</1>

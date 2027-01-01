@@ -1,0 +1,172 @@
+# Moli | lexmount/moli
+
+E: Moli is a production-ready headless browser for AI agents. Its on-demand layout and rendering design combines a complete browser runtime with a lightweight resource footprint.
+V: Moli là trình duyệt không giao diện, đủ chuẩn chạy thật, cho AI agent. Moli chỉ dàn trang và vẽ hình khi cần, nên vừa là một trình duyệt đầy đủ vừa tốn ít tài nguyên.
+
+E: Moli helps your AI agent fetch and extract web pages, search the web, and automate browser tasks.
+V: Moli giúp AI agent tải và trích nội dung trang web, tìm trên web và tự động hóa việc trên trình duyệt.
+
+E: Use it through the CLI, CDP, WebDriver Classic, or WebDriver BiDi.
+V: Dùng qua dòng lệnh, CDP, WebDriver Classic hoặc WebDriver BiDi.
+
+E: Moli supports Linux, macOS, and Windows.
+V: Moli hỗ trợ Linux, macOS và Windows.
+
+E: Give this prompt to your AI agent:
+V: Đưa câu lệnh này cho AI agent của bạn:
+
+E: Direct installation
+V: Cài trực tiếp
+
+E: On Linux or macOS:
+V: Trên Linux hoặc macOS:
+
+E: On Windows, run in PowerShell:
+V: Trên Windows, chạy trong PowerShell:
+
+E: <1>Controllable operational options</1> — profiles, cookies, HTTP cache, proxies, resource families, connection limits, timeouts, private-network policy, user-agent overrides, diagnostic logging, and network diagnostics are all available.
+V: <1>Chỉnh được nhiều thứ khi chạy</1> — profile, cookie, cache HTTP, proxy, nhóm tài nguyên, giới hạn kết nối, thời gian chờ, chính sách mạng riêng, đổi user-agent, nhật ký chẩn đoán và chẩn đoán mạng.
+
+E: <1>An HTML5 game rendered by Moli and inspected live through Chrome DevTools.</1>
+V: <1>Một game HTML5 do Moli vẽ ra, đang xem trực tiếp bằng Chrome DevTools.</1>
+
+E: <1>rust-lang.org rendered by Moli, with its live DOM, CSS, and geometry available in Chrome DevTools.</1>
+V: <1>Trang rust-lang.org do Moli vẽ ra, xem được DOM, CSS và kích thước đang chạy trong Chrome DevTools.</1>
+
+E: What most browser automation tasks actually need is page structure, not a continuously rendered visual world. Moli treats the native DOM and style state as the single source of truth, triggering layout or software paint only for operations that genuinely require them.
+V: Phần lớn việc tự động hóa trình duyệt thật ra chỉ cần cấu trúc trang, không cần hình ảnh được vẽ liên tục. Moli lấy DOM gốc và trạng thái style làm nguồn dữ liệu gốc duy nhất, chỉ dàn trang hoặc vẽ bằng phần mềm khi thao tác thật sự cần.
+
+E: <1>Web crawl and fetch</1>
+V: <1>Thu thập và tải trang web</1>
+
+E: Web crawl and fetch
+V: Thu thập và tải trang web
+
+E: <1>Browser automation</1>
+V: <1>Tự động hóa trình duyệt</1>
+
+E: Browser automation
+V: Tự động hóa trình duyệt
+
+E: <1>Resource use</1>
+V: <1>Tài nguyên phải dùng</1>
+
+E: Resource use
+V: Tài nguyên phải dùng
+
+E: <1>Web standards</1>
+V: <1>Chuẩn web</1>
+
+E: Web standards
+V: Chuẩn web
+
+E: Mixed public-web crawl test
+V: Bài thử thu thập nhiều loại trang web công khai
+
+E: Browser
+V: Trình duyệt
+
+E: Useful pages
+V: Trang lấy được nội dung
+
+E: Success rate
+V: Tỷ lệ thành công
+
+E: Median time
+V: Thời gian trung vị
+
+E: Median RSS
+V: RAM trung vị (RSS)
+
+E: Select a benchmark to compare Moli 1.1.31 (green) with four other browsers. The gray bar spans the other browsers' scores.
+V: Chọn một bài đo để so Moli 1.1.31 (màu xanh lá) với bốn trình duyệt khác. Thanh xám là khoảng điểm của các trình duyệt kia.
+
+E: <1>Live sites · LexBench-Web-Fetch, 532 tasks</1>
+V: <1>Trang đang chạy thật · LexBench-Web-Fetch, 532 việc</1>
+
+E: <1>Webstone leaderboard</1> · <2>Reproduce</2> · <3>Dataset</3>
+V: <1>Bảng xếp hạng Webstone</1> · <2>Cách chạy lại</2> · <3>Bộ dữ liệu</3>
+
+E: Exact numbers
+V: Số liệu chính xác
+
+E: Overall
+V: Tổng
+
+E: Static /102
+V: Trang tĩnh /102
+
+E: Dynamic /100
+V: Trang động /100
+
+E: Popular /100
+V: Trang phổ biến /100
+
+E: Access-restricted /100
+V: Trang hạn chế truy cập /100
+
+E: Articles /100
+V: Bài viết /100
+
+E: Documents and media /30
+V: Tài liệu và media /30
+
+E: The last column combines 10 documents, 17 tasks with embedded webpage media and 3 direct media files. Browsers ran at different times, and Obscura used a different scorer version.
+V: Cột cuối gộp 10 tài liệu, 17 việc có media nhúng trong trang web và 3 file media trực tiếp. Các trình duyệt được đo vào những lúc khác nhau, và Obscura dùng một phiên bản bộ chấm điểm khác.
+
+E: <1>Saved pages · WebMainBench, 545 pages</1>
+V: <1>Trang đã lưu · WebMainBench, 545 trang</1>
+
+E: WebMainBench compares Markdown extracted from saved HTML with human annotations.
+V: WebMainBench so phần Markdown trích từ HTML đã lưu với bản do người đánh dấu.
+
+E: Full text
+V: Toàn văn
+
+E: Formulas
+V: Công thức
+
+E: Table content
+V: Nội dung bảng
+
+E: Table structure
+V: Cấu trúc bảng
+
+E: Overall is the mean of five scores. Full text covers 545 pages, code 110, formulas 113 and both table metrics 81 each.
+V: Tổng là trung bình của năm điểm. Toàn văn tính trên 545 trang, code 110, công thức 113, hai chỉ số về bảng mỗi cái 81.
+
+E: The full <1>Lexbench-Headless-Browser</1> corpus contains 1,928 tasks covering raw CDP, 13 pinned automation tools including Playwright, Puppeteer and Selenium, and web-platform semantics. To include Kitesurf, which is only available as a remote endpoint, the chart below uses 1,308 comparable tasks. All browsers use the same task selection rules.
+V: Bộ <1>Lexbench-Headless-Browser</1> đầy đủ có 1.928 việc, gồm CDP thô, 13 công cụ tự động hóa cố định phiên bản (có Playwright, Puppeteer và Selenium) và cách hoạt động của nền tảng web. Kitesurf chỉ có dạng dịch vụ từ xa, nên để so được cả nó, biểu đồ bên dưới dùng 1.308 việc so được với nhau. Mọi trình duyệt theo cùng một quy tắc chọn việc.
+
+E: Sample agent workload
+V: Một lượt việc mẫu của agent
+
+E: CDP ready
+V: CDP sẵn sàng
+
+E: Episode active p50
+V: Thời gian hoạt động mỗi lượt (p50)
+
+E: Peak PSS
+V: RAM cao nhất (PSS)
+
+E: Peak processes / threads
+V: Số tiến trình / luồng cao nhất
+
+E: WPT tests
+V: Bài thử WPT
+
+E: In the current WPT selection used to validate Moli's agent-browser scope, one full run passed <1>1.612 million tests</1>.
+V: Trong phần WPT đang dùng để kiểm phạm vi trình duyệt cho agent của Moli, một lượt chạy đủ đã đạt <1>1,612 triệu bài thử</1>.
+
+E: Project scope
+V: Phạm vi dự án
+
+E: Within the agent-browser scenarios defined in its documentation, Moli is ready for production use and remains under active development.
+V: Trong các tình huống trình duyệt cho agent nêu ở tài liệu, Moli đã dùng thật được và vẫn đang được phát triển đều.
+
+E: No GUI browser, persistent window, GPU compositor, or retained multi-frame paint architecture.
+V: Không có giao diện trình duyệt, cửa sổ giữ lâu, bộ ghép hình bằng GPU hay kiến trúc vẽ lưu nhiều khung hình.
+
+E: It does not pursue pixel-for-pixel parity with Chrome or provide high-fidelity Canvas/WebGL/media playback.
+V: Moli không nhắm tới việc giống Chrome từng điểm ảnh, cũng không phát Canvas/WebGL/media ở chất lượng cao.

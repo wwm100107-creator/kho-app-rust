@@ -1,0 +1,28 @@
+# VTracer | visioncortex/vtracer
+
+E: <1>Raster to Vector Graphics Converter</1>
+V: <1>Công cụ chuyển ảnh điểm sang ảnh vector</1>
+
+E: visioncortex VTracer is an open source software to convert raster images (like jpg & png) into vector graphics (svg). It can vectorize graphics and photographs and trace the curves to output compact vector files.
+V: visioncortex VTracer là phần mềm mã nguồn mở chuyển ảnh điểm (như jpg và png) thành ảnh vector (svg). Nó vector hóa được cả hình vẽ lẫn ảnh chụp, lần theo đường cong để cho ra file vector gọn.
+
+E: Comparing to Potrace, VTracer has an image processing pipeline which can handle colored images. VTracer skips Potrace's expensive optimal-polygon search in favor of a fast, linear pipeline that stays faithful to high-resolution images.
+V: So với Potrace, VTracer có chuỗi xử lý ảnh làm được với ảnh màu. VTracer bỏ bước tìm đa giác tối ưu rất tốn thời gian của Potrace, thay bằng chuỗi xử lý tuyến tính nhanh mà vẫn bám sát ảnh độ phân giải cao.
+
+E: Comparing to Adobe Illustrator's Image Trace, VTracer's output is much more compact as we adopt a stacking strategy and avoid producing shapes with holes.
+V: So với Image Trace của Adobe Illustrator, kết quả của VTracer gọn hơn nhiều vì chúng tôi xếp chồng các hình và tránh tạo hình có lỗ.
+
+E: VTracer is originally designed for processing high resolution scans of historic blueprints up to gigapixels. At the same time, VTracer can also handle low resolution pixel art, simulating <1/> for retro game artworks.
+V: VTracer ban đầu được thiết kế để xử lý bản scan độ phân giải cao của bản vẽ cổ, tới cỡ gigapixel. Đồng thời, nó cũng xử lý được tranh pixel độ phân giải thấp, giả lập <1/> cho hình game cổ điển.
+
+E: How VTracer Works
+V: VTracer hoạt động thế nào
+
+E: VTracer turns pixels into shapes in stages. <1>How vector tracing works</1> gives the overview, and each stage has its own article:
+V: VTracer biến điểm ảnh thành hình qua nhiều bước. <1>How vector tracing works</1> nói tổng quan, và mỗi bước có bài riêng:
+
+E: <1>Color clustering</1>: group pixels into regions
+V: <1>Gom cụm màu</1>: gộp điểm ảnh thành vùng
+
+E: <1>Stacked vs cutout</1>: layer the shapes, or tile them side by side
+V: <1>Xếp chồng hay cắt rời</1>: chồng các hình lên nhau, hoặc ghép cạnh nhau

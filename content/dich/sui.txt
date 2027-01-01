@@ -1,0 +1,31 @@
+# Sui | MystenLabs/sui
+
+E: Welcome to Sui
+V: Chào mừng đến với Sui
+
+E: <1>Sui</1> is a next-generation smart contract platform with high throughput, low latency, and an asset-oriented programming model powered by the <2>Move programming language</2>.
+V: <1>Sui</1> là nền tảng hợp đồng thông minh thế hệ mới, thông lượng cao, độ trễ thấp, với cách lập trình xoay quanh tài sản nhờ <2>ngôn ngữ Move</2>.
+
+E: Sui Highlights
+V: Điểm nổi bật của Sui
+
+E: Sui offers the following benefits and capabilities:
+V: Sui có những lợi ích và khả năng sau:
+
+E: Unmatched scalability, instant settlement
+V: Mở rộng chưa từng có, chốt giao dịch tức thì
+
+E: A safe smart contract language accessible to mainstream developers
+V: Ngôn ngữ hợp đồng thông minh an toàn, lập trình viên bình thường cũng dùng được
+
+E: Ability to define rich and composable on-chain assets
+V: Khai báo được tài sản trên chuỗi phong phú, ghép lại được với nhau
+
+E: Better user experience for web3 apps
+V: Trải nghiệm tốt hơn cho người dùng app web3
+
+E: Sui is the only blockchain today that can scale with the growth of web3 while achieving industry-leading performance, cost, programmability, and usability. Sui demonstrates capacity beyond the transaction processing capabilities of established systems – traditional and blockchain alike. Sui is the first internet-scale programmable blockchain platform, a foundational layer for web3.
+V: Theo nhóm làm Sui, đây là blockchain duy nhất hiện nay mở rộng được theo đà lớn lên của web3 mà vẫn dẫn đầu về hiệu năng, chi phí, khả năng lập trình và mức dễ dùng. Sui cho thấy sức xử lý giao dịch vượt các hệ thống đã có, cả truyền thống lẫn blockchain. Sui là nền tảng blockchain lập trình được đầu tiên ở quy mô internet, một lớp nền cho web3.
+
+E: Sui Architecture
+V: Kiến trúc của Sui

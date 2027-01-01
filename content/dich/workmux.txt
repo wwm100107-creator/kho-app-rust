@@ -1,0 +1,31 @@
+# workmux | raine/workmux
+
+E: <1>Parallel development in tmux* with git worktrees</1>
+V: <1>Làm nhiều việc song song trong tmux* với git worktree</1>
+
+E: <1><2>📖 Documentation</2></1> · <3>Install</3> · <4>Quick start</4> · <5>Commands</5> · <6>Changelog</6>
+V: <1><2>📖 Tài liệu</2></1> · <3>Cài đặt</3> · <4>Bắt đầu nhanh</4> · <5>Các lệnh</5> · <6>Lịch sử thay đổi</6>
+
+E: Giga opinionated zero-friction workflow tool for managing <1>git worktrees</1> and tmux windows as isolated development environments. Perfect for running multiple AI agents in parallel without conflict.
+V: Công cụ có sẵn cách làm riêng, trơn tru hết mức, để quản lý <1>git worktree</1> và cửa sổ tmux như những môi trường phát triển tách biệt. Rất hợp để chạy nhiều AI agent song song mà không đụng nhau.
+
+E: <1>Philosophy</1>: Build on tools you already use. tmux/zellij/kitty/etc. for windowing, git for worktrees, your agent for coding - workmux ties them together.
+V: <1>Triết lý</1>: dựa trên công cụ bạn đã dùng. tmux/zellij/kitty… lo cửa sổ, git lo worktree, agent lo viết code, còn workmux nối tất cả lại.
+
+E: <1><2>* Also supports <3>kitty</3>, <4>WezTerm</4>, and <5>Zellij</5> as alternative backends.</2></1>
+V: <1><2>* Cũng dùng được với <3>kitty</3>, <4>WezTerm</4> và <5>Zellij</5>.</2></1>
+
+E: 📖 <1>New to workmux?</1> Read the <2>introduction blog post</2> for a quick overview.
+V: 📖 <1>Mới biết workmux?</1> Đọc <2>bài blog giới thiệu</2> để nắm nhanh.
+
+E: <1>"Build on your terminal setup instead of yet another agentic GUI that won't exist next year."</1>
+V: <1>"Hãy dựa trên terminal bạn đang có, thay vì thêm một app agent có giao diện mà sang năm chẳng còn."</1>
+
+E: Well, I've now moved on from tmux after 15 years and I don't use workmux anymore.
+V: À thì, sau 15 năm mình đã thôi dùng tmux và cũng không dùng workmux nữa.
+
+E: I've been recently building <1>Chasm</1>, a native, GPUI-based coding agent workspace with a built-in terminal multiplexer. It keeps the worktree workflow from workmux, but everything is more streamlined and integrated, since the agents, terminals and worktrees are all managed in one app. It's essentially what workmux would be if I had control over the multiplexer, the terminal and the agent UI.
+V: Gần đây mình làm <1>Chasm</1>, nơi làm việc cho agent viết code, chạy thẳng trên máy, xây trên GPUI, có sẵn phần chia nhiều terminal. Nó giữ cách làm với worktree của workmux, nhưng mọi thứ gọn và liền mạch hơn, vì agent, terminal và worktree đều nằm trong một app. Về cơ bản, đó là workmux nếu mình làm chủ được cả phần chia terminal, terminal lẫn giao diện agent.
+
+E: Process/VM-level
+V: Mức tiến trình / máy ảo

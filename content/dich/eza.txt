@@ -1,0 +1,49 @@
+# eza | eza-community/eza
+
+E: <1>Special thanks to:</1> <2/> <3/> <4><5/></4>
+V: <1>Cảm ơn đặc biệt:</1> <2/> <3/> <4><5/></4>
+
+E: <1>Warp, the AI terminal for developers</1>
+V: <1>Warp, terminal có AI cho lập trình viên</1>
+
+E: <1>Available for MacOS, Linux, & Windows</1>
+V: <1>Có cho macOS, Linux và Windows</1>
+
+E: A modern replacement for ls.
+V: Bản thay thế hiện đại cho lệnh ls.
+
+E: <1>eza</1> is a modern alternative for the venerable file-listing command-line program <2/> that ships with Unix and Linux operating systems, giving it more features and better defaults. It uses colours to distinguish file types and metadata. It knows about symlinks, extended attributes, and Git. And it’s <3>small</3>, <4>fast</4>, and just <5>one single binary</5>.
+V: <1>eza</1> là lựa chọn hiện đại thay cho <2/>, lệnh liệt kê file lâu đời có sẵn trong Unix và Linux, với nhiều tính năng hơn và thiết lập mặc định tốt hơn. Nó dùng màu để phân biệt loại file và thông tin đi kèm. Nó hiểu liên kết tượng trưng, thuộc tính mở rộng và Git. Và nó <3>nhỏ</3>, <4>nhanh</4>, chỉ là <5>một file chạy duy nhất</5>.
+
+E: By deliberately making some decisions differently, eza attempts to be a more featureful, more user-friendly version of <1/>.
+V: eza cố ý làm khác ở vài chỗ, để trở thành bản nhiều tính năng hơn, dễ dùng hơn của <1/>.
+
+E: <1>eza</1> features not in exa (non-exhaustive):
+V: Những thứ <1>eza</1> có mà exa không có (chưa kể hết):
+
+E: Fixes <1>“The Grid Bug”</1> introduced in exa 2021.
+V: Sửa <1>"lỗi lưới" (The Grid Bug)</1> xuất hiện từ exa 2021.
+
+E: Hyperlink support.
+V: Hỗ trợ link bấm được.
+
+E: Mount point details.
+V: Thông tin điểm gắn ổ.
+
+E: Selinux context output.
+V: Hiện ngữ cảnh Selinux.
+
+E: Git repo status output.
+V: Hiện trạng thái repo Git.
+
+E: Human readable relative dates.
+V: Ngày tháng dạng dễ đọc, tính từ bây giờ.
+
+E: Several security fixes.
+V: Vài sửa lỗi bảo mật.
+
+E: Support for <1/> terminal colours.
+V: Hỗ trợ màu terminal <1/>.
+
+E: Many smaller bug fixes/changes!
+V: Nhiều sửa lỗi và thay đổi nhỏ khác!

@@ -1,0 +1,25 @@
+# TrailBase | trailbaseio/trailbase
+
+E: An open, <1>sub-millisecond</1>, single-executable Firebase alternative with type-safe REST & realtime APIs, multi-DB, WebAssembly runtime, geospatial support, SSR, auth and admin UI built on Rust, Wasmtime & SQLite (or experimentally Postgres v0.28+).
+V: Lựa chọn mở thay cho Firebase, chỉ một file chạy, phản hồi <1>dưới một mili giây</1>, có API REST và thời gian thực an toàn kiểu, nhiều cơ sở dữ liệu, chạy WebAssembly, hỗ trợ dữ liệu địa lý, SSR, đăng nhập và trang quản trị. Xây trên Rust, Wasmtime và SQLite (hoặc Postgres, đang thử nghiệm từ v0.28+).
+
+E: Simplify with fewer moving parts: an easy to self-host, single-executable, extensible backend for your mobile, web or desktop application. Sub-millisecond latencies eliminate the need for dedicated caches, no more stale or inconsistent data.
+V: Ít bộ phận hơn nên đơn giản hơn: một phần máy chủ dễ tự dựng, chỉ một file chạy, mở rộng được, cho app điện thoại, web hoặc máy tính. Độ trễ dưới một mili giây nên không cần bộ nhớ đệm riêng, không còn dữ liệu cũ hay lệch nhau.
+
+E: <1> Try the <2>demo</2> online </1> <3/>Email: <4>admin@localhost</4> <5/>password: <6>secret</6>
+V: <1> Thử <2>bản demo</2> trên mạng </1> <3/>Email: <4>admin@localhost</4> <5/>mật khẩu: <6>secret</6>
+
+E: For more context, documentation, and a live demo, check out the website: <1>trailbase.io</1>. Questions? Thoughts? - Take a look at the <2>FAQ</2> or reach out. If you like TrailBase or want to follow along, consider leaving a ⭐🙏.
+V: Muốn biết thêm, đọc tài liệu và chạy thử, mời vào trang web: <1>trailbase.io</1>. Có câu hỏi hay góp ý? Xem <2>câu hỏi thường gặp</2> hoặc liên hệ. Nếu thích TrailBase hoặc muốn theo dõi, tặng chúng tôi một ⭐ nhé 🙏.
+
+E: Project Structure & Releases
+V: Cấu trúc dự án và các bản phát hành
+
+E: This repository contains all components that make up TrailBase including the server, client libraries, tests, documentation and examples. Only the <1>benchmarks</1> are kept separately due to their external dependencies.
+V: Repo này chứa mọi thành phần của TrailBase: máy chủ, thư viện cho app, kiểm thử, tài liệu và ví dụ. Chỉ có <1>phép đo</1> để riêng vì cần gói bên ngoài.
+
+E: Pre-built binaries are available as <1>GitHub releases</1> for Linux, MacOS and Windows or <2>Docker images</2>.
+V: File chạy sẵn có ở <1>GitHub releases</1> cho Linux, macOS và Windows, hoặc dạng <2>image Docker</2>.
+
+E: Client packages for various languages are available via:
+V: Gói cho các ngôn ngữ khác nhau có ở:

@@ -1,0 +1,28 @@
+# Clash Nyanpasu | libnyanpasu/clash-nyanpasu
+
+E: A multi-core proxy manager with traffic insights and a Material You interface.
+V: Trình quản lý proxy dùng nhiều lõi, có thống kê lưu lượng và giao diện Material You.
+
+E: <1>Download</1> · <2>Web Demo</2> · <3>Theme Studio</3> · <4>Documentation</4> · <5>Nightly builds</5> · <6>Report an issue</6>
+V: <1>Tải về</1> · <2>Dùng thử trên web</2> · <3>Theme Studio</3> · <4>Tài liệu</4> · <5>Bản nightly</5> · <6>Báo lỗi</6>
+
+E: Clash Nyanpasu brings proxy core management, profile enhancement, and traffic analysis into one application for Windows, macOS, and Linux. Manage your configuration, switch proxy groups, inspect connections, and explore where your traffic goes through a customizable Material You interface.
+V: Clash Nyanpasu gom việc quản lý lõi proxy, bổ sung cấu hình và phân tích lưu lượng vào một app cho Windows, macOS và Linux. Bạn quản lý cấu hình, đổi nhóm proxy, xem các kết nối và biết lưu lượng đi đâu, trong giao diện Material You chỉnh được.
+
+E: <1>Multiple proxy cores.</1> Manage Mihomo, ClashRS, and Meow, with separate stable and Alpha choices for Mihomo, ClashRS, and Meow.
+V: <1>Nhiều lõi proxy.</1> Quản lý Mihomo, ClashRS và Meow, mỗi lõi chọn riêng được bản ổn định hoặc bản Alpha.
+
+E: <1>Profile management.</1> Organize local profiles and subscriptions.
+V: <1>Quản lý hồ sơ cấu hình.</1> Sắp xếp hồ sơ trên máy và các gói đăng ký.
+
+E: <1>Configuration enhancement.</1> Merge and transform profiles with YAML, JavaScript, and Lua.
+V: <1>Bổ sung cấu hình.</1> Gộp và biến đổi hồ sơ bằng YAML, JavaScript và Lua.
+
+E: <1>Provider management.</1> Manage proxy providers and rule providers.
+V: <1>Quản lý nguồn cấp.</1> Quản lý nguồn proxy và nguồn quy tắc.
+
+E: <1>Connection inspection.</1> Browse active and closed connections with process, destination, and routing information.
+V: <1>Xem kết nối.</1> Duyệt các kết nối đang mở và đã đóng, kèm tiến trình, đích đến và đường đi.
+
+E: <1>Traffic analysis.</1> Review traffic history and usage by process, target, rule, and exit through rankings, connection paths, and geographic views.
+V: <1>Phân tích lưu lượng.</1> Xem lịch sử và mức dùng theo tiến trình, đích đến, quy tắc và lối ra, qua bảng xếp hạng, đường kết nối và bản đồ địa lý.

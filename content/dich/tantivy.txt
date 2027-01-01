@@ -1,0 +1,31 @@
+# Tantivy | quickwit-oss/tantivy
+
+E: Fast full-text search engine library written in Rust
+V: Thư viện tìm kiếm toàn văn rất nhanh, viết bằng Rust
+
+E: <1>If you are looking for an alternative to Elasticsearch or Apache Solr, check out <2>Quickwit</2>, our distributed search engine built on top of Tantivy.</1>
+V: <1>Nếu bạn đang tìm thứ thay cho Elasticsearch hay Apache Solr, hãy xem <2>Quickwit</2>, công cụ tìm kiếm phân tán của chúng tôi, xây trên Tantivy.</1>
+
+E: Tantivy is closer to <1>Apache Lucene</1> than to <2>Elasticsearch</2> or <3>Apache Solr</3> in the sense it is not an off-the-shelf search engine server, but rather a crate that can be used to build such a search engine.
+V: Tantivy gần với <1>Apache Lucene</1> hơn là <2>Elasticsearch</2> hay <3>Apache Solr</3>: nó không phải máy chủ tìm kiếm dùng ngay, mà là một crate để bạn tự xây công cụ tìm kiếm như vậy.
+
+E: Tantivy is, in fact, strongly inspired by Lucene's design.
+V: Thực ra thiết kế của Tantivy lấy cảm hứng rất nhiều từ Lucene.
+
+E: The following <1>benchmark</1> breaks down the performance for different types of queries/collections.
+V: <1>Kết quả đo</1> sau đây cho thấy hiệu năng với từng loại truy vấn và bộ dữ liệu.
+
+E: Your mileage WILL vary depending on the nature of queries and their load.
+V: Kết quả của bạn CHẮC CHẮN sẽ khác, tùy loại truy vấn và mức tải.
+
+E: Details about the benchmark can be found at this <1>repository</1>.
+V: Chi tiết phép đo nằm ở <1>repo này</1>.
+
+E: Full-text search
+V: Tìm kiếm toàn văn
+
+E: Configurable tokenizer (stemming available for 17 Latin languages) with third party support for Chinese (<1>tantivy-jieba</1> and <2>cang-jie</2>), Japanese (<3>lindera</3>, <4>Vaporetto</4>, and <5>tantivy-tokenizer-tiny-segmenter</5>) and Korean (<6>lindera</6> + <7>lindera-ko-dic-builder</7>)
+V: Bộ tách từ tùy chỉnh được (rút gốc từ cho 17 ngôn ngữ dùng chữ Latin), có gói bên thứ ba cho tiếng Trung (<1>tantivy-jieba</1> và <2>cang-jie</2>), tiếng Nhật (<3>lindera</3>, <4>Vaporetto</4> và <5>tantivy-tokenizer-tiny-segmenter</5>) và tiếng Hàn (<6>lindera</6> + <7>lindera-ko-dic-builder</7>)
+
+E: Fast (check out the 🐎 ✨ <1>benchmark</1> ✨ 🐎)
+V: Nhanh (xem 🐎 ✨ <1>kết quả đo</1> ✨ 🐎)

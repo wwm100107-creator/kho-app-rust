@@ -1,0 +1,22 @@
+# AWS Emulator | aws/aws-emulator
+
+E: AWS Emulator README
+V: README của AWS Emulator
+
+E: AWS Emulator is a local emulator of the AWS APIs. You use it to test your software without calling AWS, on your own machine, on a development server, or in continuous integration (CI). You don’t need an AWS account. Your requests go to the emulator, not to AWS. So you work with emulated resources instead of AWS resources. AWS Emulator has no additional service fee. You pay only for AWS resources when you deploy on AWS.
+V: AWS Emulator giả lập các API của AWS ngay trên máy. Bạn dùng nó để thử phần mềm mà không phải gọi tới AWS: trên máy của mình, trên máy chủ phát triển hoặc trong CI. Không cần tài khoản AWS. Yêu cầu của bạn đi tới trình giả lập, không đi tới AWS, nên bạn làm việc với tài nguyên giả lập thay vì tài nguyên thật. AWS Emulator không tính thêm phí. Bạn chỉ trả tiền cho tài nguyên AWS khi triển khai lên AWS.
+
+E: The emulator is a local program that serves an AWS API endpoint. It has no graphical interface. After you start the emulator, you set environment variables to point the AWS CLI or an AWS SDK at its endpoint. Then you run your code as usual. In embedded mode, you pass the emulator’s HTTP client to your SDK instead.
+V: Trình giả lập là một chương trình trên máy, mở ra một điểm cuối API AWS. Nó không có giao diện đồ họa. Mở trình giả lập xong, bạn đặt biến môi trường để AWS CLI hoặc AWS SDK trỏ tới điểm cuối của nó, rồi chạy code như bình thường. Ở chế độ nhúng, bạn đưa HTTP client của trình giả lập vào SDK thay cho bước đó.
+
+E: AWS Emulator is for building and testing. Don’t use it for production workloads or to test security. See <1>Security in AWS Emulator</1>.
+V: AWS Emulator dùng để xây dựng và kiểm thử. Đừng dùng nó cho hệ thống chạy thật hay để thử bảo mật. Xem <1>Security in AWS Emulator</1>.
+
+E: <1>Documentation:</1> <2>AWS Emulator User Guide</2>
+V: <1>Tài liệu:</1> <2>AWS Emulator User Guide</2>
+
+E: With an AI coding agent
+V: Với agent viết code
+
+E: Install the <1/> skill, then ask your agent to set up the emulator. This needs the AWS CLI version 2.35.0 or later. See <2>Getting started with an AI coding agent</2>.
+V: Cài skill <1/>, rồi bảo agent cài đặt trình giả lập. Cần AWS CLI bản 2.35.0 trở lên. Xem <2>Getting started with an AI coding agent</2>.

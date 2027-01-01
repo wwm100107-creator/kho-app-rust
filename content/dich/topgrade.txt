@@ -1,0 +1,52 @@
+# Topgrade | topgrade-rs/topgrade
+
+E: This is a fork of <1>topgrade by r-darwish</1> to keep it maintained.
+V: Đây là bản tách ra từ <1>topgrade của r-darwish</1> để tiếp tục bảo trì.
+
+E: Keeping your system up-to-date usually involves invoking multiple package managers. This results in big, non-portable shell one-liners saved in your shell. To remedy this, <1>Topgrade</1> detects which tools you use and runs the appropriate commands to update them.
+V: Giữ cho máy luôn mới thường phải gọi nhiều trình quản lý gói. Kết quả là những dòng lệnh dài ngoằng, khó mang sang máy khác, nằm trong cấu hình shell. Để giải quyết, <1>Topgrade</1> tự nhận ra bạn đang dùng công cụ nào và chạy đúng lệnh để cập nhật chúng.
+
+E: Official
+V: Chính thức
+
+E: Self-updating binary (all platforms): <1>releases</1>
+V: File chạy tự cập nhật (mọi nền tảng): <1>trang phát hành</1>
+
+E: Install from source (all platforms): <1><2/></1>
+V: Cài từ mã nguồn (mọi nền tảng): <1><2/></1>
+
+E: Debian/Ubuntu (<1>deb-get</1>): <2><3/></2>
+V: Debian/Ubuntu (<1>deb-get</1>): <2><3/></2>
+
+E: Arch Linux (AUR): <1>topgrade</1> or <2>topgrade-bin</2>
+V: Arch Linux (AUR): <1>topgrade</1> hoặc <2>topgrade-bin</2>
+
+E: <1>PyPI</1>: <2/>, <3/>, or <4/> <5><6/></5>
+V: <1>PyPI</1>: <2/>, <3/> hoặc <4/> <5><6/></5>
+
+E: Windows (<1>WinGet</1>): <2><3/></2>
+V: Windows (<1>WinGet</1>): <2><3/></2>
+
+E: macOS or Linux (<1>Homebrew</1>): <2><3/></2>
+V: macOS hoặc Linux (<1>Homebrew</1>): <2><3/></2>
+
+E: Fedora/RHEL/AlmaLinux/CentOS-Stream (<1>Copr</1>): <2><3/></2>
+V: Fedora/RHEL/AlmaLinux/CentOS-Stream (<1>Copr</1>): <2><3/></2>
+
+E: Fedora (<1>Terra</1>): Install <2>Terra</2>, then <3><4/></3>
+V: Fedora (<1>Terra</1>): cài <2>Terra</2>, rồi <3><4/></3>
+
+E: Ultramarine: <1><2/></1>
+V: Ultramarine: <1><2/></1>
+
+E: Nobara: <1><2/></1>
+V: Nobara: <1><2/></1>
+
+E: Community-maintained
+V: Cộng đồng duy trì
+
+E: Windows (<1>Chocolatey</1>): <2><3/></2>
+V: Windows (<1>Chocolatey</1>): <2><3/></2>
+
+E: Windows (<1>Scoop</1>): <2><3/></2>
+V: Windows (<1>Scoop</1>): <2><3/></2>

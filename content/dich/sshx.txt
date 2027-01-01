@@ -1,0 +1,40 @@
+# sshx | ekzhang/sshx
+
+E: A secure web-based, collaborative terminal.
+V: Terminal làm việc chung trên web, an toàn.
+
+E: Run a single command to share your terminal with anyone.
+V: Chạy một lệnh là chia sẻ được terminal với bất kỳ ai.
+
+E: Resize, move windows, and freely zoom and pan on an infinite canvas.
+V: Chỉnh cỡ, di chuyển cửa sổ, phóng to thu nhỏ và kéo thoải mái trên khung làm việc vô tận.
+
+E: See other people's cursors moving in real time.
+V: Thấy con trỏ của người khác di chuyển ngay lúc đó.
+
+E: Connect to the nearest server in a globally distributed mesh.
+V: Kết nối tới máy chủ gần nhất trong mạng lưới toàn cầu.
+
+E: End-to-end encryption with Argon2 and AES.
+V: Mã hóa đầu cuối bằng Argon2 và AES.
+
+E: Automatic reconnection and real-time latency estimates.
+V: Tự kết nối lại và hiện độ trễ ngay lúc đó.
+
+E: Predictive echo for faster local editing (à la Mosh).
+V: Hiện trước chữ bạn gõ để cảm giác nhanh hơn (kiểu Mosh).
+
+E: Visit <1>sshx.io</1> to learn more.
+V: Ghé <1>sshx.io</1> để tìm hiểu thêm.
+
+E: Just run this command to get the <1/> binary for your platform.
+V: Chỉ cần chạy lệnh này để lấy file <1/> cho máy bạn.
+
+E: Supports Linux and MacOS on x86_64 and ARM64 architectures, as well as embedded ARMv6 and ARMv7-A systems. The Linux binaries are statically linked.
+V: Hỗ trợ Linux và macOS trên x86_64 và ARM64, cùng hệ nhúng ARMv6 và ARMv7-A. File chạy Linux được liên kết tĩnh.
+
+E: For Windows, there are binaries for x86_64, x86, and ARM64, linked to MSVC for maximum compatibility.
+V: Với Windows, có file chạy cho x86_64, x86 và ARM64, liên kết với MSVC để tương thích tốt nhất.
+
+E: If you just want to try it out without installing, use:
+V: Nếu chỉ muốn thử mà không cài, dùng:

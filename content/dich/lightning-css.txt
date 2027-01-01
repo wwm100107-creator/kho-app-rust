@@ -1,0 +1,19 @@
+# Lightning CSS | parcel-bundler/lightningcss
+
+E: An extremely fast CSS parser, transformer, and minifier written in Rust. Use it with <1>Parcel</1>, as a standalone library or CLI, or via a plugin with any other tool.
+V: Bộ phân tích, chuyển đổi và nén CSS cực nhanh, viết bằng Rust. Dùng cùng <1>Parcel</1>, như thư viện hoặc công cụ dòng lệnh riêng, hoặc qua plugin với công cụ bất kỳ.
+
+E: <1>Extremely fast</1> – Parsing and minifying large files is completed in milliseconds, often with significantly smaller output than other tools. See <2>benchmarks</2> below.
+V: <1>Cực nhanh</1> – phân tích và nén file lớn chỉ trong vài mili giây, kết quả thường nhỏ hơn hẳn công cụ khác. Xem <2>kết quả đo</2> bên dưới.
+
+E: <1>Typed property values</1> – many other CSS parsers treat property values as an untyped series of tokens. This means that each transformer that wants to do something with these values must interpret them itself, leading to duplicate work and inconsistencies. Lightning CSS parses all values using the grammar from the CSS specification, and exposes a specific value type for each property.
+V: <1>Giá trị thuộc tính có kiểu</1> – nhiều bộ phân tích CSS khác coi giá trị thuộc tính là một chuỗi ký hiệu không có kiểu. Vì vậy bộ chuyển đổi nào muốn dùng các giá trị này cũng phải tự hiểu lại, vừa trùng việc vừa không nhất quán. Lightning CSS phân tích mọi giá trị theo ngữ pháp của đặc tả CSS, và cho mỗi thuộc tính một kiểu giá trị riêng.
+
+E: <1>Browser-grade parser</1> – Lightning CSS is built on the <2>cssparser</2> and <3>selectors</3> crates created by Mozilla and used by Firefox and Servo. These provide a solid general purpose CSS-parsing foundation on top of which Lightning CSS implements support for all specific CSS rules and properties.
+V: <1>Bộ phân tích ngang trình duyệt</1> – Lightning CSS xây trên hai crate <2>cssparser</2> và <3>selectors</3> do Mozilla làm ra, đang dùng trong Firefox và Servo. Chúng là nền tảng phân tích CSS chắc chắn, và Lightning CSS thêm vào đó đủ các quy tắc và thuộc tính CSS cụ thể.
+
+E: <1>Minification</1> – One of the main purposes of Lightning CSS is to minify CSS to make it smaller. This includes many optimizations including:
+V: <1>Nén</1> – một trong những việc chính của Lightning CSS là nén CSS cho nhỏ lại. Nó có nhiều cách tối ưu, gồm:
+
+E: Combining longhand properties into shorthands where possible.
+V: Gộp các thuộc tính dài thành dạng viết tắt khi có thể.

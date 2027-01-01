@@ -1,0 +1,28 @@
+# pixi | prefix-dev/pixi
+
+E: Pixi: Package Management Made Easy
+V: Pixi: quản lý gói thật dễ
+
+E: <1/> is a cross-platform, multi-language package manager and workflow tool built on the foundation of the conda ecosystem. It provides developers with an exceptional experience similar to popular package managers like <2><3/></2> or <4><5/></4>, but for any language.
+V: <1/> là trình quản lý gói và công việc, chạy trên nhiều hệ điều hành, dùng cho nhiều ngôn ngữ, xây trên hệ sinh thái conda. Nó cho lập trình viên trải nghiệm rất tốt, giống các trình quản lý gói quen thuộc như <2><3/></2> hay <4><5/></4>, nhưng cho mọi ngôn ngữ.
+
+E: Developed with ❤️ at <1>prefix.dev</1>.
+V: Làm bằng ❤️ tại <1>prefix.dev</1>.
+
+E: Supports <1>multiple languages</1> including Python, C++, and R using Conda packages. You can find available packages on <2>prefix.dev</2>.
+V: Hỗ trợ <1>nhiều ngôn ngữ</1> gồm Python, C++ và R bằng gói Conda. Tìm gói ở <2>prefix.dev</2>.
+
+E: Compatible with all major operating systems: Linux, Windows, macOS (including Apple Silicon).
+V: Chạy trên mọi hệ điều hành chính: Linux, Windows, macOS (gồm cả Apple Silicon).
+
+E: Always includes an up-to-date <1><2>lock file</2></1>.
+V: Luôn có sẵn <1><2>file khóa phiên bản</2></1> mới nhất.
+
+E: Provides a clean and simple Cargo-like <1>command-line interface</1>.
+V: Có <1>dòng lệnh</1> gọn gàng, đơn giản, kiểu Cargo.
+
+E: Allows you to install tools <1>per-project</1> or <2>system-wide</2>.
+V: Cho bạn cài công cụ <1>theo từng dự án</1> hoặc <2>cho cả máy</2>.
+
+E: Entirely written in <1>Rust</1> and built on top of the <2><3>rattler</3></2> library.
+V: Viết hoàn toàn bằng <1>Rust</1>, xây trên thư viện <2><3>rattler</3></2>.

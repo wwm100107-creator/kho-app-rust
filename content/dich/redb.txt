@@ -1,0 +1,22 @@
+# redb | cberner/redb
+
+E: A simple, portable, high-performance, ACID, embedded key-value store.
+V: Kho key-value nhúng trong app: đơn giản, chạy trên nhiều nền tảng, hiệu năng cao, đạt chuẩn ACID.
+
+E: redb is written in pure Rust and is loosely inspired by <1>lmdb</1>. Data is stored in a collection of copy-on-write B+trees. For more details, see the <2>design doc</2>
+V: redb viết hoàn toàn bằng Rust, lấy cảm hứng phần nào từ <1>lmdb</1>. Dữ liệu được lưu trong các cây B+ kiểu chép khi ghi. Chi tiết xem ở <2>tài liệu thiết kế</2>
+
+E: Stable and maintained.
+V: Ổn định và đang được duy trì.
+
+E: The file format is stable, and a reasonable effort will be made to provide an upgrade path if there are any future changes to it.
+V: Định dạng file đã ổn định, và nếu sau này có thay đổi, chúng tôi sẽ cố gắng hợp lý để có cách nâng cấp.
+
+E: Zero-copy, thread-safe, <1/> based API
+V: API kiểu <1/>, không sao chép dữ liệu thừa, an toàn khi dùng nhiều luồng
+
+E: Fully ACID-compliant transactions
+V: Giao dịch đúng chuẩn ACID hoàn toàn
+
+E: MVCC support for concurrent readers & writer, without blocking
+V: Hỗ trợ MVCC: đọc và ghi cùng lúc mà không chặn nhau

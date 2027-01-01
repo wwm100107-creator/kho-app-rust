@@ -1,0 +1,28 @@
+# Vector | vectordotdev/vector
+
+E: <1> <2>Quickstart</2> • <3>Docs</3> • <4>Guides</4> • <5>Integrations</5> • <6>Chat</6> • <7>Download</7> • <8>Container Images</8> </1>
+V: <1> <2>Bắt đầu nhanh</2> • <3>Tài liệu</3> • <4>Hướng dẫn</4> • <5>Tích hợp</5> • <6>Trò chuyện</6> • <7>Tải về</7> • <8>Image container</8> </1>
+
+E: What is Vector?
+V: Vector là gì?
+
+E: Vector is a high-performance, end-to-end (agent & aggregator) observability data pipeline that puts you in control of your observability data. <1>Collect</1>, <2>transform</2>, and <3>route</3> all your logs and metrics to any vendors you want today and any other vendors you may want tomorrow. Vector enables dramatic cost reduction, novel data enrichment, and data security where you need it, not where it is most convenient for your vendors. Vector is 100% open source. The complete source code and all features are publicly available.
+V: Vector là đường ống dữ liệu theo dõi hệ thống, hiệu năng cao, trọn từ đầu tới cuối (vừa là agent vừa là bộ gom), để bạn làm chủ dữ liệu theo dõi của mình. <1>Thu thập</1>, <2>biến đổi</2> và <3>chuyển</3> mọi log và số liệu tới bất kỳ nhà cung cấp nào bạn dùng hôm nay hoặc sẽ dùng mai sau. Vector giúp giảm mạnh chi phí, bổ sung dữ liệu theo cách mới, và đặt bảo mật ở chỗ bạn cần, chứ không phải chỗ tiện cho nhà cung cấp. Vector mở mã nguồn 100%. Toàn bộ mã nguồn và mọi tính năng đều công khai.
+
+E: To get started, follow our <1><2>quickstart guide</2></1> or <3><4>install Vector</4></3>.
+V: Để bắt đầu, xem <1><2>hướng dẫn nhanh</2></1> hoặc <3><4>cài Vector</4></3>.
+
+E: Vector is maintained by Datadog's <1>Community Open Source Engineering team</1>.
+V: Vector do <1>nhóm kỹ thuật mã nguồn mở cộng đồng</1> của Datadog duy trì.
+
+E: Principles
+V: Nguyên tắc
+
+E: <1>Reliable</1> - Built in <2>Rust</2>, Vector's primary design goal is reliability.
+V: <1>Đáng tin</1> - viết bằng <2>Rust</2>, mục tiêu thiết kế số một của Vector là sự ổn định.
+
+E: <1>End-to-end</1> - Deploys as an <2>agent</2> or <3>aggregator</3>. Vector is a complete platform.
+V: <1>Trọn từ đầu tới cuối</1> - chạy như <2>agent</2> hoặc <3>bộ gom</3>. Vector là một nền tảng đầy đủ.
+
+E: <1>Unified</1> - Stable support for <2>logs</2> and <3>metrics</3> in one pipeline. Trace support is available in selected components, including the <4>OpenTelemetry source</4>. When building a trace pipeline, check each component's supported event types and limitations.
+V: <1>Thống nhất</1> - hỗ trợ ổn định <2>log</2> và <3>số liệu</3> trong cùng một đường ống. Trace được hỗ trợ ở một số thành phần, gồm <4>nguồn OpenTelemetry</4>. Khi dựng đường ống cho trace, hãy xem từng thành phần hỗ trợ loại sự kiện nào và giới hạn ra sao.

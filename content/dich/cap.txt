@@ -1,0 +1,28 @@
+# Cap | CapSoftware/Cap
+
+E: Beautiful, shareable screen recordings. Open source, fast, and built for teams that want to own their data.
+V: Quay màn hình đẹp và dễ chia sẻ. Mã nguồn mở, nhanh, làm cho các nhóm muốn tự giữ dữ liệu.
+
+E: <1>Website</1> | <2>Download</2> | <3>Docs</3> | <4>Pricing</4> | <5>Discord</5>
+V: <1>Trang web</1> | <2>Tải về</2> | <3>Tài liệu</3> | <4>Bảng giá</4> | <5>Discord</5>
+
+E: Cap is the open source alternative to Loom. It gives you fast screen recording, polished local editing, instant share links, comments, transcripts, analytics, team workspaces, custom domains, custom S3 storage, and full self-hosting when you need complete control.
+V: Cap là lựa chọn mã nguồn mở thay cho Loom. Cap cho bạn quay màn hình nhanh, dựng gọn gàng ngay trên máy, link chia sẻ tức thì, bình luận, bản chép lời, thống kê, không gian làm việc nhóm, tên miền riêng, kho S3 riêng, và tự cài toàn bộ trên máy chủ của bạn khi cần kiểm soát hoàn toàn.
+
+E: Use Cap for product demos, bug reports, onboarding, tutorials, design reviews, engineering walkthroughs, async standups, client updates, and any moment where showing the work is faster than scheduling another call.
+V: Dùng Cap để giới thiệu sản phẩm, báo lỗi, hướng dẫn người mới, làm video hướng dẫn, góp ý thiết kế, giải thích kỹ thuật, họp nhanh không cần cùng lúc, báo tiến độ cho khách, và bất cứ lúc nào cho xem thì nhanh hơn là hẹn thêm một cuộc gọi.
+
+E: Why Cap
+V: Vì sao chọn Cap
+
+E: <1>Record, edit, share.</1> Capture your screen, camera, and microphone, then share a link or export a finished video.
+V: <1>Quay, dựng, chia sẻ.</1> Quay màn hình, camera và micro, rồi gửi link hoặc xuất video hoàn chỉnh.
+
+E: <1>Instant Mode for speed.</1> Upload while recording and get a shareable link the moment you stop.
+V: <1>Instant Mode để làm nhanh.</1> Vừa quay vừa tải lên, dừng quay là có ngay link chia sẻ.
+
+E: <1>Studio Mode for polish.</1> Record locally, edit with backgrounds, zooms, trimming, captions, and export controls.
+V: <1>Studio Mode để làm đẹp.</1> Quay và lưu trên máy, dựng với nền, phóng to, cắt, phụ đề và các tùy chọn xuất.
+
+E: <1>A native desktop app.</1> Cap runs on macOS, Windows, and Linux, with a web dashboard for viewing, sharing, and managing recordings.
+V: <1>App máy tính thực thụ.</1> Cap chạy trên macOS, Windows và Linux, kèm bảng điều khiển trên web để xem, chia sẻ và quản lý video.

@@ -1,0 +1,25 @@
+# skim | skim-rs/skim
+
+E: Life is short, skim!
+V: Đời ngắn lắm, lướt (skim) thôi!
+
+E: We spend so much of our time navigating through files, lines, and commands. That's where Skim comes in! It's a powerful fuzzy finder designed to make your workflow faster and more efficient.
+V: Ta mất rất nhiều thời gian tìm giữa file, dòng chữ và lệnh. Đó là lúc cần tới Skim! Nó là công cụ tìm gần đúng mạnh mẽ, giúp bạn làm việc nhanh và hiệu quả hơn.
+
+E: Skim provides a single executable called <1/>. Think of it as a smarter alternative to tools like <2/> - once you try it, you'll wonder how you ever lived without it!
+V: Skim chỉ có một file chạy tên <1/>. Hãy coi nó là bản thông minh hơn của những công cụ như <2/>: dùng thử rồi, bạn sẽ tự hỏi trước giờ không có nó thì sống sao!
+
+E: The skim project contains several components:
+V: Dự án skim gồm vài phần:
+
+E: <1/> executable - the core program
+V: File chạy <1/> - chương trình chính
+
+E: Vim/Nvim plugin - to call <1/> inside Vim/Nvim. Check <2>skim.vim</2> for Vim support.
+V: Plugin Vim/Nvim - để gọi <1/> trong Vim/Nvim. Xem <2>skim.vim</2> để biết phần hỗ trợ Vim.
+
+E: Alpine
+V: Alpine
+
+E: apk
+V: apk

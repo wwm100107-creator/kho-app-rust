@@ -1,0 +1,37 @@
+# Hex | anomalyco/hex
+
+E: Hex is local voice dictation for Mac, Windows and Linux. Hold a key, speak, and it pastes.
+V: Hex gõ chữ bằng giọng nói ngay trên máy, cho Mac, Windows và Linux. Giữ phím, nói, app dán chữ vào.
+
+E: hold the shortcut, speak, then let go
+V: giữ phím tắt, nói, rồi thả ra
+
+E: Hex transcribes on your device and pastes into whatever app you're in
+V: Hex chép lời ngay trên máy bạn rồi dán vào app bạn đang dùng
+
+E: the first run downloads a speech model; after that nothing leaves your machine
+V: lần chạy đầu sẽ tải một mô hình giọng nói; sau đó không có gì rời khỏi máy
+
+E: experimental features live in Labs, at the bottom of the sidebar
+V: tính năng thử nghiệm nằm trong Labs, ở cuối thanh bên
+
+E: hold the shortcut to dictate, or set Shortcut mode to Tap to start and stop with a press
+V: giữ phím tắt để đọc, hoặc đặt Shortcut mode thành Tap để bấm một lần là bắt đầu, bấm lần nữa là dừng
+
+E: the text lands at the cursor in whatever app you're in
+V: chữ rơi đúng chỗ con trỏ, trong app bạn đang dùng
+
+E: Option-Shift-V pastes the last dictation again (Ctrl-Alt-V on Windows and Linux)
+V: Option-Shift-V dán lại lần đọc gần nhất (trên Windows và Linux là Ctrl-Alt-V)
+
+E: History keeps your dictations, searchable, for 7 days by default
+V: History giữ các lần đọc, tìm được, mặc định trong 7 ngày
+
+E: Output runs every dictation through steps you choose (word replacements, built-in cleanups, your own scripts, an optional OpenCode rewrite), with different steps per app or website
+V: Output cho mỗi lần đọc đi qua các bước bạn chọn (thay từ, dọn chữ có sẵn, script của bạn, có thể nhờ OpenCode viết lại), mỗi app hoặc trang web dùng bước khác nhau được
+
+E: Vocabulary is one list of names Hex should know; Whisper and Qwen3-ASR read it while transcribing, Parakeet models read it with Labs › Vocabulary help on, and the OpenCode rewrite uses it
+V: Vocabulary là danh sách các tên mà Hex nên biết; Whisper và Qwen3-ASR đọc danh sách này khi chép lời, các mô hình Parakeet đọc khi bật Labs › Vocabulary help, và phần viết lại của OpenCode cũng dùng nó
+
+E: <1>Executable</1>
+V: <1>File chạy</1>

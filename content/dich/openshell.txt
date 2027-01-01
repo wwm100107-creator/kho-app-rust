@@ -1,0 +1,16 @@
+# OpenShell | ai-openshell/openshell
+
+E: OpenShell is now part of the CNCF! Development has moved to <1>ai-openshell/openshell</1>. Use this repository for code, issues, and pull requests.
+V: OpenShell nay thuộc CNCF! Việc phát triển đã chuyển sang <1>ai-openshell/openshell</1>. Hãy dùng repo này cho code, issue và pull request.
+
+E: <1>New in OpenShell 0.1.x:</1> a stable release cadence, new isolation primitives, an expanded extension surface, and new APIs. <2>Read the 0.1.0 upgrade guide</2>.
+V: <1>Mới trong OpenShell 0.1.x:</1> nhịp phát hành bản ổn định, các cơ chế cách ly mới, nhiều chỗ mở rộng hơn và API mới. <2>Đọc hướng dẫn nâng cấp lên 0.1.0</2>.
+
+E: OpenShell is the safe, private runtime for fleets of autonomous AI agents. Agents are most useful when they can read files, install packages, call APIs, and use credentials. OpenShell gives them that capability without giving them unrestricted access to your data, secrets, or network. You declare what each agent can touch in a policy, and OpenShell enforces it.
+V: OpenShell là môi trường chạy an toàn, riêng tư cho cả đội AI agent tự làm việc. Agent hữu ích nhất khi đọc được file, cài gói, gọi API và dùng thông tin đăng nhập. OpenShell cho chúng khả năng đó mà không mở toang dữ liệu, khóa bí mật hay mạng của bạn. Bạn khai báo mỗi agent được đụng tới gì trong một bộ quy định, và OpenShell buộc agent tuân theo.
+
+E: OpenShell governs what agents can do in two ways: it instruments the kernel to enforce policy on every file access, system call, and network connection at runtime, and it uses formal verification to check what a policy change would allow before it is applied.
+V: OpenShell kiểm soát việc agent được làm bằng hai cách: gắn vào nhân hệ điều hành để áp quy định lên từng lần truy cập file, từng lệnh gọi hệ thống và từng kết nối mạng khi đang chạy; và dùng chứng minh hình thức để kiểm tra một thay đổi quy định sẽ cho phép những gì trước khi áp dụng.
+
+E: <1>Kernel-level enforcement.</1> Each agent runs in an isolated sandbox. Kernel controls confine which files it can access and which system calls it can make, and every network connection passes through a policy check before it leaves the sandbox. Agents never see real credentials; OpenShell adds them only to requests bound for approved endpoints.
+V: <1>Buộc tuân thủ ở mức nhân.</1> Mỗi agent chạy trong một sandbox tách riêng. Nhân hệ điều hành giới hạn file nào agent đọc được và lệnh gọi hệ thống nào được dùng, và mọi kết nối mạng đều phải qua kiểm tra quy định trước khi ra khỏi sandbox. Agent không bao giờ thấy thông tin đăng nhập thật; OpenShell chỉ thêm chúng vào các yêu cầu gửi tới địa chỉ đã được duyệt.

@@ -1,0 +1,46 @@
+# ouch | ouch-org/ouch
+
+E: <1/> stands for <2>Obvious Unified Compression Helper</2>.
+V: <1/> là viết tắt của <2>Obvious Unified Compression Helper</2>.
+
+E: It's a CLI tool for compressing and decompressing various formats.
+V: Đây là công cụ dòng lệnh để nén và giải nén nhiều định dạng.
+
+E: Easy to use.
+V: Dễ dùng.
+
+E: Great error message feedback.
+V: Báo lỗi rõ ràng, dễ hiểu.
+
+E: No runtime dependencies.
+V: Không cần cài thêm gì để chạy.
+
+E: Accessibility mode (<1>see more</1>).
+V: Có chế độ trợ năng (<1>xem thêm</1>).
+
+E: Shell completions and man pages.
+V: Gợi ý lệnh trong shell và trang hướng dẫn (man).
+
+E: Decompression from standard input.
+V: Giải nén được từ đầu vào chuẩn (stdin).
+
+E: <1/> has three main subcommands:
+V: <1/> có ba lệnh con chính:
+
+E: <1/> (alias <2/>)
+V: <1/> (viết tắt <2/>)
+
+E: <1/> (alias <2/> or <3/>)
+V: <1/> (viết tắt <2/> hoặc <3/>)
+
+E: To see <1/> for a specific command:
+V: Để xem <1/> của một lệnh cụ thể:
+
+E: Decompressing
+V: Giải nén
+
+E: Use the <1/> subcommand, <2/> will detect the extensions automatically.
+V: Dùng lệnh con <1/>, <2/> sẽ tự nhận ra đuôi file.
+
+E: The <1/> flag can be used to redirect decompression results to another directory.
+V: Tham số <1/> dùng để đưa file giải nén sang thư mục khác.

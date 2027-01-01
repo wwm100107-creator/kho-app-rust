@@ -1,0 +1,25 @@
+# zizmor | zizmorcore/zizmor
+
+E: <1/> is a static analysis tool for CI/CD systems.
+V: <1/> là công cụ phân tích tĩnh cho các hệ thống CI/CD.
+
+E: It can find and fix security issues in common CI/CD setups, including GitHub Actions, Dependabot, and pre-commit. Some of the things <1/> finds:
+V: Nó tìm và sửa được vấn đề bảo mật trong các cấu hình CI/CD thường gặp, gồm GitHub Actions, Dependabot và pre-commit. Vài thứ <1/> tìm ra:
+
+E: Template injection vulnerabilities, leading to attacker-controlled code execution
+V: Lỗ hổng chèn mẫu, khiến kẻ tấn công chạy được code theo ý họ
+
+E: Accidental credential persistence and leakage
+V: Vô tình lưu lại và làm lộ thông tin đăng nhập
+
+E: Excessive permission scopes and credential grants to runners
+V: Cấp quyền và thông tin đăng nhập quá rộng cho máy chạy
+
+E: Impostor commits and confusable <1/> references
+V: Commit giả mạo và tham chiếu <1/> dễ gây nhầm
+
+E: The name?
+V: Tên gọi từ đâu ra?
+
+E: <1><2>Now you can have beautiful clean workflows!</2></1>
+V: <1><2>Giờ bạn có thể có những workflow sạch đẹp!</2></1>

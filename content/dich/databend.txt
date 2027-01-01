@@ -1,0 +1,37 @@
+# Databend | databendlabs/databend
+
+E: Cloud-Native Analytics & Search Warehouse for AI Agents and BI
+V: Kho phân tích và tìm kiếm trên đám mây cho AI agent và báo cáo kinh doanh
+
+E: Open-source, Rust-powered data warehouse on object storage.<1/> One engine for <2>SQL analytics</2>, <3>hybrid search</3>, and <4>incremental ETL</4> — with zero-copy sandboxes and full SQL auditability.
+V: Kho dữ liệu mã nguồn mở, chạy bằng Rust, nằm trên lưu trữ đối tượng.<1/> Một engine cho <2>phân tích SQL</2>, <3>tìm kiếm kết hợp</3> và <4>ETL từng phần</4>, có sandbox không cần sao chép dữ liệu và xem lại được mọi lệnh SQL.
+
+E: <1>Databend Cloud</1> · <2>Quick Start</2> · <3>Use Cases</3> · <4>Benchmarks</4> · <5>Documentation</5> · <6>llms.txt</6> · <7>Slack</7>
+V: <1>Databend Cloud</1> · <2>Bắt đầu nhanh</2> · <3>Dùng để làm gì</3> · <4>Kết quả đo</4> · <5>Tài liệu</5> · <6>llms.txt</6> · <7>Slack</7>
+
+E: Core Capabilities
+V: Khả năng chính
+
+E: Databend replaces separate OLAP, search, and ETL clusters with a single stateless Rust compute layer over shared object storage (S3, GCS, Azure, OSS, MinIO) and open formats (Parquet, ORC, Apache Iceberg, Paimon).
+V: Databend thay các cụm OLAP, tìm kiếm và ETL riêng rẽ bằng một lớp tính toán Rust duy nhất, không giữ trạng thái, chạy trên lưu trữ đối tượng dùng chung (S3, GCS, Azure, OSS, MinIO) và các định dạng mở (Parquet, ORC, Apache Iceberg, Paimon).
+
+E: What It Provides
+V: Có những gì
+
+E: <1><2>Analytics & Hybrid Search</2></1>
+V: <1><2>Phân tích và tìm kiếm kết hợp</2></1>
+
+E: Vectorized MPP SQL, BM25 full-text search, HNSW vector search, <1/> JSON, and Geo on one copy of data.
+V: SQL chạy song song theo vector, tìm toàn văn BM25, tìm vector HNSW, JSON kiểu <1/> và dữ liệu địa lý, tất cả trên một bản dữ liệu.
+
+E: <1><2>Built-in Incremental ETL</2></1>
+V: <1><2>Có sẵn ETL từng phần</2></1>
+
+E: Bulk ingestion (<1/> + <2/>) and transactional change pipelines (<3/> + <4/> + <5/>) without external orchestrators.
+V: Nạp dữ liệu hàng loạt (<1/> + <2/>) và đường ống xử lý thay đổi theo giao dịch (<3/> + <4/> + <5/>) mà không cần bộ điều phối bên ngoài.
+
+E: <1><2>Zero-Copy Agent Sandboxes</2></1>
+V: <1><2>Sandbox cho agent, không sao chép dữ liệu</2></1>
+
+E: Instant <1/>, atomic <2/> promotion, and Time Travel (<3/>) so agents test mutations without touching production.
+V: <1/> tức thì, đưa <2/> lên chính thức trong một bước, và quay ngược thời gian (<3/>), để agent thử thay đổi mà không đụng dữ liệu thật.

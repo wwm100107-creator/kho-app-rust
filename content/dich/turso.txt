@@ -1,0 +1,28 @@
+# Turso | tursodatabase/turso
+
+E: Turso Database
+V: Turso Database
+
+E: An in-process SQL database, compatible with SQLite, and now with a Postgres frontend too.
+V: Cơ sở dữ liệu SQL chạy ngay trong app, tương thích SQLite, và nay có thêm cả mặt tiền Postgres.
+
+E: Turso is an in-process SQL database written in Rust, compatible with SQLite. It runs in production today at multiple organizations.
+V: Turso là cơ sở dữ liệu SQL chạy ngay trong app, viết bằng Rust, tương thích SQLite. Hiện đã chạy thật ở nhiều tổ chức.
+
+E: Turso is also a virtual machine. Like SQLite, it compiles SQL into bytecode for that machine, the VDBE, and then runs the bytecode. That design is what lets one engine host more than one SQL dialect. SQLite is the first and primary frontend that compiles to it, and Postgres is now a frontend of its own, with its own dialect and wire protocol. More will follow. Our goal is to be for databases what LLVM is to compilers, with one modern and reliable core, and many frontends compiled down onto it.
+V: Turso cũng là một máy ảo. Giống SQLite, nó biên dịch SQL thành bytecode cho máy ảo đó (VDBE) rồi chạy. Nhờ thiết kế này, một engine phục vụ được nhiều phương ngữ SQL. SQLite là "mặt tiền" đầu tiên và chính, và Postgres nay cũng là một mặt tiền, có phương ngữ và giao thức mạng riêng. Sẽ còn thêm nữa. Chúng tôi muốn nó với cơ sở dữ liệu cũng như LLVM với trình biên dịch: một lõi hiện đại, đáng tin, và nhiều mặt tiền biên dịch xuống lõi đó.
+
+E: How general is that core? General enough to <1>run Doom</1> on it.
+V: Lõi đó tổng quát tới đâu? Tới mức <1>chạy được game Doom</1>.
+
+E: See the <1>FAQ</1> for where the project stands on its way to 1.0.
+V: Xem <1>câu hỏi thường gặp</1> để biết dự án đã đi tới đâu trên đường tới 1.0.
+
+E: Features and Roadmap
+V: Tính năng và kế hoạch
+
+E: <1>SQLite compatibility</1> for SQL dialect, file formats, and the C API, tracking SQLite version 3.50.4 [see <2>document</2> for details]
+V: <1>Tương thích SQLite</1> về phương ngữ SQL, định dạng file và API C, bám theo SQLite bản 3.50.4 [xem chi tiết trong <2>tài liệu</2>]
+
+E: <1><2/></1> for improved write throughput using multi-version concurrency control (MVCC).
+V: <1><2/></1> để ghi nhanh hơn, nhờ kiểm soát đồng thời nhiều phiên bản (MVCC).

@@ -1,0 +1,22 @@
+# SpacetimeDB | clockworklabs/SpacetimeDB
+
+E: Development at the speed of light.
+V: Phát triển với tốc độ ánh sáng.
+
+E: What is SpacetimeDB?
+V: SpacetimeDB là gì?
+
+E: SpacetimeDB is a relational database that is also a server. You upload your application logic directly into the database, and clients connect to it without any server in between. It is built for reactive applications, where every client sees changes as they happen: web apps like collaborative tools, dashboards, and chat, as well as multiplayer games.
+V: SpacetimeDB là cơ sở dữ liệu quan hệ kiêm luôn máy chủ. Bạn đưa thẳng phần xử lý của app vào cơ sở dữ liệu, và máy người dùng kết nối tới đó mà không cần máy chủ nào ở giữa. Nó làm ra cho các app phản ứng tức thời, nơi ai cũng thấy thay đổi ngay khi xảy ra: app web như công cụ làm việc chung, bảng điều khiển, trò chuyện, và cả game nhiều người chơi.
+
+E: Write your schema and business logic as a <1>module</1> in <2>Rust</2>, <3>C#</3>, <4>TypeScript</4>, or <5>C++</5>. SpacetimeDB compiles it, runs it inside the database, and automatically synchronizes state to connected clients in real-time.
+V: Viết cấu trúc dữ liệu và phần xử lý thành một <1>module</1> bằng <2>Rust</2>, <3>C#</3>, <4>TypeScript</4> hoặc <5>C++</5>. SpacetimeDB biên dịch, chạy nó bên trong cơ sở dữ liệu, và tự đồng bộ trạng thái tới các máy đang kết nối ngay lập tức.
+
+E: Instead of deploying a web or game server that sits in between your clients and your database, your clients connect directly to the database and execute your application logic in your module. You can write all of your permission and authorization logic right inside your module just as you would in a normal server.
+V: Thay vì dựng một máy chủ web hoặc game đứng giữa người dùng và cơ sở dữ liệu, máy người dùng nối thẳng tới cơ sở dữ liệu và chạy phần xử lý trong module của bạn. Mọi quy tắc phân quyền cũng viết ngay trong module, như ở một máy chủ bình thường.
+
+E: This means that you can write your entire application in a single language and deploy it as a single binary. No more separate webserver, no more containers, no more Kubernetes, no more VMs, no more DevOps, no more caching later. Zero infrastructure to manage.
+V: Nghĩa là bạn viết cả app bằng một ngôn ngữ và phát hành thành một file duy nhất. Không còn máy chủ web riêng, không container, không Kubernetes, không máy ảo, không DevOps, không phải thêm bộ nhớ đệm về sau. Không có hạ tầng nào phải quản.
+
+E: Server Modules
+V: Module phía máy chủ

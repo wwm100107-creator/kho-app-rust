@@ -1,0 +1,34 @@
+# Memvid | memvid/memvid
+
+E: <1>Memvid is a single-file memory layer for AI agents with instant retrieval and long-term memory.</1><2/> Persistent, versioned, and portable memory, without databases.
+V: <1>Memvid là lớp trí nhớ gói trong một file cho AI agent, tra cứu tức thì và nhớ lâu dài.</1><2/> Trí nhớ bền, có phiên bản, mang đi được, không cần cơ sở dữ liệu.
+
+E: <1>Website</1> · <2>Try Sandbox</2> · <3>Docs</3> · <4>Discussions</4>
+V: <1>Trang web</1> · <2>Chạy thử</2> · <3>Tài liệu</3> · <4>Thảo luận</4>
+
+E: Benchmark Highlights
+V: Kết quả đo nổi bật
+
+E: <1>🚀 Higher accuracy than any other memory system :</1> +35% SOTA on LoCoMo, best-in-class long-horizon conversational recall & reasoning
+V: <1>🚀 Chính xác hơn mọi hệ thống trí nhớ khác:</1> hơn mức tốt nhất trước đó 35% trên LoCoMo, dẫn đầu về nhớ lại và suy luận trong các cuộc trò chuyện rất dài
+
+E: <1>🧠 Superior multi-hop & temporal reasoning:</1> +76% multi-hop, +56% temporal vs. the industry average
+V: <1>🧠 Suy luận nhiều bước và theo thời gian vượt trội:</1> nhiều bước +76%, theo thời gian +56% so với trung bình ngành
+
+E: <1>⚡ Ultra-low latency at scale</1> 0.025ms P50 and 0.075ms P99, with 1,372× higher throughput than standard
+V: <1>⚡ Độ trễ cực thấp ở quy mô lớn</1> P50 là 0,025 ms và P99 là 0,075 ms, thông lượng gấp 1.372 lần mức thông thường
+
+E: <1>🔬 Fully reproducible benchmarks:</1> LoCoMo (10 × ~26K-token conversations), open-source eval, LLM-as-Judge
+V: <1>🔬 Kết quả đo lặp lại được:</1> LoCoMo (10 cuộc trò chuyện, mỗi cuộc khoảng 26 nghìn token), bộ đánh giá mã nguồn mở, dùng LLM chấm điểm
+
+E: What is Memvid?
+V: Memvid là gì?
+
+E: Memvid is a portable AI memory system that packages your data, embeddings, search structure, and metadata into a single file.
+V: Memvid là hệ thống trí nhớ cho AI mang đi được, gói dữ liệu, embedding, cấu trúc tìm kiếm và thông tin đi kèm vào một file duy nhất.
+
+E: Instead of running complex RAG pipelines or server-based vector databases, Memvid enables fast retrieval directly from the file.
+V: Thay vì chạy cả đường ống RAG phức tạp hoặc cơ sở dữ liệu vector trên máy chủ, Memvid tra cứu nhanh ngay từ file.
+
+E: The result is a model-agnostic, infrastructure-free memory layer that gives AI agents persistent, long-term memory they can carry anywhere.
+V: Kết quả là một lớp trí nhớ không kén mô hình, không cần hạ tầng, cho AI agent trí nhớ lâu dài mang đi đâu cũng được.

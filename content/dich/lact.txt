@@ -1,0 +1,61 @@
+# LACT | ilya-zlobintsev/LACT
+
+E: Linux GPU Control Application
+V: App điều khiển GPU trên Linux
+
+E: Control your AMD, Nvidia or Intel GPU on a Linux system.
+V: Điều khiển GPU AMD, Nvidia hoặc Intel trên hệ Linux.
+
+E: GPU info
+V: Thông tin GPU
+
+E: Overclocking
+V: Ép xung
+
+E: Fan control
+V: Điều khiển quạt
+
+E: Software info
+V: Thông tin phần mềm
+
+E: Historical data
+V: Dữ liệu quá khứ
+
+E: Detailed GPU information reporting
+V: Báo cáo thông tin GPU chi tiết
+
+E: Name and manufacturer
+V: Tên và hãng sản xuất
+
+E: VBIOS info
+V: Thông tin VBIOS
+
+E: VRAM info (Type/Manufacturer/Bus)
+V: Thông tin VRAM (loại/hãng/bus)
+
+E: Hardware unit info (CUs/SMs/EUs, ROP count)
+V: Thông tin các khối phần cứng (CU/SM/EU, số ROP)
+
+E: Resizable BAR status
+V: Trạng thái Resizable BAR
+
+E: Vulkan features and extensions
+V: Tính năng và phần mở rộng Vulkan
+
+E: Monitoring
+V: Theo dõi
+
+E: Configurable historical charts for power/thermals/frequency
+V: Biểu đồ quá khứ chỉnh được cho điện năng/nhiệt độ/xung nhịp
+
+E: Throttling info
+V: Thông tin giảm xung khi quá nóng hoặc quá tải
+
+E: Data CSV export
+V: Xuất dữ liệu ra CSV
+
+E: Power configuration
+V: Cấu hình điện năng
+
+E: Suspend/Resume
+V: Khi máy ngủ và thức dậy

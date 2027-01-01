@@ -1,0 +1,22 @@
+# Macro | macro-inc/macro
+
+E: <1><2/> Website</1> <3><4/> Sign up</3> <5><6/> Book a demo</5> <7><8/> Contribute</7> <9><10/> Hiring</9>
+V: <1><2/> Trang web</1> <3><4/> Đăng ký</3> <5><6/> Đặt lịch giới thiệu</5> <7><8/> Đóng góp</7> <9><10/> Tuyển dụng</9>
+
+E: Macro is the all-in-one workspace for you and your team. It unifies email + messages + docs + tasks + calls + agents + CRM + databases into a single fast interface with shared team-level memory. Everything in your workspace is @linked and searchable so your team (and your agents) never have to switch tools.
+V: Macro là không gian làm việc tất cả trong một cho bạn và nhóm. Nó gộp email, tin nhắn, tài liệu, công việc, cuộc gọi, agent, CRM và cơ sở dữ liệu vào một giao diện nhanh, với trí nhớ chung của cả nhóm. Mọi thứ trong đó đều @nhắc được và tìm được, nên nhóm của bạn (và các agent) không bao giờ phải đổi công cụ.
+
+E: Why Macro
+V: Vì sao có Macro
+
+E: We built Macro because we wanted a single operating system for our startup. There are many good software products, and we used them all — Slack, Linear, Notion, HubSpot, and Superhuman — but they don't work together as one system. As we scaled our last venture to ~20 people things started to break: every team got their own tools and the company was held together by MCP and Zapier. The company was not computable. It was chaotic.
+V: Chúng tôi làm Macro vì muốn có một "hệ điều hành" duy nhất cho công ty khởi nghiệp của mình. Có nhiều phần mềm tốt và chúng tôi đã dùng hết (Slack, Linear, Notion, HubSpot và Superhuman), nhưng chúng không hoạt động với nhau như một hệ thống. Khi công ty trước của chúng tôi lớn lên khoảng 20 người, mọi thứ bắt đầu rạn: mỗi nhóm một bộ công cụ, cả công ty được nối với nhau bằng MCP và Zapier. Không còn nhìn được công ty như một khối dữ liệu thống nhất. Rất hỗn loạn.
+
+E: Macro is a complete redesign of work software from the ground up as a single system.
+V: Macro thiết kế lại phần mềm làm việc từ đầu, thành một hệ thống duy nhất.
+
+E: Designed by us in NYC and Toronto, dogfooded by our team of ~15 for two years. Built in SolidJS and Rust for speed and reliability. We're focused on building something that teams can use as their "operating system".
+V: Chúng tôi thiết kế ở New York và Toronto, và tự dùng trong nhóm khoảng 15 người suốt hai năm. Viết bằng SolidJS và Rust để nhanh và ổn định. Chúng tôi tập trung làm ra thứ mà các nhóm có thể dùng như "hệ điều hành" của mình.
+
+E: Macro is composed of 'blocks' designed to be modular, extensible, and work together like Lego. For each block, we studied the best prior art and tried to make it even better.
+V: Macro gồm các 'khối', thiết kế để rời ra, mở rộng và ghép lại như Lego. Với mỗi khối, chúng tôi nghiên cứu những sản phẩm tốt nhất đã có rồi cố làm tốt hơn nữa.

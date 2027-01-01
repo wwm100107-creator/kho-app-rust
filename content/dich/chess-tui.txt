@@ -1,0 +1,25 @@
+# chess-tui | thomas-mauran/chess-tui
+
+E: <1>Chess in the terminal.</1> Free, cross-platform terminal chess game in Rust. Local play, Stockfish, Lichess. 🦀
+V: <1>Cờ vua trong terminal.</1> Game cờ vua miễn phí viết bằng Rust, chạy trong terminal trên nhiều hệ điều hành. Chơi trên máy, với Stockfish, hoặc trên Lichess. 🦀
+
+E: <1>chess-tui</1> is a free, open-source <2>terminal chess</2> game. Play with a friend locally, against any <3>UCI chess engine</3> (e.g. <4>Stockfish</4>), or <5>online via Lichess</5>. Runs on <6>macOS, Linux, and Windows</6>.
+V: <1>chess-tui</1> là game <2>cờ vua trong terminal</2> miễn phí, mã nguồn mở. Chơi với bạn bè trên cùng máy, với bất kỳ <3>engine cờ UCI</3> nào (ví dụ <4>Stockfish</4>), hoặc <5>trên mạng qua Lichess</5>. Chạy trên <6>macOS, Linux và Windows</6>.
+
+E: <1>Homebrew:</1>
+V: <1>Homebrew:</1>
+
+E: <1>Cargo:</1>
+V: <1>Cargo:</1>
+
+E: <1>Debian/Ubuntu:</1>
+V: <1>Debian/Ubuntu:</1>
+
+E: <1>Available on:</1>
+V: <1>Có trên:</1>
+
+E: For installation via package managers or other methods, see the <1>Installation Guide</1>.
+V: Cách cài qua trình quản lý gói hoặc cách khác, xem <1>hướng dẫn cài</1>.
+
+E: <1>Terminal chess · Chess in the terminal · Chess CLI · Command line chess · Rust TUI · UCI engine · Lichess · Stockfish · ratatui</1>
+V: <1>Cờ vua trong terminal · Chơi cờ ngay trong terminal · Cờ vua CLI · Cờ vua dòng lệnh · TUI viết bằng Rust · Engine UCI · Lichess · Stockfish · ratatui</1>

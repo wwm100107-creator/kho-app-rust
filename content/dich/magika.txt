@@ -1,0 +1,28 @@
+# Magika | google/magika
+
+E: Magika is a novel AI-powered file type detection tool that relies on the recent advance of deep learning to provide accurate detection. Under the hood, Magika employs a custom, highly optimized model that only weighs about a few MBs, and enables precise file identification within milliseconds, even when running on a single CPU. Magika has been trained and evaluated on a dataset of ~100M samples across 200+ content types (covering both binary and textual file formats), and it achieves an average ~99% accuracy on our test set.
+V: Magika là công cụ mới nhận diện loại file bằng AI, dựa trên những tiến bộ gần đây của học sâu để cho kết quả chính xác. Bên trong, Magika dùng một mô hình riêng được tối ưu kỹ, chỉ nặng vài MB, nhận diện đúng loại file trong vài mili giây, kể cả khi chạy trên một CPU. Magika được huấn luyện và đánh giá trên bộ dữ liệu khoảng 100 triệu mẫu thuộc hơn 200 loại nội dung (gồm cả file nhị phân và file chữ), đạt độ chính xác trung bình khoảng 99% trên bộ thử của chúng tôi.
+
+E: <1>Magika 2.0 release candidates are now on <2>PyPI</2> (<3/> and above) and <4>crates.io</4> (<5/> and above for <6/> and <7><8/></7>) — help testing is very welcome!</1>
+V: <1>Bản ứng viên Magika 2.0 đã có trên <2>PyPI</2> (từ <3/> trở lên) và <4>crates.io</4> (từ <5/> trở lên cho <6/> và <7><8/></7>), rất mong bạn giúp thử!</1>
+
+E: Try it with <1/> (Python API + bundled CLI) or <2/> (Rust CLI; prebuilt binaries on <3>GitHub Releases</3>). Share feedback via <4>GitHub Issues</4>; see the <5>Python</5>, <6>Rust CLI</6>, and <7>Rust library</7> changelogs for details.
+V: Thử bằng <1/> (API Python + dòng lệnh đi kèm) hoặc <2/> (dòng lệnh Rust; file chạy sẵn trên <3>GitHub Releases</3>). Góp ý qua <4>GitHub Issues</4>; xem chi tiết trong lịch sử thay đổi của bản <5>Python</5>, <6>dòng lệnh Rust</6> và <7>thư viện Rust</7>.
+
+E: <1>What's new in the 2.0 release candidates:</1>
+V: <1>Có gì mới trong bản ứng viên 2.0:</1>
+
+E: <1>Faster, zero-dependency Rust core (~5x smaller footprint):</1> A natively compiled pure-Rust <2/> runtime replaces ONNX Runtime across Rust and the PyO3 Python bindings — dropping external runtime deps (~5x smaller disk footprint overall) and speeding up startup and inference, even while still using <3/> under the hood.
+V: <1>Lõi Rust nhanh hơn, không phụ thuộc gì (nhỏ hơn khoảng 5 lần):</1> bộ chạy <2/> viết hoàn toàn bằng Rust thay cho ONNX Runtime trong cả Rust lẫn bản nối Python (PyO3), nên bỏ được các gói bên ngoài (chiếm ổ đĩa ít hơn khoảng 5 lần) và khởi động, suy luận nhanh hơn, dù bên trong vẫn dùng <3/>.
+
+E: <1>Cohesive pipeline (YARA rules, resolvers, & ML):</1> Custom YARA rules (bring your own detections for hotfixes while waiting for upstream patches, or other custom needs), native format resolvers (up to 500x faster on supported binary formats, with container decompression), and the ML model work together out of the box.
+V: <1>Các bước ăn khớp (quy tắc YARA, bộ nhận dạng và máy học):</1> quy tắc YARA tự viết (tự thêm cách nhận diện để sửa nhanh khi chờ bản vá, hoặc cho nhu cầu riêng), bộ nhận dạng định dạng gốc (nhanh tới 500 lần với định dạng nhị phân được hỗ trợ, có giải nén file chứa), và mô hình máy học chạy cùng nhau ngay khi cài xong.
+
+E: Core Concepts
+V: Khái niệm chính
+
+E: Models & content types
+V: Mô hình và loại nội dung
+
+E: Prediction modes
+V: Các chế độ dự đoán

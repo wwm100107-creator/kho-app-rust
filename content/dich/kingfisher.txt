@@ -1,0 +1,58 @@
+# Kingfisher | mongodb/kingfisher
+
+E: Detect and Validate Secrets Anywhere. Map Access. Revoke Fast.
+V: Phát hiện và kiểm chứng khóa bí mật ở bất cứ đâu. Xem nó mở được những gì. Thu hồi nhanh.
+
+E: <1>Find leaked secrets. Validate what’s live. Map the blast radius. Revoke fast.</1>
+V: <1>Tìm khóa bị lộ. Kiểm khóa nào còn dùng được. Xem mức ảnh hưởng. Thu hồi nhanh.</1>
+
+E: Kingfisher is a fast, free, open-source secret scanner and credential response tool built in Rust. It bundles <1>hundreds of built in rules </1> for secret detection, validates which credentials are active, maps access for supported credential types, and revokes supported secrets—all in one Apache-2.0-licensed release:
+V: Kingfisher là công cụ quét khóa bí mật và xử lý khi lộ thông tin đăng nhập, nhanh, miễn phí, mã nguồn mở, viết bằng Rust. Nó có <1>hàng trăm quy tắc sẵn </1> để phát hiện khóa, kiểm khóa nào còn hoạt động, xem quyền truy cập của các loại khóa được hỗ trợ, và thu hồi những khóa được hỗ trợ, tất cả trong một bản phát hành theo giấy phép Apache-2.0:
+
+E: <1>Detect → Validate → Map → Triage → Revoke</1>
+V: <1>Phát hiện → Kiểm chứng → Xem quyền → Phân loại → Thu hồi</1>
+
+E: scan source code, Git history, cloud storage, container images, archives, and developer platforms
+V: quét mã nguồn, lịch sử Git, lưu trữ đám mây, image container, file nén và các nền tảng lập trình
+
+E: validate which credentials are active
+V: kiểm xem thông tin đăng nhập nào còn hoạt động
+
+E: map a leaked secret's identity, permissions, and reachable resources
+V: xem khóa bị lộ thuộc về ai, có quyền gì và tới được tài nguyên nào
+
+E: triage findings in a browser, or output as SARIF, JSON, TOON
+V: phân loại kết quả trong trình duyệt, hoặc xuất ra SARIF, JSON, TOON
+
+E: send real-time alerts to Slack, Microsoft Teams, Discord, Mattermost, Google Chat, or any JSON webhook
+V: gửi cảnh báo ngay tới Slack, Microsoft Teams, Discord, Mattermost, Google Chat hoặc bất kỳ webhook JSON nào
+
+E: revoke supported secrets
+V: thu hồi những khóa được hỗ trợ
+
+E: <1>No Git executable required.</1> Kingfisher reads local Git history and staged changes and clones repositories over HTTPS using native Rust libraries. The SDKs read local Git repositories in-process. SSH remotes require an SSH client.
+V: <1>Không cần cài Git.</1> Kingfisher đọc lịch sử Git trên máy, thay đổi đã stage, và clone repo qua HTTPS bằng thư viện Rust. Các SDK đọc repo Git trên máy ngay trong tiến trình. Repo qua SSH thì cần có SSH client.
+
+E: <1>Viewer usage</1>, <2>hosted guide</2>
+V: <1>Cách dùng trình xem</1>, <2>hướng dẫn cho bản trên web</2>
+
+E: <1>Alert webhooks</1>
+V: <1>Webhook cảnh báo</1>
+
+E: <1>Environment-variable reference</1>
+V: <1>Bảng tra biến môi trường</1>
+
+E: <1>Blast-radius guide</1>
+V: <1>Hướng dẫn xem phạm vi ảnh hưởng</1>
+
+E: <1>Deployment</1>, <2>advanced configuration</2>
+V: <1>Triển khai</1>, <2>cấu hình nâng cao</2>
+
+E: <1>Repository audit log</1>
+V: <1>Nhật ký kiểm tra repo</1>
+
+E: <1>Report comparison</1>
+V: <1>So sánh báo cáo</1>
+
+E: <1>Rule authoring</1>, <2>agent prompt</2>
+V: <1>Viết quy tắc</1>, <2>prompt cho agent</2>

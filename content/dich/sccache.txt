@@ -1,0 +1,28 @@
+# sccache | mozilla/sccache
+
+E: sccache - Shared Compilation Cache
+V: sccache - bộ nhớ đệm biên dịch dùng chung
+
+E: sccache is a <1>ccache</1>-like compiler caching tool. It is used as a compiler wrapper and avoids compilation when possible, storing cached results either on <2>local disk</2> or in one of <3>several cloud storage backends</3>. Multi-level caching with automatic backfill is supported for hierarchical cache architectures (see <4>Multi-Level Cache</4>).
+V: sccache là công cụ lưu kết quả biên dịch, giống <1>ccache</1>. Nó bọc ngoài trình biên dịch, khi có thể thì bỏ qua việc biên dịch lại, và lưu kết quả trên <2>ổ đĩa trong máy</2> hoặc ở <3>nhiều dịch vụ lưu trữ đám mây</3>. Nó hỗ trợ bộ nhớ đệm nhiều tầng, tự bổ sung giữa các tầng (xem <4>Multi-Level Cache</4>).
+
+E: sccache includes support for caching the compilation of Assembler, C/C++ code, <1>Rust</1>, as well as NVIDIA's CUDA using <2>nvcc</2>, and <3>clang</3>, <4>AMD's ROCm HIP</4>.
+V: sccache lưu được kết quả biên dịch Assembler, C/C++, <1>Rust</1>, cả CUDA của NVIDIA qua <2>nvcc</2> và <3>clang</3>, và <4>ROCm HIP của AMD</4>.
+
+E: sccache also provides <1>icecream</1>-style distributed compilation (automatic packaging of local toolchains) for all supported compilers (including Rust). The distributed compilation system includes several security features that icecream lacks such as authentication, transport layer encryption, and sandboxed compiler execution on build servers. See <2>the distributed quickstart</2> guide for more information.
+V: sccache còn biên dịch phân tán kiểu <1>icecream</1> (tự đóng gói bộ công cụ trên máy) cho mọi trình biên dịch được hỗ trợ, gồm cả Rust. Phần này có vài tính năng bảo mật mà icecream không có: xác thực, mã hóa đường truyền và chạy trình biên dịch trong sandbox trên máy build. Xem thêm <2>hướng dẫn nhanh về biên dịch phân tán</2>.
+
+E: sccache is also available as a <1>GitHub Actions</1> to facilitate the deployment using GitHub Actions cache.
+V: sccache cũng có dạng <1>GitHub Actions</1> để dễ dùng với bộ nhớ đệm của GitHub Actions.
+
+E: Table of Contents (ToC)
+V: Mục lục
+
+E: <1>Build Requirements</1>
+V: <1>Yêu cầu để build</1>
+
+E: <1>Build</1>
+V: <1>Build</1>
+
+E: <1>Profile-guided optimization</1>
+V: <1>Tối ưu theo dữ liệu chạy thật (PGO)</1>

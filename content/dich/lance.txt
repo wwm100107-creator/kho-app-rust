@@ -1,0 +1,28 @@
+# Lance | lance-format/lance
+
+E: <1>The Open Lakehouse Format for Multimodal AI</1><2/> <3>High-performance vector search, full-text search, random access, and feature engineering capabilities for the lakehouse.</3><4/> <5>Compatible with Pandas, DuckDB, Polars, PyArrow, Ray, Spark, and more integrations on the way.</5>
+V: <1>Định dạng kho dữ liệu mở cho AI đa phương thức</1><2/> <3>Tìm vector hiệu năng cao, tìm toàn văn, truy cập ngẫu nhiên và tạo đặc trưng cho kho dữ liệu.</3><4/> <5>Tương thích Pandas, DuckDB, Polars, PyArrow, Ray, Spark và sắp có thêm nữa.</5>
+
+E: <1>Documentation</1> • <2>Community</2> • <3>Discord</3> • <4>Mailing List</4>
+V: <1>Tài liệu</1> • <2>Cộng đồng</2> • <3>Discord</3> • <4>Danh sách thư</4>
+
+E: Lance is an open lakehouse format for multimodal AI. It contains a file format, table format, and catalog spec that allows you to build a complete lakehouse on top of object storage to power your AI workflows. Lance is perfect for:
+V: Lance là định dạng kho dữ liệu mở cho AI đa phương thức. Nó gồm định dạng file, định dạng bảng và đặc tả danh mục, cho bạn xây trọn một kho dữ liệu trên lưu trữ đối tượng để phục vụ công việc AI. Lance rất hợp để:
+
+E: Building search engines and feature stores with hybrid search capabilities.
+V: Xây công cụ tìm kiếm và kho đặc trưng có tìm kiếm kết hợp.
+
+E: Large-scale ML training requiring high performance IO and random access.
+V: Huấn luyện máy học quy mô lớn cần đọc ghi nhanh và truy cập ngẫu nhiên.
+
+E: Storing, querying, and managing multimodal data including images, videos, audio, text, and embeddings.
+V: Lưu, truy vấn và quản lý dữ liệu đa phương thức gồm ảnh, video, âm thanh, chữ và embedding.
+
+E: The key features of Lance include:
+V: Các tính năng chính của Lance:
+
+E: <1>Expressive hybrid search:</1> Combine vector similarity search, full-text search (BM25), and SQL analytics on the same dataset with accelerated secondary indices.
+V: <1>Tìm kiếm kết hợp linh hoạt:</1> kết hợp tìm vector tương tự, tìm toàn văn (BM25) và phân tích SQL trên cùng một bộ dữ liệu, có chỉ mục phụ giúp nhanh hơn.
+
+E: <1>Lightning-fast random access:</1> 100x faster than Parquet or Iceberg for random access without sacrificing scan performance.
+V: <1>Truy cập ngẫu nhiên nhanh như chớp:</1> nhanh gấp 100 lần Parquet hay Iceberg khi truy cập ngẫu nhiên, mà quét toàn bộ vẫn nhanh.

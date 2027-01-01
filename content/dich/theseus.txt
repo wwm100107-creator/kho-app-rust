@@ -1,0 +1,19 @@
+# Theseus | theseus-os/Theseus
+
+E: Theseus OS
+V: Hệ điều hành Theseus
+
+E: Theseus is a new OS written from scratch in <1>Rust</1> to experiment with novel OS structure, better state management, and how to leverage <2>intralingual design</2> principles to shift OS responsibilities like resource management into the compiler.
+V: Theseus là hệ điều hành mới viết từ đầu bằng <1>Rust</1>, để thử nghiệm cấu trúc hệ điều hành mới lạ, cách quản lý trạng thái tốt hơn, và cách dùng nguyên tắc <2>thiết kế intralingual</2> để chuyển bớt việc của hệ điều hành, như quản lý tài nguyên, sang cho trình biên dịch.
+
+E: For more info, check out Theseus's <1>documentation</1> or our <2>published academic papers</2>, which describe Theseus's design and implementation.
+V: Muốn biết thêm, xem <1>tài liệu</1> của Theseus hoặc <2>các bài báo khoa học đã công bố</2>, nói về thiết kế và cách làm Theseus.
+
+E: Theseus is under active development, and although it is not yet mature, we envision that Theseus will be useful in high-end embedded systems or edge datacenter environments. We are continually working to improve the OS, including its fault recovery abilities for higher system availability without redundancy, as well as easier and more arbitrary live evolution and runtime flexibility.
+V: Theseus đang được phát triển tích cực. Tuy chưa chín muồi, chúng tôi hình dung Theseus sẽ hữu ích cho hệ thống nhúng cao cấp hoặc trung tâm dữ liệu ở vùng biên. Chúng tôi liên tục cải thiện hệ điều hành, gồm khả năng phục hồi sau lỗi để hệ thống luôn sẵn sàng mà không cần máy dự phòng, và khả năng nâng cấp khi đang chạy dễ dàng, linh hoạt hơn.
+
+E: On Linux (Debian-like distros), do the following:
+V: Trên Linux (các bản giống Debian), làm như sau:
+
+E: Obtain the Theseus repository (with all submodules):
+V: Lấy repo Theseus (kèm mọi submodule):

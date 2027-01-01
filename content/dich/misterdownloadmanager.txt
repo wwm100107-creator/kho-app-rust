@@ -1,0 +1,25 @@
+# misterdownloadmanager | anefzaoui/misterdownloadmanager
+
+E: Downloads faster than IDM. Free, forever.
+V: Tải nhanh hơn IDM. Miễn phí, mãi mãi.
+
+E: 🌐 <1><2>misterdownloadmanager.com</2></1>: the official website, with the downloads, help and news. Liked MDM? <3>Rate it there</3>, one to five stars.
+V: 🌐 <1><2>misterdownloadmanager.com</2></1>: trang web chính thức, có bản tải, trợ giúp và tin mới. Bạn thích MDM? <3>Chấm điểm ở đó</3>, từ một tới năm sao.
+
+E: 🧩 <1>Browser extension:</1><2/> <3/> <4>The Chrome Web Store version works in <5/> Brave, <6/> Opera, Vivaldi and Helium too (<7>how</7>).</4>
+V: 🧩 <1>Tiện ích trình duyệt:</1><2/> <3/> <4>Bản trên Chrome Web Store chạy được cả trên <5/> Brave, <6/> Opera, Vivaldi và Helium (<7>cách làm</7>).</4>
+
+E: <4>⭐ <5>Like it? Give it a star.</5> MDM has no ads and no marketing budget: stars are how people find it.</4>
+V: <4>⭐ <5>Thích app này? Tặng một sao nhé.</5> MDM không có quảng cáo và không có tiền tiếp thị: người ta tìm thấy app nhờ số sao.</4>
+
+E: Windows 10 and 11 (x64, ARM64, 32-bit) · Linux (Ubuntu, Debian, Mint, Fedora, openSUSE, Arch and more; x86-64 and ARM64) · macOS (Apple Silicon and Intel) · Android (on <1>Google Play</1>, or the APK) · Windows 7 SP1<2/> 87 languages · no ads, no trial, no sign-up
+V: Windows 10 và 11 (x64, ARM64, 32-bit) · Linux (Ubuntu, Debian, Mint, Fedora, openSUSE, Arch và nhiều bản khác; x86-64 và ARM64) · macOS (Apple Silicon và Intel) · Android (trên <1>Google Play</1>, hoặc file APK) · Windows 7 SP1<2/> 87 ngôn ngữ · không quảng cáo, không dùng thử có hạn, không cần đăng ký
+
+E: <1/><2/> <3><4>5× faster:</4> a 1 GB file in 1 s instead of 5.5 s, on a local test server · <5>+47 languages:</5> 87 instead of IDM's 40 · <6>100% cheaper:</6> free, no licence, no trial, ever · <7>Torrents, fully:</7> magnet links, .torrent files, seeding</3>
+V: <1/><2/> <3><4>Nhanh gấp 5 lần:</4> file 1 GB tải trong 1 giây thay vì 5,5 giây, đo với máy chủ thử đặt ngay trên máy · <5>Nhiều hơn 47 ngôn ngữ:</5> 87 so với 40 của IDM · <6>Rẻ hơn 100%:</6> miễn phí, không cần giấy phép, không dùng thử có hạn, mãi mãi · <7>Torrent đầy đủ:</7> link magnet, file .torrent, chia sẻ lại (seed)</3>
+
+E: ⚡ <1>Why switch</1>
+V: ⚡ <1>Vì sao nên đổi sang</1>
+
+E: 📜 <1>Help and tutorials</1>
+V: 📜 <1>Trợ giúp và hướng dẫn</1>

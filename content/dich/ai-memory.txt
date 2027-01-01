@@ -1,0 +1,34 @@
+# ai-memory | akitaonrails/ai-memory
+
+E: Long-term memory for AI coding agents. Quit Claude Code mid-task, start OpenAI Codex in the same directory, continue without re-explaining the architecture, the failed approaches, or the open questions.
+V: Trí nhớ dài hạn cho các AI agent viết code. Thoát Claude Code giữa chừng, mở OpenAI Codex ở cùng thư mục là làm tiếp được, không phải giải thích lại kiến trúc, những cách đã thử hỏng hay những câu hỏi còn dở.
+
+E: <1>Website: <2>aimemory.sh</2></1>
+V: <1>Trang web: <2>aimemory.sh</2></1>
+
+E: Why ai-memory
+V: Vì sao có ai-memory
+
+E: Your coding agent probably has a memory feature already. Claude Code takes its own notes, Cursor remembers some things, and every platform is adding more. They all have the same limits: the notes live on one machine, belong to one agent, and drop out of view when you switch tools or hand the work to a teammate.
+V: Agent viết code của bạn có lẽ đã có tính năng ghi nhớ. Claude Code tự ghi chú, Cursor nhớ vài thứ, và nền tảng nào cũng đang thêm. Nhưng chúng cùng có một giới hạn: ghi chú nằm trên một máy, thuộc về một agent, và biến mất khi bạn đổi công cụ hoặc giao việc cho đồng đội.
+
+E: ai-memory removes those limits.
+V: ai-memory bỏ những giới hạn đó.
+
+E: <1>It follows you across agents.</1> More than twenty harnesses (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Grok, Devin, Kimi, Kiro, and others) feed one shared memory. Quit Claude Code mid-task, open Codex in the same directory, and the next agent picks up a handoff that says where you left off, what failed, and what is still open. Handoffs are a typed protocol: each one has an owner and is claimed exactly once.
+V: <1>Trí nhớ đi theo bạn qua mọi agent.</1> Hơn hai mươi công cụ (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Grok, Devin, Kimi, Kiro và các công cụ khác) cùng ghi vào một trí nhớ chung. Thoát Claude Code giữa chừng, mở Codex ở cùng thư mục, agent sau sẽ nhận bản bàn giao cho biết bạn dừng ở đâu, cái gì đã hỏng và cái gì còn dở. Bàn giao có quy cách rõ ràng: mỗi bản có một chủ và chỉ được nhận đúng một lần.
+
+E: <1>It can carry the session, not just a summary.</1> Start agents with <2/>: quit Claude Code, run <3/>, and Codex gets the shared workstream plus a private, temporary local projection of Claude's visible native history for exact details the bounded startup packet omitted. The remote server receives only the harness and session identity, never the local transcript path or body. Direct harness launches behave exactly as before.
+V: <1>Nó mang theo được cả phiên, không chỉ bản tóm tắt.</1> Mở agent bằng <2/>: thoát Claude Code, chạy <3/>, Codex sẽ nhận phần việc chung kèm một bản tạm, riêng tư trên máy của lịch sử Claude mà bạn thấy được, để tra những chi tiết mà gói khởi động có giới hạn đã bỏ qua. Máy chủ từ xa chỉ nhận tên công cụ và mã phiên, không bao giờ nhận đường dẫn hay nội dung cuộc trò chuyện trên máy. Mở công cụ trực tiếp thì mọi thứ vẫn như trước.
+
+E: <1>It captures the work itself, silently.</1> Lifecycle hooks record what happened (prompts, tool calls, session boundaries), sanitize it at a typed privacy boundary before anything is stored, and the server consolidates it into readable pages. You do not have to ask it to remember anything. The default path uses <2>zero LLM calls</2>: capture, search, and handoffs all work with no API key.
+V: <1>Tự ghi lại công việc, không làm phiền bạn.</1> Các hook chạy theo từng giai đoạn ghi lại những gì đã diễn ra (prompt, lệnh gọi công cụ, lúc mở và đóng phiên), lọc bỏ thông tin riêng tư trước khi lưu, rồi server gom lại thành các trang dễ đọc. Bạn không phải bảo nó ghi nhớ điều gì. Theo mặc định, app <2>không gọi LLM lần nào</2>: ghi lại, tìm kiếm và bàn giao đều chạy được mà không cần API key.
+
+E: Coming from another tool?
+V: Đang dùng công cụ khác?
+
+E: LLM/auth providers
+V: Nhà cung cấp LLM và đăng nhập
+
+E: Embedding providers
+V: Nhà cung cấp embedding

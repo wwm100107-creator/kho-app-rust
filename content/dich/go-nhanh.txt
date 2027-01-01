@@ -1,0 +1,13 @@
+# Gõ Nhanh | khaphanspace/gonhanh.org
+
+E: <1>📥 Tải GoNhanh.dmg</1>
+V: <1>📥 Tải GoNhanh.dmg</1>
+
+E: <1>Linux x86_64</1>
+V: <1>Linux x86_64</1>
+
+E: 🧪 Beta
+V: 🧪 Beta
+
+E: <1>📥 Tải gonhanh-linux.tar.gz</1>
+V: <1>📥 Tải gonhanh-linux.tar.gz</1>

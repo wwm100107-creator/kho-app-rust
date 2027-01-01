@@ -1,0 +1,16 @@
+# Reacher | reacherhq/check-if-email-exists
+
+E: This is open-source, but I also offer a <1>SaaS</1> solution that has <2/> packaged in a nice friendly web interface. If you are interested, find out more at <3>No2Bounce.com</3>. If you have any questions, you can contact me at <4>amaury@reacher.email</4>.
+V: Đây là mã nguồn mở, nhưng mình cũng có bản <1>dịch vụ trả phí</1> gói <2/> trong một giao diện web thân thiện. Nếu quan tâm, xem thêm ở <3>No2Bounce.com</3>. Có câu hỏi gì, bạn liên hệ <4>amaury@reacher.email</4>.
+
+E: 3 non-SaaS ways to get started with <1/>.
+V: 3 cách bắt đầu với <1/> mà không cần dịch vụ trả phí.
+
+E: 1. ⚙️ HTTP backend using Docker (popular method 🥇) [<1>Full docs</1>]
+V: 1. ⚙️ Máy chủ HTTP bằng Docker (cách được dùng nhiều nhất 🥇) [<1>Tài liệu đầy đủ</1>]
+
+E: This option allows you to run a HTTP backend using Docker 🐳, on a cloud instance or your own server. Please note that outbound port 25 must be open.
+V: Cách này cho bạn chạy máy chủ HTTP bằng Docker 🐳, trên đám mây hoặc máy chủ của bạn. Lưu ý cổng 25 chiều đi ra phải mở.
+
+E: Then send a <1/> request with the following body:
+V: Rồi gửi một yêu cầu <1/> với nội dung sau:

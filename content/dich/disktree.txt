@@ -1,0 +1,25 @@
+# disktree | tobi/disktree
+
+E: Find what is filling a disk, mark what should go, and remove it — with the volume's free space in view the whole time.
+V: Tìm thứ đang chiếm đầy ổ đĩa, đánh dấu thứ cần bỏ rồi xóa đi, và lúc nào cũng thấy ổ còn trống bao nhiêu.
+
+E: disktree is a treemap for Omarchy. It starts by scanning your home directory; the location picker switches to another folder, volume or SSH source. It draws every directory as a nested mosaic sized by its disk usage, and lets you walk into it with the keyboard or the mouse. Mark as much as you like; nothing happens until you review the list and commit, and the permanent path always asks first.
+V: disktree là bản đồ ô vuông cho Omarchy. App bắt đầu bằng việc quét thư mục cá nhân của bạn; ô chọn vị trí cho chuyển sang thư mục, ổ đĩa hoặc nguồn SSH khác. Mỗi thư mục được vẽ thành các ô lồng nhau, to nhỏ theo dung lượng, và bạn đi vào bên trong bằng bàn phím hoặc chuột. Cứ đánh dấu bao nhiêu tùy thích; chưa có gì xảy ra cho tới khi bạn xem lại danh sách và xác nhận, và xóa vĩnh viễn thì luôn hỏi lại trước.
+
+E: Built with <1>GPUI</1> through <2>gpui-omarchy</2>, so it follows your Omarchy theme and font, and behaves like the rest of the desktop.
+V: Làm bằng <1>GPUI</1> qua <2>gpui-omarchy</2>, nên app theo theme và phông chữ Omarchy của bạn, và hoạt động giống phần còn lại của desktop.
+
+E: Download <1/> (<2/> on ARM) from the <3>latest release</3>, unpack it, and run <4/> inside (or just copy <5/> onto your <6/>). Or build it:
+V: Tải <1/> (<2/> trên ARM) từ <3>bản phát hành mới nhất</3>, giải nén, rồi chạy <4/> bên trong (hoặc chỉ cần chép <5/> vào <6/> của bạn). Hoặc tự build:
+
+E: <1/> builds a release binary and puts three things under <2/> (no root needed):
+V: <1/> build bản phát hành và đặt ba thứ vào <2/> (không cần root):
+
+E: a desktop entry, so disktree is in the launcher and in a file manager's <1>Open with</1> for a directory (it adds a handler; it never becomes the default)
+V: mục trong menu app, để disktree có trong trình mở app và trong <1>Open with</1> của trình quản lý file khi bấm vào thư mục (chỉ thêm một lựa chọn, không bao giờ tự thành mặc định)
+
+E: an icon
+V: một icon
+
+E: <1/> installs system-wide; <2/> removes exactly what was installed.
+V: <1/> cài cho cả máy; <2/> gỡ đúng những gì đã cài.

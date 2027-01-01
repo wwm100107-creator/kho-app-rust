@@ -1,0 +1,28 @@
+# Pumpkin | Pumpkin-MC/Pumpkin
+
+E: <1>Website</1> • <2>Download</2> • <3>Docs</3> • <4>Matrix</4> • <5>Discord</5>
+V: <1>Trang web</1> • <2>Tải về</2> • <3>Tài liệu</3> • <4>Matrix</4> • <5>Discord</5>
+
+E: <1>Pumpkin</1> is a Minecraft server built entirely in Rust, offering a fast, efficient, and customizable experience. It prioritizes performance and player enjoyment while adhering to the core mechanics of the game.
+V: <1>Pumpkin</1> là máy chủ Minecraft viết hoàn toàn bằng Rust, nhanh, ít tốn máy và tùy chỉnh được. Nó ưu tiên hiệu năng và niềm vui của người chơi, mà vẫn giữ đúng cách chơi gốc.
+
+E: Pumpkin is currently under heavy development.
+V: Pumpkin đang được phát triển mạnh, chưa hoàn thiện.
+
+E: <1>See what needs to be done before the 1.0.0 Release</1>
+V: <1>Xem những việc cần làm trước bản 1.0.0</1>
+
+E: Install on Linux / macOS:
+V: Cài trên Linux / macOS:
+
+E: Or grab a prebuilt binary from the <1>Download page</1> (also available on <2>GitHub Releases</2>). See the <3>Quick Start guide</3> and <4>Documentation</4> for setup details.
+V: Hoặc lấy file chạy sẵn ở <1>trang tải về</1> (cũng có trên <2>GitHub Releases</2>). Cách cài đặt chi tiết xem ở <3>hướng dẫn nhanh</3> và <4>tài liệu</4>.
+
+E: Prebuilt Linux binaries require glibc. Alpine Linux uses musl, so the binaries do not run on a standard Alpine installation. On an Alpine host with Docker, use the <1>official Pumpkin container image</1>, which includes a glibc-based userspace.
+V: File chạy sẵn cho Linux cần glibc. Alpine Linux dùng musl nên không chạy được trên bản Alpine thông thường. Nếu máy Alpine có Docker, hãy dùng <1>image container chính thức của Pumpkin</1>, trong đó đã có sẵn glibc.
+
+E: <1>Performance</1>: Leveraging multi-threading for maximum speed and efficiency.
+V: <1>Hiệu năng</1>: dùng nhiều luồng để nhanh và hiệu quả nhất.
+
+E: <1>Compatibility</1>: Supports the latest Java & Bedrock Minecraft server version while adhering to vanilla game mechanics.
+V: <1>Tương thích</1>: hỗ trợ phiên bản máy chủ Minecraft Java và Bedrock mới nhất, giữ đúng cách chơi gốc.

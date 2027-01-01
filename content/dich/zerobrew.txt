@@ -1,0 +1,25 @@
+# zerobrew | zerobrewhq/zerobrew
+
+E: <1>zerobrew brings uv-style architecture to Homebrew packages on macOS and Linux.</1>
+V: <1>zerobrew mang kiến trúc kiểu uv tới các gói Homebrew trên macOS và Linux.</1>
+
+E: The installer updates your shell config. After it finishes, restart your terminal or run the <1/> command it prints.
+V: Bộ cài sẽ sửa file cấu hình shell của bạn. Cài xong, mở lại terminal hoặc chạy lệnh <1/> mà nó in ra.
+
+E: Or via Homebrew:
+V: Hoặc qua Homebrew:
+
+E: Update zerobrew
+V: Cập nhật zerobrew
+
+E: If you used the standalone installer, let <1/> update itself, or rerun the installer:
+V: Nếu bạn dùng bộ cài riêng, để <1/> tự cập nhật, hoặc chạy lại bộ cài:
+
+E: <1/> downloads the latest release's binaries for your platform, checks them against the release's <2/>, and replaces <3/>, plus <4/> and <5/> when they are installed beside it. It only replaces them once the new <6/> runs, and swaps <7/> last, so running it again finishes an interrupted update. Man pages the installer put in <8/> beside the <9/> directory are rewritten too. It leaves your shell configuration alone. Homebrew installs are refused; update those with Homebrew.
+V: <1/> tải file chạy mới nhất cho máy bạn, đối chiếu với <2/> của bản phát hành, rồi thay <3/>, và cả <4/>, <5/> nếu chúng được cài cạnh đó. Nó chỉ thay khi <6/> mới chạy được, và đổi <7/> sau cùng, nên nếu bị ngắt giữa chừng, chạy lại là xong. Các trang hướng dẫn mà bộ cài đặt trong <8/> cạnh thư mục <9/> cũng được ghi lại. Nó không đụng tới cấu hình shell. Bản cài bằng Homebrew thì bị từ chối; hãy cập nhật bằng Homebrew.
+
+E: If you installed with Homebrew:
+V: Nếu bạn cài bằng Homebrew:
+
+E: If you installed from the old <1/> tap, it's no longer updated. Switch to the new one:
+V: Nếu bạn cài từ tap <1/> cũ thì tap đó không còn được cập nhật. Chuyển sang tap mới:

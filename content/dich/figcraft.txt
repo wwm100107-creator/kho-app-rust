@@ -1,0 +1,25 @@
+# FigCraft | storytold/figcraft
+
+E: <1>Interface design and prototyping: open source, collaborative and built in pure Rust.</1><2/> Frames, auto layout, components and variants, vector networks, styles, variables and prototypes,<3/> in a native app that opens instantly and works offline. Open source, and yours.
+V: <1>Thiết kế giao diện và làm bản mẫu: mã nguồn mở, làm việc chung được, viết hoàn toàn bằng Rust.</1><2/> Frame, auto layout, component và biến thể, mạng vector, style, biến và bản mẫu bấm được,<3/> trong một app gốc mở tức thì và dùng được khi không có mạng. Mã nguồn mở, và là của bạn.
+
+E: <1><2>FigCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>FigCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/><3><4>Ridgeline</4>: auto layout screens built from components, with Light and Dark modes from one set of colour variables · <5/></3>
+V: <1/> <2/><3><4>Ridgeline</4>: các màn hình auto layout dựng từ component, có chế độ Light và Dark từ cùng một bộ biến màu · <5/></3>
+
+E: <1>ArtCraft is a community of artists from all walks of life.</1> Designers, illustrators, developers, musicians, game makers — if you make things, you're one of us. <2><3>Come say hi on Discord</3>.</2>
+V: <1>ArtCraft là cộng đồng của những người sáng tạo thuộc đủ mọi ngành.</1> Nhà thiết kế, họa sĩ minh họa, lập trình viên, nhạc sĩ, người làm game: bạn làm ra thứ gì đó thì bạn là người nhà. <2><3>Vào Discord chào một tiếng nhé</3>.</2>
+
+E: The toolbar, layers panel, Design panel, menus and shortcuts sit right where your hands expect them.
+V: Thanh công cụ, bảng layer, bảng Design, menu và phím tắt nằm đúng chỗ tay bạn quen.
+
+E: A Rust engine with a persistent document model: edits touch only what changed, so creating a node in a 20,000-node file takes a fraction of a millisecond. No Electron, no web view.
+V: Engine Rust với mô hình tài liệu chỉ cập nhật phần thay đổi: tạo một node trong file 20.000 node chỉ mất một phần nhỏ của mili giây. Không Electron, không trình duyệt nhúng.
+
+E: 🔌 Offline and private
+V: 🔌 Không cần mạng, riêng tư
+
+E: Your files are plain <1/> archives on your own disk. No account, no telemetry, and nothing leaves your computer unless you share a file (<2>what sharing sends where</2>). SVG, PNG, JPG, WebP and PDF in and out; <3/> files open (best effort), and so do designs exported as the public REST API file JSON, with their prototypes and variables.
+V: File của bạn là file nén <1/> bình thường nằm trên ổ đĩa của bạn. Không tài khoản, không thu thập dữ liệu, không có gì rời khỏi máy trừ khi bạn chia sẻ file (<2>chia sẻ thì gửi gì, tới đâu</2>). Nhập và xuất SVG, PNG, JPG, WebP và PDF; mở được file <3/> (ở mức tốt nhất có thể), và cả thiết kế xuất thành file JSON của REST API công khai, kèm bản mẫu và biến.

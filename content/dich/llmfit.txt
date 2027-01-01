@@ -1,0 +1,13 @@
+# llmfit | AlexsJones/llmfit
+
+E: Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. <1/> inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations.
+V: Xem phần cứng của bạn chạy thoải mái được những mô hình ngôn ngữ lớn (LLM) mã nguồn mở nào. <1/> xem CPU, RAM, GPU, VRAM và bộ tăng tốc của máy rồi gợi ý mô hình ở các mức lượng tử hóa thông dụng.
+
+E: <1>🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it.</1> Point llmfit at a Kubernetes cluster (<2/>), a Ray dashboard, or a hand-written <3/>. It ranks a model family's vLLM-servable variants against the GPUs that are free right now, lays one model out as replicas, or packs several different models onto the same nodes, and shows which GPUs each one takes with an estimate of concurrent sessions. Press <4/> in the TUI, or run <5/> or <6/>. <7>Read the cluster guide →</7>
+V: <1>🖧 Mới: chế độ cụm máy, lên kế hoạch cụm GPU sẽ phục vụ gì trước khi chạy.</1> Cho llmfit xem một cụm Kubernetes (<2/>), một bảng điều khiển Ray, hoặc file <3/> tự viết. Nó xếp hạng các phiên bản chạy được bằng vLLM của một họ mô hình theo số GPU đang rảnh, trải một mô hình thành nhiều bản sao, hoặc xếp nhiều mô hình khác nhau lên cùng các máy, và cho biết mỗi mô hình chiếm GPU nào cùng ước lượng số phiên chạy cùng lúc. Bấm <4/> trong giao diện terminal, hoặc chạy <5/> hay <6/>. <7>Đọc hướng dẫn về cụm máy →</7>
+
+E: <1>📊 New: benchmark & share — real numbers from your machine, better estimates for everyone.</1> Download a model, serve it, and measure real tok/s on your hardware — then contribute the results back to the project as a PR, straight from the TUI. No <2/> CLI, no third-party account. Every run is saved locally first, your own measurements replace estimates in the fit table, and each merged submission ships in the next release: anyone on identical hardware gets measured <3/> numbers before they ever run a benchmark. <4>Follow the step-by-step benchmarking guide →</4>
+V: <1>📊 Mới: đo và chia sẻ, số thật từ máy bạn, ước lượng tốt hơn cho mọi người.</1> Tải một mô hình, chạy nó và đo số token mỗi giây thật trên phần cứng của bạn, rồi gửi kết quả cho dự án bằng một PR, ngay trong giao diện terminal. Không cần công cụ <2/>, không cần tài khoản bên thứ ba. Mỗi lần đo được lưu trên máy trước, số bạn tự đo thay cho ước lượng trong bảng, và mỗi kết quả được nhận sẽ có trong bản phát hành sau: ai dùng phần cứng giống hệt sẽ có số <3/> đo thật mà không phải tự đo. <4>Làm theo hướng dẫn đo từng bước →</4>
+
+E: Non-Interactive
+V: Không tương tác

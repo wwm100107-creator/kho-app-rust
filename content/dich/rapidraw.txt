@@ -1,0 +1,37 @@
+# RapidRAW | CyberTimon/RapidRAW
+
+E: A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind.
+V: Trình chỉnh ảnh RAW đẹp, không làm hỏng ảnh gốc, xử lý bằng GPU và chú trọng tốc độ.
+
+E: RapidRAW is a modern, high-performance alternative to Adobe Lightroom®. It delivers a simple, beautiful editing experience in a lightweight package for Windows, macOS, Linux, and Android.
+V: RapidRAW là lựa chọn hiện đại, nhanh, thay cho Adobe Lightroom®. App gọn nhẹ mà vẫn cho bạn chỉnh ảnh đơn giản, đẹp mắt trên Windows, macOS, Linux và Android.
+
+E: I started developing this project as a personal challenge when I was 18. My goal was to create a high-performance tool for my own photography workflow while deepening my understanding of React, WGSL and Rust.
+V: Mình bắt đầu dự án này năm 18 tuổi, như một thử thách cho bản thân. Mình muốn có một công cụ nhanh để xử lý ảnh mình chụp, đồng thời hiểu sâu hơn về React, WGSL và Rust.
+
+E: Download RapidRAW
+V: Tải RapidRAW
+
+E: Get the latest release for Windows, macOS, Linux, and Android. Packaged and ready to run.
+V: Lấy bản mới nhất cho Windows, macOS, Linux và Android. Tải về là chạy được ngay.
+
+E: <1><2>Download Latest Version →</2></1>
+V: <1><2>Tải bản mới nhất →</2></1>
+
+E: Learn how RapidRAW works with step-by-step tutorials, from adjustments to masking.
+V: Tìm hiểu cách RapidRAW hoạt động qua hướng dẫn từng bước, từ chỉnh thông số tới tạo vùng chọn (mask).
+
+E: <1><2>View Tutorials & Docs →</2></1>
+V: <1><2>Xem hướng dẫn và tài liệu →</2></1>
+
+E: <1>For Who Is This?</1>
+V: <1>App này dành cho ai?</1>
+
+E: RapidRAW is for photographers who love to edit their photos in a <1>clean, fast, and simple workflow</1>. It prioritizes speed, a beautiful user interface, and powerful tools that let you achieve your creative color vision quickly.
+V: RapidRAW dành cho người chụp ảnh thích chỉnh ảnh theo <1>quy trình gọn, nhanh và đơn giản</1>. App ưu tiên tốc độ, giao diện đẹp và các công cụ mạnh, để bạn nhanh chóng có được màu sắc như ý.
+
+E: <1/> <2/> <3>Library & Culling View</3>
+V: <1/> <2/> <3>Màn hình thư viện và lọc ảnh</3>
+
+E: <1/> <2/> <3>Editor View</3>
+V: <1/> <2/> <3>Màn hình chỉnh ảnh</3>

@@ -1,0 +1,34 @@
+# sem | Ataraxy-Labs/sem
+
+E: <1>Part of the <2>Ataraxy Labs</2> stack</1>: agent-native infrastructure for software development. See also: <3>weave</3> (entity-level git merge driver) · <4>inspect</4> (semantic code review) · <5>opensessions</5> (tmux sidebar for coding agents).
+V: <1>Thuộc bộ công cụ của <2>Ataraxy Labs</2></1>: hạ tầng phát triển phần mềm làm cho agent. Xem thêm: <3>weave</3> (gộp code git theo từng hàm, lớp) · <4>inspect</4> (duyệt code theo ngữ nghĩa) · <5>opensessions</5> (thanh bên tmux cho agent viết code).
+
+E: Read the manifesto: <1/> · Essays: <2/> · LLMs: <3/>
+V: Đọc tuyên ngôn: <1/> · Bài viết: <2/> · Cho LLM: <3/>
+
+E: <1>Semantic version control built on Git.</1><2/> Instead of lines changed, sem tells you what entities changed: functions, methods, classes.
+V: <1>Quản lý phiên bản theo ngữ nghĩa, xây trên Git.</1><2/> Thay vì báo dòng nào đổi, sem cho biết thành phần nào đổi: hàm, phương thức, class.
+
+E: <1>Why sem?</1> · <2>Using sem with agents</2> · <3>Install</3> · <4>Commands</4> · <5>Agents (MCP)</5> · <6>Cloud consent</6> · <7>Releases</7>
+V: <1>Vì sao chọn sem?</1> · <2>Dùng sem với agent</2> · <3>Cài đặt</3> · <4>Các lệnh</4> · <5>Agent (MCP)</5> · <6>Đồng ý dùng đám mây</6> · <7>Các bản phát hành</7>
+
+E: sem is a semantic version control tool that works on top of Git. It parses your code with tree-sitter, extracts every function, class, and method as an entity, and diffs at the entity level instead of lines. This means you see "function <1/> was modified" instead of "lines x-y changed."
+V: sem là công cụ quản lý phiên bản theo ngữ nghĩa, chạy trên nền Git. Nó phân tích code bằng tree-sitter, tách từng hàm, class và phương thức thành một thành phần, rồi so sánh theo thành phần thay vì theo dòng. Nhờ vậy bạn thấy "hàm <1/> đã bị sửa" thay vì "dòng x-y đã đổi."
+
+E: It works in any Git repo with no setup.
+V: Chạy được trong mọi repo Git, không cần thiết lập.
+
+E: Cloud-backed queries are opt-in per repo: logging in does not upload a repo or send a query. See the <1>cloud consent flow</1> for the public/private repo states, preview screen, local audit log, and forget controls.
+V: Truy vấn qua đám mây chỉ bật khi bạn đồng ý, theo từng repo: đăng nhập không làm repo bị tải lên hay gửi truy vấn đi. Xem <1>các bước đồng ý dùng đám mây</1> để biết về trạng thái repo công khai/riêng tư, màn hình xem trước, nhật ký trên máy và cách xóa.
+
+E: Using sem with agents
+V: Dùng sem với agent
+
+E: Four questions, four verbs. Every verb takes <1/>.
+V: Bốn câu hỏi, bốn lệnh. Lệnh nào cũng nhận <1/>.
+
+E: For files with no extension at all, sem detects the language automatically from content (shebang lines, vim modelines, and structural heuristics like <1/>/<2/>/<3/> statements). This covers 30+ languages with no config needed.
+V: Với file không có phần mở rộng, sem tự nhận ra ngôn ngữ từ nội dung (dòng shebang, vim modeline, và dấu hiệu trong cấu trúc như câu lệnh <1/>/<2/>/<3/>). Cách này nhận được hơn 30 ngôn ngữ mà không cần cấu hình gì.
+
+E: Verb
+V: Lệnh

@@ -1,0 +1,13 @@
+# Zed | zed-industries/zed
+
+E: Welcome to Zed, a high-performance, multiplayer code editor from the creators of <1>Atom</1> and <2>Tree-sitter</2>.
+V: Zed là trình soạn code tốc độ cao, cho nhiều người cùng viết một lúc, do nhóm từng làm ra <1>Atom</1> và <2>Tree-sitter</2> phát triển.
+
+E: On macOS, Linux, and Windows you can <1>download Zed directly</1> or install Zed via your local package manager (<2>macOS</2>/<3>Linux</3>/<4>Windows</4>).
+V: Trên macOS, Linux và Windows, bạn có thể <1>tải Zed trực tiếp</1> hoặc cài qua trình quản lý gói của máy (<2>macOS</2>/<3>Linux</3>/<4>Windows</4>).
+
+E: Other platforms are not yet available:
+V: Các nền tảng khác chưa có:
+
+E: Web (<1>tracking discussion</1>)
+V: Web (<1>nơi theo dõi tiến độ</1>)

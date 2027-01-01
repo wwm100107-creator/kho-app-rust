@@ -1,0 +1,22 @@
+# resvg | linebender/resvg
+
+E: <1>resvg</1> is an <2>SVG</2> rendering library.
+V: <1>resvg</1> là thư viện vẽ <2>SVG</2>.
+
+E: It can be used as a Rust library, as a C library, and as a CLI application to render static SVG files.
+V: Dùng được như thư viện Rust, thư viện C, hoặc công cụ dòng lệnh để vẽ file SVG tĩnh.
+
+E: The core idea is to make a fast, small, portable SVG library with the goal to support the whole SVG spec.
+V: Ý tưởng chính là làm một thư viện SVG nhanh, nhỏ, chạy trên nhiều nền tảng, hướng tới hỗ trợ trọn đặc tả SVG.
+
+E: Designed for edge-cases
+V: Làm ra cho cả những trường hợp hiếm
+
+E: SVG is a very complicated format with a large specification (SVG 1.1 is almost 900 pages). You basically need a web browser to handle all of it. But the truth is that even browsers fail at this (see <1>SVG support</1>). Yes, unlike <2/>, browsers do support dynamic SVG features like animations and scripting. But using a browser to render SVG <3>correctly</3> is sadly not an option.
+V: SVG là định dạng rất phức tạp với đặc tả đồ sộ (SVG 1.1 dài gần 900 trang). Về cơ bản bạn cần cả một trình duyệt web mới xử lý hết được. Nhưng sự thật là ngay cả trình duyệt cũng làm chưa đúng (xem <1>SVG support</1>). Đúng là, khác với <2/>, trình duyệt hỗ trợ các tính năng động như hoạt hình và script. Nhưng dùng trình duyệt để vẽ SVG cho <3>đúng</3> thì tiếc là không được.
+
+E: To prove its correctness, <1/> has a vast test suite that includes around 1600 tests. And those are only SVG-to-PNG regression tests. This doesn't include tests in <2/> dependencies. And the best thing is that <3/> test suite is available to everyone. It's not tied to <4/> in any way. Which should help people who plan to develop their own SVG libraries.
+V: Để chứng minh mình làm đúng, <1/> có bộ kiểm thử rất lớn, khoảng 1600 bài. Đó mới chỉ là bài kiểm việc chuyển SVG sang PNG, chưa tính các bài trong gói phụ thuộc của <2/>. Hay nhất là bộ kiểm thử của <3/> mở cho tất cả mọi người, không gắn với <4/> theo bất kỳ cách nào, nên giúp được ai định tự làm thư viện SVG.
+
+E: It's hard not to mention safety when we talk about Rust and processing of a random input. And we're talking not only about SVG/XML, but also about CSS, TTF, PNG, JPEG, GIF, and GZIP.
+V: Nói tới Rust và việc xử lý dữ liệu lạ thì khó mà không nhắc tới an toàn. Và không chỉ SVG/XML, mà còn cả CSS, TTF, PNG, JPEG, GIF và GZIP.

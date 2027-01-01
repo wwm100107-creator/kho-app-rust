@@ -1,0 +1,16 @@
+# Jujutsu (jj) | jj-vcs/jj
+
+E: Jujutsu—a version control system
+V: Jujutsu: hệ thống quản lý phiên bản
+
+E: <1><2>Homepage</2> • </1> <3><4>Installation</4> • </3> <5><6>Getting Started</6> • </5> <7><8>Development Roadmap</8> • </7> <9><10>Contributing</10></9>
+V: <1><2>Trang chủ</2> • </1> <3><4>Cài đặt</4> • </3> <5><6>Bắt đầu</6> • </5> <7><8>Kế hoạch phát triển</8> • </7> <9><10>Đóng góp</10></9>
+
+E: Jujutsu is a powerful <1>version control system</1> for software projects. You use it to get a copy of your code, track changes to the code, and finally publish those changes for others to see and use. It is designed from the ground up to be easy to use—whether you're new or experienced, working on brand new projects alone, or large scale software projects with large histories and teams.
+V: Jujutsu là <1>hệ thống quản lý phiên bản</1> mạnh cho dự án phần mềm. Bạn dùng nó để lấy code về, theo dõi thay đổi, rồi công bố thay đổi cho người khác xem và dùng. Nó được thiết kế từ đầu để dễ dùng, dù bạn mới hay đã giàu kinh nghiệm, làm dự án nhỏ một mình hay dự án lớn có lịch sử dài và nhiều nhóm.
+
+E: Jujutsu is unlike most other systems, because internally it abstracts the user interface and version control algorithms from the <1>storage systems</1> used to serve your content. This allows it to serve as a VCS with many possible physical backends, that may have their own data or networking models—like <2>Mercurial</2> or <3>Breezy</3>, or hybrid systems like Google's cloud-based design, <4>Piper/CitC</4>.
+V: Jujutsu khác hầu hết hệ thống khác ở chỗ bên trong nó tách giao diện và thuật toán quản lý phiên bản khỏi <1>nơi lưu trữ</1> nội dung. Nhờ vậy nó dùng được với nhiều kiểu lưu trữ khác nhau, mỗi kiểu có thể có cách tổ chức dữ liệu và mạng riêng, như <2>Mercurial</2> hay <3>Breezy</3>, hoặc hệ thống lai như thiết kế trên đám mây của Google, <4>Piper/CitC</4>.
+
+E: Today, we use Git repositories as a storage layer to serve and track content, making it <1>compatible with many of your favorite Git-based tools, right now!</1> However, note that only commits and files are stored in Git; bookmarks (branches) and other higher-level metadata are stored in custom storage outside of Git. All core developers use Jujutsu to develop Jujutsu, right here on GitHub. But it should hopefully work with your favorite Git forges, too.
+V: Hiện chúng tôi dùng repo Git làm lớp lưu trữ, nên nó <1>dùng được ngay với nhiều công cụ Git bạn thích!</1> Lưu ý là chỉ commit và file được lưu trong Git; bookmark (nhánh) và dữ liệu cấp cao khác nằm ở nơi lưu riêng ngoài Git. Mọi lập trình viên chính đều dùng Jujutsu để phát triển Jujutsu, ngay trên GitHub này. Hy vọng nó cũng chạy tốt với nơi giữ mã Git mà bạn hay dùng.

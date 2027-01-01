@@ -1,0 +1,46 @@
+# Hickory DNS | hickory-dns/hickory-dns
+
+E: A Rust based DNS client, server, and resolver, built to be safe and secure from the ground up.
+V: DNS client, máy chủ và bộ phân giải viết bằng Rust, được làm an toàn và bảo mật ngay từ đầu.
+
+E: This repo consists of multiple crates:
+V: Repo này gồm nhiều crate:
+
+E: <1><2>Hickory DNS</2></1>
+V: <1><2>Hickory DNS</2></1>
+
+E: Provides the <1/> binary for running a DNS server.
+V: Cung cấp file chạy <1/> để dựng máy chủ DNS.
+
+E: <1><2>Proto</2></1>
+V: <1><2>Proto</2></1>
+
+E: Low-level DNS library, including message encoding/decoding and DNS transports.
+V: Thư viện DNS mức thấp, gồm mã hóa/giải mã thông điệp và các cách truyền DNS.
+
+E: <1><2>Net</2></1>
+V: <1><2>Net</2></1>
+
+E: Implementations of DNS transport protocols, DNSSEC support, and a DNS client.
+V: Các giao thức truyền DNS, hỗ trợ DNSSEC và một DNS client.
+
+E: <1><2>Server</2></1>
+V: <1><2>Server</2></1>
+
+E: Used to build DNS servers. The <1/> binary makes use of this library.
+V: Dùng để xây máy chủ DNS. File chạy <1/> dùng thư viện này.
+
+E: <1><2>Resolver</2></1>
+V: <1><2>Resolver</2></1>
+
+E: Utilizes the client library to perform DNS resolution. Can be used in place of the standard OS resolution facilities.
+V: Dùng thư viện client để phân giải DNS. Có thể thay cho phần phân giải sẵn có của hệ điều hành.
+
+E: <1>NOTICE</1> This project was rebranded from Trust-DNS to Hickory DNS and has been moved to the <2/> organization and repo.
+V: <1>LƯU Ý</1> Dự án này đã đổi tên từ Trust-DNS sang Hickory DNS và chuyển sang tổ chức, repo <2/>.
+
+E: Build a safe and secure DNS server and client with modern features.
+V: Làm máy chủ và client DNS an toàn, bảo mật, có tính năng hiện đại.
+
+E: No panics, all code is guarded
+V: Không bị panic, mọi đoạn code đều được canh chừng

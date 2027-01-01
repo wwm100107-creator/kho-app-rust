@@ -1,0 +1,40 @@
+# DBDelve | ShayanAbbas1/dbdelve
+
+E: DBDelve is a <1>fast, native database client</1> for macOS, Linux and Windows. Built in Rust with GPUI. It comes with an AI assistant panel, MCP server (on linux and mac, windows coming soon), native dashboards using LUAU and JSON that you or your agents can write and the app renders them.
+V: DBDelve là <1>app cơ sở dữ liệu nhanh, chạy thẳng trên máy</1>, cho macOS, Linux và Windows. Viết bằng Rust với GPUI. App có khung trợ lý AI, MCP server (trên Linux và Mac, Windows sắp có), và bảng điều khiển viết bằng LUAU và JSON do bạn hoặc agent soạn rồi app vẽ ra.
+
+E: Connect to <1>13 database engines</1> natively or use ODBC. Work with your own <2>AI agents through chat or MCP, use your own sub and harness</2> and build <3>interactive dashboards</3> from queries or files.
+V: Kết nối trực tiếp tới <1>13 loại cơ sở dữ liệu</1> hoặc dùng ODBC. Làm việc với <2>AI agent của bạn qua trò chuyện hoặc MCP, bằng gói đăng ký và công cụ của chính bạn</2>, và dựng <3>bảng điều khiển tương tác</3> từ truy vấn hoặc file.
+
+E: <1><2>Download</2></1> · <3>Install</3> · <4>Guides</4> · <5>Discord</5>
+V: <1><2>Tải về</2></1> · <3>Cài đặt</3> · <4>Hướng dẫn</4> · <5>Discord</5>
+
+E: Free and open source, with no paywalls or telemetry.
+V: Miễn phí, mã nguồn mở, không khóa tính năng để thu tiền, không thu thập dữ liệu sử dụng.
+
+E: PostgreSQL benchmark
+V: Đo với PostgreSQL
+
+E: DBDelve 0.3.6
+V: DBDelve 0.3.6
+
+E: DBeaver 25.3.1
+V: DBeaver 25.3.1
+
+E: Cold launch
+V: Mở app lần đầu
+
+E: Idle memory
+V: Bộ nhớ khi rảnh
+
+E: <1>133 MB</1>
+V: <1>133 MB</1>
+
+E: 606 MB
+V: 606 MB
+
+E: Display 1,000 rows
+V: Hiện 1.000 dòng
+
+E: Display 1 million rows
+V: Hiện 1 triệu dòng

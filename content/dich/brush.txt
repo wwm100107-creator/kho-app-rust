@@ -1,0 +1,25 @@
+# Brush | ArthurBrussee/brush
+
+E: <1> Massive thanks to <2>@GradeEterna</2> for the beautiful scenes </1>
+V: <1> Cảm ơn <2>@GradeEterna</2> rất nhiều vì những khung cảnh tuyệt đẹp </1>
+
+E: Brush is a 3D reconstruction engine using <1>Gaussian splatting</1>. It works on a wide range of systems: <2>macOS/windows/linux</2>, <3>AMD/Nvidia/Intel</3> cards, <4>Android</4>, and in a <5>browser</5>. To achieve this, it uses WebGPU compatible tech and the <6>Burn</6> machine learning framework.
+V: Brush là công cụ dựng lại cảnh 3D bằng <1>Gaussian splatting</1>. Nó chạy trên rất nhiều hệ: <2>macOS/windows/linux</2>, card <3>AMD/Nvidia/Intel</3>, <4>Android</4>, và cả trong <5>trình duyệt</5>. Để làm được vậy, nó dùng công nghệ tương thích WebGPU và bộ khung học máy <6>Burn</6>.
+
+E: Machine learning for real time rendering has tons of potential, but most ML tools don't work well with it: Rendering requires realtime interactivity, usually involve dynamic shapes & computations, don't run on most platforms, and it can be cumbersome to ship apps with large CUDA deps. Brush on the other hand produces simple dependency free binaries, runs on nearly all devices, without any setup.
+V: Học máy cho dựng hình tức thời có nhiều tiềm năng, nhưng phần lớn công cụ học máy không hợp với việc này: dựng hình cần phản hồi ngay, hay có kích thước và phép tính thay đổi liên tục, nhiều công cụ không chạy được trên đa số nền tảng, và phát hành app kèm bộ CUDA lớn thì rất cồng kềnh. Brush thì cho ra file chạy đơn giản, không cần cài thêm gì, chạy trên gần như mọi thiết bị mà không phải thiết lập.
+
+E: <1><2>Try the web demo</2> <3/> </1> <4>NOTE: Only works on Chrome and Edge. Firefox and Safari are hopefully supported soon)</4>
+V: <1><2>Dùng thử trên web</2> <3/> </1> <4>LƯU Ý: chỉ chạy trên Chrome và Edge. Firefox và Safari hy vọng sẽ sớm được hỗ trợ)</4>
+
+E: Training
+V: Huấn luyện
+
+E: Brush takes in COLMAP data or datasets in the Nerfstudio format. Training is fully supported natively, on mobile, and in a browser. While training you can interact with the scene and see the training dynamics live, and compare the current rendering to input views as the training progresses.
+V: Brush nhận dữ liệu COLMAP hoặc bộ dữ liệu theo định dạng Nerfstudio. Huấn luyện chạy được trên máy tính, điện thoại và trình duyệt. Trong lúc huấn luyện, bạn vẫn xoay ngắm cảnh, xem diễn biến trực tiếp và so hình đang dựng với ảnh gốc.
+
+E: It also supports masking images:
+V: App cũng hỗ trợ che bớt vùng ảnh:
+
+E: Images with transparency. This will force the final splat to match the transparency of the input.
+V: Ảnh có nền trong suốt. Cách này buộc kết quả cuối khớp với độ trong suốt của ảnh gốc.

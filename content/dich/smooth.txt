@@ -1,0 +1,25 @@
+# Smooth | fursonek/smooth
+
+E: A shell for Windows 11: a floating bar of glass islands, and one pill that grows into whatever you need.
+V: Giao diện mới cho Windows 11: một thanh nổi gồm các ô kính, và một viên nhỏ nở ra thành đúng thứ bạn cần.
+
+E: <1>Download</1> · <2>Discord</2> · <3>What is new</3>
+V: <1>Tải về</1> · <2>Discord</2> · <3>Có gì mới</3>
+
+E: Smooth takes the place of the taskbar, the Start menu, Alt+Tab and the quick settings. It is one native program written in Rust, drawn by the compositor that Windows itself uses. No browser engine, no background service, no account.
+V: Smooth thay cho taskbar, menu Start, Alt+Tab và bảng cài đặt nhanh. Đây là một chương trình gốc viết bằng Rust, vẽ bằng chính bộ ghép hình mà Windows dùng. Không nhúng trình duyệt, không có dịch vụ chạy ngầm, không cần tài khoản.
+
+E: <1>State: 0.7, early.</1> It runs, and it is careful with your taskbar, but it is young, so expect rough edges. <2/> starts it next to the normal taskbar and changes nothing.
+V: <1>Tình trạng: bản 0.7, còn mới.</1> App chạy được và cẩn thận với taskbar của bạn, nhưng còn non trẻ nên sẽ có chỗ chưa trau chuốt. <2/> cho app chạy bên cạnh taskbar thường mà không thay đổi gì.
+
+E: <1>The bar</1> has one island per thing: apps, date and weather, memory, processor, graphics card, disks, network, AI plan limits, GitHub activity, screen time, wallpaper. Drag islands and apps to reorder them, within the middle of the bar or to one of its ends, or put them all on one strip of glass from side to side. Icons grow under the pointer, windows show live previews that can be dragged to where the window should go, a program that wants you turns amber. It appears on every screen, at the bottom, at the top or upright at one of the sides. It can hide by itself, always or only while a window reaches it: touch the edge of the screen and it comes out from under the pointer, spreading to both sides. If you like, it also comes out when a program wants you.
+V: <1>Thanh nổi</1> có một ô cho mỗi thứ: app, ngày và thời tiết, bộ nhớ, bộ xử lý, card đồ họa, ổ đĩa, mạng, hạn mức gói AI, hoạt động GitHub, thời gian dùng máy, hình nền. Kéo các ô và app để đổi thứ tự, trong phần giữa hoặc ra một đầu của thanh, hay đặt hết lên một dải kính chạy suốt từ trái sang phải. Icon phóng to dưới con trỏ, cửa sổ có hình xem trước trực tiếp kéo được tới chỗ cần đặt, chương trình nào cần bạn thì đổi sang màu hổ phách. Thanh hiện trên mọi màn hình, ở dưới, ở trên hoặc dựng đứng ở một bên. Thanh có thể tự ẩn, luôn luôn hoặc chỉ khi có cửa sổ chạm tới: chạm mép màn hình là thanh hiện ra từ dưới con trỏ và lan sang hai bên. Nếu muốn, thanh cũng hiện ra khi có chương trình cần bạn.
+
+E: <1/> is a percentage unless there is an <2/>. <3/> is a date or Unix seconds, <4/> is how long the limit runs; both may be left out. For several accounts, give a list of these, or <5/>. The file is read again as soon as it changes, an address every five minutes.
+V: <1/> là phần trăm đã dùng, trừ khi có thêm <2/>. <3/> là ngày hoặc số giây Unix, <4/> là hạn mức kéo dài bao lâu; bỏ trống cả hai cũng được. Có nhiều tài khoản thì ghi một danh sách các mục này, hoặc <5/>. File vừa đổi là Smooth đọc lại ngay, còn địa chỉ web thì năm phút đọc một lần.
+
+E: Where you pay by use there is no share, only what is left. Give that instead, or next to the windows:
+V: Dịch vụ tính tiền theo lượng dùng thì không có phần trăm, chỉ có số tiền còn lại. Khi đó hãy ghi số còn lại, thay cho các hạn mức hoặc ghi kèm bên cạnh:
+
+E: <1>Files of others.</1> The list of notifications of Windows, the recent files, the names of new downloads if you want to be told, the lists of games of Steam, and what T3 Code, the Claude app, Codex, Copilot, OpenCode and Orca keep about limits and sessions. Changed are only the status line of Claude Code when you connect it, with a copy of the old file beside it, and the shortcut to a recent file that you take off the list.
+V: <1>File của chương trình khác.</1> Smooth đọc danh sách thông báo của Windows, các file mở gần đây, tên file mới tải về (nếu bạn muốn được báo), danh sách game của Steam, và những gì T3 Code, app Claude, Codex, Copilot, OpenCode và Orca lưu về hạn mức và phiên làm việc. Chỉ có hai thứ bị sửa: dòng trạng thái của Claude Code khi bạn kết nối nó (file cũ được chép lại để bên cạnh), và lối tắt của một file gần đây mà bạn gỡ khỏi danh sách.

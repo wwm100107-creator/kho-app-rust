@@ -1,0 +1,28 @@
+# Relay | meta/relay
+
+E: Relay is a JavaScript framework for building data-driven React applications.
+V: Relay là bộ khung JavaScript để làm app React xoay quanh dữ liệu.
+
+E: <1>Declarative:</1> Never again communicate with your data store using an imperative API. Simply declare your data requirements using GraphQL and let Relay figure out how and when to fetch your data.
+V: <1>Khai báo:</1> không còn phải tự tay ra lệnh cho kho dữ liệu. Chỉ cần khai báo bạn cần dữ liệu gì bằng GraphQL, Relay tự lo lấy thế nào và lúc nào.
+
+E: <1>Colocation:</1> Queries live next to the views that rely on them, so you can easily reason about your app. Relay aggregates queries into efficient network requests to fetch only what you need.
+V: <1>Đặt cạnh nhau:</1> truy vấn nằm ngay cạnh phần giao diện cần nó, nên bạn dễ hiểu app của mình. Relay gộp các truy vấn thành những yêu cầu mạng hiệu quả, chỉ lấy đúng thứ cần.
+
+E: <1>Mutations:</1> Relay lets you mutate data on the client and server using GraphQL mutations, and offers automatic data consistency, optimistic updates, and error handling.
+V: <1>Thay đổi dữ liệu:</1> Relay cho bạn sửa dữ liệu ở cả trình duyệt lẫn máy chủ bằng mutation GraphQL, tự giữ dữ liệu nhất quán, cập nhật trước khi máy chủ trả lời và xử lý lỗi.
+
+E: <1>See how to use Relay in your own project</1>.
+V: <1>Xem cách dùng Relay trong dự án của bạn</1>.
+
+E: The <1>relay-examples</1> repository contains an implementation of <2>TodoMVC</2>. To try it out:
+V: Repo <1>relay-examples</1> có một bản làm <2>TodoMVC</2>. Để thử:
+
+E: Then, just point your browser at <1/>.
+V: Rồi mở trình duyệt tới <1/>.
+
+E: Users
+V: Người dùng
+
+E: We have a <1>community-maintained list</1> of people and projects using Relay in production.
+V: Chúng tôi có <1>danh sách do cộng đồng giữ</1>, gồm những người và dự án dùng Relay thật.

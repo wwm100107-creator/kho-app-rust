@@ -5,11 +5,13 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
+import dichTay from './dich-tay.mjs';
 const SITE = 'https://kientha.vercel.app', RAW = 'https://raw.githubusercontent.com/wwm100107-creator/kho-app-rust/main/site/data.json';
 const EN = process.env.NGON === 'en', LOC = EN ? 'en-US' : 'vi-VN';
 const pub = new URL('../site/', import.meta.url), root = EN ? new URL('en/', pub) : pub, dir = new URL('app/', root);
 if (EN) { await fs.rm(root, { recursive: true, force: true }); await fs.mkdir(root, { recursive: true }); }
 const { generated, apps } = JSON.parse(await fs.readFile(new URL('data.json', pub), 'utf8'));
+if (!EN) await dichTay(apps);   // câu dịch tay cho phần giới thiệu của từng app → site/api/_tay.mjs
 const html = await fs.readFile(new URL('index.html', pub), 'utf8'), code = await fs.readFile(new URL('kho.js', pub), 'utf8');
 const CATS = new Map([...code.match(/const CATS = \[([\s\S]*?)\n\];/)[1].matchAll(/\["(\w+)", "([^"]+)"/g)].map(m => [m[1], m[2]]));
 const KIND = { gui: 'App có giao diện', cli: 'Công cụ dòng lệnh', server: 'Phần mềm máy chủ', lib: 'Thư viện, framework', os: 'Hệ điều hành, firmware' };

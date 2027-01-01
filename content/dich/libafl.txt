@@ -1,0 +1,31 @@
+# LibAFL | AFLplusplus/LibAFL
+
+E: <1/>, the fuzzer library
+V: <1/>, thư viện fuzzing
+
+E: Advanced Fuzzing Library - Slot your own fuzzers together and extend their features using Rust.
+V: Advanced Fuzzing Library - tự ghép fuzzer của riêng bạn và mở rộng tính năng bằng Rust.
+
+E: <1/> is a collection of reusable pieces of fuzzers, written in Rust, it gives you many of the benefits of an off-the-shelf fuzzer, while being completely customizable. Some highlight features currently include:
+V: <1/> là bộ các mảnh fuzzer dùng lại được, viết bằng Rust. Bạn có nhiều lợi ích của một fuzzer làm sẵn mà vẫn tùy chỉnh được hoàn toàn. Vài tính năng nổi bật hiện nay:
+
+E: <1/>: We do everything we can at compile time, keeping runtime overhead minimal. Users reach 120k execs/sec in frida-mode on a phone (using all cores).
+V: <1/>: chúng tôi làm mọi thứ có thể ngay lúc biên dịch, nên lúc chạy tốn rất ít. Người dùng đạt 120k lần chạy/giây ở frida-mode trên điện thoại (dùng hết các nhân).
+
+E: <1/>: <2/>, <3/> for short, allows <4/> to scale almost linearly over cores, and via TCP to multiple machines.
+V: <1/>: <2/>, gọi tắt là <3/>, giúp <4/> tăng tốc gần như tỉ lệ thuận với số nhân, và qua TCP thì chạy trên nhiều máy.
+
+E: <1/>: You can replace each part of <2/>. For example, <3/> is just one potential form input: feel free to add an AST-based input for structured fuzzing, and more.
+V: <1/>: bạn thay được từng phần của <2/>. Ví dụ, <3/> chỉ là một dạng đầu vào: cứ thoải mái thêm đầu vào dựa trên AST để fuzzing có cấu trúc, và nhiều hơn nữa.
+
+E: <1/>: <2/> runs on <3>Windows</3>, <4>macOS</4>, <5>iOS</5>, <6>Linux</6>, and <7>Android</7>, and more. <8/> can be built in <9/> mode to inject <10/> into obscure targets like embedded devices and hypervisors.
+V: <1/>: <2/> chạy trên <3>Windows</3>, <4>macOS</4>, <5>iOS</5>, <6>Linux</6>, <7>Android</7> và nhiều nơi khác. <8/> build được ở chế độ <9/> để đưa <10/> vào các mục tiêu ít gặp như thiết bị nhúng và hypervisor.
+
+E: <1/>: We support binary-only modes, like Frida-Mode, as well as multiple compilation passes for sourced-based instrumentation. Of course it's easy to add custom instrumentation backends.
+V: <1/>: chúng tôi hỗ trợ chế độ chỉ có file chạy, như Frida-Mode, cũng như nhiều bước biên dịch để chèn mã theo dõi từ mã nguồn. Dĩ nhiên bạn dễ dàng thêm phần chèn mã của riêng mình.
+
+E: Core concepts
+V: Khái niệm cốt lõi
+
+E: <1/> is fast, multi-platform, <2/> compatible, and scales over cores and machines. It offers a main crate that provide building blocks for custom fuzzers, <3>libafl</3>, a library containing common code that can be used for targets instrumentation, <4>libafl_targets</4>, and a library providing facilities to wrap compilers, <5>libafl_cc</5>. It offers integrations with popular instrumentation frameworks. At the moment, the supported backends are:
+V: <1/> nhanh, chạy trên nhiều nền tảng, tương thích <2/>, và tận dụng được nhiều nhân, nhiều máy. Crate chính <3>libafl</3> có các mảnh ghép để tự làm fuzzer, thư viện <4>libafl_targets</4> chứa code dùng chung để chèn mã theo dõi vào mục tiêu, và thư viện <5>libafl_cc</5> giúp bọc trình biên dịch. Nó tích hợp với các bộ khung chèn mã phổ biến. Hiện hỗ trợ:

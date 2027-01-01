@@ -1,0 +1,2221 @@
+# Câu mô tả một dòng của các repo trong bảng xếp hạng. E: câu gốc, V: câu Việt. Câu gốc đổi thì câu ở đây hết hiệu lực, máy dịch câu mới.
+
+E: A voice you can play — real-time 3D physical vocal tract in Rust & WASM.
+V: Một giọng nói để bạn chơi như nhạc cụ: mô phỏng 3D khoang phát âm của người theo thời gian thực, viết bằng Rust và WASM.
+
+E: AIHawk: AI job application bot. Finds jobs that match your resume and fills in the applications. You read each one and press send.
+V: AIHawk: bot AI xin việc. Tìm việc hợp với CV rồi điền sẵn đơn, bạn đọc lại từng đơn và bấm gửi.
+
+E: UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber
+V: Mở khóa GPU NVIDIA (SS, rebar, GPC/TPC…) ở tầng UEFI, trước khi driver chạy, cho Windows, Linux, Hackintosh và mọi máy khởi động bằng EFI.
+
+E: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the bro
+V: Trình giả lập Android trọn vẹn chỉ tốn 50 MB RAM. Chạy app Android 11 trong một tiến trình, không cần máy ảo, trên Windows, Linux và cả trình duyệt.
+
+E: Video editing for AI agents: say what should change, one call makes it with FFmpeg on your machine and checks the file. Captions, vertical,
+V: Cho AI agent dựng video: nói muốn sửa gì, một lệnh là FFmpeg làm ngay trên máy bạn rồi kiểm tra lại file. Có phụ đề, khung dọc…
+
+E: A HUD for Claude Code, Codex and 25 more coding agents. Know your quotas, tokens and sessions at a glance, answer requests and jump back in
+V: Bảng nổi (HUD) cho Claude Code, Codex và 25 agent viết code khác: liếc qua là biết hạn mức, token, các phiên, và trả lời yêu cầu ngay tại chỗ.
+
+E: A native desktop player for your own Apple Music subscription, written in Rust: lossless up to 24-bit / 192 kHz on Windows and Linux, animat
+V: App nghe Apple Music trên máy tính bằng gói của bạn, viết bằng Rust: lossless tới 24-bit / 192 kHz trên Windows và Linux.
+
+E: Rust-native web application security testing suite — a Burp Suite alternative built as a 40+ crate Cargo workspace. In active development.
+V: Bộ công cụ thử bảo mật web viết bằng Rust, thay cho Burp Suite, gồm hơn 40 crate. Đang được phát triển.
+
+E: Free, open-source LocalWP alternative for local WordPress development without Docker. A desktop app for Linux and Windows (beta): per-site P
+V: Thay cho LocalWP để làm WordPress ngay trên máy: miễn phí, mã nguồn mở, không cần Docker. App desktop cho Linux và Windows (beta).
+
+E: Editor video open source untuk Windows dan Android, tanpa watermark | Free video editor in Rust
+V: Trình dựng video miễn phí, mã nguồn mở cho Windows và Android, không đóng dấu watermark, viết bằng Rust.
+
+E: CUDA-independent procedural 3D physics and photoreal CGI rendering engine in Rust (portable CPU + vendor-neutral wgpu), with AI-first archit
+V: Engine mô phỏng vật lý 3D và dựng hình CGI như thật, viết bằng Rust, không cần CUDA: chạy bằng CPU hoặc GPU của mọi hãng (wgpu).
+
+E: Framework for full motion graphics and UIs in the terminal (also over SSH!) ✨
+V: Framework làm đồ họa chuyển động và giao diện đầy đủ ngay trong terminal, chạy được cả qua SSH ✨
+
+E: Qwen 4 at 100 tok/s and DeepSeek V4.1 at 30 tok/s on an 8 GB GPU. Private, offline and free. Rust + Vulkan engine for Windows, Mac and Linux
+V: Chạy Qwen 4 ở 100 token/giây và DeepSeek V4.1 ở 30 token/giây trên GPU 8 GB. Riêng tư, không cần mạng, miễn phí, cho Windows, Mac và Linux.
+
+E: Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.
+V: Điều khiển iPhone thật (iOS 27+, không cần Xcode) và điện thoại Android từ dòng lệnh hoặc qua MCP.
+
+E: World's first open-source enterprise world model.
+V: Mô hình thế giới (world model) mã nguồn mở đầu tiên dành cho doanh nghiệp.
+
+E: Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both.
+V: Chạy Android và iPhone cạnh nhau trên máy tính của bạn. Tự bấm thử, hoặc để AI agent thử app của bạn trên cả hai.
+
+E: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task
+V: Agent điều khiển máy tính cực nhanh viết bằng Rust. Nói chuyện trong lúc nó làm, đổi ý giữa chừng cũng được.
+
+E: The local-first, AI-native email client—lightweight, fast, and built to unite all your inboxes effortlessly.
+V: App email có sẵn AI, ưu tiên chạy trên máy: gọn nhẹ, nhanh, gom mọi hộp thư về một chỗ.
+
+E: Reformed Agent: a Rust port of Hermes Agent that runs without Python or Node.js.
+V: Reformed Agent: bản Hermes Agent viết lại bằng Rust, chạy không cần Python hay Node.js.
+
+E: Unofficial Cloudflare WARP MASQUE Client for Windows, macOS, Linux and Android: system VPN, SOCKS5 and HTTP proxy over MASQUE, with chain pr
+V: App Cloudflare WARP MASQUE không chính thức cho Windows, macOS, Linux và Android: VPN cho cả máy, proxy SOCKS5 và HTTP.
+
+E: PC recomps, all in one place. Find, install, update and play PC recomps from one launcher.
+V: Gom mọi bản recomp (game console biên dịch lại cho PC) vào một chỗ: tìm, cài, cập nhật và chơi từ một launcher.
+
+E: Petabyte-scale Rust database for AI agent trajectories, voice/multimodal telemetry, 2000-attr wide traces, cognitive memory, MCP, and RLVR/e
+V: Cơ sở dữ liệu viết bằng Rust, cỡ petabyte, để lưu quá trình làm việc, bộ nhớ và số liệu theo dõi của AI agent. Hỗ trợ MCP.
+
+E: Open-source Rust RTS engine for Command & Conquer: Red Alert 2 (RA2) and Yuri’s Revenge (YR). Play skirmishes on macOS with your own game fi
+V: Engine game chiến thuật mã nguồn mở viết bằng Rust cho Red Alert 2 và Yuri’s Revenge. Chơi trên macOS bằng file game của bạn.
+
+E: Open source Grok Bot alternative, Bring your own agent and subscription: message Claude Code, Codex, Gemini CLI, Cursor, Copilot and 40+ AI
+V: Thay cho Grok Bot, mã nguồn mở, dùng agent và gói cước bạn đang có: nhắn cho Claude Code, Codex, Gemini CLI, Cursor, Copilot và hơn 40 agent khác.
+
+E: DeskGlaze 琉璃桌面 · 为 Windows 10/11 添加可定制的 Dock 和顶栏，支持灵动岛、桌面小组件、主题和插件，可保留系统任务栏。 | A customizable Dock and top bar for Windows 10/11, built with
+V: DeskGlaze thêm thanh Dock và thanh trên cùng tùy chỉnh được cho Windows 10/11, có Dynamic Island, widget, theme và plugin. Giữ được taskbar gốc.
+
+E: A free, open-source Stardock Fences alternative for Windows 11 and 10. Glass fences, live folders, tabs, Peek. Rust, a few MB of RAM at rest
+V: Thay cho Stardock Fences trên Windows 10/11, miễn phí, mã nguồn mở: khung kính gom icon, thư mục sống, tab, Peek. Lúc nghỉ chỉ tốn vài MB RAM.
+
+E: Fast, native YouTube Music desktop app for Windows, macOS and Linux, built in Rust. No Electron, synced karaoke lyrics, 30 themes.
+V: App YouTube Music nhanh, chạy thẳng trên Windows, macOS và Linux, viết bằng Rust. Không Electron, lời karaoke chạy theo nhạc, 30 theme.
+
+E: A fast, keyboard-first file manager for Linux
+V: Trình quản lý file nhanh cho Linux, dùng bàn phím là chính.
+
+E: Remote code intelligence and build server for AI coding agents via MCP: semantic navigation, safe refactoring, builds and tests on remote no
+V: Máy chủ build và phân tích code từ xa cho agent viết code, qua MCP: tìm theo ngữ nghĩa, sửa cấu trúc an toàn, build và chạy test trên máy khác.
+
+E: 纯原生极简 GPU 加速跨平台图片查看器 | Fast, minimalist GPU-accelerated image viewer (Rust + GPUI, MIT, ~7 MB installer / ~21 MB unpacked, 30 MB RAM, SVG/JX
+V: Trình xem ảnh tối giản, nhanh nhờ GPU, chạy trên nhiều hệ điều hành (Rust + GPUI, bộ cài khoảng 7 MB, tốn 30 MB RAM).
+
+E: A Rust language server at a tenth of rust-analyzer's memory: answers from what rustc already worked out, read from an on-disk index.
+V: Máy chủ ngôn ngữ cho Rust, tốn RAM chỉ bằng một phần mười rust-analyzer: lấy lại những gì rustc đã tính, đọc từ chỉ mục trên ổ đĩa.
+
+E: Open-source Windows uninstaller: removes programs with their leftovers, shows why each leftover was found, and can restore whatever it delet
+V: Trình gỡ cài đặt mã nguồn mở cho Windows: xóa app cùng phần còn sót, nói rõ vì sao tìm ra từng thứ, và khôi phục được những gì đã xóa.
+
+E: Resizable BAR for NVIDIA RTX and GTX, AMD Radeon and Intel Arc cards where the BIOS cannot, with nothing flashed, also without Above 4G Deco
+V: Bật Resizable BAR cho card NVIDIA RTX, GTX, AMD Radeon và Intel Arc khi BIOS không làm được. Không nạp lại firmware, không cần Above 4G Decoding.
+
+E: Pure-native C++20/Rust all-in-one Windows suite (GPUI/Slint, 0 Electron/WebView2): instant NTFS & full-text search (+ MCP), clipboard, 50-la
+V: Bộ công cụ tất cả trong một cho Windows, viết bằng C++20 và Rust, không Electron: tìm file và tìm toàn văn tức thì, clipboard và nhiều thứ khác.
+
+E: Mystify is an independent Spotify desktop client for Windows, built in Rust. Customize the sidebar, create themes, follow synced lyrics, and
+V: Mystify: app Spotify độc lập cho Windows, viết bằng Rust. Tùy chỉnh thanh bên, tự làm theme, xem lời bài hát chạy theo nhạc.
+
+E: A calm, fast email client for macOS, Windows and Linux. Native, keyboard-first and private by default. Works with Gmail, Microsoft, IMAP and
+V: App email nhẹ nhàng, nhanh cho macOS, Windows và Linux. Dùng bàn phím là chính, mặc định riêng tư. Dùng được với Gmail, Microsoft, IMAP.
+
+E: Rust desktop file recovery with native drive discovery, filtered recovery, and English/Hebrew RTL support
+V: App khôi phục file viết bằng Rust: tự nhận ổ đĩa, lọc thứ cần khôi phục, có tiếng Anh và tiếng Hebrew (viết từ phải sang trái).
+
+E: Free, offline PDF editor built in pure Rust. 7.23 MB desktop app (Tauri + Leptos WASM), 46-command CLI, and 44-tool sandboxed MCP server.
+V: Trình sửa PDF miễn phí, không cần mạng, viết hoàn toàn bằng Rust: app desktop 7,23 MB, bản dòng lệnh có 46 lệnh, máy chủ MCP có 44 công cụ.
+
+E: Lightweight, minimalist desktop web browser in Rust (tao + wry) with a Memory Saver that sleeps inactive tabs.
+V: Trình duyệt tối giản, gọn nhẹ viết bằng Rust, có Memory Saver cho các tab không dùng đi ngủ để đỡ tốn RAM.
+
+E: See what's plugged into your computer, how it's connected, and whether it runs at full speed. A fast, native hardware inspector in Rust + GP
+V: Xem máy tính đang cắm những gì, nối ra sao và có chạy hết tốc độ không. App soi phần cứng nhanh, viết bằng Rust.
+
+E: Durable, searchable memory of your past agent sessions.
+V: Bộ nhớ lâu dài, tìm lại được, cho các phiên làm việc trước đây với agent.
+
+E: Живой ИИ (Gemini, ChatGPT, Grok, ElevenLabs), музыка без Алисы и умный дом прямо на Яндекс Станции. Чистый Rust, без ПК и сервера 24/7.
+V: Trò chuyện với AI (Gemini, ChatGPT, Grok, ElevenLabs), nghe nhạc và điều khiển nhà thông minh ngay trên loa Yandex Station. Không cần PC hay máy chủ bật 24/7.
+
+E: Free, open source launcher for Windows x64 with two engines that run your own copy of the game: Suspect Classic for NVIDIA cards and the new
+V: Launcher game miễn phí, mã nguồn mở cho Windows x64, có hai engine để chạy bản game bạn đang có: Suspect Classic cho card NVIDIA và một engine mới.
+
+E: The self-hosted execution boundary for AI systems. Govern models (6 native LLM protocols, 36 pairs), MCP tools, A2A agents, and realtime str
+V: Lớp kiểm soát cho hệ thống AI, tự dựng trên máy chủ của bạn: quản mô hình (6 giao thức LLM), công cụ MCP, agent A2A và luồng thời gian thực.
+
+E: CUA built for humans: a computer-use ecosystem for every OS to control your computer, phone, browser, write/debug code.
+V: Hệ công cụ để AI điều khiển máy tính, điện thoại, trình duyệt và viết, gỡ lỗi code, chạy trên mọi hệ điều hành.
+
+E: Run a team of AI Agents on your own computers. Self-hosted, with Claude Code, Codex and Antigravity.
+V: Chạy cả một đội AI agent trên máy của chính bạn, bằng Claude Code, Codex và Antigravity.
+
+E: A lightweight, macOS-style dock for Windows 11, with glass visuals, smooth magnification, and Genie effect.
+V: Thanh Dock kiểu macOS gọn nhẹ cho Windows 11: mặt kính, phóng to mượt và hiệu ứng Genie.
+
+E: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM
+V: Engine chạy LLM cho chip Apple Silicon, viết bằng Rust và Metal 4.1. Chạy mô hình MoE 95B với khoảng 23 GiB RAM.
+
+E: 🚀 通用 AI IDE 账号管理工具：支持 Antigravity / Codex / GitHub Copilot / Windsurf / Kiro / Cursor / Gemini-cli / CodeBuddy，多账号切换、配额监控、自动唤醒与多开实例管理。 🚀 Un
+V: Quản lý tài khoản cho các IDE có AI (Antigravity, Codex, GitHub Copilot, Cursor, Gemini CLI…): đổi tài khoản, theo dõi hạn mức, mở nhiều bản cùng lúc.
+
+E: Self-hosted Cloudflare Workers-compatible platform with Workers、KV、D1、R2、DO、Queues、Workflows、Cron、Cache、Images、Vectorize、AI Search、Artifacts
+V: Nền tảng tương thích Cloudflare Workers, tự dựng trên máy chủ của bạn, có Workers, KV, D1, R2, DO, Queues, Workflows, Cron, Cache và nhiều phần khác.
+
+E: Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2
+V: Trình quản lý file nén cho máy tính: nhanh, an toàn bộ nhớ, đa luồng, viết bằng Rust và Tauri v2.
+
+E: Maiyulao CAD（卖鱼佬看图王）: AI画CAD图·DeepSeek画CAD·不装AutoCAD/天正看DWG·焊点图·一句话生成户型图·DWG批量转PDF·自动算量·AI审图查假尺寸 | Let any AI read, draw & measure DWG/DXF,
+V: Maiyulao CAD: để AI đọc, vẽ và đo file DWG/DXF. Xem DWG không cần AutoCAD, xuất PDF hàng loạt, tự tính khối lượng, AI soát kích thước sai.
+
+E: mathematically better textures
+V: Texture đẹp hơn nhờ toán học.
+
+E: NBT CarPlay: free Windows app that installs Apple CarPlay and Android Auto on BMW iDrive head units: CIC, NBT, NBT EVO (iDrive 5/6), EntryNa
+V: NBT CarPlay: app Windows miễn phí để cài Apple CarPlay và Android Auto lên màn hình iDrive của BMW: CIC, NBT, NBT EVO (iDrive 5/6).
+
+E: Run an Xbox Series title you own on Apple Silicon Macs: native Metal backend, CrossOver Wine, Rosetta 2
+V: Chạy game Xbox Series bạn đã mua trên máy Mac chip Apple Silicon, dùng Metal, CrossOver Wine và Rosetta 2.
+
+E: Interactive design, motion, and UI copy calibration server for humans and AI coding agents
+V: Máy chủ để cân chỉnh thiết kế, chuyển động và câu chữ giao diện, cho cả người và agent viết code.
+
+E: Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GG
+V: Engine chạy LLM ngay trên máy Mac chip Apple, viết bằng Rust. Nhanh hơn llama.cpp hơn 2 lần khi có 64 yêu cầu song song, tương thích OpenAI.
+
+E: A Rust virtual machine manager with a Craft interface, guided OS setup and native virtualization.
+V: Trình quản lý máy ảo viết bằng Rust, giao diện kiểu Craft, hướng dẫn cài hệ điều hành từng bước và dùng ảo hóa có sẵn của máy.
+
+E: A fast BitTorrent client for Windows, macOS and Linux, with a Docker image for home servers. It does what qBittorrent does, its Web API incl
+V: App BitTorrent nhanh cho Windows, macOS và Linux, có bản Docker cho máy chủ tại nhà. Làm được những gì qBittorrent làm, kể cả Web API.
+
+E: Sip 细品 · 在 Mac 上读 RSS 和电子书，逐句听播客，重温划线与生词。 | A native macOS reader for RSS, ebooks and podcasts with bilingual transcripts and AI assistance.
+V: App trên Mac để đọc RSS, ebook và nghe podcast từng câu, có lời thoại song ngữ, ôn từ mới và trợ lý AI.
+
+E: Zero-dependency Rust + CUDA engine for running 552B DeepSeek-V4.1-Flash directly on 4x NVIDIA DGX Spark (GB10): 100% lossless, <=2200MHz saf
+V: Engine Rust + CUDA không cần thư viện ngoài, chạy DeepSeek-V4.1-Flash 552B trên 4 máy NVIDIA DGX Spark (GB10), giữ nguyên 100% mô hình.
+
+E: Pure-Rust iMessage protocol client, CLI, and step-by-step protocol cookbook (ADI, NAC, GSA, MME, IDS, BAA, APNs, PQ3/Tetra, MMCS, CloudKit P
+V: Bộ giao thức iMessage viết hoàn toàn bằng Rust: client, công cụ dòng lệnh và tài liệu giải thích giao thức từng bước.
+
+E: Rust 5G NR phone (UE) for the ESP32-S3, an iteration on NoModem
+V: Điện thoại 5G NR (UE) viết bằng Rust cho ESP32-S3, phát triển tiếp từ NoModem.
+
+E: AI coding agent skill & zero-dep CLI toolkit for Rust build caching, fast iteration, strict Clippy lints, GPU GUI (rune), and verified porti
+V: Kỹ năng cho agent viết code kèm bộ công cụ dòng lệnh cho Rust: cache build, thử nhanh, Clippy nghiêm ngặt, giao diện GPU và chuyển code có kiểm chứng.
+
+E: WhatsApp, how it's supposed to be! Unofficial, independent desktop client for WhatsApp, built in Rust
+V: WhatsApp đúng như nó phải thế! App desktop độc lập, không chính thức cho WhatsApp, viết bằng Rust.
+
+E: Every public vulnerability, exploit and patch in one offline desktop library for CTF players and pentesters: NVD, KEV, EPSS, Exploit-DB, Met
+V: Mọi lỗ hổng, mã khai thác và bản vá công khai trong một thư viện xem không cần mạng, cho người chơi CTF và làm pentest: NVD, KEV, EPSS, Exploit-DB…
+
+E: Rustify is a music app written in Rust, making it fast and resource-efficient
+V: Rustify: app nghe nhạc viết bằng Rust, nhanh và ít tốn máy.
+
+E: The reference implementation of Portable Markdown (PMD) in Rust
+V: Bản cài đặt tham chiếu của Portable Markdown (PMD), viết bằng Rust.
+
+E: A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.
+V: Engine dựng hình viết bằng Rust, cùng đầu vào là ra cùng kết quả, có khung WebKit và dùng phần cứng để phát media trên macOS.
+
+E: File explorer: fast, lightweight and modern built with Rust and Rune.
+V: Trình quản lý file nhanh, gọn nhẹ, hiện đại, viết bằng Rust và Rune.
+
+E: A world geocoder in a single Rust binary. Nearly 10x smaller than Photon, 3,250 req/s on 8 GB RAM, 625 req/s on 2 GB RAM, drop-in Photon API
+V: Đổi địa chỉ thành tọa độ cho cả thế giới, gói trong một file chạy duy nhất. Nhỏ hơn Photon gần 10 lần, thay thẳng được API của Photon.
+
+E: Same drop, standalone & ultra-light — native Xiaomi HyperConnect file transfer (50-60 MB/s) & clipboard sync on Windows & Linux in pure Rust
+V: Truyền file kiểu Xiaomi HyperConnect (50-60 MB/s) và đồng bộ clipboard trên Windows và Linux. Chạy riêng, siêu nhẹ, viết bằng Rust.
+
+E: Use OpenAI Skydive on Linux (Wayland/X11), Windows and Android. Ask by voice or text, draw click-through hints over apps and control them in
+V: Dùng OpenAI Skydive trên Linux (Wayland/X11), Windows và Android. Hỏi bằng giọng nói hoặc chữ, vẽ gợi ý đè lên app và điều khiển app.
+
+E: A native, minimal macOS spreadsheet app, inspired by Apple Notes.
+V: App bảng tính tối giản cho macOS, lấy cảm hứng từ Apple Notes.
+
+E: Voice control for the Windows desktop with a vision model
+V: Điều khiển Windows bằng giọng nói, nhờ một mô hình biết nhìn màn hình.
+
+E: A self-hosted, OpenAI-compatible multi-provider AI gateway — one Rust binary.
+V: Cổng AI tự dựng trên máy chủ của bạn, tương thích OpenAI, nối nhiều nhà cung cấp, chỉ một file chạy viết bằng Rust.
+
+E: Open-source toolkit for Windows 10 and 11. Record game clips, translate on-screen text, connect your phone, monitor downloads and convert me
+V: Bộ công cụ mã nguồn mở cho Windows 10 và 11: quay clip game, dịch chữ trên màn hình, nối điện thoại, theo dõi file tải về.
+
+E: A local LaTeX and Typst editor with live preview, in-page LaTeX editing and native PDF export. 本地 LaTeX 与 Typst 编辑器，支持实时预览、LaTeX 排版页改稿和原生 PD
+V: Trình soạn LaTeX và Typst chạy trên máy, xem trước ngay khi gõ, sửa LaTeX thẳng trên trang và xuất PDF.
+
+E: A customizable taskbar for Windows 11. 100+ widgets, 32 themes, 11 languages. No account, no data collection.
+V: Thanh taskbar tùy chỉnh được cho Windows 11: hơn 100 widget, 32 theme, 11 ngôn ngữ. Không cần tài khoản, không thu thập dữ liệu.
+
+E: Parallel Download Manager: a fast download manager for Windows, macOS and Linux. Parallel parts, resume, queues, browser add-on and video sa
+V: Trình quản lý tải về nhanh cho Windows, macOS và Linux: tải nhiều phần cùng lúc, tải tiếp khi đứt, hàng đợi, tiện ích cho trình duyệt.
+
+E: Low-latency LAN remote desktop for Windows and macOS
+V: Điều khiển máy tính từ xa trong mạng nội bộ, độ trễ thấp, cho Windows và macOS.
+
+E: Lightweight native Rust replacements for Windows 11 Start Menu, Search, File Explorer, and Taskbar.
+V: Bản thay thế gọn nhẹ viết bằng Rust cho menu Start, ô tìm kiếm, File Explorer và thanh taskbar của Windows 11.
+
+E: Zero cold starts. Infinite flow. Local on Mac. Pure Rust + Direct Metal 4 engine (MLX, FITQ & GGUF v3: Mistral 5, Qwen4, Glimmer). https://o
+V: Engine AI chạy ngay trên Mac, vào việc tức thì, viết bằng Rust và Metal 4 (MLX, FITQ và GGUF v3: Mistral 5, Qwen4, Glimmer).
+
+E: Server-rendered React applications with a native Rust server.
+V: Làm app React dựng trang ở phía máy chủ, với máy chủ viết bằng Rust.
+
+E: We deleted the operating system and the phone still runs an LLM. 🔥 No Linux. No Android. Just a Rust kernel that boots a POCO F3 straight in
+V: Xóa hẳn hệ điều hành mà điện thoại vẫn chạy LLM 🔥 Không Linux, không Android, chỉ một nhân Rust khởi động trên POCO F3.
+
+E: Game-ready 3D models written as code by AI agents. No image or 3D generators, no Blender, no GPU.
+V: Mô hình 3D dùng được ngay cho game, do AI agent viết bằng code. Không cần công cụ sinh ảnh hay 3D, không cần Blender hay GPU.
+
+E: arke is a fast, beautiful file explorer for Windows built with Rust and GPUI: instant directory loads, tabs, previews and archive browsing.
+V: arke: trình quản lý file nhanh, đẹp cho Windows, viết bằng Rust và GPUI. Mở thư mục tức thì, có tab, xem trước và xem trong file nén.
+
+E: The open-source Skydive: talk to your computer and it clicks, types and opens things. A full-duplex voice agent for macOS, Windows and Linux
+V: Skydive mã nguồn mở: nói với máy tính để nó bấm, gõ và mở app giúp bạn. Trợ lý giọng nói nghe và nói cùng lúc, cho macOS, Windows và Linux.
+
+E: Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, OS sandboxes, MCP/ACP, and /swarm.
+V: Bộ khung cho agent viết code, làm bằng Rust: dòng lệnh, giao diện terminal, app desktop Tauri v2, sandbox của hệ điều hành, MCP/ACP và /swarm.
+
+E: Sideload apps onto your Apple devices from Mac, Windows or Linux. Big updates in seconds, apps kept signed while your phone is away from hom
+V: Cài app ngoài App Store lên thiết bị Apple từ Mac, Windows hoặc Linux. Cập nhật lớn chỉ vài giây, app vẫn còn chữ ký khi điện thoại ở xa nhà.
+
+E: Sakana Code: An open-source, extensible coding agent from Sakana AI. It includes Sakana Code CLI, a frontend-agnostic Rust core, and plugin
+V: Sakana Code: agent viết code mã nguồn mở của Sakana AI, dễ mở rộng, gồm Sakana Code CLI, phần lõi Rust không phụ thuộc giao diện và plugin.
+
+E: Pure-Rust/WASM zero-dependency headless 3D renderer with opt-in Apple Metal 3 HW-BVH + MetalSR/MetalRR
+V: Bộ dựng hình 3D chạy không cần cửa sổ, viết bằng Rust/WASM, không cần thư viện ngoài, bật thêm được Apple Metal 3.
+
+E: Open source battle.net client for Linux. Not affiliated with Blizzard Ent.
+V: App battle.net mã nguồn mở cho Linux, không liên quan tới Blizzard.
+
+E: Rust game engine for 2.5D pixel art on desktop and WebGPU. Build with stacked sprites, run scripted gameplay tests and capture screenshots w
+V: Engine game viết bằng Rust cho pixel art 2.5D trên máy tính và WebGPU. Xếp chồng sprite, chạy thử gameplay bằng kịch bản và chụp ảnh màn hình.
+
+E: Automatic UV unwrapping in Rust and WebAssembly. Hides seams, keeps stretch low and packs one tight atlas.
+V: Tự trải UV cho mô hình 3D, viết bằng Rust và WebAssembly: giấu đường nối, ít méo, xếp khít vào một atlas.
+
+E: A Rust-based alternative to Screen Studio for polished and smooth screen recordings
+V: Thay cho Screen Studio, viết bằng Rust, để quay màn hình mượt và chỉn chu.
+
+E: RattleCraft — layered photo editor with pure Anthropic Rattle core, AnTT formal proofs, and Rune GPU UI
+V: RattleCraft: trình sửa ảnh nhiều lớp, phần lõi viết bằng Anthropic Rattle, có chứng minh hình thức bằng AnTT và giao diện GPU Rune.
+
+E: sculta is a 1.2 MB pure-Rust 3D modeling engine built for AI agents: scene API, headless rendering path, no heavy dependency chain, MIT lice
+V: sculta: engine dựng mô hình 3D chỉ 1,2 MB viết bằng Rust cho AI agent, có API dựng cảnh, dựng hình không cần cửa sổ, ít phụ thuộc, giấy phép MIT.
+
+E: High-performance, Windows-native tools for AI coding agents. Accelerate command execution, code search and edit verification with reliable a
+V: Bộ công cụ nhanh, chạy thẳng trên Windows cho agent viết code: chạy lệnh, tìm trong code và kiểm tra chỗ sửa nhanh hơn.
+
+E: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.
+V: Tìm ảnh trên máy như dùng grep, viết bằng Rust: tìm theo vật thể, bố cục, chữ trong ảnh (OCR) và CLIP, cho terminal và AI agent.
+
+E: Play your own Switch games natively on PC and Steam Deck: converts a game you dumped from your own console into a native program.
+V: Chơi game Switch của bạn trên PC và Steam Deck: biến bản game bạn tự trích từ máy của mình thành chương trình chạy thẳng trên máy tính.
+
+E: Glass bar that replaces the Windows 10/11 taskbar. Native Rust, no WebView.
+V: Thanh kính thay cho taskbar của Windows 10/11. Viết bằng Rust, không dùng WebView.
+
+E: Rust port of the React Compiler on top of Oxc
+V: Bản React Compiler viết lại bằng Rust, chạy trên nền Oxc.
+
+E: Local AI chat app for Windows, written in Rust. Runs Qwen4 35B-A3B on a 6 GB GPU with 16 GB RAM, no server needed.
+V: App chat AI chạy ngay trên máy cho Windows, viết bằng Rust. Chạy Qwen4 35B-A3B với GPU 6 GB và RAM 16 GB, không cần máy chủ.
+
+E: A smooth, light desktop for Windows 11: glass bar, Start, quick search, file explorer and task manager in one Rust exe. Quit, and it is gone
+V: Giao diện desktop mượt, nhẹ cho Windows 11: thanh kính, Start, tìm nhanh, quản lý file và tác vụ trong một file exe. Tắt đi là hết, không để lại gì.
+
+E: Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero AP
+V: Cho AI agent đọc được cả internet: đọc và tìm trên Twitter, Reddit, YouTube, GitHub, Bilibili, Xiaohongshu, chỉ bằng một công cụ dòng lệnh.
+
+E: Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny dow
+V: Thư viện nhận giọng nói gọn nhẹ kèm các mô hình INT4 rút gọn: nhiều ngôn ngữ, chính xác không kém mà dung lượng tải rất nhỏ.
+
+E: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather i
+V: Làm pixel art có ánh sáng động. Kỹ năng cho AI agent và bộ công cụ Python cho mọi engine game, có ánh sáng 3D và thời tiết thời gian thực.
+
+E: Orchestrate agents using skills
+V: Điều phối các agent bằng kỹ năng (skill).
+
+E: Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.
+V: Phân tích ngược bất kỳ trang web nào để tạo thư viện gọi API có kiểu dữ liệu. Dùng được với Claude Code, Codex, Cursor và OpenCode.
+
+E: dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。
+V: Bỏ túi các agent như DeepSeek Harness, Claude Code, Codex, Antigravity: chạy ngay trên điện thoại, hoặc điều khiển máy tính từ xa.
+
+E: ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/
+V: ARTEX: hệ thống AI tự thử xâm nhập. Tự dựng trên máy chủ của bạn, dùng mô hình nào cũng được, kết luận có bằng chứng kèm theo.
+
+E: Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.
+V: Kỹ năng cho agent: biến yêu cầu thành hình game 2D (nhân vật, động tác, bản đồ), giờ làm được cả game chơi trong trình duyệt.
+
+E: The best way to control Claude Code, Codex and more from any computer or phone
+V: Cách tiện nhất để điều khiển Claude Code, Codex và các agent khác từ bất kỳ máy tính hay điện thoại nào.
+
+E: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT k
+V: Chạy chương trình Windows trên Android không cần máy ảo: ARM64 chạy thẳng, x64 và x86 32-bit qua bộ dịch của chính Windows.
+
+E: Autonomous Hacking Agent for Red Team
+V: Agent tự động tấn công thử cho đội Red Team.
+
+E: Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on
+V: Render Anything Engine: bảo AI làm gì cũng được, từ video, đồ họa chuyển động, 3D đến game bằng TypeScript, với Solid và Three.js.
+
+E: Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.
+V: Biến tài liệu phức tạp như PDF và file Office thành markdown/JSON để LLM và agent đọc được ngay.
+
+E: A code-first film studio written in Blood
+V: Phim trường làm phim bằng code, viết bằng Blood.
+
+E: A design tool in your browser. Layout, photo editing, live shaders, and code on one canvas, for people and agents. Free, no account.
+V: Công cụ thiết kế trong trình duyệt: dàn trang, sửa ảnh, shader trực tiếp và code trên cùng một khung vẽ, cho cả người và agent. Miễn phí, không cần tài khoản.
+
+E: a random injection tool for sb and apps
+V: Công cụ chèn mã cho sb và các app.
+
+E: Cinematic launch films and motion design from code, directed by your coding agent.
+V: Phim ra mắt sản phẩm và đồ họa chuyển động kiểu điện ảnh làm từ code, do agent viết code của bạn đạo diễn.
+
+E: HarmonyOS as an ordinary app on arm64 Android phones: no VM, no root
+V: Chạy HarmonyOS như một app bình thường trên điện thoại Android arm64, không cần máy ảo, không cần root.
+
+E: Anti-slop and humanizer skill for every medium: English and Indonesian, with beta Mandarin, Japanese, Korean and French. Detects machine-mad
+V: Kỹ năng làm văn bản bớt mùi AI cho mọi thể loại: tiếng Anh và tiếng Indonesia, bản beta cho tiếng Trung, Nhật, Hàn và Pháp.
+
+E: Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, r
+V: Trình dựng video AI mã nguồn mở: sửa cảnh quay, tạo mới hoặc làm lại video bằng Claude Code, Codex hay app HyperFrames Studio.
+
+E: Endless honeypot maze for AI attack agents
+V: Mê cung bẫy (honeypot) vô tận cho các agent AI đi tấn công.
+
+E: 🕵️‍♂️ Collect a dossier on a person by username from 30K websites
+V: 🕵️‍♂️ Gom thông tin về một người theo tên tài khoản (username) từ 30.000 trang web.
+
+E: An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, suba
+V: Bộ khung SuperAgent mã nguồn mở cho việc dài hơi: tìm hiểu, viết code và sáng tạo, có sandbox, bộ nhớ, công cụ, kỹ năng và agent con.
+
+E: The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and
+V: Thư viện mã nguồn mở lớn nhất về component React và Next.js có chuyển động, tương tác và tùy chỉnh được, để làm web nổi bật.
+
+E: We're rebuilding and open-sourcing the world’s software from scratch.
+V: Chúng tôi viết lại phần mềm của cả thế giới từ đầu và mở mã nguồn.
+
+E: Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia
+V: Chạy mô hình AI lớn trên máy tính bình thường: cài bằng một cú bấm cho Windows, Linux, Mac. Engine Strata hỗ trợ phần cứng Intel, AMD, Nvidia.
+
+E: 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
+V: 100x là kỹ năng do một cựu kỹ sư Cursor làm, biến prompt thành code được kiểm chứng hình thức, sẵn sàng chạy thật.
+
+E: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file
+V: Trình duyệt không giao diện viết từ đầu bằng Blood: HTML, Markdown, ảnh chụp màn hình, Playwright, Puppeteer, Selenium và MCP trong một file.
+
+E: 📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达
+V: 📡 Radar tin tức AI của riêng bạn: ít nhiễu, nhiều tin đáng đọc.
+
+E: Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploit
+V: Shannon: AI thử xâm nhập cho app web và API. Nó đọc mã nguồn, tìm đường tấn công và chạy thử mã khai thác thật.
+
+E: Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and P
+V: Biến ý tưởng, kế hoạch hay code thành sơ đồ tương tác hoặc câu trả lời gọn một trang: 10 loại sơ đồ, chẩn đoán kiến trúc, video kể chuyện.
+
+E: Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.
+V: Kỹ năng marketing cho Claude Code và AI agent: tối ưu chuyển đổi (CRO), viết quảng cáo, SEO, phân tích số liệu và tăng trưởng.
+
+E: Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable p
+V: Dùng AI agent làm lại video và bài ảnh đang hot. Dán link từ hơn 10 nền tảng như TikTok, Instagram, YouTube để có bản sửa được.
+
+E: A Claude skill that turns vibecoded, AI-looking UI into a designed interface
+V: Kỹ năng cho Claude: biến giao diện nhìn là biết AI làm thành giao diện được thiết kế đàng hoàng.
+
+E: ~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware
+V: Khoảng 11,8 tỷ token miễn phí mỗi tháng: 541 nhà cung cấp, 78 nơi có gói miễn phí, 311 mô hình miễn phí, một endpoint chuẩn OpenAI, tự chọn đường.
+
+E: 无需其它操作，安装即可免费使用kimi k3.1pro，deepseek v4.1 flash等前沿模型，完全免费不限量，本地 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一键为你设备本地的agent接入 170+ 家模型额度，统一 OpenAI / Ant
+V: Cài xong là dùng miễn phí kimi k3.1pro, deepseek v4.1 flash và các mô hình mới khác. Kèm cổng AI chạy trên máy, nối agent của bạn với hơn 170 nhà cung cấp.
+
+E: The Open Standard for Generative UI
+V: Chuẩn mở cho giao diện do AI tạo ra (Generative UI).
+
+E: See, listen, and speak while thinking and acting.
+V: Nhìn, nghe và nói trong lúc suy nghĩ và hành động.
+
+E: 在一加平板 2 Pro（骁龙 8 至尊版）上原生运行 macOS · Native macOS on the OnePlus Pad 2 Pro (Snapdragon 8 Elite)
+V: Chạy macOS trực tiếp trên OnePlus Pad 2 Pro (Snapdragon 8 Elite).
+
+E: Open-source AI Character Reference Workbench & ComfyUI Plugin — 4-in-1 gallery with 1,000 Original Character Sheets (3-view + outfit breakdo
+V: Kho mẫu nhân vật cho AI, mã nguồn mở, kèm plugin ComfyUI: 1.000 bảng thiết kế nhân vật gốc (3 góc nhìn, tách riêng trang phục).
+
+E: A 3D anime character modelling guide and Face Lab fitting toolkit for AI agents.
+V: Hướng dẫn dựng nhân vật anime 3D và bộ công cụ chỉnh khuôn mặt Face Lab cho AI agent.
+
+E: VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning
+V: VoxCPM2: đọc văn bản thành giọng nói không cần tokenizer, nhiều ngôn ngữ, tự thiết kế giọng và nhân bản giọng giống thật.
+
+E: Tequila — Visual-parity & stability launcher for Windows (NVIDIA RTX) — flagship ray tracing, refined shaders, smooth frame pacing, and a cu
+V: Tequila: launcher cho Windows (NVIDIA RTX) chú trọng hình ảnh giống bản gốc và chạy ổn định: ray tracing, shader tinh chỉnh, khung hình đều.
+
+E: Beauty is productivity. Claude Code, Codex, OpenCode, Pi and 40+ more coding agents, side by side in one window.
+V: Đẹp cũng là năng suất. Claude Code, Codex, OpenCode, Pi và hơn 40 agent viết code khác nằm cạnh nhau trong một cửa sổ.
+
+E: Kaban: Browser & Workspace — a Mac browser on WebKit where every window is a separate profile with its own cookies, proxy and passwords. Doc
+V: Kaban: trình duyệt cho Mac dùng WebKit, mỗi cửa sổ là một hồ sơ riêng có cookie, proxy và mật khẩu riêng.
+
+E: Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex,
+V: Gộp mọi gói bạn đang trả tiền (Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code…) để dùng trong agent nào cũng được, như Claude Code, Codex.
+
+E: Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0)
+V: Framework mã nguồn mở thế hệ mới cho AI agent và đội agent tự chạy lâu dài, tự cải thiện (giấy phép Apache-2.0).
+
+E: A command-line tool for Z-Library. Search, download, send to Kindle and WeRead, and integrate with AI agents.
+V: Công cụ dòng lệnh cho Z-Library: tìm, tải về, gửi tới Kindle và WeRead, dùng được với AI agent.
+
+E: Free, open-source file converter. Convert 300+ formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio
+V: Chuyển đổi file miễn phí, mã nguồn mở: kéo thả, không cần mạng, hơn 300 định dạng như ảnh, PDF, Word, Excel, PowerPoint, video, âm thanh.
+
+E: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr s
+V: AnyDesk/RustDesk làm lại bằng Blood, siêu nhanh và an toàn bộ nhớ: một file chạy 1,2 MB, tốn 5,4 MiB RAM.
+
+E: from vibe coding to agentic engineering - practice makes claude perfect
+V: Từ viết code theo cảm hứng (vibe coding) đến làm phần mềm bằng agent: luyện nhiều thì Claude giỏi.
+
+E: Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Dat
+V: Nền tảng mã nguồn mở trọn gói để đánh giá, theo dõi và cải thiện app dùng LLM và AI agent.
+
+E: 岸舰导弹-向海军论文开炮！ | Paper Broadside · Open research evidence registry
+V: Paper Broadside: kho đăng ký mở về bằng chứng nghiên cứu.
+
+E: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
+V: Bộ khung chạy AI agent và app giao diện cho herdr trên macOS, Windows, Linux, iPhone và Android.
+
+E: 收录某些奇怪的视频。
+V: Nơi gom những video kỳ lạ.
+
+E: NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.
+V: NVIDIA Open Computer Agent (NOCA): agent dùng máy tính và công cụ dòng lệnh, làm việc trên desktop, trình duyệt và terminal của máy tách riêng.
+
+E: Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analy
+V: Kỹ năng Claude cho LinkedIn: 12 kỹ năng cho Claude Code và Codex để viết bài như người thật và viết bình luận được chú ý.
+
+E: Skills, prompts, and scripts used to build and reproduce Gemini model demos
+V: Kỹ năng, prompt và script dùng để làm ra và chạy lại các bản demo của mô hình Gemini.
+
+E: A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.
+V: Bộ sưu tập chọn lọc về tương tác, chuyển động và hướng dẫn thiết kế giao diện có thật, cho người thiết kế và lập trình viên.
+
+E: 10.1 billion tokens per month. 87 free LLM providers. 1,313 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compat
+V: 10,1 tỷ token mỗi tháng: 87 nhà cung cấp LLM miễn phí, 1.313 endpoint mô hình miễn phí, tất cả sau một endpoint /v1.
+
+E: An open ecosystem of parametric human models and perception stacks, starting with GNM Head.
+V: Hệ sinh thái mở gồm mô hình cơ thể người theo tham số và công cụ nhận biết, bắt đầu với GNM Head.
+
+E: Google's Operations Research tools:
+V: Bộ công cụ vận trù học (Operations Research) của Google.
+
+E: Start nano. Stay nano. Nano code2video. https://discord.com/invite/dfVuTAB4GD
+V: Nano code2video: biến code thành video, gọn nhẹ từ đầu đến cuối.
+
+E: AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles
+V: Kỹ năng cho agent (Claude Code, Codex…): biến kịch bản thành video hoạt hình người que cho YouTube, Shorts và TikTok. Hơn 20 phong cách.
+
+E: Agent skill that removes signs of AI-generated writing from text
+V: Kỹ năng cho agent: xóa dấu vết văn AI khỏi văn bản.
+
+E: This study addresses research questions related to iFLYTEK and has received encouragement from a Turing Award laureate.
+V: Nghiên cứu về các vấn đề liên quan tới iFLYTEK, được một người đoạt giải Turing khích lệ.
+
+E: A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free.
+V: App proxy chạy trên nhiều hệ điều hành, dựa trên ClashMeta: đơn giản, dễ dùng, mã nguồn mở, không quảng cáo.
+
+E: 🩵 A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click.
+V: 🩵 Kho app miễn phí, mã nguồn mở cho phần mềm phát hành trên GitHub, Codeberg và Forgejo: xem, tìm và cài bằng một cú bấm.
+
+E: A modern, cool, sleek music player. made with <3
+V: Trình nghe nhạc hiện đại, đẹp và mượt, làm bằng cả tấm lòng <3
+
+E: dsh-purge Community · DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理、更新与本机备份回滚。基于小杨 / YuJunZhiXue 的 dsh-purge。
+V: dsh-purge Community: bản do cộng đồng duy trì cho DeepSeek Harness, lo tương thích, chẩn đoán, quản lý prompt, cập nhật và sao lưu để quay lại.
+
+E: A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made ent
+V: Bộ phong cách phim làm bằng code cho Claude Code: 99 kiểu có sẵn, thêm kiểu của bạn. Mỗi kiểu gồm prompt phong cách và một phim mẫu.
+
+E: Game dev agent skills for Claude Code, Codex, Cursor and more. 82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js,
+V: 82 kỹ năng làm game cho agent như Claude Code, Codex, Cursor: Godot, Unity, Unreal, Bevy, Phaser, three.js…
+
+E: Turn an old Android phone into a desk panel and touch control deck for Windows, Linux and macOS: over 160 widgets and 35 templates for PC st
+V: Biến điện thoại Android cũ thành bảng điều khiển cảm ứng trên bàn cho Windows, Linux và macOS: hơn 160 widget và 35 mẫu.
+
+E: The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ source
+V: Công cụ tìm kiếm mạng xã hội cho agent: tìm hiểu mọi chủ đề trên Reddit, X, YouTube, TikTok, HN, Polymarket và hơn 15 nguồn khác.
+
+E: real time face swap and one-click video deepfake with only a single image
+V: Đổi mặt theo thời gian thực và tạo video deepfake bằng một cú bấm, chỉ với một tấm ảnh.
+
+E: Model fingerprint detection with a shared Web and Bun CLI reference bank
+V: Nhận ra mô hình AI qua dấu vân tay của nó, kèm kho mẫu dùng chung cho bản web và dòng lệnh Bun.
+
+E: The open-source app everyone uses to manage agents at work
+V: App mã nguồn mở mà ai cũng dùng để quản lý agent trong công việc.
+
+E: A 3D modeling, lighting and rendering engine for AI agents. One small file, no dependencies.
+V: Engine dựng mô hình, ánh sáng và hình ảnh 3D cho AI agent. Một file nhỏ, không cần cài thêm gì.
+
+E: 轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯
+V: Bộ khung plugin gọn nhẹ cho Claude Code bản desktop, có sẵn plugin chống phát hiện.
+
+E: Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month.
+V: Danh sách chọn lọc các API AI miễn phí: 89 nhà cung cấp đã kiểm chứng, 458 mô hình, tới 200.000 lượt gọi miễn phí mỗi tháng.
+
+E: A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actions without sending d
+V: Agent dùng máy tính cho macOS, ưu tiên chạy trên máy bằng Gemma và Apple Core AI. Hiểu màn hình của bạn và đề xuất thao tác, không gửi dữ liệu đi.
+
+E: Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.
+V: Xem 630 phong cách hoạt hình và 15 phim dài hơn. Chọn kiểu, học một cảnh quay rồi sửa mã C++ cho cảnh mới.
+
+E: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action
+V: ZDTaichu5.1-4B: mô hình nền tảng đa phương thức để hiểu thế giới vật lý và điều khiển robot làm chuỗi hành động dài.
+
+E: Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI.
+V: Tìm trong Anna’s Archive và các danh mục sách, bài báo khác mà không cần mạng. Tải từng file qua BitTorrent hoặc tìm PDF truy cập mở theo DOI.
+
+E: 🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for
+V: Thay cho Higgsfield và LibTV, mã nguồn mở: hơn 200 mẫu phim ngắn và truyện tranh động đang hot, làm lại quy trình bằng một cú bấm.
+
+E: Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型
+V: Biến phần hỏi đáp và vẽ tranh của Siri thành mô hình AI của riêng bạn.
+
+E: 📱 Android 15, 16 and 17 (LineageOS 22.2, 23.2 and 24) running entirely in a browser tab, on a real Linux kernel compiled to WebAssembly. No
+V: 📱 Android 15, 16 và 17 (LineageOS 22.2, 23.2 và 24) chạy trọn trong một tab trình duyệt, trên nhân Linux thật biên dịch sang WebAssembly.
+
+E: Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.
+V: Quay một địa điểm bằng điện thoại, nhận lại trong Blender đúng kích thước thật. Kỹ năng agent đo trước, chỗ nào đoán thì ghi rõ.
+
+E: Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.
+V: Chạy iOS đầy đủ trong một cửa sổ trên Windows x86-64: iPhone ảo giả lập bằng QEMU, dựng hình bằng GPU qua Vulkan.
+
+E: Run macOS directly on Raspberry Pi 5, Compute Module 5 and Raspberry Pi 500+ with hardware-accelerated Metal graphics and native hardware in
+V: Chạy macOS trực tiếp trên Raspberry Pi 5, Compute Module 5 và Raspberry Pi 500+, có đồ họa Metal tăng tốc bằng phần cứng.
+
+E: 📚 《从零开始设计智能体》
+V: 📚 Sách “Thiết kế agent từ con số 0”.
+
+E: The open-source repository for Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming.
+V: Repo mã nguồn mở của Vidu S3: tương tác, chỉnh sửa theo thời gian thực và chơi game điều khiển bằng code.
+
+E: Curated Muse Image & Muse Video AI prompts with visual previews, sources, structured JSON dataset, and one-click online generation.
+V: Bộ prompt chọn lọc cho Muse Image và Muse Video, có ảnh xem trước, nguồn, dữ liệu JSON và tạo online bằng một cú bấm.
+
+E: 把 Cloudflare WARP 变成可直接导入 mihomo / Clash Meta 与小火箭的订阅链接：单文件 Worker 后端 + 管理面板，支持 AmneziaWG、MASQUE(H2/H3) 与 VPN Gate 住宅落地节点，一键部署到 Cloudflare W
+V: Biến Cloudflare WARP thành link đăng ký dùng được ngay trong mihomo, Clash Meta và Shadowrocket. Có trang quản lý, dựng lên Cloudflare bằng một cú bấm.
+
+E: Deterministic simulation and model-based testing. Verify your code.
+V: Mô phỏng cho kết quả lặp lại được và kiểm thử dựa trên mô hình. Kiểm chứng code của bạn.
+
+E: Make a pixel-art game even if you can't draw: characters, pets, places, props and outfits.Open-source NB3 Agent Skill for true-pixel 2D game
+V: Làm game pixel art dù không biết vẽ: nhân vật, thú cưng, địa điểm, đồ vật và trang phục. Kỹ năng NB3 mã nguồn mở cho agent.
+
+E: Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps
+V: Script chạy riêng để cài chứng thực FairPlay của 3uTools vào máy, giúp ký vĩnh viễn các app đã bị gỡ khỏi kho.
+
+E: iOS Wallet card face, status bar & system customization utility (iOS 26.0–27.4 beta & TrollStore)
+V: Công cụ tùy chỉnh mặt thẻ Wallet, thanh trạng thái và hệ thống trên iOS (iOS 26.0–27.4 beta và TrollStore).
+
+E: Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, comp
+V: Hệ thống bộ nhớ và ngữ cảnh mã nguồn mở cho AI agent: đưa file vào, lấy ngữ cảnh ra. File có phiên bản, kiến thức tìm được và bộ nhớ dài hạn.
+
+E: 我将如闪电般空降！
+V: Mình sẽ nhảy dù xuống nhanh như chớp!
+
+E: Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.
+V: Vẽ gì đó rồi xem nó sống dậy bằng đất sét. Bộ công cụ hoạt hình tĩnh vật (stop-motion) cho three.js, kèm kỹ năng cho agent viết code.
+
+E: An OS for your agents. Pretty sloppy. Early alpha. Be careful.
+V: Hệ điều hành cho các agent của bạn. Còn khá cẩu thả, mới là bản alpha rất sớm. Hãy cẩn thận.
+
+E: New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on
+V: Bản mới Freebotter: cho chatbot miễn phí của bạn những tính năng người khác phải trả tiền, như terminal, chia sẻ màn hình, tải lên không giới hạn, bộ nhớ.
+
+E: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos wi
+V: Xưởng ảnh và video miễn phí, mã nguồn mở trên Windows, để Claude, ChatGPT, Cursor hay agent MCP/REST bất kỳ tạo ảnh và video.
+
+E: Calibrated paper acceptance probability & positioning for top AI conferences (ICLR, NeurIPS, ICML) with zero-shot transfer to architecture v
+V: Ước tính xác suất bài báo được nhận và cách định vị bài cho các hội nghị AI hàng đầu (ICLR, NeurIPS, ICML).
+
+E: 【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unloc
+V: MacOverseas: app mã nguồn mở cho Mac để mở khóa tính năng theo vùng, như Siri nối Claude, DeepSeek, GPT, Gemini, Apple News, bản đồ quốc tế. Không cần tắt SIP.
+
+E: GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 都适用｜支持6语言切换）— 内置零依赖视频逆向取证、提示词反推、3级拆片档案、6语言HTML/PDF报告、高保真复刻标准、开源生态实时检索与纯代码动画导演
+V: Bộ kỹ năng để GPT, Claude, Gemini… làm video bằng code: phân tích ngược video, đoán lại prompt, bóc tách cảnh, báo cáo HTML/PDF 6 ngôn ngữ.
+
+E: Open Factory Spec is an open, declarative specification for building software factories.
+V: Open Factory Spec: bản đặc tả mở, kiểu khai báo, để xây dựng nhà máy phần mềm.
+
+E: GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4
+V: GraphRAG: kho kiến thức và đồ thị tri thức cho doanh nghiệp. Rút thực thể từ PDF, Word và web, hỏi đáp RAG, truy nguồn, tự dựng bằng Docker.
+
+E: Create hot AI photos and videos without all the annoying limits. Realistic results, fast generation, and millions already using it daily. Tr
+V: Tạo ảnh và video AI mà không vướng những giới hạn khó chịu. Kết quả như thật, tạo nhanh, hàng triệu người đang dùng mỗi ngày.
+
+E: Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS
+V: Universal Brain Model: một mô hình nền tảng duy nhất cho EEG, MEG, iEEG, fMRI và fNIRS.
+
+E: ✨✨MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction
+V: ✨✨MiniSkydive: tìm hiểu agent mã nguồn mở nghe và nói cùng lúc, để dùng máy tính và tương tác theo thời gian thực.
+
+E: Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no
+V: Thay cho TradingView, mã nguồn mở, một file chạy duy nhất viết bằng Anthropic Rattle: giao diện 130 KB, tốn khoảng 8 MB RAM, không cần đăng ký.
+
+E: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/S
+V: Kho kiến thức về huấn luyện trước (pre-training) dạng Markdown: 354 đặc tả, 1.450 liên kết, 24 phòng lab hàng đầu, 1.104 nguồn đã kiểm.
+
+E: Free order flow terminal for crypto. Footprints, delta clusters, CVD, TPO, DOM, tick replay. Windows and macOS.
+V: App xem dòng lệnh giao dịch (order flow) tiền mã hóa miễn phí: footprint, cụm delta, CVD, TPO, DOM, phát lại từng tick. Cho Windows và macOS.
+
+E: Your Mac's pointer, replaced by an animated cat (or fox, or bunny). Make your own style.
+V: Thay con trỏ chuột trên Mac bằng một chú mèo (hoặc cáo, thỏ) chuyển động. Tự làm kiểu của bạn được.
+
+E: 680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.
+V: 680 bài tập dạng 3D trên cơ thể nam và nữ, có trình phát cho web, iPhone và Android.
+
+E: Open collection of machine-checked mathematical and computer science formalizations in Lean 4
+V: Bộ sưu tập mở các kết quả toán học và khoa học máy tính được viết lại và kiểm chứng bằng máy trong Lean 4.
+
+E: 微信实验室：在 iPhone 上开关微信灰度实验，不注入、不重签、不越狱
+V: WeChat Lab: bật tắt các tính năng thử nghiệm của WeChat trên iPhone mà không chèn mã, không ký lại, không jailbreak.
+
+E: A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with
+V: Hướng dẫn thực hành viết prompt và làm phần mềm bằng agent, từ viết và đánh giá prompt tới dẫn dắt agent viết code.
+
+E: unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install
+V: Mở khóa 101% sức mạnh của GPT-6.3 Astra, cài đặt theo khuyến nghị của kỹ sư OpenAI. Có AGENTS.md đầy đủ, cài một lần.
+
+E: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-
+V: Thay cho OpenAI Skydive, mã nguồn mở, khoảng 30 MB, viết bằng Go, cho macOS 14+, Windows và Linux: nói chuyện trực tiếp, vẽ chú thích lên màn hình.
+
+E: All Algorithms implemented in Rust
+V: Tất cả thuật toán, viết bằng Rust.
+
+E: A modern replacement for ‘ls’.
+V: Bản thay thế hiện đại cho lệnh ‘ls’.
+
+E: Unified developer tools for JavaScript, TypeScript, and the web
+V: Bộ công cụ lập trình gộp chung cho JavaScript, TypeScript và web.
+
+E: Cross-platform GUI written in Rust using ADB to debloat non-rooted android devices. Improve your privacy, the security and battery life of y
+V: App có giao diện viết bằng Rust, dùng ADB để gỡ app rác trên điện thoại Android chưa root. Riêng tư hơn, an toàn hơn, pin lâu hơn.
+
+E: Fast Rust library for PDF inspection, classification, and text extraction. Intelligently detects scanned vs text-based PDFs to enable smart
+V: Thư viện Rust nhanh để xem, phân loại và lấy chữ từ PDF. Tự nhận ra file scan hay file có chữ.
+
+E: A modern editor with a backend written in Rust.
+V: Trình soạn thảo hiện đại, phần xử lý phía sau viết bằng Rust.
+
+E: Chromium running inside your terminal
+V: Chromium chạy ngay trong terminal của bạn.
+
+E: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
+V: Lần đầu tiên bạn ghép, mở rộng, theo dõi, tìm ra và phản ứng với mọi dịch vụ theo thời gian thực dễ dàng đến vậy.
+
+E: The Rust Programming Language
+V: Sách chính thức về ngôn ngữ lập trình Rust.
+
+E: Open-source Agent Operating System
+V: Hệ điều hành cho agent, mã nguồn mở.
+
+E: Hydra Launcher is an open-source gaming platform created to be the single tool that you need
+V: Hydra Launcher: nền tảng chơi game mã nguồn mở, làm ra để bạn chỉ cần một công cụ duy nhất.
+
+E: A full featured, fast Command Line Argument Parser for Rust
+V: Bộ đọc tham số dòng lệnh cho Rust, nhanh và đầy đủ tính năng.
+
+E: Diem’s mission is to build a trusted and innovative financial network that empowers people and businesses around the world.
+V: Sứ mệnh của Diem là xây một mạng lưới tài chính đáng tin và mới mẻ, phục vụ người dân và doanh nghiệp khắp thế giới.
+
+E: Rust bindings for the Python interpreter
+V: Cầu nối giữa Rust và trình thông dịch Python.
+
+E: PanSou 是一款基于 Rust 构建的高性能、轻量级、可扩展的开源网盘资源聚合搜索引擎。支持 Telegram 多频道与多插件并发搜索，集成智能排序去重、多级缓存、网盘分类、媒体标签识别及链接有效性检测。提供标准化 API，支持 Docker 一键部署，开箱即用。仅供学习研究
+V: PanSou: công cụ tìm tài nguyên trên các ổ đĩa mạng, mã nguồn mở, viết bằng Rust, nhanh và nhẹ. Tìm song song nhiều kênh Telegram, lọc trùng, kiểm tra link sống.
+
+E: Beginner, advanced, expert level Rust training material
+V: Tài liệu học Rust cho người mới, nâng cao và chuyên gia.
+
+E: Free, open-source video downloader, download manager and yt-dlp GUI for Windows, macOS and Linux: YouTube, Instagram, TikTok, music, torrent
+V: Tải video, quản lý tải về và giao diện cho yt-dlp, miễn phí, mã nguồn mở cho Windows, macOS và Linux: YouTube, Instagram, TikTok, nhạc, torrent.
+
+E: ⚙️ A curated list of static analysis (SAST) tools and linters for all programming languages, config files, build tools, and more. The focus
+V: ⚙️ Danh sách chọn lọc công cụ phân tích tĩnh (SAST) và linter cho mọi ngôn ngữ lập trình, file cấu hình, công cụ build và nhiều thứ khác.
+
+E: Web-Scale Blockchain for fast, secure, scalable, decentralized apps and marketplaces.
+V: Blockchain cỡ web cho app và chợ phi tập trung: nhanh, an toàn, mở rộng được.
+
+E: Practice your rust skill hardly
+V: Luyện Rust bằng thật nhiều bài tập.
+
+E: :books: Learn to write an embedded OS in Rust :crab:
+V: 📚 Học viết hệ điều hành nhúng bằng Rust 🦀
+
+E: a Hassle-Free Python Experience
+V: Dùng Python mà không phải đau đầu.
+
+E: Rayon: A data parallelism library for Rust
+V: Rayon: thư viện Rust để xử lý dữ liệu song song.
+
+E: Volta: JS Toolchains as Code. ⚡
+V: Volta: quản lý bộ công cụ JavaScript ngay trong code của dự án ⚡
+
+E: A native gRPC client & server implementation with async/await support.
+V: Client và server gRPC viết thẳng bằng Rust, hỗ trợ async/await.
+
+E: An easy and powerful Rust HTTP Client
+V: Thư viện gửi yêu cầu HTTP cho Rust, dễ dùng mà mạnh.
+
+E: The Open Runtime for AI Agents
+V: Môi trường chạy mở cho AI agent.
+
+E: The quip network mining stack. This includes a coordinator and links all of the official quip network miners.
+V: Bộ phần mềm đào cho mạng quip: một bộ điều phối và link tới mọi máy đào chính thức của mạng.
+
+E: Serialization framework for Rust
+V: Framework tuần tự hóa dữ liệu (serialization) cho Rust.
+
+E: Build terminal user interfaces and dashboards using Rust
+V: Làm giao diện và bảng theo dõi trong terminal bằng Rust.
+
+E: ”深蓝词库转换“ 一款开源免费的输入法词库转换程序
+V: Công cụ miễn phí, mã nguồn mở để chuyển từ điển qua lại giữa các bộ gõ tiếng Trung.
+
+E: Rust parser combinator framework
+V: Framework Rust để viết bộ phân tích cú pháp bằng cách ghép các hàm nhỏ (parser combinator).
+
+E: A super-easy, composable, web server framework for warp speeds.
+V: Framework làm máy chủ web rất dễ dùng, ghép từng phần được, tốc độ cao.
+
+E: Agentic Coding for Builders who Ship
+V: Viết code bằng agent, cho người làm ra sản phẩm thật.
+
+E: Astrid is a portable, capability-secure operating system for composable software.
+V: Astrid: hệ điều hành chạy được nhiều nơi, bảo mật theo quyền (capability), cho phần mềm ghép từ nhiều phần.
+
+E: 🦀 How to minimize Rust binary size 📦 https://github.com/johnthagen/min-sized-rust
+V: 🦀 Cách làm file chạy Rust nhỏ nhất có thể 📦 https://github.com/johnthagen/min-sized-rust
+
+E: A self-paced course to learn Rust, one exercise at a time.
+V: Khóa tự học Rust theo nhịp của bạn, mỗi lần một bài tập.
+
+E: Agenticly track ccf-ranked & worldwide conference deadlines (Website, Python Cli, Wechat Applet)
+V: Theo dõi hạn nộp bài các hội nghị xếp hạng CCF và hội nghị quốc tế bằng agent (web, dòng lệnh Python, mini app WeChat).
+
+E: A data-first Rust-native UI design toolkit.
+V: Bộ công cụ làm giao diện cho Rust, xoay quanh dữ liệu.
+
+E: 阿里云盘 WebDAV 服务
+V: Dịch vụ WebDAV cho ổ đĩa mạng AliyunDrive.
+
+E: bloop is a fast code search engine written in Rust.
+V: bloop: công cụ tìm kiếm code nhanh, viết bằng Rust.
+
+E: Actor framework for Rust.
+V: Framework theo mô hình actor cho Rust.
+
+E: Facilitating high-level interactions between Wasm modules and JavaScript
+V: Giúp module Wasm và JavaScript gọi qua lại với nhau ở mức cao.
+
+E: Tools for concurrent programming in Rust
+V: Bộ công cụ lập trình đồng thời (concurrent) trong Rust.
+
+E: Rust bindings for writing safe and fast native Node.js modules.
+V: Viết module gốc cho Node.js bằng Rust, vừa an toàn vừa nhanh.
+
+E: Educational blog posts for Rust beginners
+V: Các bài blog dạy Rust cho người mới học.
+
+E: An experimental next-generation Electron-based text editor
+V: Trình soạn thảo văn bản thế hệ mới dựa trên Electron, còn thử nghiệm.
+
+E: Open-source download manager & offline media toolbox for YouTube, music, social media, learning platforms & 1,800+ sites. Built with Tauri 2
+V: Trình quản lý tải về mã nguồn mở và hộp đồ nghề xem không cần mạng: YouTube, nhạc, mạng xã hội, trang học tập và hơn 1.800 trang. Làm bằng Tauri 2.
+
+E: Transportation planning and traffic simulation software for creating cities friendlier to walking, biking, and public transit
+V: Phần mềm lập kế hoạch giao thông và mô phỏng xe cộ, để thành phố thân thiện hơn với người đi bộ, xe đạp và phương tiện công cộng.
+
+E: A work-in-progress, open-source, multi-player city simulation game.
+V: Game mô phỏng thành phố nhiều người chơi, mã nguồn mở, đang làm dở.
+
+E: Data-oriented and data-driven game engine written in Rust
+V: Engine game viết bằng Rust, thiết kế xoay quanh dữ liệu.
+
+E: 🦀 A peer-reviewed collection of articles/talks/repos which teach concise, idiomatic Rust.
+V: 🦀 Tuyển tập bài viết, bài nói và repo đã được duyệt, dạy viết Rust gọn và đúng chất Rust.
+
+E: AOS Community Edition: the open agent operating system.
+V: AOS Community Edition: hệ điều hành mở cho agent.
+
+E: An EVM compatible Substrate chain, powered by StorageHub and secured by EigenLayer
+V: Chuỗi khối Substrate tương thích EVM, chạy bằng StorageHub và được EigenLayer bảo đảm an toàn.
+
+E: [mirror of https://gitlab.com/veloren/veloren] An open world, open source voxel RPG inspired by Dwarf Fortress and Cube World. This reposito
+V: Bản sao từ GitLab. Game nhập vai voxel thế giới mở, mã nguồn mở, lấy cảm hứng từ Dwarf Fortress và Cube World.
+
+E: 🐉 Making Rust a first-class language and ecosystem for GPU shaders 🚧
+V: 🐉 Để Rust thành ngôn ngữ và hệ sinh thái được hỗ trợ đầy đủ cho shader GPU 🚧
+
+E: Open Source Spotify client library
+V: Thư viện mã nguồn mở để làm app Spotify.
+
+E: :mailbox_with_mail: Easily and securely share files from the command line. A fully featured Firefox Send client.
+V: 📬 Chia sẻ file dễ dàng, an toàn từ dòng lệnh. Client Firefox Send đầy đủ tính năng.
+
+E: Distributed SQL database in Rust, written as an educational project
+V: Cơ sở dữ liệu SQL phân tán viết bằng Rust, làm để học.
+
+E: 📦✨ your favorite rust -> wasm workflow tool!
+V: 📦✨ Công cụ quen thuộc để đưa code Rust sang Wasm!
+
+E: Metal I/O library for Rust.
+V: Thư viện vào/ra (I/O) cấp thấp cho Rust.
+
+E: Application level tracing for Rust.
+V: Ghi vết hoạt động của app (tracing) cho Rust.
+
+E: Polkadot Node Implementation
+V: Bản cài đặt node Polkadot.
+
+E: Safe interop between Rust and C++
+V: Gọi qua lại an toàn giữa Rust và C++.
+
+E: Build & ship backends without writing any infrastructure files.
+V: Làm và đưa backend lên chạy mà không phải viết file hạ tầng nào.
+
+E: An interpreter for Rust's mid-level intermediate representation
+V: Trình thông dịch cho dạng trung gian (MIR) của Rust.
+
+E: Postgres with GPUs for ML/AI apps.
+V: Postgres có GPU cho app ML/AI.
+
+E: Flexible concrete Error type built on std::error::Error
+V: Kiểu Error linh hoạt, xây trên std::error::Error.
+
+E: The fast, light, and robust client for Ethereum-like networks.
+V: Client nhanh, nhẹ, chắc chắn cho các mạng kiểu Ethereum.
+
+E: 缠中说禅技术分析工具；缠论；股票；期货；Quant；量化交易
+V: Công cụ phân tích kỹ thuật theo thuyết Chan cho cổ phiếu, hợp đồng tương lai và giao dịch định lượng.
+
+E: 🚀 QQ聊天记录、表情包导出工具 | 自动化提取图片/文字/图片消息，支持TXT/JSON导出，高效备份，支持NT QQ
+V: 🚀 Công cụ xuất lịch sử chat và sticker QQ: tự lấy chữ và ảnh, xuất ra TXT/JSON để sao lưu, hỗ trợ NT QQ.
+
+E: A command-line DNS client.
+V: Công cụ tra cứu DNS trên dòng lệnh.
+
+E: Code for "Zero To Production In Rust", a book on API development using Rust.
+V: Code của sách "Zero To Production In Rust", dạy làm API bằng Rust.
+
+E: Join Discord: https://discord.gg/5TUQKqFWd / claw-code Rust port parity work - it is temporary work while claw-code repo is doing migration
+V: Chỗ làm tạm để bản claw-code viết bằng Rust theo kịp bản gốc, trong lúc repo claw-code đang chuyển nhà. Discord: https://discord.gg/5TUQKqFWd
+
+E: 🐬DeepChat - A smart assistant that connects powerful AI to your personal world
+V: 🐬DeepChat: trợ lý thông minh nối AI mạnh với thế giới riêng của bạn.
+
+E: Turn your Telegram account into an unlimited, secure cloud storage drive. An Open-source desktop app built with Tauri, Rust, and React.
+V: Biến tài khoản Telegram thành ổ lưu trữ đám mây an toàn, không giới hạn. App desktop mã nguồn mở làm bằng Tauri, Rust và React.
+
+E: Window handling library in pure Rust
+V: Thư viện tạo và quản lý cửa sổ, viết hoàn toàn bằng Rust.
+
+E: A modern Python application packaging and distribution tool
+V: Công cụ hiện đại để đóng gói và phát hành app Python.
+
+E: [Unmaintained, see README] An ecosystem of Rust libraries for working with large language models
+V: [Không còn bảo trì, xem README] Bộ thư viện Rust để làm việc với mô hình ngôn ngữ lớn.
+
+E: An Extensible, Concurrent Web Framework for Rust
+V: Framework web cho Rust, mở rộng được, xử lý đồng thời.
+
+E: GraphQL server library for Rust
+V: Thư viện máy chủ GraphQL cho Rust.
+
+E: Zero-cost asynchronous programming in Rust
+V: Lập trình bất đồng bộ trong Rust mà không tốn thêm tài nguyên.
+
+E: Encoding and decoding images in Rust
+V: Đọc và ghi các định dạng ảnh trong Rust.
+
+E: Techniques and numbers for estimating system's performance from first-principles
+V: Cách tính và các con số để ước lượng hiệu năng hệ thống từ những điều cơ bản nhất.
+
+E: Succinct Compositional Program Graph (SCPG) static analysis engine & 14-diagram UML generator in Rust.
+V: Engine phân tích tĩnh dựa trên đồ thị chương trình SCPG và bộ tạo 14 loại sơ đồ UML, viết bằng Rust.
+
+E: Roadmap to becoming a game developer in 2022
+V: Lộ trình trở thành lập trình viên game, bản năm 2022.
+
+E: Strongly typed JSON library for Rust
+V: Thư viện JSON có kiểu dữ liệu chặt chẽ cho Rust.
+
+E: A Rust library for the Discord API.
+V: Thư viện Rust để dùng Discord API.
+
+E: derive(Error) for struct and enum error types
+V: derive(Error) cho các kiểu lỗi dạng struct và enum.
+
+E: Speedy TypeScript type checker
+V: Trình kiểm tra kiểu TypeScript tốc độ cao.
+
+E: An experimental Rust native UI framework
+V: Framework giao diện chạy thẳng trên máy cho Rust, còn thử nghiệm.
+
+E: Statistics-driven benchmarking library for Rust
+V: Thư viện đo tốc độ cho Rust, dựa trên thống kê.
+
+E: Open Machine Intelligence Framework for Hackers. (GPU/CPU)
+V: Framework trí tuệ máy mở cho dân mày mò (GPU/CPU).
+
+E: Rust bindings for the C++ api of PyTorch.
+V: Dùng API C++ của PyTorch từ Rust.
+
+E: Terminal in browser over http/https. (Ajaxterm/Anyterm alternative, but much better)
+V: Terminal trong trình duyệt qua http/https. (Thay cho Ajaxterm/Anyterm, nhưng tốt hơn nhiều)
+
+E: The Decentralized and Scaled Blockchain
+V: Blockchain phi tập trung và mở rộng được.
+
+E: Rust language bindings for TensorFlow
+V: Dùng TensorFlow từ Rust.
+
+E: A simple GUI client to manage a Quip Network node
+V: App giao diện đơn giản để quản lý một node mạng Quip.
+
+E: Blazingly 🔥 fast 🚀 memory vulnerabilities, written in 100% safe Rust. 🦀
+V: Gây lỗi bộ nhớ nhanh như chớp 🔥🚀, viết bằng 100% Rust an toàn 🦀 (dự án đùa vui)
+
+E: A lightweight message queue. Like AWS SQS and RSMQ but on Postgres.
+V: Hàng đợi tin nhắn gọn nhẹ. Giống AWS SQS và RSMQ nhưng chạy trên Postgres.
+
+E: Ecosystem of libraries and tools for writing and executing fast GPU code fully in Rust.
+V: Bộ thư viện và công cụ để viết và chạy code GPU nhanh, hoàn toàn bằng Rust.
+
+E: The Elegant Parser
+V: Bộ phân tích cú pháp viết gọn, đẹp.
+
+E: Async-friendly QUIC implementation in Rust
+V: QUIC viết bằng Rust, hợp với lập trình bất đồng bộ.
+
+E: [maintenance mode] A low-overhead Vulkan-like GPU API for Rust.
+V: [chỉ còn bảo trì] API GPU kiểu Vulkan cho Rust, tốn ít tài nguyên.
+
+E: Space and Time | Proof of SQL
+V: Space and Time: chứng minh kết quả truy vấn SQL là đúng (Proof of SQL).
+
+E: A high-performance LLM inference API and Chat UI that integrates DeepSeek R1's CoT reasoning traces with Anthropic Claude models.
+V: API chạy LLM và giao diện chat tốc độ cao, ghép phần suy luận từng bước (CoT) của DeepSeek R1 với mô hình Claude của Anthropic.
+
+E: 💡 Experimental real-time global illumination renderer 🦀
+V: 💡 Bộ dựng hình chiếu sáng toàn cục theo thời gian thực, còn thử nghiệm 🦀
+
+E: Automatically generates Rust FFI bindings to C (and some C++) libraries.
+V: Tự tạo phần nối FFI để Rust gọi thư viện C (và một số thư viện C++).
+
+E: 21 Lessons, Get Started Building with Generative AI
+V: 21 bài học để bắt đầu làm app với AI tạo sinh.
+
+E: High performance self-hosted photo and video management solution.
+V: Quản lý ảnh và video tốc độ cao, tự dựng trên máy chủ của bạn.
+
+E: Hunt down social media accounts by username across social networks
+V: Tìm tài khoản của một người theo username trên nhiều mạng xã hội.
+
+E: Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects
+V: Giữ ngữ cảnh qua nhiều phiên cho mọi agent: ghi lại những gì agent làm, dùng AI nén lại rồi đưa vào phiên sau.
+
+E: Stealth browser infrastructure for AI agents.
+V: Hạ tầng trình duyệt khó bị phát hiện cho AI agent.
+
+E: :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
+V: Làm app desktop chạy trên nhiều hệ điều hành bằng JavaScript, HTML và CSS.
+
+E: A GUI client for Windows, Linux and macOS, support Xray and sing-box and others
+V: App giao diện cho Windows, Linux và macOS, hỗ trợ Xray, sing-box và các lõi khác.
+
+E: Godot Engine – Multi-platform 2D and 3D game engine
+V: Godot Engine: engine làm game 2D và 3D cho nhiều nền tảng.
+
+E:  This project is dedicated to collecting high-quality macOS software and organizing them systematically by different categories for easy se
+V: Tuyển tập phần mềm macOS chất lượng, xếp theo từng loại cho dễ tìm.
+
+E: :books: 免费的计算机编程类中文书籍，欢迎投稿
+V: 📚 Sách lập trình miễn phí bằng tiếng Trung, mời bạn đóng góp thêm.
+
+E: Robust Speech Recognition via Large-Scale Weak Supervision
+V: Nhận giọng nói tốt trong nhiều điều kiện, nhờ học giám sát yếu trên dữ liệu rất lớn.
+
+E: The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.
+V: Nền tảng làm phần mềm trên Postgres. Supabase cho bạn một cơ sở dữ liệu Postgres riêng để làm app web, di động và AI.
+
+E: Bring data to life with SVG, Canvas and HTML. :bar_chart::chart_with_upwards_trend::tada:
+V: Làm dữ liệu sống động bằng SVG, Canvas và HTML 📊📈🎉
+
+E: The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, present
+V: Nơi làm việc chung đầu tiên với agent thiết kế AI, ưu tiên chạy trên máy, mã nguồn mở. Làm chuyển động, bản mẫu, web, app, bảng theo dõi.
+
+E: Papers from the computer science community to read and discuss.
+V: Các bài báo khoa học máy tính do cộng đồng chọn để đọc và bàn luận.
+
+E: TypeScript is a superset of JavaScript that compiles to clean JavaScript output.
+V: TypeScript là JavaScript mở rộng, biên dịch ra JavaScript sạch.
+
+E: 科技爱好者周刊，每周五发布
+V: Tuần san cho người mê công nghệ, ra mỗi thứ Sáu.
+
+E: A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet.
+V: Reverse proxy nhanh, giúp đưa máy chủ nằm sau NAT hoặc tường lửa ra internet.
+
+E: 🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://dis
+V: 🕷️ Framework cào web TỐT NHẤT, lo từ một yêu cầu lẻ đến cào cả trang lớn!
+
+E: Implement a ChatGPT-like LLM in PyTorch from scratch, step by step
+V: Tự viết một LLM kiểu ChatGPT bằng PyTorch từ con số 0, từng bước một.
+
+E: An open-source AI agent that brings the power of Gemini directly into your terminal.
+V: AI agent mã nguồn mở, đưa sức mạnh của Gemini vào thẳng terminal của bạn.
+
+E: Promise based HTTP client for the browser and node.js
+V: Thư viện gửi yêu cầu HTTP dựa trên Promise cho trình duyệt và node.js.
+
+E: :cn: GitHub中文排行榜，各语言分设「软件 | 资料」榜单，精准定位中文好项目。各取所需，高效学习。
+V: 🇨🇳 Bảng xếp hạng dự án tiếng Trung trên GitHub, chia theo ngôn ngữ và hai mục phần mềm, tài liệu, để tìm đúng dự án hay.
+
+E: An open-source cross-platform alternative to AirDrop
+V: Bản thay thế AirDrop mã nguồn mở, chạy trên nhiều hệ điều hành.
+
+E: Tensors and Dynamic neural networks in Python with strong GPU acceleration
+V: Tensor và mạng nơ-ron động trong Python, tăng tốc mạnh bằng GPU.
+
+E: FastAPI framework, high performance, easy to learn, fast to code, ready for production
+V: FastAPI: framework nhanh, dễ học, viết code nhanh, sẵn sàng chạy thật.
+
+E: ✅ The Node.js best practices list (July 2026)
+V: ✅ Danh sách cách làm tốt nhất khi dùng Node.js (tháng 7/2026)
+
+E: The new Windows Terminal and the original Windows console host, all in the same place!
+V: Windows Terminal mới và cửa sổ console gốc của Windows, gộp chung một chỗ!
+
+E: Vim-fork focused on extensibility and usability
+V: Bản tách ra từ Vim, chú trọng mở rộng được và dễ dùng.
+
+E: Ghidra is a software reverse engineering (SRE) framework
+V: Ghidra: bộ khung phân tích ngược phần mềm (SRE).
+
+E: Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API.
+V: Playwright: framework thử và tự động hóa web. Một API dùng cho cả Chromium, Firefox và WebKit.
+
+E: AI agents running research on single-GPU nanochat training automatically
+V: AI agent tự làm nghiên cứu về cách huấn luyện nanochat trên một GPU.
+
+E: Set up a modern web app by running one command.
+V: Dựng sẵn một app web hiện đại chỉ bằng một lệnh.
+
+E: Deliver web apps with confidence 🚀
+V: Tự tin đưa app web ra mắt 🚀
+
+E: The open-source CapCut alternative
+V: Bản thay thế CapCut mã nguồn mở.
+
+E: An enterprise-class UI design language and React UI library
+V: Ngôn ngữ thiết kế giao diện cho doanh nghiệp và thư viện giao diện React.
+
+E: A collection of (mostly) technical things every software developer should know about
+V: Những điều (phần lớn là kỹ thuật) mà lập trình viên nào cũng nên biết.
+
+E: #1 PDF Application on GitHub that lets you edit PDFs on any device anywhere
+V: App PDF số 1 trên GitHub, sửa PDF trên mọi thiết bị, ở mọi nơi.
+
+E: A high-throughput and memory-efficient inference and serving engine for LLMs
+V: Engine chạy và phục vụ LLM với thông lượng cao, tiết kiệm bộ nhớ.
+
+E: A collection of MCP servers.
+V: Bộ sưu tập máy chủ MCP.
+
+E: Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.
+V: Material UI: thư viện component React đầy đủ theo Material Design của Google. Miễn phí mãi mãi.
+
+E: A utility-first CSS framework for rapid UI development.
+V: Framework CSS gồm các lớp tiện ích nhỏ, để làm giao diện thật nhanh.
+
+E: A Collection of application ideas which can be used to improve your coding skills.
+V: Bộ ý tưởng làm app để bạn luyện tay code.
+
+E: Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about.
+V: Biến code thành đồ thị kiến thức tương tác để bạn xem, tìm và hỏi. Đồ thị để dạy, không phải để khoe.
+
+E: Animation engine for explanatory math videos
+V: Engine làm hoạt hình cho video giải thích toán.
+
+E: Magnificent app which corrects your previous console command.
+V: App tuyệt vời để sửa lệnh bạn vừa gõ sai trong terminal.
+
+E: RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.
+V: RAGFlow: cơ sở dữ liệu làm cho agent, khởi đầu là engine RAG rồi lớn lên thành hạ tầng ngữ cảnh.
+
+E: 24 Lessons, 12 Weeks, Get Started as a Web Developer
+V: 24 bài học, 12 tuần, bắt đầu làm lập trình viên web.
+
+E: Self-hosted AI workspace.
+V: Nơi làm việc với AI, tự dựng trên máy chủ của bạn.
+
+E: Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions.
+V: Node Version Manager: script bash chuẩn POSIX để dùng nhiều phiên bản node.js trên một máy.
+
+E: Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets,
+V: Bảng theo dõi tình hình thế giới theo thời gian thực, mã nguồn mở, kèm REST API và máy chủ MCP: địa chính trị, xung đột, điểm nghẽn hàng hải, thị trường.
+
+E: A fancy self-hosted monitoring tool
+V: Công cụ theo dõi hệ thống đẹp mắt, tự dựng trên máy chủ của bạn.
+
+E: JavaScript API for Chrome and Firefox
+V: API JavaScript để điều khiển Chrome và Firefox.
+
+E: Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDF
+V: Biến PDF hay ảnh tài liệu thành dữ liệu có cấu trúc cho AI của bạn. Bộ công cụ OCR mạnh mà gọn nhẹ.
+
+E: Design patterns implemented in Java
+V: Các mẫu thiết kế (design pattern) viết bằng Java.
+
+E: Clean Code concepts adapted for JavaScript
+V: Các nguyên tắc Clean Code viết lại cho JavaScript.
+
+E: :house_with_garden: Open source home automation that puts local control and privacy first.
+V: 🏡 Nhà thông minh mã nguồn mở, đặt việc điều khiển tại chỗ và riêng tư lên đầu.
+
+E: Model Context Protocol Reference Servers
+V: Các máy chủ mẫu cho Model Context Protocol.
+
+E: 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+V: 12 tuần, 26 bài học, 52 bài trắc nghiệm, học máy cổ điển cho mọi người.
+
+E: A list of awesome beginners-friendly projects.
+V: Danh sách dự án hay, dễ tham gia cho người mới.
+
+E: Bitcoin Core integration/staging tree
+V: Nhánh tích hợp và thử nghiệm của Bitcoin Core.
+
+E: Open Source Continuous File Synchronization
+V: Đồng bộ file liên tục, mã nguồn mở.
+
+E: Create and edit videos with AI agents. OpenMontage is an open-source video production system that turns plain-language prompts into complete
+V: Làm và sửa video bằng AI agent. OpenMontage là hệ thống sản xuất video mã nguồn mở, biến lời mô tả bình thường thành video hoàn chỉnh.
+
+E: Explain complex systems using visuals and simple terms. Help you prepare for system design interviews.
+V: Giải thích hệ thống phức tạp bằng hình và lời đơn giản. Giúp bạn chuẩn bị phỏng vấn thiết kế hệ thống.
+
+E: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
+V: Storybook: xưởng làm, viết tài liệu và thử từng component giao diện riêng lẻ, được coi là chuẩn của ngành.
+
+E: Open-source AI job search agent and job finder with a shared map of who's hiring: millions of job postings from tens of thousands of compani
+V: Agent AI tìm việc, mã nguồn mở, có bản đồ chung ai đang tuyển: hàng triệu tin tuyển dụng từ hàng chục nghìn công ty.
+
+E: Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown
+V: Tạo sơ đồ như lưu đồ, sơ đồ tuần tự từ chữ, viết giống markdown.
+
+E: A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings
+V: Kỹ năng cho agent viết code để kiểm tra bảo mật nhiều bước, kết quả được kiểm chứng độc lập và máy đọc được.
+
+E: 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程
+V: 📚 Sách “Xây dựng agent từ con số 0”: nguyên lý và thực hành AI agent.
+
+E: The world’s fastest framework for building websites.
+V: Framework làm trang web nhanh nhất thế giới.
+
+E: web development for the rest of us
+V: Làm web, dành cho phần còn lại của chúng ta.
+
+E: The Web framework for perfectionists with deadlines.
+V: Framework web cho người cầu toàn mà bị dí deadline.
+
+E: :tada: A magical vue admin https://panjiachen.github.io/vue-element-admin
+V: 🎉 Trang quản trị Vue kỳ diệu https://panjiachen.github.io/vue-element-admin
+
+E: Gin is a high-performance HTTP web framework written in Go. It provides a Martini-like API but with significantly better performance—up to 4
+V: Gin: framework web HTTP viết bằng Go, API giống Martini nhưng nhanh hơn nhiều, tới 40 lần.
+
+E: Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Full
+V: Crawl4AI Cloud chính thức: API cào web, rút dữ liệu và tìm kiếm cho AI agent. Khóa API miễn phí, 1.000 credit mỗi tháng, không cần thẻ.
+
+E: A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物
+V: Engine trí tuệ bầy đàn đơn giản, đa năng, dự đoán mọi thứ.
+
+E: ✨ Zero-config AI chat assistant. No API key needed — sign up and instantly chat with GPT-5, Claude 4, Gemini 2.5, DeepSeek & 100+ top models
+V: ✨ Trợ lý chat AI không cần cấu hình, không cần khóa API: đăng ký là chat ngay với GPT-5, Claude 4, Gemini 2.5, DeepSeek và hơn 100 mô hình.
+
+E: AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-backed charts and table
+V: AI biến tài liệu hay chủ đề thành slide PowerPoint thật, có hình khối, hiệu ứng chuyển trang và biểu đồ lấy từ dữ liệu.
+
+E: Linux, Jenkins, AWS, SRE, Prometheus, Docker, Python, Ansible, Git, Kubernetes, Terraform, OpenStack, SQL, NoSQL, Azure, GCP, DNS, Elastic,
+V: Bài tập DevOps: Linux, Jenkins, AWS, SRE, Prometheus, Docker, Python, Ansible, Git, Kubernetes, Terraform, OpenStack, SQL, NoSQL, Azure, GCP, DNS…
+
+E: 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better e
+V: 🤯 LobeHub: thêm siêu agent vào nhóm chat bạn đang dùng. Chúng tự nhận việc và ngày càng giỏi hơn.
+
+E: 所有小初高、大学PDF教材。
+V: Toàn bộ sách giáo khoa PDF tiểu học, trung học và đại học (tiếng Trung).
+
+E: :octocat: A curated awesome list of lists of interview questions. Feel free to contribute! :mortar_board:
+V: Danh sách chọn lọc các bộ câu hỏi phỏng vấn. Mời bạn đóng góp! 🎓
+
+E: Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.
+V: Chạy và huấn luyện LLM, mô hình khuếch tán (diffusion) ngay trên máy. Hỗ trợ GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX và nhiều thứ khác.
+
+E: Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks.
+V: Khóa học về mô hình ngôn ngữ lớn (LLM), có lộ trình và notebook Colab.
+
+E: 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems.
+V: 🌊 Bộ khung agent đời đầu. Triển khai bầy agent thông minh, điều phối quy trình tự động và làm hệ thống AI trò chuyện.
+
+E: Laravel is a web application framework with expressive, elegant syntax. We’ve already laid the foundation for your next big idea — freeing y
+V: Laravel: framework làm app web với cú pháp rõ ràng, đẹp. Phần nền đã có sẵn cho ý tưởng lớn tiếp theo của bạn.
+
+E: 中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌
+V: Bộ công cụ xử lý tiếng Trung và tiếng Anh: từ nhạy cảm, nhận ngôn ngữ, tra số điện thoại, rút email, kho tên người, từ đồng nghĩa và nhiều thứ khác.
+
+E: List of Computer Science courses with video lectures.
+V: Danh sách khóa học khoa học máy tính có video bài giảng.
+
+E: Next generation frontend tooling. It's fast!
+V: Bộ công cụ frontend thế hệ mới. Rất nhanh!
+
+E: :cherry_blossom: A command-line fuzzy finder
+V: 🌸 Công cụ tìm gần đúng trên dòng lệnh
+
+E: mall项目是一套电商系统，包括前台商城系统及后台管理系统，基于Spring Boot+MyBatis实现，采用Docker容器化部署。 前台商城系统包含首页门户、商品推荐、商品搜索、商品展示、购物车、订单流程、会员中心、客户服务、帮助中心等模块。 后台管理系统包含商品管理、订单
+V: mall: hệ thống bán hàng online gồm trang mua sắm và trang quản trị, làm bằng Spring Boot + MyBatis, chạy bằng Docker.
+
+E: Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML
+V: Vẽ sơ đồ đẹp như trên báo cho Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder và Pi. 54 loại sơ đồ, mỗi sơ đồ một file HTML.
+
+E: simple terminal UI for git commands
+V: Giao diện terminal đơn giản cho các lệnh git.
+
+E: Learn AI Engineering! Learn it. Build it. Ship it for others.
+V: Học làm kỹ sư AI: học, tự làm, rồi đưa cho người khác dùng.
+
+E: 18 Lessons to Get Started Building AI Agents
+V: 18 bài học để bắt đầu làm AI agent.
+
+E: "The mother of all demo apps" — Exemplary fullstack Medium.com clone powered by React, Angular, Node, Django, and many more
+V: “Mẹ của mọi app demo”: bản sao Medium.com trọn bộ, làm mẫu bằng React, Angular, Node, Django và nhiều công nghệ khác.
+
+E: A list of useful payloads and bypass for Web Application Security and Pentest/CTF
+V: Danh sách payload và cách vượt rào hữu ích cho bảo mật app web, pentest và CTF.
+
+E: Open-source AI penetration testing tool to find and fix your app’s vulnerabilities.
+V: Công cụ AI thử xâm nhập mã nguồn mở, tìm và sửa lỗ hổng trong app của bạn.
+
+E: There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating
+V: Không chỉ có Notion và Miro. AFFiNE là kho kiến thức thế hệ mới, gộp lên kế hoạch, sắp xếp và sáng tạo vào một chỗ.
+
+E: 🍿 A cross-browser library of CSS animations. As easy to use as an easy thing.
+V: 🍿 Thư viện hiệu ứng CSS chạy trên mọi trình duyệt, dễ dùng hết mức.
+
+E: 《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。
+V: Sách “Dive into Deep Learning” cho người đọc tiếng Trung: code chạy được, có chỗ thảo luận. Hơn 500 trường đại học ở hơn 70 nước dùng để dạy.
+
+E: Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app,
+V: Dùng miễn phí Claude Code, Codex, Antigravity, VSCode, Pi và OpenCode (và 6 bộ khung khác), hơn 1,3 tỷ token miễn phí, từ terminal hoặc app.
+
+E: ALL IN ONE Hacking Tool For Hackers
+V: Bộ công cụ hack TẤT CẢ TRONG MỘT cho hacker.
+
+E: Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JS
+V: Nén kết quả công cụ, log, file và đoạn RAG trước khi tới LLM. Agent viết code bớt 20% token, dữ liệu JSON bớt 60-95%.
+
+E: A new bootable USB solution.
+V: Giải pháp mới để làm USB khởi động (boot).
+
+E: A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
+V: Danh sách chọn lọc kỹ năng Claude, tài nguyên và công cụ để tùy chỉnh cách làm việc với Claude.
+
+E: Free monospaced font with programming ligatures
+V: Font chữ miễn phí, các chữ rộng bằng nhau, có ký tự ghép dành cho lập trình.
+
+E: Bash is all you need - A nano claude code–like 「agent harness」, built from 0 to 1
+V: Chỉ cần Bash: một bộ khung agent tí hon kiểu Claude Code, làm từ 0 đến 1.
+
+E: Spring Boot helps you to create Spring-powered, production-grade applications and services with absolute minimum fuss.
+V: Spring Boot giúp bạn làm app và dịch vụ dùng Spring, sẵn sàng chạy thật, với ít phiền phức nhất.
+
+E: Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE
+V: Theo dõi toàn hệ thống: số liệu, log, trace, luồng mạng, sơ đồ kết nối, hạ tầng, APM, NPM, DBM, RUM, cloud và SRE bằng AI.
+
+E: OBS Studio - Free and open source software for live streaming and screen recording
+V: OBS Studio: phần mềm miễn phí, mã nguồn mở để phát trực tiếp và quay màn hình.
+
+E: Drop in a screenshot and convert it to clean code (HTML/Tailwind/React/Vue)
+V: Thả một ảnh chụp màn hình vào, nhận lại code sạch (HTML/Tailwind/React/Vue).
+
+E: The 30 Days of Python programming challenge is a step-by-step guide to learn the Python programming language in 30 days. This challenge may
+V: Thử thách 30 ngày học Python: hướng dẫn từng bước để biết ngôn ngữ Python trong 30 ngày.
+
+E: Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot,
+V: Đồ thị kiến thức về code, đánh chỉ mục sẵn, tự cập nhật khi code đổi, cho Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot…
+
+E: Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to P
+V: Hệ sinh thái làm API mã nguồn mở, thay cho Postman: dùng không cần mạng, trên máy chủ riêng hay trên mây, có bản web, desktop và dòng lệnh.
+
+E: 🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.
+V: 🐙 Hướng dẫn, bài báo, bài học, notebook và tài nguyên về viết prompt, dựng ngữ cảnh, RAG và AI agent.
+
+E: Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS
+V: Máy chủ web HTTP/1-2-3 nhanh, mở rộng được, chạy trên nhiều hệ điều hành, tự bật HTTPS.
+
+E: 高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。
+V: Cẩm nang sống đáng tiền: sức khỏe, sơ cứu, tiết kiệm, pháp luật, bảo hiểm, cưới hỏi, nuôi con, khởi nghiệp, ra nước ngoài. Mỗi mục ghi rõ chi phí, lợi ích và nguồn.
+
+E: :zap: Dynamically generated stats for your github readmes
+V: ⚡ Bảng số liệu tự cập nhật cho README trên GitHub của bạn
+
+E: Free and Open Source, Distributed, RESTful Search Engine
+V: Công cụ tìm kiếm phân tán, dùng qua REST, miễn phí và mã nguồn mở.
+
+E: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
+V: 🐹 Dọn rác cho máy Mac và PC, mã nguồn mở. Giữ máy sạch, nhẹ, chạy như mới. Có bản dòng lệnh nhanh và app cho Mac, Windows.
+
+E: LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time ne
+V: Hệ thống phân tích cổ phiếu nhiều thị trường bằng LLM: giá từ nhiều nguồn, tin tức trực tiếp, bảng hỗ trợ quyết định, tự gửi báo cáo theo giờ.
+
+E: 😮 Core Interview Questions & Answers For Experienced Java(Backend) Developers | 互联网 Java 工程师进阶知识完全扫盲：涵盖高并发、分布式、高可用、微服务、海量数据处理等领域知识
+V: 😮 Câu hỏi phỏng vấn cốt lõi và lời giải cho lập trình viên Java (backend) có kinh nghiệm: chịu tải cao, hệ phân tán, microservice, dữ liệu lớn.
+
+E: The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Promet
+V: Nền tảng mở để theo dõi hệ thống và vẽ biểu đồ dữ liệu. Xem số liệu, log, trace từ nhiều nguồn như Prometheus.
+
+E: For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data stru
+V: Redis: bộ nhớ đệm và kho cấu trúc dữ liệu nhanh nhất, nhiều tính năng nhất, cho lập trình viên làm app dữ liệu thời gian thực.
+
+E: Tesseract Open Source OCR Engine (main repository)
+V: Tesseract: engine nhận chữ từ ảnh (OCR) mã nguồn mở (repo chính).
+
+E: 🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.
+V: 🧠 Tự huấn luyện một LLM 64M của riêng bạn từ con số 0 trong 2 giờ.
+
+E: Spec-driven development (SDD) for AI coding assistants.
+V: Làm phần mềm theo đặc tả (SDD) cho trợ lý AI viết code.
+
+E: Original Apollo 11 Guidance Computer (AGC) source code for the command and lunar modules.
+V: Mã nguồn gốc của máy tính dẫn đường Apollo 11 (AGC), cho khoang chỉ huy và khoang đổ bộ Mặt Trăng.
+
+E: Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies
+V: Dear ImGui: thư viện giao diện đồ họa cho C++, gọn nhẹ, rất ít phụ thuộc.
+
+E: Models and examples built with TensorFlow
+V: Mô hình và ví dụ làm bằng TensorFlow.
+
+E: A progressive TypeScript framework for Node.js backends: from a small API in one file to efficient, scalable, enterprise-grade systems 🚀
+V: Framework TypeScript cho backend Node.js: từ một API nhỏ trong một file đến hệ thống lớn cho doanh nghiệp 🚀
+
+E: The job search that runs on your machine. AI job application framework built on Claude Code: evaluate postings, tailor CVs, write cover lett
+V: Tìm việc ngay trên máy của bạn. Bộ khung xin việc bằng AI trên Claude Code: chấm tin tuyển dụng, chỉnh CV, viết thư xin việc.
+
+E: Hindsight: Agent Memory That Learns
+V: Hindsight: bộ nhớ biết học cho agent.
+
+E: GPT4All: Run Local LLMs on Any Device. Open-source and available for commercial use.
+V: GPT4All: chạy LLM trên mọi thiết bị. Mã nguồn mở, dùng được cho mục đích thương mại.
+
+E: Open Data Platform for analysts, quants and AI agents.
+V: Nền tảng dữ liệu mở cho nhà phân tích, dân tài chính định lượng và AI agent.
+
+E: 计算机自学指南
+V: Hướng dẫn tự học khoa học máy tính.
+
+E: The iconic SVG, font, and CSS toolkit
+V: Bộ icon SVG, font và CSS nổi tiếng.
+
+E: The Patterns of Scalable, Reliable, and Performant Large-Scale Systems
+V: Các cách thiết kế để hệ thống lớn mở rộng được, đáng tin và chạy nhanh.
+
+E: JavaScript animation engine
+V: Engine làm chuyển động bằng JavaScript.
+
+E: Unified Efficient Fine-Tuning of 100+ LLMs & VLMs (ACL 2024)
+V: Tinh chỉnh (fine-tuning) hơn 100 LLM và VLM theo một cách chung, hiệu quả (ACL 2024).
+
+E: Demonstrate all the questions on LeetCode in the form of animation.（用动画的形式呈现解LeetCode题目的思路,完整单步/回看/变速/语音讲解在 algomooc.com）
+V: Giải các bài LeetCode bằng hình động: xem từng bước, tua lại, đổi tốc độ, có lời giảng (tại algomooc.com).
+
+E: "CLI-Anything: Making ALL Software Agent-Native" -- CLI-Hub: https://clianything.cc/
+V: CLI-Anything: để agent dùng được MỌI phần mềm. CLI-Hub: https://clianything.cc/
+
+E: Apache Superset is a Data Visualization and Data Exploration Platform
+V: Apache Superset: nền tảng vẽ biểu đồ và khám phá dữ liệu.
+
+E: :link: Some useful websites for programmers.
+V: 🔗 Một số trang web hữu ích cho lập trình viên.
+
+E: A terminal for a more modern age
+V: Terminal cho một thời đại mới hơn.
+
+E: Leaked system prompts of ChatGPT, Claude, Gemini and more. The hidden system prompt of every popular chatbot, in full, every version since M
+V: Các system prompt bị lộ của ChatGPT, Claude, Gemini và nhiều chatbot khác, đầy đủ, qua từng phiên bản.
+
+E: A collection of awesome things regarding React ecosystem
+V: Tuyển tập những thứ hay trong hệ sinh thái React.
+
+E: Get a full fake REST API with zero coding in less than 30 seconds (seriously)
+V: Có ngay một REST API giả đầy đủ trong chưa tới 30 giây mà không viết dòng code nào (thật đấy).
+
+E: SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one
+V: SecLists: bạn đồng hành của người kiểm tra bảo mật, gom nhiều loại danh sách dùng khi đánh giá bảo mật vào một chỗ.
+
+E: A curated list of awesome C++ (or C) frameworks, libraries, resources, and shiny things. Inspired by awesome-... stuff.
+V: Danh sách chọn lọc framework, thư viện, tài nguyên và đồ hay cho C++ (hoặc C).
+
+E: 🗂 The essential checklist for modern web development, for humans and AI agents
+V: 🗂 Danh sách cần kiểm khi làm web hiện đại, cho cả người và AI agent.
+
+E: A curated list of awesome Machine Learning frameworks, libraries and software.
+V: Danh sách chọn lọc framework, thư viện và phần mềm học máy.
+
+E: Source code for the X Recommendation Algorithm
+V: Mã nguồn thuật toán gợi ý của X.
+
+E: :books: List of awesome university courses for learning Computer Science!
+V: 📚 Danh sách khóa học đại học hay để học khoa học máy tính!
+
+E: Anti-AI-slop design skill for Claude Code, Cursor, and Codex.
+V: Kỹ năng thiết kế cho Claude Code, Cursor và Codex, để giao diện không còn nhìn là biết AI làm.
+
+E: The Python micro framework for building web applications.
+V: Framework Python nhỏ gọn để làm app web.
+
+E: 🚀 Strapi is the leading open-source headless CMS. It’s 100% JavaScript/TypeScript, fully customizable, and developer-first.
+V: 🚀 Strapi: CMS tách rời giao diện (headless), mã nguồn mở hàng đầu. 100% JavaScript/TypeScript, tùy chỉnh hết mức, ưu tiên lập trình viên.
+
+E: A latent text-to-image diffusion model
+V: Mô hình khuếch tán (latent diffusion) tạo ảnh từ chữ.
+
+E: 🎉 A curated list of awesome things related to Vue.js
+V: 🎉 Tuyển tập những thứ hay liên quan tới Vue.js.
+
+E: The HTML Presentation Framework
+V: Framework làm bài thuyết trình bằng HTML.
+
+E: Get your documents ready for gen AI
+V: Chuẩn bị tài liệu của bạn để AI tạo sinh dùng được.
+
+E: The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems
+V: Moby Project: dự án chung của hệ sinh thái container, để ghép nên các hệ thống dùng container.
+
+E: Autonomous coding agent as an SDK, IDE extension, or CLI assistant.
+V: Agent tự viết code, dùng dưới dạng SDK, tiện ích cho IDE hoặc trợ lý dòng lệnh.
+
+E: Protocol Buffers - Google's data interchange format
+V: Protocol Buffers: định dạng trao đổi dữ liệu của Google.
+
+E: Ansible is a radically simple IT automation platform that makes your applications and systems easier to deploy and maintain. Automate everyt
+V: Ansible: nền tảng tự động hóa IT cực đơn giản, giúp triển khai và bảo trì app, hệ thống dễ hơn.
+
+E: 🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming
+V: 🌟 Framework nhiều agent: công ty phần mềm AI đầu tiên, hướng tới lập trình bằng ngôn ngữ tự nhiên.
+
+E: 为GPT/GLM等LLM大语言模型提供实用化交互接口，特别优化论文阅读/润色/写作体验，模块化设计，支持自定义快捷按钮&函数插件，支持Python和C++等项目剖析&自译解功能，PDF/LaTex论文翻译&总结功能，支持并行问询多种LLM模型，支持chatglm3等本地模型。接入
+V: Giao diện tiện dụng cho GPT, GLM và các LLM khác: đọc, sửa, viết bài báo, dịch và tóm tắt PDF/LaTeX, phân tích code, có plugin, chạy được mô hình trên máy.
+
+E: 人生指南 人生进阶指南 韩先凯的人生进阶指南 中英双语终身学习指南：AI、真实项目与成长证据。
+V: Cẩm nang học cả đời song ngữ Trung - Anh: AI, dự án thật và bằng chứng trưởng thành.
+
+E: OmO: Just type "mass ulw" keyword with your prompt. Now you are the master of graph engineering.
+V: OmO: chỉ cần gõ từ khóa "mass ulw" kèm prompt là bạn làm chủ kỹ thuật đồ thị.
+
+E: The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.
+V: Lớp bộ nhớ cho AI agent: gắn vào là agent và app nhớ được ngữ cảnh lâu dài. Sẵn sàng chạy thật.
+
+E: Daytona is a Secure and Elastic Infrastructure for Running AI-Generated Code
+V: Daytona: hạ tầng an toàn, co giãn được để chạy code do AI viết.
+
+E: God's Eye View: a spy satellite simulator in your browser, except the data is real. Live open source spatial intelligence on a photorealisti
+V: God’s Eye View: mô phỏng vệ tinh do thám trong trình duyệt, nhưng dữ liệu là thật, hiện trực tiếp trên bản đồ 3D như ảnh chụp.
+
+E: uBlock Origin - An efficient blocker for Chromium and Firefox. Fast and lean.
+V: uBlock Origin: trình chặn hiệu quả cho Chromium và Firefox. Nhanh và nhẹ.
+
+E: DeepTutor: Lifelong Personalized Tutoring. Open-Source Home: https://deeptutor.info
+V: DeepTutor: gia sư riêng cho từng người, học cả đời. Trang mã nguồn mở: https://deeptutor.info
+
+E: Fast, unopinionated, minimalist web framework for node.
+V: Framework web nhanh, tối giản, không ép cách làm cho node.
+
+E: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
+V: Đừng đi thuê trí tuệ nữa. Hãy sở hữu nó với AnythingLLM: mọi thứ cần để dùng agent mạnh, ưu tiên chạy trên máy.
+
+E: Skills for Designers and Engineers.
+V: Kỹ năng cho người thiết kế và kỹ sư.
+
+E: Chris Titus Tech's Windows Utility - Install Programs, Tweaks, Fixes, and Updates
+V: Công cụ Windows của Chris Titus Tech: cài chương trình, tinh chỉnh, sửa lỗi và cập nhật.
+
+E: A V2Ray client for Android, support Xray core and v2fly core
+V: App V2Ray cho Android, hỗ trợ lõi Xray và v2fly.
+
+E: An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack a
+V: Nền tảng mã nguồn mở, tự dựng được, thay cho Vercel, Heroku và Netlify: đưa trang tĩnh, cơ sở dữ liệu, app lên chạy dễ dàng.
+
+E: scikit-learn: machine learning in Python
+V: scikit-learn: học máy bằng Python.
+
+E: The Prometheus monitoring system and time series database.
+V: Prometheus: hệ thống theo dõi và cơ sở dữ liệu chuỗi thời gian.
+
+E: Termux - a terminal emulator application for Android OS extendible by variety of packages.
+V: Termux: trình giả lập terminal cho Android, mở rộng bằng rất nhiều gói.
+
+E: A skill to stop your coding agent from burying the answer. ADHD-friendly output.
+V: Kỹ năng để agent viết code trả lời thẳng vào ý chính, hợp với người bị ADHD.
+
+E: Everything required to run your own Base node
+V: Mọi thứ cần để tự chạy một node Base.
+
+E: Apache ECharts is a powerful, interactive charting and data visualization library for browser
+V: Apache ECharts: thư viện vẽ biểu đồ tương tác mạnh cho trình duyệt.
+
+E: :zap: Delightful Node.js packages and resources [BECAUSE OF TOO MUCH SPAM AND LOW-QUALITY SUBMISSIONS, SUBMISSIONS ARE PAUSED TEMPORARILY]
+V: ⚡ Gói và tài nguyên Node.js hay [TẠM NGƯNG NHẬN ĐÓNG GÓP VÌ QUÁ NHIỀU BÀI RÁC VÀ KÉM CHẤT LƯỢNG]
+
+E: Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.
+V: Gỡ app rác trên mọi TV Android hoặc Google TV qua Wi-Fi và có màn hình chính kiểu Apple TV.
+
+E: A lightweight, easy-to-use PowerShell script that helps you declutter and customize Windows 10 and 11. Remove preinstalled apps, disable tel
+V: Script PowerShell gọn nhẹ, dễ dùng để dọn và tùy chỉnh Windows 10 và 11: gỡ app cài sẵn, tắt thu thập dữ liệu sử dụng.
+
+E: Simple HTML5 Charts using the <canvas> tag
+V: Biểu đồ HTML5 đơn giản, vẽ bằng thẻ <canvas>.
+
+E: 🧑‍🏫 60+ Implementations/tutorials of deep learning papers with side-by-side notes 📝; including transformers (original, xl, switch, feedback,
+V: 🧑‍🏫 Hơn 60 bản cài đặt và hướng dẫn cho các bài báo học sâu, có ghi chú đặt cạnh code 📝, gồm nhiều loại transformer.
+
+E: All Algorithms implemented in Java
+V: Tất cả thuật toán, viết bằng Java.
+
+E: Curated list of design and UI resources from stock photos, web templates, CSS frameworks, UI libraries, tools and much more
+V: Danh sách chọn lọc tài nguyên thiết kế giao diện: kho ảnh, mẫu web, framework CSS, thư viện giao diện, công cụ và nhiều thứ khác.
+
+E: The official gpt4free repository | various collection of powerful language models | opus 4.6 gpt 5.3 kimi 2.5 deepseek v3.2 gemini 3
+V: Repo chính thức của gpt4free: tập hợp nhiều mô hình ngôn ngữ mạnh như opus 4.6, gpt 5.3, kimi 2.5, deepseek v3.2, gemini 3.
+
+E: Context7 Platform -- Up-to-date docs for AI agents
+V: Nền tảng Context7: tài liệu luôn mới cho AI agent.
+
+E: Easy to maintain open source documentation websites.
+V: Làm trang tài liệu cho dự án mã nguồn mở, dễ bảo trì.
+
+E: openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.
+V: openpilot: hệ điều hành cho robot. Hiện nay nó nâng cấp hệ thống hỗ trợ lái trên hơn 300 mẫu xe.
+
+E: 📜 33 JavaScript concepts every developer should know.
+V: 📜 33 khái niệm JavaScript lập trình viên nào cũng nên biết.
+
+E: The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, l
+V: Cổng AI nhanh và nhẹ nhất. Lõi Rust, SDK Python. Gọi hơn 100 API LLM theo chuẩn OpenAI (hoặc chuẩn gốc), có theo dõi chi phí và rào chắn an toàn.
+
+E: The best way to write secure and reliable applications. Write nothing; deploy nowhere.
+V: Cách tốt nhất để có app an toàn và đáng tin: không viết gì, không chạy ở đâu cả.
+
+E: The Cloud Native Application Proxy
+V: Proxy cho app chạy trên nền cloud.
+
+E: Scrapy, a fast high-level web crawling & scraping framework for Python.
+V: Scrapy: framework cào web nhanh cho Python.
+
+E: 1 min voice data can also be used to train a good TTS model! (few shot voice cloning)
+V: Chỉ 1 phút giọng nói cũng đủ huấn luyện một mô hình đọc chữ hay! (nhân bản giọng từ ít mẫu)
+
+E: The simplest, fastest repository for training/finetuning medium-sized GPTs.
+V: Repo đơn giản nhất, nhanh nhất để huấn luyện và tinh chỉnh GPT cỡ vừa.
+
+E: A bundler for javascript and friends. Packs many modules into a few bundled assets. Code Splitting allows for loading parts of the applicati
+V: Đóng gói JavaScript và các loại file liên quan: gộp nhiều module thành vài file, chia nhỏ code để tải từng phần khi cần.
+
+E: 🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative
+V: 🔥 🔥 🔥 Bản thay thế Airtable miễn phí, tự dựng được trên máy chủ của bạn
+
+E: 👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.
+V: 👻 Ghostty: terminal nhanh, nhiều tính năng, chạy trên nhiều hệ điều hành, dùng giao diện gốc của máy và tăng tốc bằng GPU.
+
+E: Iconic font aggregator, collection, & patcher. 3,600+ icons, 50+ patched fonts: Hack, Source Code Pro, more. Glyph collections: Font Awesome
+V: Gom, sưu tập và vá font có icon: hơn 3.600 icon, hơn 50 font đã vá như Hack, Source Code Pro. Có icon từ Font Awesome và các bộ khác.
+
+E: Everything you need to know to get the job.
+V: Mọi thứ bạn cần biết để được nhận việc.
+
+E: 📝A simple and elegant markdown editor, available for Linux, macOS and Windows.
+V: 📝 Trình soạn markdown đơn giản, đẹp, cho Linux, macOS và Windows.
+
+E: Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays you
+V: Memos: app ghi chú mã nguồn mở, tự dựng trên máy chủ của bạn, gom suy nghĩ hằng ngày thành một dòng thời gian riêng. Dữ liệu là của bạn.
+
+E: An AI Hedge Fund Team
+V: Một đội AI làm quỹ đầu tư phòng hộ.
+
+E: A long list of (advanced) JavaScript questions, and their explanations :sparkles:
+V: Danh sách dài các câu hỏi JavaScript (nâng cao) kèm lời giải ✨
+
+E: ⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI 舆情监控助手与热点筛选工具！
+V: ⭐ Theo dõi dư luận và xu hướng bằng AI: gom nhiều nền tảng, RSS, tìm kiếm web, MCP và cảnh báo thông minh 🎯
+
+E: The web framework for content-driven websites.
+V: Framework web cho những trang lấy nội dung làm chính.
+
+E: 💻 A fully functional local AWS cloud stack. Develop and test your cloud & Serverless apps offline
+V: 💻 Bộ dịch vụ AWS đầy đủ chạy ngay trên máy. Làm và thử app cloud, serverless mà không cần mạng.
+
+E: Chrome DevTools for coding agents
+V: Chrome DevTools cho agent viết code.
+
+E: Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget
+V: Bản sao mã nguồn Git. Repo này chỉ để phát hành, nhưng pull request có thể chuyển thành bản vá gửi vào danh sách thư qua GitGitGadget.
+
+E: 🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs,
+V: 🔥🔥🔥 Bản mã nguồn mở thay cho Jira, Linear, Monday và ClickUp. Plane quản lý dự án hiện đại: công việc, sprint, tài liệu.
+
+E: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose esti
+V: Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8: phát hiện vật thể, tách vùng ảnh, phân loại ảnh, ước tính tư thế.
+
+E: Collaborative cheatsheets for console commands 📚.
+V: Bảng ghi nhớ lệnh terminal do cộng đồng cùng viết 📚
+
+E: Deep Learning for humans
+V: Học sâu (deep learning) cho con người.
+
+E: The open-source AI voice studio. Clone, dictate, create.
+V: Xưởng giọng nói AI mã nguồn mở: nhân bản giọng, đọc để máy gõ, sáng tạo.
+
+E: Tool for automatic PS5 executables porting to Linux and Windows
+V: Công cụ tự chuyển chương trình PS5 sang chạy trên Linux và Windows.
+
+E: Penpot: The open-source design platform for Product teams that need scalable collaboration.
+V: Penpot: nền tảng thiết kế mã nguồn mở cho đội làm sản phẩm cần cộng tác ở quy mô lớn.
+
+E: A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES.
+V: Hệ thống gọn nhẹ mà mạnh cho Claude Code: viết prompt cho prompt, dựng ngữ cảnh và làm phần mềm theo đặc tả. Tác giả TÂCHES.
+
+E: A black hole for Internet advertisements
+V: Hố đen nuốt quảng cáo trên Internet.
+
+E: 👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么
+V: 👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻 Danh sách dự án của các lập trình viên độc lập Trung Quốc: xem mọi người đang làm gì.
+
+E: The open alternative to Salesforce, designed for AI.
+V: Bản mở thay cho Salesforce, thiết kế cho AI.
+
+E: 《代码随想录》LeetCode 刷题攻略：200道经典题目刷题顺序，共60w字的详细图解，视频难点剖析，50余张思维导图，支持C++，Java，Python，Go，JavaScript等多语言版本，从此算法学习不再迷茫！🔥🔥 来看看，你会发现相见恨晚！🚀
+V: Cẩm nang luyện LeetCode: 200 bài kinh điển theo thứ tự nên làm, 600.000 chữ giải thích có hình, video, hơn 50 sơ đồ tư duy, nhiều ngôn ngữ lập trình 🔥
+
+E: Resumes generated using the GitHub informations
+V: Tạo CV từ thông tin trên GitHub.
+
+E: 《动手学大模型Dive into LLMs》系列编程实践教程
+V: “Dive into LLMs”: loạt bài thực hành lập trình về LLM.
+
+E: 《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码
+V: Repo chính của sách “Hiểu sâu về AI Agent: nguyên lý thiết kế và thực hành” (Li Bojie viết): toàn văn, bản PDF và code theo từng chương.
+
+E: The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.
+V: Nơi làm việc chung của đội cho các agent viết code. Nối Antigravity, Claude Code, Codex và agent khác vào một bảng chung. Tự dựng được.
+
+E: Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precis
+V: Công cụ duyệt code đã dùng thật ở quy mô Alibaba: an toàn, nhanh, kết hợp quy trình cố định với agent LLM.
+
+E: Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work toge
+V: Framework điều phối các AI agent tự chạy, mỗi agent một vai. CrewAI giúp agent phối hợp làm việc với nhau.
+
+E: An awesome list that curates the best Flutter libraries, tools, tutorials, articles and more.
+V: Danh sách chọn lọc thư viện, công cụ, hướng dẫn, bài viết Flutter hay nhất.
+
+E: Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use val
+V: Biến AI agent bất kỳ thành nhà khoa học AI. Thư viện kỹ năng số 1 cho khoa học, hơn 250.000 nhà khoa học dùng. 177 kỹ năng dùng được ngay.
+
+E: Academic Research Skills for Claude Code: research → write → review → revise → finalize
+V: Kỹ năng nghiên cứu học thuật cho Claude Code: tìm hiểu → viết → phản biện → sửa → hoàn thiện
+
+E: "rsync for cloud storage" - Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi, Google Cloud Storage, Azure Blob, Azur
+V: “rsync cho lưu trữ đám mây”: Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi, Google Cloud Storage, Azure Blob…
+
+E: A programming framework for agentic AI
+V: Framework lập trình để làm AI agent.
+
+E: Python ETL framework for stream processing, real-time analytics, LLM pipelines, and RAG.
+V: Framework ETL bằng Python để xử lý dữ liệu chảy liên tục, phân tích thời gian thực, quy trình LLM và RAG.
+
+E: The best ChatGPT that $100 can buy.
+V: ChatGPT tốt nhất mà 100 USD mua được.
+
+E: Open Source realtime backend in 1 file
+V: Backend thời gian thực mã nguồn mở gói trong 1 file.
+
+E: Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin as an OpenAI/Gemini/Claude/Codex compatible API service, allowing
+V: Biến Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin thành dịch vụ API tương thích OpenAI/Gemini/Claude/Codex.
+
+E: A modern JavaScript utility library delivering modularity, performance, & extras.
+V: Thư viện tiện ích JavaScript hiện đại: chia module, chạy nhanh, nhiều thứ hay.
+
+E: A JS library for predictable global state management
+V: Thư viện JS quản lý trạng thái chung của app, dễ đoán trước.
+
+E: A list of cool features of Git and GitHub.
+V: Danh sách tính năng hay của Git và GitHub.
+
+E: MinIO is a high-performance, S3 compatible object store, open sourced under GNU AGPLv3 license.
+V: MinIO: kho lưu trữ đối tượng tốc độ cao, tương thích S3, mã nguồn mở theo giấy phép GNU AGPLv3.
+
+E: The best-benchmarked open-source AI memory system. And it's free.
+V: Hệ thống bộ nhớ AI mã nguồn mở có kết quả đo tốt nhất. Và miễn phí.
+
+E: The Free Software Media System - Server Backend & API
+V: Jellyfin: hệ thống xem phim, nghe nhạc tại nhà bằng phần mềm tự do (phần máy chủ và API).
+
+E: The full-stack Vue framework.
+V: Framework Vue trọn bộ, cả phía trình duyệt lẫn máy chủ.
+
+E: A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companion
+V: Bộ tài nguyên chọn tay cho Claude Code, bạn đồng hành viết code được coi là vô địch.
+
+E: A list of helpful front-end related questions you can use to interview potential candidates, test yourself or completely ignore.
+V: Danh sách câu hỏi front-end hữu ích để phỏng vấn ứng viên, tự kiểm tra mình, hoặc bỏ qua hết.
+
+E: 后端架构师技术图谱
+V: Bản đồ kỹ thuật cho kiến trúc sư backend.
+
+E: :atom: The hackable text editor
+V: ⚛️ Trình soạn thảo sửa được đến tận gốc
+
+E: Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.
+V: Dạy agent của bạn dùng Obsidian và các định dạng mở như Markdown, Bases, JSON Canvas.
+
+E: Clone a voice in 5 seconds to generate arbitrary speech in real-time
+V: Nhân bản một giọng nói trong 5 giây để đọc câu bất kỳ theo thời gian thực.
+
+E: Google Chrome, Firefox, and Thunderbird extension that lets you write email in Markdown and render it before sending.
+V: Tiện ích cho Google Chrome, Firefox và Thunderbird: viết email bằng Markdown rồi dựng thành chữ đẹp trước khi gửi.
+
+E: A simple zero-config tool to make locally trusted development certificates with any names you'd like.
+V: Công cụ đơn giản, không cần cấu hình, để tạo chứng chỉ HTTPS mà máy bạn tin, dùng khi làm phần mềm, với tên bất kỳ.
+
+E: Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration,
+V: Git kèm một tách trà! Bộ dịch vụ làm phần mềm tất cả trong một, dễ tự dựng: chứa Git, duyệt code, làm việc nhóm.
+
+E: Inference code for Llama models
+V: Code để chạy các mô hình Llama.
+
+E: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
+V: Nền tảng cloud mã nguồn mở cho agent và lập trình viên: đăng nhập, cơ sở dữ liệu, lưu trữ, hàm, nhắn tin, hosting, thời gian thực, WAF…
+
+E: A C# port of shadowsocks
+V: Bản shadowsocks viết lại bằng C#.
+
+E: A curated list of awesome Android UI/UX libraries
+V: Danh sách chọn lọc thư viện UI/UX hay cho Android.
+
+E: 🐻 Bear necessities for state management in React
+V: 🐻 Những thứ vừa đủ để quản lý trạng thái trong React.
+
+E: No fortress, purely open ground. OpenManus is Coming.
+V: Không pháo đài, chỉ có đất trống rộng mở. OpenManus sắp tới.
+
+E: 符合nature论文学术表达和科研绘图的Skill
+V: Kỹ năng viết đúng văn phong học thuật của Nature và vẽ hình nghiên cứu.
+
+E: Free, open source crypto trading bot
+V: Bot giao dịch tiền mã hóa miễn phí, mã nguồn mở.
+
+E: A no-code RAG server that keeps answers in sync with your documents. Works with 8 vector databases. Built on Pathway.
+V: Máy chủ RAG không cần viết code, câu trả lời luôn khớp với tài liệu của bạn. Dùng được 8 cơ sở dữ liệu vector. Xây trên Pathway.
+
+E: Ultralytics YOLOv5 in PyTorch for object detection, instance segmentation, classification, training, and export.
+V: Ultralytics YOLOv5 trên PyTorch: phát hiện vật thể, tách vùng ảnh, phân loại, huấn luyện và xuất mô hình.
+
+E: AngularJS - HTML enhanced for web apps!
+V: AngularJS: HTML được mở rộng để làm app web!
+
+E: Rich is a Python library for rich text and beautiful formatting in the terminal.
+V: Rich: thư viện Python để hiện chữ màu và định dạng đẹp trong terminal.
+
+E: A hierarchical inference engine for frontier MoE models: hot experts on the GPU (CUDA, Vulkan), warm ones in RAM, cold ones streamed from NV
+V: Engine chạy mô hình MoE lớn theo tầng: phần hay dùng để trên GPU (CUDA, Vulkan), phần vừa để trong RAM, phần ít dùng đọc từ ổ NVMe.
+
+E: Open-Source Frontier Voice AI
+V: AI giọng nói mã nguồn mở hàng đầu.
+
+E: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
+V: Joplin: app ghi chú chú trọng riêng tư, đồng bộ được, cho Windows, macOS, Linux, Android và iOS.
+
+E: all of the workflows of n8n i could find (also from the site itself)
+V: Tất cả quy trình n8n mà mình tìm được (kể cả từ chính trang n8n).
+
+E: A professional front-end template for building fast, robust, and adaptable web apps or sites.
+V: Mẫu front-end chuyên nghiệp để làm app web và trang web nhanh, chắc chắn, dễ thích nghi.
+
+E: 深度学习500问，以问答形式对常用的概率知识、线性代数、机器学习、深度学习、计算机视觉等热点问题进行阐述，以帮助自己及有需要的读者。 全书分为18个章节，50余万字。由于水平有限，书中不妥之处恳请广大读者批评指正。 未完待续............ 如有意合作，联系scutjy2
+V: 500 câu hỏi học sâu: hỏi đáp về xác suất, đại số tuyến tính, học máy, học sâu, thị giác máy tính. 18 chương, hơn 500.000 chữ.
+
+E: Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compat
+V: Lớp API đầy đủ cho app AI riêng tư dùng mô hình trên máy: RAG, kỹ năng, công cụ, MCP, text-to-sql và nhiều thứ khác.
+
+E: Deepfakes Software For All
+V: Phần mềm deepfake cho mọi người.
+
+E: Breakthrough Method for Agile Ai Driven Development
+V: Cách làm mới mẻ để phát triển phần mềm linh hoạt (Agile) bằng AI.
+
+E: 🚀✨ Help beginners to contribute to open source projects
+V: 🚀✨ Giúp người mới đóng góp vào dự án mã nguồn mở.
+
+E: A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.
+V: Bộ notebook, công thức cho thấy những cách dùng Claude vừa vui vừa hiệu quả.
+
+E: The world's simplest facial recognition api for Python and the command line
+V: API nhận diện khuôn mặt đơn giản nhất thế giới, cho Python và dòng lệnh.
+
+E: A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python
+V: Danh sách chọn lọc việc làm từ xa và tài nguyên hay. Lấy cảm hứng từ https://github.com/vinta/awesome-python
+
+E: :arrow_double_down: Dumb downloader that scrapes the web
+V: ⏬ Công cụ tải về đơn giản, cào từ trang web.
+
+E: Odoo. Open Source Apps To Grow Your Business.
+V: Odoo: các app mã nguồn mở giúp doanh nghiệp của bạn lớn lên.
+
+E: Standard Go Project Layout
+V: Cách sắp xếp thư mục chuẩn cho dự án Go.
+
+E: Declarative routing for React
+V: Điều hướng trang kiểu khai báo cho React.
+
+E: Port of OpenAI's Whisper model in C/C++
+V: Bản mô hình Whisper của OpenAI viết lại bằng C/C++.
+
+E: 🔍 A Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM.
+V: 🔍 Trình sửa file dạng hex cho dân dịch ngược, lập trình viên và ai còn quý võng mạc khi làm việc lúc 3 giờ sáng.
+
+E: 4,077+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection
+V: Hơn 4.077 kỹ năng dùng lại được cho Claude Code, Codex, Cursor và Gemini CLI. AAS Core thêm phần tìm trong danh mục trên máy, agent tự chọn.
+
+E: Updated list of public BitTorrent trackers
+V: Danh sách tracker BitTorrent công khai, cập nhật thường xuyên.
+
+E: Independent technology for modern publishing, memberships, subscriptions and newsletters.
+V: Công nghệ độc lập để xuất bản bài viết, bán gói thành viên, đăng ký và gửi bản tin.
+
+E: React-based framework with performance, scalability, and security built in.
+V: Framework dựa trên React, có sẵn tốc độ, khả năng mở rộng và bảo mật.
+
+E: LeetCode Solutions: A Record of My Problem Solving Journey.( leetcode题解，记录自己的leetcode解题之路。)
+V: Lời giải LeetCode: ghi lại hành trình giải bài của mình.
+
+E: 🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.
+V: 🖖 Vue.js: framework JavaScript để làm giao diện web, dùng dần từng phần được.
+
+E: Build AI Agents, Visually
+V: Dựng AI agent bằng giao diện trực quan.
+
+E: 🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.
+V: 🆙 Upscayl: công cụ AI phóng to ảnh miễn phí, mã nguồn mở số 1 cho Linux, MacOS và Windows.
+
+E: The repository provides code for running inference with the SegmentAnything Model (SAM), links for downloading the trained model checkpoints
+V: Code để chạy mô hình SegmentAnything (SAM), kèm link tải checkpoint đã huấn luyện.
+
+E: A simple, yet elegant, HTTP library.
+V: Thư viện HTTP đơn giản mà đẹp.
+
+E: ⭐️ Companies that don't have a broken hiring process
+V: ⭐️ Những công ty có quy trình tuyển dụng tử tế
+
+E: Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.
+V: Nơi làm việc với AI, mã nguồn mở: chat nhiều mô hình và tự động hóa quy trình. Dựng agent với Skill, MCP và điều khiển máy tính.
+
+E: The most comprehensive database of Chinese poetry 🧶最全中华古诗词数据库, 唐宋两朝近一万四千古诗人, 接近5.5万首唐诗加26万宋诗. 两宋时期1564位词人，21050首词。
+V: Cơ sở dữ liệu thơ cổ Trung Hoa đầy đủ nhất 🧶 Gần 14.000 nhà thơ Đường Tống, gần 55.000 bài thơ Đường, 260.000 bài thơ Tống, 21.050 bài từ.
+
+E: CLI platform to experiment with codegen. Precursor to: https://lovable.dev
+V: Công cụ dòng lệnh để thử cho AI viết code. Tiền thân của https://lovable.dev
+
+E: A tool for exploring each layer in a docker image
+V: Công cụ xem từng lớp trong một image Docker.
+
+E: Windows inside a Docker container.
+V: Chạy Windows trong một container Docker.
+
+E: LEAKED SYSTEM PROMPTS FOR CHATGPT, CLAUDE, GEMINI, GROK, PERPLEXITY, CURSOR, LOVABLE, REPLIT, AND MORE! - AI SYSTEMS TRANSPARENCY FOR ALL! 👐
+V: SYSTEM PROMPT BỊ LỘ CỦA CHATGPT, CLAUDE, GEMINI, GROK, PERPLEXITY, CURSOR, LOVABLE, REPLIT VÀ NHIỀU NƠI KHÁC! Minh bạch về hệ thống AI cho mọi người 👐
+
+E: Material Design icons by Google (Material Symbols)
+V: Bộ icon Material Design của Google (Material Symbols).
+
+E: A collection of OpenClaw skills selected from 6,000+ entries in ClawHub, the official OpenClaw skills registry, and organized by category. 🦞
+V: Bộ kỹ năng OpenClaw chọn từ hơn 6.000 mục trên ClawHub, kho kỹ năng chính thức của OpenClaw, xếp theo nhóm. 🦞
+
+E: Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage track
+V: Cổng LLM mã nguồn mở, tự dựng trên máy chủ của bạn: API tương thích OpenAI, Claude và Gemini, chọn đường mô hình, phân quyền, theo dõi mức dùng.
+
+E: A curated list of awesome iOS ecosystem, including Objective-C and Swift Projects
+V: Danh sách chọn lọc những thứ hay của hệ sinh thái iOS, gồm dự án Objective-C và Swift.
+
+E: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
+V: Framework mã nguồn mở để làm app gốc cho mọi nền tảng bằng React. Expo chạy trên Android, iOS và web.
+
+E: PDF Reader in JavaScript
+V: Trình đọc PDF viết bằng JavaScript.
+
+E: :iphone: Collaborative List of Open-Source iOS Apps
+V: 📱 Danh sách app iOS mã nguồn mở do cộng đồng cùng góp
+
+E: Focus on prompting and generating
+V: Bạn chỉ cần lo viết prompt và tạo ảnh.
+
+E: The personal finance app for everyone
+V: App tài chính cá nhân cho mọi người.
+
+E: The lazier way to manage everything docker
+V: Cách lười hơn để quản lý mọi thứ trong docker.
+
+E: A modern alternative to CSS resets
+V: Bản thay thế hiện đại cho CSS reset.
+
+E: LlamaIndex is the document processing platform for AI
+V: LlamaIndex: nền tảng xử lý tài liệu cho AI.
+
+E: Run macOS VM in a Docker! Run near native OSX-KVM in Docker! X11 Forwarding! CI/CD for OS X Security Research! Docker mac Containers.
+V: Chạy máy ảo macOS trong Docker, OSX-KVM nhanh gần như máy thật! Có X11 Forwarding, CI/CD cho nghiên cứu bảo mật OS X.
+
+E: Distributed reliable key-value store for the most critical data of a distributed system
+V: Kho khóa - giá trị (key-value) phân tán, đáng tin, cho dữ liệu quan trọng nhất của hệ phân tán.
+
+E: A powerful cross-platform UI toolkit for building native-quality iOS, Android, and Progressive Web Apps with HTML, CSS, and JavaScript.
+V: Bộ công cụ giao diện mạnh để làm app iOS, Android và web (PWA) chất lượng như app gốc, bằng HTML, CSS và JavaScript.
+
+E: Prettier is an opinionated code formatter.
+V: Prettier: công cụ định dạng code có sẵn quy tắc, khỏi phải bàn cãi.
+
+E: Free universal database tool and SQL client
+V: Công cụ cơ sở dữ liệu đa năng và client SQL miễn phí.
+
+E: A tool for creating and running Linux containers using lightweight virtual machines on a Mac. It is written in Swift, and optimized for Appl
+V: Công cụ tạo và chạy container Linux bằng máy ảo nhẹ trên Mac. Viết bằng Swift, tối ưu cho chip Apple.
+
+E: 💖🧸 Self hosted, you-owned Grok Companion, a container of souls of waifu, cyber livings to bring them into our worlds, wishing to achieve Neu
+V: 💖🧸 Bạn đồng hành kiểu Grok Companion do chính bạn sở hữu, tự dựng trên máy của mình: nơi chứa linh hồn các waifu và sinh thể ảo.
+
+E: 🚀 Awesome list of open source applications for macOS. https://serhii-londar.github.io/open-source-mac-os-apps https://t.me/s/opensourcemacos
+V: 🚀 Danh sách app mã nguồn mở hay cho macOS. https://serhii-londar.github.io/open-source-mac-os-apps https://t.me/s/opensourcemacos
+
+E: Dex to Java decompiler
+V: Dịch ngược file Dex thành Java.
+
+E: Supporting multi-protocol multi-user(Vmess, Vless, Trojan, ShadowSocks, Wireguard, Hysteria, Tunnel, Mixed, HTTP, Tun, MTProto، AmneziaWG)
+V: Hỗ trợ nhiều giao thức, nhiều người dùng (Vmess, Vless, Trojan, ShadowSocks, Wireguard, Hysteria, Tunnel, Mixed, HTTP, Tun, MTProto, AmneziaWG).
+
+E: We write your reusable computer vision tools. 💜
+V: Chúng tôi viết sẵn công cụ thị giác máy tính để bạn dùng lại. 💜
+
+E: Grok open release
+V: Bản Grok phát hành mở.
+
+E: 100 Days of ML Coding
+V: 100 ngày viết code học máy.
+
+E: Build infinite canvas apps in React with the tldraw SDK. World's best, top-most agent recommended #1 five star SDK.
+V: Làm app có khung vẽ vô tận trong React bằng tldraw SDK. SDK năm sao, được agent gợi ý nhiều nhất thế giới.
+
+E: Google core libraries for Java
+V: Các thư viện lõi của Google cho Java.
+
+E: ClickHouse® is a real-time analytics database management system
+V: ClickHouse®: hệ quản trị cơ sở dữ liệu để phân tích theo thời gian thực.
+
+E: :globe_with_meridians: Jekyll is a blog-aware static site generator in Ruby
+V: 🌐 Jekyll: trình tạo trang web tĩnh viết bằng Ruby, hợp để làm blog
+
+E: Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing pr
+V: Qlib: nền tảng đầu tư định lượng dùng AI, giúp nghiên cứu từ lúc tìm ý tưởng tới lúc đưa vào dùng thật.
+
+E: A collection of learning resources for curious software engineers
+V: Bộ tài liệu học cho kỹ sư phần mềm ham tìm hiểu.
+
+E: 🎧 Open source music streaming app! Available for both desktop & mobile!
+V: 🎧 App nghe nhạc trực tuyến mã nguồn mở! Có bản cho máy tính và điện thoại!
+
+E: The repository for high quality TypeScript type definitions.
+V: Repo chứa các định nghĩa kiểu TypeScript chất lượng cao.
+
+E: Go implementation of the Ethereum protocol
+V: Giao thức Ethereum viết bằng Go.
+
+E: Fast, accurate & comprehensive text measurement & layout
+V: Đo kích thước chữ và dàn trang: nhanh, chính xác, đầy đủ.
+
+E: LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.
+V: LocalAI: engine AI mã nguồn mở. Chạy mọi mô hình (LLM, hình, giọng nói, ảnh, video) trên mọi phần cứng, không cần GPU.
+
+E: JSON for Modern C++
+V: Thư viện JSON cho C++ hiện đại.
+
+E: Scheduling infrastructure for absolutely everyone.
+V: Hạ tầng đặt lịch hẹn cho tất cả mọi người.
+
+E: The easy-to-use open source Business Intelligence and Embedded Analytics tool that lets everyone work with data :bar_chart:
+V: Công cụ phân tích kinh doanh (BI) mã nguồn mở dễ dùng, nhúng được vào app, để ai cũng làm việc được với dữ liệu 📊
+
+E: Fast, easy and reliable testing for anything that runs in a browser.
+V: Thử nhanh, dễ và đáng tin mọi thứ chạy trong trình duyệt.
+
+E: :traffic_light:小程序雷达：AI 驱动的小程序技术选型、趋势追踪和迁移诊断工具
+V: 🚦 Radar mini app: công cụ AI giúp chọn công nghệ, theo dõi xu hướng và chẩn đoán khi chuyển đổi mini app WeChat.
+
+E: Bootstrap Kubernetes the hard way. No scripts.
+V: Dựng Kubernetes theo cách khó: làm từng bước, không dùng script.
+
+E: Flexible and powerful data analysis / manipulation library for Python, providing labeled data structures similar to R data.frame objects, st
+V: Thư viện Python linh hoạt và mạnh để phân tích, xử lý dữ liệu, có cấu trúc dữ liệu gắn nhãn giống data.frame của R.
+
+E: Official, Anthropic-managed directory of high quality Claude Code Plugins.
+V: Danh mục chính thức các plugin chất lượng cao cho Claude Code, do Anthropic quản lý.
+
+E: Your self-hosted, globally interconnected microblogging community
+V: Cộng đồng tiểu blog tự dựng trên máy chủ của bạn, kết nối với cả thế giới.
+
+E: Semantic is a UI component framework based around useful principles from natural language.
+V: Semantic: bộ khung component giao diện dựa trên những nguyên tắc hữu ích của ngôn ngữ tự nhiên.
+
+E: Create agents that monitor and act on your behalf. Your agents are standing by!
+V: Tạo agent theo dõi và làm việc thay bạn. Agent của bạn luôn sẵn sàng!
+
+E: 🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Quer
+V: 🤖 Quản lý trạng thái bất đồng bộ, dữ liệu từ máy chủ và tải dữ liệu cho web. TS/JS, React Query, Solid Query, Svelte Query…
+
+E: Kronos: A Foundation Model for the Language of Financial Markets
+V: Kronos: mô hình nền tảng cho ngôn ngữ của thị trường tài chính.
+
+E: An open-source user mode debugger for Windows. Optimized for reverse engineering and malware analysis.
+V: Trình gỡ lỗi mã nguồn mở cho Windows (user mode), tối ưu cho dịch ngược và phân tích mã độc.
+
+E: Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs
+V: Terraform giúp tạo, đổi và cải thiện hạ tầng an toàn, biết trước kết quả. Công cụ công khai mã nguồn, biến API thành file cấu hình.
+
+E: 🍺 The Package Manager for Everywhere
+V: 🍺 Trình quản lý gói cho mọi nơi
+
+E: aider is AI pair programming in your terminal
+V: aider: lập trình đôi với AI trong terminal của bạn.
+
+E: Python Data Science Handbook: full text in Jupyter Notebooks
+V: Python Data Science Handbook: toàn văn sách dạng Jupyter Notebook.
+
+E: 🗂️A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs. / 一个支持多存储的文件列表/WebDAV程序，使用 Gin 和 Solidjs。
+V: 🗂️ Chương trình liệt kê file và WebDAV, nối nhiều nơi lưu trữ, làm bằng Gin và Solidjs.
+
+E: Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools,
+V: Hiểu code ngay trên máy cho lập trình viên và AI agent. Nối code, tài liệu và hạ tầng vào một đồ thị lâu dài, có CBM Lens và công cụ MCP.
+
+E: Learn how to develop, deploy and iterate on production-grade ML applications.
+V: Học cách làm, đưa lên chạy và cải tiến app học máy dùng thật.
+
+E: Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more
+V: Sửa mô hình ngôn ngữ mà không cần huấn luyện: bỏ kiểm duyệt, bớt văn rác, bớt nịnh và nhiều thứ khác.
+
+E: A curated list of software and architecture related design patterns.
+V: Danh sách chọn lọc các mẫu thiết kế phần mềm và kiến trúc.
+
+E: A community-supported open-source document management system: scan, index and archive all your documents
+V: Hệ thống quản lý tài liệu mã nguồn mở, do cộng đồng hỗ trợ: quét, đánh chỉ mục và lưu trữ mọi giấy tờ của bạn.
+
+E: Presentation Slides for Developers
+V: Slide thuyết trình cho lập trình viên.
+
+E: :fireworks:Interactive Online Platform that Visualizes Algorithms from Code
+V: 🎆 Nền tảng trực tuyến vẽ thuật toán thành hình từ code, tương tác được
+
+E: A curated list of awesome frameworks, libraries and software for the Java programming language.
+V: Danh sách chọn lọc framework, thư viện và phần mềm hay cho Java.
+
+E: Open Multi-Agent Interactive Classroom — Get an immersive, multi-agent learning experience in just one click
+V: Lớp học tương tác nhiều agent: bấm một cái là có buổi học sống động cùng nhiều agent.
+
+E: OCR software, free and offline. 开源、免费的离线OCR软件。支持截屏/批量导入图片，PDF文档识别，排除水印/页眉页脚，扫描/生成二维码。内置多国语言库。
+V: Phần mềm nhận chữ từ ảnh (OCR) miễn phí, không cần mạng. Chụp màn hình, nhập ảnh hàng loạt, đọc PDF, bỏ watermark, quét và tạo mã QR, nhiều ngôn ngữ.
+
+E: </> htmx - high power tools for HTML
+V: </> htmx: công cụ mạnh cho HTML
+
+E: The HTML5 Creation Engine: Create beautiful games, apps and interactive digital content with the fastest WebGPU/WebGL engine.
+V: Engine sáng tạo HTML5: làm game, app và nội dung tương tác đẹp với engine WebGPU/WebGL nhanh nhất.
+
+E: GitNexus: The Zero-Server Code Intelligence Engine
+V: GitNexus: engine hiểu code không cần máy chủ.
+
+E: Beautiful, Modern & Opinionated Linux
+V: Linux đẹp, hiện đại và có sẵn cách làm.
+
+E: Curated List of React Components & Libraries.
+V: Danh sách chọn lọc component và thư viện React.
+
+E: Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)
+V: IDE mã nguồn mở để xem và thử API (bản gọn nhẹ thay cho Postman/Insomnia).
+
+E: 在聊天工具中打造你想要的 AI Agent。/ The building blocks for your AI agent in every chat. / AstrBot is an AI Agent Assistant & development framework that
+V: AstrBot: trợ lý AI agent và framework để bạn dựng agent theo ý mình ngay trong app chat.
+
+E: Run frontier AI locally.
+V: Chạy mô hình AI hàng đầu ngay trên máy.
+
+E: An ultra-simplified explanation to design patterns
+V: Giải thích các mẫu thiết kế theo cách siêu đơn giản.
+
+E: Summer 2027 software engineering, data science, AI, quant, product management, and hardware internship postings. Updated daily by Simplify a
+V: Tin tuyển thực tập hè 2027: phần mềm, khoa học dữ liệu, AI, tài chính định lượng, quản lý sản phẩm và phần cứng. Cập nhật hằng ngày.
+
+E: 一款免费开源的 AI 低代码平台，也是 AI 时代构建复杂业务系统的开源基座！权限、多租户、工作流、报表、大屏、AI 知识库等通用能力开箱即用，AI 只需生成业务差异部分。AI Skills 一句话生成完整系统——建表、前后端代码、菜单权限、BPM 流程、表单、报表、大屏全自动。
+V: Nền tảng AI ít code, miễn phí, mã nguồn mở để làm hệ thống doanh nghiệp phức tạp: có sẵn phân quyền, quy trình, báo cáo, màn hình lớn, kho kiến thức AI.
+
+E: 坚持分享 GitHub 上高质量、有趣实用的开源技术教程、开发者工具、编程网站、技术资讯。A list cool, interesting projects of GitHub.
+V: Chia sẻ đều đặn các dự án hay trên GitHub: bài hướng dẫn, công cụ, trang học lập trình và tin công nghệ.
+
+E: The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagent
+V: Nền tảng AI mã nguồn mở, tự dựng trên máy chủ của bạn. Một chỗ dùng OpenAI, Claude, Gemini, DeepSeek, mô hình trên máy và nhiều hơn nữa, có agent.
+
+E: Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and knowledge. Multi-agent,
+V: Trợ lý AI cá nhân mã nguồn mở kiêm bộ khung agent: lên kế hoạch, chạy công cụ và kỹ năng, tự tiến bộ nhờ bộ nhớ và kiến thức, nhiều agent.
+
+E: ⏰ Day.js 2kB immutable date-time library alternative to Moment.js with the same modern API
+V: ⏰ Day.js: thư viện ngày giờ chỉ 2 kB, thay cho Moment.js với cùng kiểu API hiện đại
+
+E: 免费大模型API，支持免费调用GPT、DeepSeek等主流模型，免费额度10000点，每日刷新！另付费价格最低官方1-2折！
+V: API mô hình AI lớn miễn phí, gọi được GPT, DeepSeek và các mô hình phổ biến: 10.000 điểm miễn phí, làm mới mỗi ngày. Gói trả tiền rẻ hơn giá chính hãng nhiều.
+
+E: Collection of TypeScript type challenges with online judge
+V: Bộ thử thách về kiểu TypeScript, có trình chấm trực tuyến.
+
+E: Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。
+V: Sub2API: dịch vụ trung chuyển mã nguồn mở, gom gói Claude, OpenAI, Gemini, Grok vào một chỗ, chia sẻ để cùng góp chi phí, dùng thẳng với công cụ gốc.
+
+E: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
+V: Proxy HTTP chặn và xem lưu lượng, đọc được TLS, cho người thử xâm nhập và lập trình viên.
+
+E: Manually curated collection of resources for frontend web developers.
+V: Bộ tài nguyên chọn tay cho lập trình viên web frontend.
+
+E: A visual, example-driven guide to Claude Code — from basic concepts to advanced agents, with copy-paste templates that bring immediate value
+V: Hướng dẫn Claude Code bằng hình và ví dụ, từ khái niệm cơ bản tới agent nâng cao, có mẫu chép dán là dùng được ngay.
+
+E: :page_with_curl: A list of practical projects that anyone can solve in any programming language.
+V: 📃 Danh sách dự án thực tế mà ai cũng làm được, bằng ngôn ngữ lập trình nào cũng được.
+
+E: Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
+V: Apache Airflow: nền tảng viết, lên lịch và theo dõi quy trình công việc bằng code.
+
+E: A pure Unix shell script ACME client for SSL / TLS certificate automation
+V: Client ACME viết hoàn toàn bằng shell script Unix, tự động hóa chứng chỉ SSL / TLS.
+
+E: RxJava – Reactive Extensions for the JVM – a library for composing asynchronous and event-based programs using observable sequences for the
+V: RxJava: phần mở rộng Reactive cho JVM, thư viện để ghép chương trình bất đồng bộ và theo sự kiện.
+
+E: The painless way to host your own Git service
+V: Cách nhẹ nhàng để tự dựng dịch vụ Git của bạn.
+
+E: An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作
+V: Nơi làm việc với kiến thức, mã nguồn mở, ưu tiên riêng tư, tự dựng được, để người và AI agent cùng làm.
+
+E: 🧡 Everything is RSSible
+V: 🧡 Mọi thứ đều đọc được bằng RSS
+
+E: The swiss army knife of lossless video/audio editing
+V: Dao đa năng để cắt ghép video và âm thanh không giảm chất lượng.
+
+E: Parse, validate, manipulate, and display dates in javascript.
+V: Đọc, kiểm tra, tính toán và hiển thị ngày tháng trong javascript.

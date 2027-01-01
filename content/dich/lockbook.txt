@@ -1,0 +1,34 @@
+# Lockbook | lockbook/lockbook
+
+E: Write notes, sketch ideas, and store files in one secure place. Share seamlessly, keep data synced, and access it on any platform—even offline. Lockbook encrypts files so even we can’t see them, but don’t take our word for it: Lockbook is 100% open-source.
+V: Viết ghi chú, phác ý tưởng và cất file ở một chỗ an toàn. Chia sẻ dễ dàng, dữ liệu luôn đồng bộ, mở được trên mọi nền tảng, kể cả khi không có mạng. Lockbook mã hóa file nên ngay cả chúng tôi cũng không xem được, và bạn không cần tin lời nói suông: Lockbook mở mã nguồn 100%.
+
+E: Lockbook is in open beta. Join our community, share your feedback, and help achieve our vision of open-source privacy without compromises.
+V: Lockbook đang ở giai đoạn beta mở. Hãy vào cộng đồng, góp ý và giúp chúng tôi đạt được mục tiêu: riêng tư, mã nguồn mở, không thỏa hiệp.
+
+E: Private & Secure
+V: Riêng tư và an toàn
+
+E: Keep your thoughts to yourself! Lockbook uses elliptic curve cryptography (just like Bitcoin) to hide your data even from us. Your files never leave your device without being encrypted with your private key. Your private key is generated on your device and transferred directly to your other devices by scanning a QR code or typing a 24-word phrase.
+V: Giữ suy nghĩ cho riêng bạn! Lockbook dùng mật mã đường cong elliptic (giống Bitcoin) để giấu dữ liệu với cả chúng tôi. File không bao giờ rời thiết bị khi chưa được mã hóa bằng khóa riêng của bạn. Khóa này được tạo ngay trên thiết bị và chuyển thẳng sang thiết bị khác của bạn bằng cách quét mã QR hoặc gõ cụm 24 từ.
+
+E: Transparent
+V: Minh bạch
+
+E: Be the customer, not the product. We sell a note-taking app, not your data.
+V: Bạn là khách hàng, không phải món hàng. Chúng tôi bán app ghi chú, không bán dữ liệu của bạn.
+
+E: Up to 25MB
+V: Tối đa 25MB
+
+E: Up to 30GB
+V: Tối đa 30GB
+
+E: $2.99 / month
+V: 2,99 USD / tháng
+
+E: Community-Driven
+V: Cộng đồng cùng làm
+
+E: Developer-Friendly
+V: Thân thiện với lập trình viên

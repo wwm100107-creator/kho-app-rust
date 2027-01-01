@@ -1,0 +1,19 @@
+# Burn | tracel-ai/burn
+
+E: <1>A tensor library and deep learning framework for numerical computing, training and inference.</1>
+V: <1>Thư viện tensor và bộ khung học sâu để tính toán số, huấn luyện và chạy mô hình.</1>
+
+E: Training and inference usually live in separate worlds. Models are typically trained in Python then exported to an open format like ONNX or optimized for production engines like vLLM, ONNX Runtime, or TensorRT. This export step is often brittle and lossy, ruling out complex architectures and advanced deployment use cases.
+V: Huấn luyện và chạy mô hình thường là hai thế giới tách biệt. Mô hình thường được huấn luyện bằng Python, rồi xuất sang định dạng mở như ONNX hoặc tối ưu cho các engine chạy thật như vLLM, ONNX Runtime hay TensorRT. Bước xuất này dễ hỏng và hay mất mát, nên không dùng được với kiến trúc phức tạp và các cách triển khai nâng cao.
+
+E: Burn unifies the two. By executing multi-platform tensor operations via a single, unified API, the exact code used for training is the exact code that runs in production. This makes workloads like on-device personalization and federated learning straightforward, while enabling teams to go from prototype to deployment in a single codebase.
+V: Burn gộp hai thế giới đó làm một. Mọi phép toán tensor chạy trên nhiều nền tảng qua một API thống nhất, nên code dùng để huấn luyện cũng chính là code chạy thật. Nhờ vậy, những việc như cá nhân hóa ngay trên thiết bị hay học liên kết trở nên đơn giản, và nhóm của bạn đi từ bản thử tới triển khai chỉ với một bộ mã nguồn.
+
+E: Burn preserves the intuitive ergonomics of PyTorch, with dynamic shapes and graphs, but JIT-compiles streams of tensor operations, performing automatic kernel fusion. You get the flexibility of dynamic graphs without the performance drop.
+V: Burn giữ cách viết dễ hiểu của PyTorch, với kích thước và đồ thị động, nhưng biên dịch tức thời (JIT) các chuỗi phép toán tensor và tự gộp kernel. Bạn có sự linh hoạt của đồ thị động mà không bị chậm đi.
+
+E: Rust for Research?
+V: Dùng Rust để nghiên cứu?
+
+E: Rust used to be a tough sell for research: long compilation times disrupted the fast edit-compile-run loop that draws researchers to Python. Burn changes this paradigm. Designed around incremental compilation, modifying model code recompiles in under 5 seconds, even in release mode. This delivers a Python-like feedback loop with the speed and safety of Rust.
+V: Trước đây khó thuyết phục giới nghiên cứu dùng Rust: thời gian biên dịch lâu phá vỡ vòng lặp sửa, chạy, xem nhanh vốn khiến họ thích Python. Burn thay đổi điều đó. Nhờ thiết kế quanh việc biên dịch từng phần, sửa code mô hình chỉ mất chưa tới 5 giây để biên dịch lại, kể cả ở chế độ release. Bạn có vòng lặp nhanh như Python cùng tốc độ và sự an toàn của Rust.

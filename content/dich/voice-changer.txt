@@ -1,0 +1,40 @@
+# Voice Changer | w-okada/voice-changer
+
+E: Realtime Voice Changer Client (VCClient) v3
+V: Realtime Voice Changer Client (VCClient) v3
+
+E: A real-time voice changer that uses AI. It runs on its own inference engine without Python or PyTorch, and each download is about 10 MB. It works on a CPU alone, and a GPU gives lower latency.
+V: App đổi giọng nói bằng AI ngay khi đang nói. App chạy bằng engine suy luận tự viết, không cần Python hay PyTorch, mỗi bản tải chỉ khoảng 10 MB. Chỉ có CPU cũng chạy được, có GPU thì độ trễ thấp hơn.
+
+E: v3 is a rewrite. It is not compatible with the settings, data or API of v2 and earlier.
+V: Bản v3 được viết lại từ đầu. Nó không dùng chung được cài đặt, dữ liệu hay API với bản v2 trở về trước.
+
+E: Convert your microphone in real time and send the result to speakers or a virtual audio device
+V: Đổi giọng từ micro ngay lập tức rồi phát ra loa hoặc thiết bị âm thanh ảo
+
+E: Register several voice models and switch between them (pitch and other settings are saved per model)
+V: Thêm nhiều mô hình giọng và đổi qua lại (độ cao và các cài đặt khác được lưu riêng cho từng mô hình)
+
+E: Index search (moves the timbre toward the training data) and protection of unvoiced sounds
+V: Tìm theo index (kéo âm sắc về gần dữ liệu huấn luyện) và giữ nguyên các âm vô thanh
+
+E: Use it from a browser on another PC or a phone (converts with that browser's microphone and speakers)
+V: Dùng từ trình duyệt trên máy khác hoặc điện thoại (đổi giọng bằng micro và loa của trình duyệt đó)
+
+E: Control it from other applications through a REST and WebSocket API
+V: Điều khiển từ app khác qua API REST và WebSocket
+
+E: Download sample voice models from the screen
+V: Tải mô hình giọng mẫu ngay trên màn hình app
+
+E: 14 languages, light and dark themes
+V: 14 ngôn ngữ, theme sáng và tối
+
+E: Item
+V: Mục
+
+E: RVC version
+V: Phiên bản RVC
+
+E: v2 (v1 is not supported)
+V: v2 (không hỗ trợ v1)

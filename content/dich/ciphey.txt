@@ -1,0 +1,37 @@
+# Ciphey | bee-san/Ciphey
+
+E: <1>Paste in text you can't read. Ciphey tells you what it says, or what it is.</1>
+V: <1>Dán vào đoạn chữ bạn không đọc được. Ciphey cho biết nó nói gì, hoặc nó là gì.</1>
+
+E: Nothing to install for either. What you paste on the home page stays in your browser, unless you share it with a link.
+V: Cả hai cách đều không cần cài. Những gì bạn dán ở trang chủ nằm lại trong trình duyệt, trừ khi bạn chia sẻ bằng link.
+
+E: <1>Sponsors:</1> want your logo here? Say hi: <2>github@skerritt.blog</2><3/><4>or <5>sponsor me on GitHub</5></4>
+V: <1>Nhà tài trợ:</1> muốn đặt logo ở đây? Nhắn cho mình: <2>github@skerritt.blog</2><3/><4>hoặc <5>tài trợ cho mình trên GitHub</5></4>
+
+E: Then give it something weird:
+V: Rồi đưa cho nó thứ gì đó kỳ lạ:
+
+E: <1>Not a pip person? <2>Cargo, binaries and source</2>.</1>
+V: <1>Không quen dùng pip? <2>Có Cargo, file chạy sẵn và mã nguồn</2>.</1>
+
+E: It had a glow-up
+V: Nay đã lột xác
+
+E: Old Ciphey against new Ciphey, on <1>our own benchmark</1> of 376 texts.
+V: Ciphey cũ so với Ciphey mới, theo <1>phép đo của chính chúng tôi</1> trên 376 đoạn chữ.
+
+E: 137 decoders. Pretty much every one ever.
+V: 137 bộ giải mã. Gần như đủ mọi loại từng có.
+
+E: Opus said no. Haiku had a long think.
+V: Opus từ chối. Haiku thì nghĩ rất lâu.
+
+E: <1><2>How it was tested, and which models did better</2></1>
+V: <1><2>Cách đo, và những mô hình làm tốt hơn</2></1>
+
+E: Give it to your AI
+V: Đưa cho AI của bạn
+
+E: Paste this to your AI and let it do the work:
+V: Dán đoạn này cho AI và để nó làm:

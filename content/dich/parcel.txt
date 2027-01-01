@@ -1,0 +1,19 @@
+# Parcel | parcel-bundler/parcel
+
+E: <1>NOTE: This is Parcel v3 (currently in alpha).</1> For v2, see the <2>v2</2> branch.
+V: <1>LƯU Ý: Đây là Parcel v3 (đang ở giai đoạn alpha).</1> Muốn dùng v2, xem nhánh <2>v2</2>.
+
+E: Parcel is a batteries-included build tool for the web. It combines a great out-of-the-box development experience with a scalable architecture that can take your project from just getting started to massive production application.
+V: Parcel là công cụ build cho web có sẵn mọi thứ. Cài xong là phát triển thoải mái ngay, và kiến trúc mở rộng được, đưa dự án của bạn từ lúc mới bắt đầu tới app lớn chạy thật.
+
+E: 😍 <1>Batteries included</1> – Parcel supports many languages and file types out of the box, from web technologies like HTML, CSS, and JavaScript, to assets like images, fonts, videos, and more. It has a built-in dev server with hot reloading, beautiful error diagnostics, and much more. No configuration needed!
+V: 😍 <1>Có sẵn mọi thứ</1>: Parcel hỗ trợ ngay nhiều ngôn ngữ và loại file, từ HTML, CSS, JavaScript tới hình ảnh, phông chữ, video và nhiều thứ khác. Có sẵn máy chủ phát triển tự nạp lại khi sửa, báo lỗi đẹp và rõ, và còn nữa. Không cần cấu hình!
+
+E: ⚡️ <1>Lightning fast</1> – Parcel is written in Rust for native performance, taking advantage of all of the cores on your machine. Extend it with native plugins written in Rust, Go, Swift, or any language that supports the C ABI.
+V: ⚡️ <1>Nhanh như chớp</1>: Parcel viết bằng Rust để đạt tốc độ của chương trình gốc, tận dụng mọi nhân CPU. Bạn mở rộng bằng plugin viết bằng Rust, Go, Swift hoặc ngôn ngữ nào hỗ trợ C ABI.
+
+E: 🚀 <1>Automatic production optimization</1> – Parcel optimizes your whole app for production automatically. This includes tree-shaking and minifying your JavaScript, CSS, and HTML, resizing and optimizing images, content hashing, automatic code splitting, and much more.
+V: 🚀 <1>Tự tối ưu bản chính thức</1>: Parcel tự tối ưu toàn bộ app, gồm bỏ code thừa và nén JavaScript, CSS, HTML, đổi cỡ và tối ưu ảnh, đặt tên file theo mã nội dung, tự chia nhỏ code và nhiều thứ khác.
+
+E: 🎯 <1>Ship for any target</1> – Parcel automatically transforms your code for your target environments. From modern and legacy browser support, to zero config JSX and TypeScript compilation, Parcel makes it easy to build for any target – or many!
+V: 🎯 <1>Phát hành cho mọi đích</1>: Parcel tự chuyển code cho đúng môi trường bạn cần. Từ trình duyệt mới và cũ tới biên dịch JSX và TypeScript không cần cấu hình, build cho một đích hay nhiều đích đều dễ!

@@ -1,0 +1,25 @@
+# Piik | TNTcraftHIM/Piik
+
+E: <1>Share the good stuff.</1><2/>Your own online living room — free, open-source screen sharing, room voice & co-play.
+V: <1>Chia sẻ điều hay.</1><2/>Phòng khách online của riêng bạn: chia sẻ màn hình, nói chuyện trong phòng và chơi chung, miễn phí, mã nguồn mở.
+
+E: <1>Website</1> · <2>Download</2> · <3>China mirror (AtomGit)</3> · <4>Use online</4> · <5>Documentation</5>
+V: <1>Trang web</1> · <2>Tải về</2> · <3>Nguồn tải ở Trung Quốc (AtomGit)</3> · <4>Dùng trên web</4> · <5>Tài liệu</5>
+
+E: Piik is your own online living room — free, open-source, and self-hosted. Run persistent rooms for voice, multi-screen sharing, chat, watch-together, and co-play from <1>Piik App</1> or <2>Piik Server</2> — send a link, and friends join right in their browsers with no accounts or installs.
+V: Piik là phòng khách online của riêng bạn: miễn phí, mã nguồn mở, tự dựng. Mở phòng lâu dài để nói chuyện, chia sẻ nhiều màn hình, nhắn tin, xem chung và chơi chung, từ <1>Piik App</1> hoặc <2>Piik Server</2>. Gửi link là bạn bè vào ngay trong trình duyệt, không cần tài khoản hay cài đặt.
+
+E: A little room · Show / hide animation
+V: Một căn phòng nhỏ · Hiệu ứng ẩn / hiện
+
+E: This guide covers Piik 3.x. <1>Match your App to the channel</1> before upgrading.
+V: Hướng dẫn này dành cho Piik 3.x. Trước khi nâng cấp, hãy <1>chọn bản App khớp với kênh</1>.
+
+E: <1>Channels and rooms.</1> Create rooms for different groups, set a password or make a room private. Share an invitation link or QR code, or give friends on the same channel a six-digit room code.
+V: <1>Kênh và phòng.</1> Tạo phòng cho từng nhóm, đặt mật khẩu hoặc để phòng riêng tư. Chia sẻ link mời hay mã QR, hoặc đưa mã phòng sáu chữ số cho bạn bè trong cùng kênh.
+
+E: <1>Join in a browser.</1> Friends can join from a supported desktop or mobile browser without installing Piik or registering. <2>Piik App</2> adds local channel hosting, native capture and remote control.
+V: <1>Vào bằng trình duyệt.</1> Bạn bè vào được từ trình duyệt máy tính hoặc điện thoại có hỗ trợ, không cần cài Piik hay đăng ký. <2>Piik App</2> có thêm tự mở kênh trên máy, quay màn hình trực tiếp và điều khiển từ xa.
+
+E: <1>Share several screens at once.</1> Share windows, screens, browser tabs, cameras or <2>OBS WHIP</2> streams. Pause and resume a share independently. Piik prefers P2P and supports optional server forwarding.
+V: <1>Chia sẻ nhiều màn hình cùng lúc.</1> Chia sẻ cửa sổ, màn hình, tab trình duyệt, camera hoặc luồng <2>OBS WHIP</2>. Tạm dừng và tiếp tục từng cái riêng. Piik ưu tiên nối thẳng giữa các máy (P2P), và có thể chuyển tiếp qua máy chủ nếu cần.

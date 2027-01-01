@@ -1,0 +1,43 @@
+# Rivet | rivet-dev/rivet
+
+E: Fast, high-density, scalable orchestration with Rivet Actors.<1/>Built on S3 at SSD speeds.
+V: Điều phối nhanh, mật độ cao, mở rộng được với Rivet Actors.<1/>Xây trên S3 mà nhanh như SSD.
+
+E: 4.99 ms p99 cold starts, 72 KB RAM per Actor, scales to billions
+V: Khởi động nguội 4,99 ms ở p99, 72 KB RAM mỗi Actor, mở rộng tới hàng tỷ
+
+E: <1>Quickstart</1> • <2>Documentation</2> • <3>Blog</3> • <4>Discord</4> • <5>X</5>
+V: <1>Bắt đầu nhanh</1> • <2>Tài liệu</2> • <3>Blog</3> • <4>Discord</4> • <5>X</5>
+
+E: What is Rivet?
+V: Rivet là gì?
+
+E: Rivet Actors are long-lived processes with in-memory state, a SQLite database, WebSockets, and scheduling. You can create one for each agent, user, session, or tenant.
+V: Rivet Actor là tiến trình sống lâu, có trạng thái trong bộ nhớ, cơ sở dữ liệu SQLite, WebSocket và hẹn giờ. Bạn tạo riêng một Actor cho mỗi agent, người dùng, phiên hay khách hàng.
+
+E: <1>72 KB per Actor</1>: Actors share a node process instead of each booting a sandbox, so one server holds hundreds of thousands.
+V: <1>72 KB mỗi Actor</1>: các Actor dùng chung một tiến trình Node thay vì mỗi cái mở một sandbox, nên một máy chủ chứa được hàng trăm nghìn Actor.
+
+E: <1>4.99 ms p99 cold starts</1>: No image pull and no VM boot.
+V: <1>Khởi động nguội 4,99 ms ở p99</1>: không phải tải image, không phải khởi động máy ảo.
+
+E: <1>Built for scale</1>: All data lives in S3, so a cluster scales to billions of Actors.
+V: <1>Làm ra cho quy mô lớn</1>: mọi dữ liệu nằm trong S3, nên một cụm mở rộng được tới hàng tỷ Actor.
+
+E: <1>Hibernates when idle, wakes on demand</1>: Idle Actors cost nothing and wake on the next request with nothing lost.
+V: <1>Ngủ khi rảnh, thức khi cần</1>: Actor rảnh không tốn gì và thức dậy ở yêu cầu tiếp theo mà không mất dữ liệu.
+
+E: <1>SQLite backed by S3, at SSD speeds</1>: 1.07 ms durable writes and 1.36 ms reads at p99, for about 10.4× less than replicated SSD storage.
+V: <1>SQLite nằm trên S3, nhanh như SSD</1>: ở p99, ghi bền mất 1,07 ms và đọc mất 1,36 ms, rẻ hơn khoảng 10,4 lần so với lưu trên SSD có bản sao.
+
+E: <1><2>Durable & multiplayer AI agents</2></1>: memory that survives restarts, shared live with every client
+V: <1><2>AI agent bền và nhiều người dùng chung</2></1>: trí nhớ còn nguyên sau khi khởi động lại, chia sẻ trực tiếp với mọi máy đang kết nối
+
+E: <1>Frameworks</1>: <2>React</2> • <3>Effect</3>
+V: <1>Framework</1>: <2>React</2> • <3>Effect</3>
+
+E: <1>Runtimes</1>: <2>Node.js</2> • <3>Bun</3> • <4>Rust</4>
+V: <1>Môi trường chạy</1>: <2>Node.js</2> • <3>Bun</3> • <4>Rust</4>
+
+E: <1>Tools</1>: <2>Vitest</2> • <3>OpenTelemetry</3> • <4>Pino</4> • <5>AI SDK</5> • <6>OpenAPI</6> • <7>AsyncAPI</7>
+V: <1>Công cụ</1>: <2>Vitest</2> • <3>OpenTelemetry</3> • <4>Pino</4> • <5>AI SDK</5> • <6>OpenAPI</6> • <7>AsyncAPI</7>

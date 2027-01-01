@@ -1,0 +1,28 @@
+# Meilisearch | meilisearch/meilisearch
+
+E: <1>Website</1> | <2>Roadmap</2> | <3>Meilisearch Cloud</3> | <4>Blog</4> | <5>Documentation</5> | <6>FAQ</6> | <7>Discord</7>
+V: <1>Trang web</1> | <2>Kế hoạch</2> | <3>Meilisearch Cloud</3> | <4>Blog</4> | <5>Tài liệu</5> | <6>Câu hỏi thường gặp</6> | <7>Discord</7>
+
+E: 🚀 <1>We’re launching Searchandising on Product Hunt!</1> Pin, boost and hide results with search rules. We’d love your feedback and a follow. <2>Check us out on Product Hunt →</2>
+V: 🚀 <1>Chúng tôi ra mắt Searchandising trên Product Hunt!</1> Ghim, đẩy lên hoặc ẩn kết quả bằng quy tắc tìm kiếm. Rất mong bạn góp ý và theo dõi. <2>Xem trên Product Hunt →</2>
+
+E: ⚡ A lightning-fast search engine that fits effortlessly into your apps, websites, and workflow 🔍
+V: ⚡ Công cụ tìm kiếm nhanh như chớp, lắp vừa vào app, trang web và cách làm việc của bạn 🔍
+
+E: <1>Meilisearch</1> is a search engine for fast, relevant full-text, semantic, and hybrid search. The easiest way to get started and run it in production is <2>Meilisearch Cloud</2>: create a project and run your first search in minutes, with no servers to deploy, upgrade, or maintain. The engine is open source under the MIT license, so you can also self-host it.
+V: <1>Meilisearch</1> là công cụ tìm kiếm nhanh, sát ý, hỗ trợ tìm toàn văn, tìm theo nghĩa và tìm kết hợp. Cách dễ nhất để bắt đầu và chạy thật là <2>Meilisearch Cloud</2>: tạo dự án và tìm lần đầu chỉ trong vài phút, không phải dựng, nâng cấp hay bảo trì máy chủ. Engine mở mã nguồn theo giấy phép MIT, nên bạn cũng có thể tự cài trên máy chủ của mình.
+
+E: ☁️ Ways to run Meilisearch
+V: ☁️ Các cách chạy Meilisearch
+
+E: <1>Meilisearch Cloud</1> (recommended)
+V: <1>Meilisearch Cloud</1> (nên dùng)
+
+E: Managed Meilisearch: no servers to deploy or upgrade, plus monitoring, search analytics, and team management. Available in <1>9 regions</1> across Europe, the Americas, and Asia-Pacific. 14-day trial.
+V: Meilisearch được quản lý sẵn: không phải dựng hay nâng cấp máy chủ, có thêm theo dõi, thống kê tìm kiếm và quản lý nhóm. Có ở <1>9 vùng</1> tại châu Âu, châu Mỹ và châu Á - Thái Bình Dương. Dùng thử 14 ngày.
+
+E: <1>Create a project</1>
+V: <1>Tạo dự án</1>
+
+E: <1>Self-hosted, Community Edition</1>
+V: <1>Tự cài, bản Community Edition</1>

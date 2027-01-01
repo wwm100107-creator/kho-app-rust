@@ -1,0 +1,37 @@
+# Tabby | TabbyML/tabby
+
+E: <1>📚 Docs</1> • <2>💬 Slack</2> • <3>🗺️ Roadmap</3>
+V: <1>📚 Tài liệu</1> • <2>💬 Slack</2> • <3>🗺️ Kế hoạch</3>
+
+E: Tabby is a self-hosted AI coding assistant, offering an open-source and on-premises alternative to GitHub Copilot. It boasts several key features:
+V: Tabby là trợ lý AI viết code tự cài trên máy chủ của bạn, mã nguồn mở, thay cho GitHub Copilot. Vài điểm chính:
+
+E: Self-contained, with no need for a DBMS or cloud service.
+V: Chạy độc lập, không cần hệ quản trị cơ sở dữ liệu hay dịch vụ đám mây.
+
+E: OpenAPI interface, easy to integrate with existing infrastructure (e.g Cloud IDE).
+V: Có giao diện OpenAPI, dễ kết hợp với hệ thống sẵn có (ví dụ Cloud IDE).
+
+E: Supports consumer-grade GPUs.
+V: Chạy được với GPU phổ thông.
+
+E: <1>12/12/2025</1> Get your GitHub issues implemented by connecting them to <2>Pochi</2> tasks and create PRs directly from the sidebar with a breakdown of CI/Lint/Test results <3>vscode@0.20.0</3>.
+V: <1>12/12/2025</1> Giải quyết các issue GitHub bằng cách nối chúng với tác vụ <2>Pochi</2>, và tạo PR ngay từ thanh bên, kèm kết quả CI/soi lỗi/chạy thử, trong <3>vscode@0.20.0</3>.
+
+E: <1>07/02/2025</1> <2>v0.30</2> supports indexing GitLab Merge Request as Context!
+V: <1>02/07/2025</1> <2>v0.30</2> lập chỉ mục được Merge Request của GitLab để làm ngữ cảnh!
+
+E: <1>05/25/2025</1> 💡Interested in joining <2>Agent</2> private preview? DM in <3>X</3> for early waitlist approval!🎫
+V: <1>25/05/2025</1> 💡Bạn muốn dùng thử riêng <2>Agent</2>? Nhắn qua <3>X</3> để được duyệt sớm từ danh sách chờ!🎫
+
+E: <1>05/20/2025</1> Enhance Tabby with your own documentation📃 through REST APIs in <2>v0.29</2>! 🎉
+V: <1>20/05/2025</1> Bổ sung tài liệu riêng của bạn📃 cho Tabby qua REST API trong <2>v0.29</2>! 🎉
+
+E: <1>05/01/2025</1> <2>v0.28</2> transforming Answer Engine messages into persistent, shareable Pages
+V: <1>01/05/2025</1> <2>v0.28</2> biến câu trả lời của Answer Engine thành trang lưu lâu dài, chia sẻ được
+
+E: <1>03/31/2025</1> <2>v0.27</2> released with a richer <3/> menu in the chat side panel.
+V: <1>31/03/2025</1> <2>v0.27</2> có menu <3/> đầy đủ hơn trong khung chat bên cạnh.
+
+E: Archived
+V: Tin cũ

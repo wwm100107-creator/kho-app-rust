@@ -1,0 +1,31 @@
+# EffectCraft | storytold/effectcraft
+
+E: <1>Motion graphics and visual effects; an open-source, professional motion graphics and visual effects studio, built in pure Rust.</1>
+V: <1>Đồ họa chuyển động và hiệu ứng hình ảnh: xưởng làm việc chuyên nghiệp, mã nguồn mở, viết hoàn toàn bằng Rust.</1>
+
+E: A free, open-source compositor: compositions, layers, keyframes, 308 effects, layer styles, expressions, 3D cameras and lights, and a render queue, native on macOS, Windows and Linux, and in the browser. Young, moving fast, and already usable.
+V: Trình ghép hình miễn phí, mã nguồn mở: có composition, layer, keyframe, 308 hiệu ứng, kiểu layer, biểu thức, camera và đèn 3D, cùng hàng đợi xuất phim; chạy thẳng trên macOS, Windows và Linux, và trên trình duyệt. Còn non trẻ, tiến nhanh, và đã dùng được.
+
+E: <1><2>EffectCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>EffectCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: Project status and recent highlights
+V: Tình trạng dự án và điểm mới gần đây
+
+E: EffectCraft is in <1>alpha</1>. The native and browser builds support composition, animation and export workflows. Compatibility and rendering fidelity are still being refined. See <2>Where it stands</2> for the current limits.
+V: EffectCraft đang ở giai đoạn <1>alpha</1>. Bản chạy trên máy và bản trên trình duyệt đều ghép hình, làm chuyển động và xuất phim được. Độ tương thích và độ chính xác của hình vẫn đang được trau chuốt. Xem <2>Where it stands</2> để biết các giới hạn hiện tại.
+
+E: <1>EffectCraft v0.26.0</1> brings:
+V: <1>EffectCraft v0.26.0</1> có:
+
+E: Smoother playback of long-GOP footage by reusing the video decoder between frames.
+V: Xem lại video long-GOP mượt hơn, nhờ dùng lại bộ giải mã giữa các khung hình.
+
+E: More reliable shutdown and export cleanup when previews are rendering.
+V: Thoát app và dọn dẹp sau khi xuất ổn định hơn, khi đang dựng hình xem trước.
+
+E: Better preservation of property links and frozen Object Mattes when projects are duplicated or imported.
+V: Giữ tốt hơn các liên kết thuộc tính và Object Matte đã đóng băng khi nhân bản hoặc nhập dự án.
+
+E: See <1>Releases</1> for downloads and full release notes, and the <2>roadmap</2> for work in development.
+V: Xem <1>Releases</1> để tải về và đọc ghi chú đầy đủ, và <2>kế hoạch phát triển</2> để biết những gì đang làm.

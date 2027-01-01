@@ -1,0 +1,37 @@
+# Codeg | spacering-net/codeg
+
+E: <1>The multi-agent coding workspace.</1><2/> Run every AI coding agent in one place — and let them work together.
+V: <1>Không gian viết code cùng nhiều agent.</1><2/> Chạy mọi agent viết code ở một chỗ, và cho chúng phối hợp với nhau.
+
+E: <1>Download Codeg</1> · <2>Documentation</2>
+V: <1>Tải Codeg</1> · <2>Tài liệu</2>
+
+E: 🧩 <1>One interface for every agent</1><2/>Twenty-one agents built in, and any ACP agent can join — all rendered as the same structured conversation, not a terminal.
+V: 🧩 <1>Một giao diện cho mọi agent</1><2/>Có sẵn 21 agent, và agent nào theo chuẩn ACP cũng tham gia được, tất cả hiện thành cùng một kiểu trò chuyện có cấu trúc, không phải terminal.
+
+E: 🔎 <1>Sessions that travel</1><2/>Import, search, and resume the history every agent keeps on disk, then hand it to a different agent.
+V: 🔎 <1>Phiên làm việc mang đi được</1><2/>Nhập, tìm và làm tiếp lịch sử mà mỗi agent lưu trên ổ đĩa, rồi chuyển cho agent khác.
+
+E: 🤝 <1>Agents that work together</1><2/>Delegate across agents with an <3/>, or queue to-dos that run unattended in their own worktrees.
+V: 🤝 <1>Các agent cùng làm</1><2/>Giao việc giữa các agent bằng một <3/>, hoặc xếp hàng việc cần làm để chúng tự chạy trong worktree riêng.
+
+E: 🌍 <1>Wherever you work</1><2/>Desktop app, self-hosted server or Docker, iPhone, iPad, and Android — and Telegram, Lark, or WeChat.
+V: 🌍 <1>Làm việc ở bất cứ đâu</1><2/>App máy tính, máy chủ tự cài hoặc Docker, iPhone, iPad và Android, cùng Telegram, Lark hoặc WeChat.
+
+E: Personal Assistants
+V: Trợ lý cá nhân
+
+E: Assistants with their own persona and memory. Chat with them or <1/> them anywhere; they hand out work and follow it to the PR.
+V: Các trợ lý có tính cách và trí nhớ riêng. Trò chuyện hoặc <1/> chúng ở bất cứ đâu; chúng giao việc rồi theo tới tận PR.
+
+E: <1>Docs →</1> · <2>Preferences →</2>
+V: <1>Tài liệu →</1> · <2>Tùy chọn →</2>
+
+E: <1>Hands out work</1> and checks the results
+V: <1>Giao việc</1> và kiểm kết quả
+
+E: <1>Watches pull requests</1> and passes on review feedback
+V: <1>Theo dõi pull request</1> và chuyển lại góp ý khi duyệt
+
+E: <1>Answers agents' questions</1> for you
+V: <1>Trả lời câu hỏi của agent</1> thay bạn

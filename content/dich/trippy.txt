@@ -1,0 +1,34 @@
+# Trippy | fujiapple852/trippy
+
+E: <1/> <2/><3/> <4/> <5/> <6/> Trippy combines the functionality of traceroute and ping and is designed to assist with the analysis of networking issues.
+V: <1/> <2/><3/> <4/> <5/> <6/> Trippy gộp khả năng của traceroute và ping, làm ra để giúp bạn phân tích sự cố mạng.
+
+E: See the <1>getting started</1> guide.
+V: Xem <1>hướng dẫn bắt đầu</1>.
+
+E: Trippy runs on Linux, BSD, macOS, and Windows. It can be installed from most package managers, precompiled binaries, or source.
+V: Trippy chạy trên Linux, BSD, macOS và Windows. Cài được bằng hầu hết trình quản lý gói, file chạy sẵn hoặc từ mã nguồn.
+
+E: For example, to install Trippy from <1/>:
+V: Ví dụ, để cài Trippy từ <1/>:
+
+E: All package managers
+V: Mọi trình quản lý gói
+
+E: APT (Debian)
+V: APT (Debian)
+
+E: Only available for Debian 13 (<1/>) and later.
+V: Chỉ có cho Debian 13 (<1/>) trở lên.
+
+E: PPA (Ubuntu)
+V: PPA (Ubuntu)
+
+E: Only available for Ubuntu 24.04 (<1/>) and 22.04 (<2/>).
+V: Chỉ có cho Ubuntu 24.04 (<1/>) và 22.04 (<2/>).
+
+E: Snap (Linux)
+V: Snap (Linux)
+
+E: Homebrew (macOS)
+V: Homebrew (macOS)

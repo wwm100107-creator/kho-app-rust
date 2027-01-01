@@ -1,0 +1,4 @@
+# ZLUDA | vosen/ZLUDA
+
+E: ZLUDA is a drop-in replacement for CUDA on non-NVIDIA GPUs. ZLUDA allows running unmodified CUDA applications using non-NVIDIA GPUs with near-native performance
+V: ZLUDA thay thẳng cho CUDA trên GPU không phải của NVIDIA. ZLUDA giúp chạy app CUDA, không cần sửa gì, trên GPU hãng khác với hiệu năng gần như gốc

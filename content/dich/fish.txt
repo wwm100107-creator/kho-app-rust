@@ -1,0 +1,43 @@
+# fish | fish-shell/fish-shell
+
+E: <1>fish</1> - the friendly interactive shell
+V: <1>fish</1> - shell tương tác thân thiện
+
+E: fish is a smart and user-friendly command line shell for macOS, Linux, and the rest of the family. fish includes features like syntax highlighting, autosuggest-as-you-type, and fancy tab completions that just work, with no configuration required.
+V: fish là shell dòng lệnh thông minh, dễ dùng cho macOS, Linux và các hệ cùng họ. fish có tô màu cú pháp, tự gợi ý ngay khi gõ, và gợi ý bằng phím Tab rất hay, dùng được ngay mà không cần cấu hình.
+
+E: For downloads, screenshots and more, go to <1/>.
+V: Tải về, xem ảnh chụp và nhiều thứ khác tại <1/>.
+
+E: fish generally works like other shells, like bash or zsh. A few important differences can be found at <1/> by searching for the magic phrase “unlike other shells”.
+V: fish nói chung hoạt động giống các shell khác như bash hay zsh. Vài khác biệt quan trọng có ở <1/>, tìm theo cụm "unlike other shells".
+
+E: Detailed user documentation is available by running <1/> within fish, and also at <2/>
+V: Tài liệu chi tiết xem bằng cách chạy <1/> trong fish, hoặc tại <2/>
+
+E: Getting fish
+V: Cài fish
+
+E: fish can be installed:
+V: fish cài được bằng:
+
+E: using <1>Homebrew</1>: <2/>
+V: <1>Homebrew</1>: <2/>
+
+E: using <1>MacPorts</1>: <2/>
+V: <1>MacPorts</1>: <2/>
+
+E: using the <1>installer from fishshell.com</1>
+V: <1>bộ cài từ fishshell.com</1>
+
+E: as a <1>standalone app from fishshell.com</1>
+V: <1>app chạy riêng từ fishshell.com</1>
+
+E: Note: The minimum supported macOS version is 10.12.
+V: Lưu ý: cần macOS từ 10.12 trở lên.
+
+E: Packages for Linux
+V: Gói cho Linux
+
+E: Packages for Debian, Fedora, openSUSE, and Red Hat Enterprise Linux/CentOS are available from the <1>openSUSE Build Service</1>.
+V: Gói cho Debian, Fedora, openSUSE và Red Hat Enterprise Linux/CentOS có ở <1>openSUSE Build Service</1>.

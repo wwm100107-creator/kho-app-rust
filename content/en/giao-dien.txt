@@ -379,6 +379,7 @@ Trang gốc còn dài.  ==> The original is longer.
 "Lấy nguyên từ " => "Taken from "
 trang gốc của dự án => the project's own page
 , theo giấy phép $ => , license: $
+So lại với trang gốc ngày $ => Last compared with the original on $
 Có thể có chỗ dịch chưa chuẩn. => Some of the translation may be off.
 Chưa lấy được trang gốc lúc này. Bạn xem tạm ở => The introduction couldn't be loaded right now. In the meantime, see
 Hôm nay đã dùng hết lượt dịch miễn phí, mai bạn quay lại nhé. Dưới đây là bản gốc của => Today's translations are used up. Below is the original from

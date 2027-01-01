@@ -1,0 +1,25 @@
+# youki | youki-dev/youki
+
+E: youki: A container runtime in Rust
+V: youki: trình chạy container bằng Rust
+
+E: <1>youki</1> is an implementation of the <2>OCI runtime-spec</2> in Rust, similar to <3>runc</3>.<4/>Your ideas are welcome <5>here</5>.
+V: <1>youki</1> là bản cài đặt <2>OCI runtime-spec</2> bằng Rust, tương tự <3>runc</3>.<4/>Ý kiến của bạn được đón nhận <5>ở đây</5>.
+
+E: 🏷️ About the name
+V: 🏷️ Về cái tên
+
+E: youki is pronounced as /joʊki/ or yoh-key. youki is named after the Japanese word 'youki', which means 'a container'. In Japanese language, youki also means 'cheerful', 'merry', or 'hilarious'.
+V: youki đọc là /joʊki/ hay yoh-key. Tên lấy từ chữ "youki" trong tiếng Nhật, nghĩa là "vật chứa". Trong tiếng Nhật, youki còn có nghĩa là "vui vẻ", "hớn hở" hay "hài hước".
+
+E: You can immediately set up your environment with youki on GitHub Codespaces and try it out.
+V: Bạn có thể dựng ngay môi trường có youki trên GitHub Codespaces để dùng thử.
+
+E: <1>User Documentation</1>
+V: <1>Tài liệu cho người dùng</1>
+
+E: Here is why we are writing a new container runtime in Rust.
+V: Đây là lý do chúng tôi viết một trình chạy container mới bằng Rust.
+
+E: Rust is one of the best languages to implement the oci-runtime spec. Many very nice container tools are currently written in Go. However, the container runtime requires the use of system calls, which requires a bit of special handling when implemented in Go. This is tricky (e.g. <1>namespaces(7)</1>, <2>fork(2)</2>); with Rust too, but it's not that tricky. And, unlike in C, Rust provides the benefit of memory safety. While Rust is not yet a major player in the container field, it has the potential to contribute a lot: something this project attempts to exemplify.
+V: Rust là một trong những ngôn ngữ hợp nhất để làm theo đặc tả oci-runtime. Nhiều công cụ container rất tốt hiện được viết bằng Go. Nhưng trình chạy container phải dùng lệnh gọi hệ thống, và làm bằng Go thì cần xử lý đặc biệt một chút. Việc này khá khó (ví dụ <1>namespaces(7)</1>, <2>fork(2)</2>); với Rust cũng vậy nhưng không khó bằng. Và khác với C, Rust có an toàn bộ nhớ. Rust chưa phải cái tên lớn trong mảng container, nhưng có thể đóng góp rất nhiều: dự án này muốn là một minh chứng cho điều đó.

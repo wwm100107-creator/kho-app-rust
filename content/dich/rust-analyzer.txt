@@ -1,0 +1,25 @@
+# rust-analyzer | rust-lang/rust-analyzer
+
+E: rust-analyzer is a language server that provides IDE functionality for writing Rust programs. You can use it with any editor that supports the <1>Language Server Protocol</1> (VS Code, Vim, Emacs, Zed, etc).
+V: rust-analyzer là máy chủ ngôn ngữ, mang tính năng của IDE tới cho việc viết chương trình Rust. Dùng được với mọi trình soạn code hỗ trợ <1>Language Server Protocol</1> (VS Code, Vim, Emacs, Zed…).
+
+E: rust-analyzer features include go-to-definition, find-all-references, refactorings and code completion. rust-analyzer also supports integrated formatting (with rustfmt) and integrated diagnostics (with rustc and clippy).
+V: rust-analyzer có nhảy tới chỗ khai báo, tìm mọi chỗ dùng, sửa cấu trúc code và gợi ý khi gõ. Nó cũng có sẵn định dạng code (bằng rustfmt) và báo lỗi (bằng rustc và clippy).
+
+E: Internally, rust-analyzer is structured as a set of libraries for analyzing Rust code. See <1>Architecture</1> in the manual.
+V: Bên trong, rust-analyzer được chia thành nhiều thư viện để phân tích code Rust. Xem <1>Architecture</1> trong sách hướng dẫn.
+
+E: If you want to <1>contribute</1> to rust-analyzer check out the <2>CONTRIBUTING.md</2> or if you are just curious about how things work under the hood, see the <3>Contributing</3> section of the manual.
+V: Muốn <1>đóng góp</1> cho rust-analyzer, xem <2>CONTRIBUTING.md</2>; nếu chỉ tò mò bên trong chạy thế nào, xem phần <3>Contributing</3> của sách hướng dẫn.
+
+E: If you want to <1>use</1> rust-analyzer's language server with your editor of choice, check <2>the manual</2>. It also contains some tips & tricks to help you be more productive when using rust-analyzer.
+V: Muốn <1>dùng</1> máy chủ ngôn ngữ của rust-analyzer với trình soạn code bạn chọn, xem <2>sách hướng dẫn</2>. Trong đó còn có mẹo giúp bạn làm việc hiệu quả hơn với rust-analyzer.
+
+E: Security and Privacy
+V: Bảo mật và quyền riêng tư
+
+E: See the <1>security</1> and <2>privacy</2> sections of the manual.
+V: Xem phần <1>security</1> và <2>privacy</2> trong sách hướng dẫn.
+
+E: For usage and troubleshooting requests, please use "IDEs and Editors" category of the Rust forum:
+V: Cần hỏi cách dùng hoặc xử lý sự cố, hãy vào mục "IDEs and Editors" trên diễn đàn Rust:

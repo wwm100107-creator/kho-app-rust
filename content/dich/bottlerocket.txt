@@ -1,0 +1,43 @@
+# Bottlerocket | bottlerocket-os/bottlerocket
+
+E: Bottlerocket OS
+V: Bottlerocket OS
+
+E: Welcome to Bottlerocket!
+V: Chào mừng đến với Bottlerocket!
+
+E: Bottlerocket is a free and open-source Linux-based operating system meant for hosting containers.
+V: Bottlerocket là hệ điều hành miễn phí, mã nguồn mở, dựa trên Linux, làm ra để chạy container.
+
+E: To learn more about Bottlerocket, visit the <1>official Bottlerocket website and documentation</1>. Otherwise, if you’re ready to jump right in, read one of our setup guides for running Bottlerocket in <2>Amazon EKS</2>, <3>Amazon ECS</3>, or <4>VMware</4>. If you're interested in running Bottlerocket on bare metal servers, please refer to the <5>provisioning guide</5> to get started.
+V: Để tìm hiểu thêm về Bottlerocket, mời vào <1>trang web và tài liệu chính thức</1>. Còn nếu muốn bắt tay vào ngay, đọc hướng dẫn cài Bottlerocket trong <2>Amazon EKS</2>, <3>Amazon ECS</3> hoặc <4>VMware</4>. Muốn chạy Bottlerocket trên máy chủ vật lý, xem <5>hướng dẫn cài máy</5>.
+
+E: Bottlerocket focuses on security and maintainability, providing a reliable, consistent, and safe platform for container-based workloads. This is a reflection of what we've learned building operating systems and services at Amazon. You can read more about what drives us in <1>our charter</1>.
+V: Bottlerocket tập trung vào bảo mật và dễ bảo trì, cho bạn một nền tảng đáng tin, nhất quán và an toàn để chạy container. Nó phản ánh những gì chúng tôi học được khi xây hệ điều hành và dịch vụ ở Amazon. Điều gì thúc đẩy chúng tôi, mời đọc trong <1>tôn chỉ của dự án</1>.
+
+E: The base operating system has just what you need to run containers reliably, and is built with standard open-source components. Bottlerocket-specific additions focus on reliable updates and on the API. Instead of making configuration changes manually, you can change settings with an API call, and these changes are automatically migrated through updates.
+V: Hệ điều hành nền chỉ có đúng những gì cần để chạy container ổn định, dùng các thành phần mã nguồn mở quen thuộc. Phần riêng của Bottlerocket tập trung vào việc cập nhật đáng tin và API. Thay vì sửa cấu hình bằng tay, bạn đổi cài đặt bằng lệnh gọi API, và thay đổi đó tự được giữ qua các lần cập nhật.
+
+E: Some notable features include:
+V: Vài tính năng đáng chú ý:
+
+E: <1>API access</1> for configuring your system, with secure out-of-band <2>access methods</2> when you need them.
+V: <1>Truy cập bằng API</1> để cấu hình hệ thống, có <2>cách truy cập</2> riêng, an toàn khi bạn cần.
+
+E: Control container
+V: Container điều khiển (control container)
+
+E: Admin container
+V: Container quản trị (admin container)
+
+E: Update API
+V: API cập nhật
+
+E: Logs
+V: Nhật ký (log)
+
+E: OCI Defaults: Capabilities
+V: OCI mặc định: quyền (capabilities)
+
+E: OCI Defaults: Resource Limits
+V: OCI mặc định: giới hạn tài nguyên

@@ -1,0 +1,37 @@
+# Tai | woijfwefw/Tai
+
+E: Tai - app and website time tracker for Windows & macOS
+V: Tai - thống kê thời gian dùng app và trang web cho Windows và macOS
+
+E: See how long you use each app and website. Your data is stored on your own computer.
+V: Xem bạn dùng mỗi app và trang web bao lâu. Dữ liệu lưu ngay trên máy của bạn.
+
+E: Version 2 is rewritten in Rust + Tauri: lighter, faster, with a new interface. It reads the data of 1.x.
+V: Bản 2 được viết lại bằng Rust + Tauri: nhẹ hơn, nhanh hơn, giao diện mới. Đọc được dữ liệu của bản 1.x.
+
+E: Join the Telegram group: <1/>
+V: Vào nhóm Telegram: <1/>
+
+E: <1>Overview</1>: screen time, insights, hours, categories, websites, top apps, trends and the day as a timeline on one screen
+V: <1>Tổng quan</1>: thời gian dùng máy, nhận xét, theo giờ, theo nhóm, trang web, app dùng nhiều nhất, xu hướng và dòng thời gian cả ngày trên một màn hình
+
+E: <1>Dark mode</1>: follows your system, or switch it yourself
+V: <1>Chế độ tối</1>: theo hệ thống, hoặc tự bạn đổi
+
+E: <1>Activity · Apps</1>: every app you used, hour by hour. On the right: when you use them, which ones go together, and since when
+V: <1>Hoạt động · App</1>: mọi app bạn đã dùng, theo từng giờ. Bên phải: bạn dùng chúng lúc nào, app nào hay đi cùng nhau, và dùng từ bao giờ
+
+E: <1>Activity · Websites</1>: with the titles of the pages you read
+V: <1>Hoạt động · Trang web</1>: kèm tiêu đề các trang bạn đã đọc
+
+E: <1>App details</1>
+V: <1>Chi tiết từng app</1>
+
+E: <1>Website details</1>
+V: <1>Chi tiết từng trang web</1>
+
+E: <1>Categories</1>: where your time goes, the last 13 months, what changed, and the top category of each day. The biggest uncategorized apps are listed first
+V: <1>Nhóm</1>: thời gian của bạn đi đâu, 13 tháng gần đây, có gì thay đổi, và nhóm đứng đầu mỗi ngày. App dùng nhiều mà chưa xếp nhóm được đưa lên trước
+
+E: <1>macOS first launch</1>: Open the <2/> and drag <3/> into <4/>. Because the open-source build is not notarized with a paid Apple Developer certificate yet, if macOS says it cannot verify the developer, open <5>System Settings → Privacy & Security</5> and click <6>Open Anyway</6>, or run <7/> in Terminal. Basic app & website time tracking needs no permissions; optional window title tracking uses <8>Accessibility</8> permission (Settings → Recording → Window titles).
+V: <1>Mở lần đầu trên macOS</1>: Mở file <2/> rồi kéo <3/> vào <4/>. Bản build mã nguồn mở này chưa được Apple kiểm duyệt (cần chứng chỉ Apple Developer trả phí), nên nếu macOS báo không xác minh được nhà phát triển, hãy mở <5>System Settings → Privacy & Security</5> rồi bấm <6>Open Anyway</6>, hoặc chạy <7/> trong Terminal. Ghi thời gian dùng app và trang web ở mức cơ bản thì không cần cấp quyền gì; phần ghi tiêu đề cửa sổ (không bắt buộc) cần quyền <8>Accessibility</8> (Settings → Recording → Window titles).

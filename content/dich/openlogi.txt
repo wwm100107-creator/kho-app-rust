@@ -1,0 +1,37 @@
+# OpenLogi | AprilNEA/OpenLogi
+
+E: <1>OpenLogi is under active development</1> and not yet stable — features and config may still change. Give the repo a <2>Star</2> ⭐ and <3>Watch</3> 👀 it to get notified when a new release lands.
+V: <1>OpenLogi đang được phát triển tích cực</1> và chưa ổn định: tính năng và cấu hình còn có thể thay đổi. Bấm <2>Star</2> ⭐ và <3>Watch</3> 👀 repo để được báo khi có bản mới.
+
+E: <1>⚡️ A native, local-first alternative to Logitech Options+, written in Rust 🦀<2/>Unlock the full capabilities of Logitech mice, keyboards, and webcams over HID++ and UVC</1>
+V: <1>⚡️ App gốc, chạy ngay trên máy, thay cho Logitech Options+, viết bằng Rust 🦀<2/>Mở hết khả năng của chuột, bàn phím và webcam Logitech qua HID++ và UVC</1>
+
+E: <1>Fed up with Options+? Try OpenLogi.</1>
+V: <1>Chán Options+ rồi? Thử OpenLogi xem.</1>
+
+E: Runs on macOS, Linux, and Windows.
+V: Chạy trên macOS, Linux và Windows.
+
+E: Beyond Options+
+V: Hơn cả Options+
+
+E: Things OpenLogi does that Options+ won't:
+V: Những việc OpenLogi làm được mà Options+ thì không:
+
+E: <1>Stay light.</1> Native Rust + GPUI.
+V: <1>Luôn nhẹ.</1> Viết bằng Rust và GPUI.
+
+E: <1>Run on Linux.</1> Linux is a first-class platform in OpenLogi.
+V: <1>Chạy trên Linux.</1> Linux được hỗ trợ ngang hàng với các hệ điều hành khác.
+
+E: <1>Gestures on supported buttons.</1> Assign gesture actions to supported controls — or turn gestures off entirely.
+V: <1>Cử chỉ trên các nút có hỗ trợ.</1> Gán cử chỉ cho nút được hỗ trợ, hoặc tắt hẳn cử chỉ.
+
+E: <1>Plain-text config.</1> Everything is one TOML file you can sync between machines however you like.
+V: <1>Cấu hình là file chữ.</1> Mọi thứ nằm trong một file TOML, bạn đồng bộ giữa các máy kiểu gì cũng được.
+
+E: <1>Script it.</1> A real CLI alongside the GUI: a JSON <2>automation API</2> for DPI, SmartShift, Fn-lock, and report rate, plus hardware diagnostics.
+V: <1>Viết script được.</1> Ngoài giao diện còn có dòng lệnh đúng nghĩa: <2>API tự động hóa</2> dạng JSON cho DPI, SmartShift, khóa Fn và tần số gửi tín hiệu, cùng phần chẩn đoán phần cứng.
+
+E: Devices
+V: Thiết bị

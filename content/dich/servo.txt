@@ -1,0 +1,46 @@
+# Servo | servo/servo
+
+E: The Servo Parallel Browser Engine Project
+V: Servo: dự án engine trình duyệt chạy song song
+
+E: Servo is a prototype web browser engine written in the <1>Rust</1> language. It is currently developed on 64-bit macOS, 64-bit Linux, 64-bit Windows, 64-bit OpenHarmony, and Android.
+V: Servo là engine trình duyệt web thử nghiệm viết bằng <1>Rust</1>. Hiện được phát triển trên macOS 64-bit, Linux 64-bit, Windows 64-bit, OpenHarmony 64-bit và Android.
+
+E: Servo welcomes contribution from everyone. Check out:
+V: Servo hoan nghênh đóng góp của mọi người. Mời xem:
+
+E: The <1>Servo Book</1> for documentation
+V: <1>Sách Servo</1> để đọc tài liệu
+
+E: <1>servo.org</1> for news and guides
+V: <1>servo.org</1> để xem tin tức và hướng dẫn
+
+E: <1>Servo has a strict "No AI" policy</1>: <2/>
+V: <1>Servo có quy định nghiêm ngặt "Không dùng AI"</1>: <2/>
+
+E: Coordination of Servo development happens:
+V: Việc phát triển Servo được phối hợp ở:
+
+E: Here in the Github Issues
+V: Mục Issues trên GitHub này
+
+E: On the <1>Servo Zulip</1>
+V: <1>Servo Zulip</1>
+
+E: In video calls advertised in the <1>Servo Project</1> repo.
+V: Các cuộc gọi video được thông báo trong repo <1>Servo Project</1>.
+
+E: For more detailed build instructions, see the Servo Book under <1>Getting the Code</1> and <2>Building Servo</2>.
+V: Muốn biết cách build chi tiết hơn, xem sách Servo, phần <1>Getting the Code</1> và <2>Building Servo</2>.
+
+E: Download and install <1>Xcode</1> and <2><3/></2>.
+V: Tải và cài <1>Xcode</1> và <2><3/></2>.
+
+E: Restart your shell to make sure <1/> is available
+V: Mở lại shell để chắc chắn có lệnh <1/>
+
+E: Install the other dependencies: <1/>
+V: Cài các gói phụ thuộc khác: <1/>
+
+E: Build servoshell: <1/>
+V: Build servoshell: <1/>

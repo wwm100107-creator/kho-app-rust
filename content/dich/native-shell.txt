@@ -1,0 +1,28 @@
+# Native Shell | longbridge/nsh
+
+E: <1>Build once, native everywhere.</1>
+V: <1>Viết một lần, chạy như app gốc ở mọi nơi.</1>
+
+E: <1>Website</1> · <2>Getting started</2> · <3>Components</3> · <4>Discord</4> · <5>X</5>
+V: <1>Trang web</1> · <2>Bắt đầu</2> · <3>Thành phần</3> · <4>Discord</4> · <5>X</5>
+
+E: Native Shell is a native UI framework with a Rust core. Write your app once in TSX and ship it to iOS, Android, macOS, Windows, Linux and the web. The design is your own, and the interaction is each system's.
+V: Native Shell là bộ khung giao diện gốc có lõi viết bằng Rust. Viết app một lần bằng TSX rồi phát hành cho iOS, Android, macOS, Windows, Linux và web. Hình thức là của bạn, còn cách tương tác theo đúng từng hệ điều hành.
+
+E: Windows (PowerShell):
+V: Windows (PowerShell):
+
+E: Homebrew, Scoop, mise and MacPorts
+V: Homebrew, Scoop, mise và MacPorts
+
+E: The <1>installation guide</1> covers nightly builds and what each platform needs.
+V: <1>Hướng dẫn cài</1> nói về bản build hằng đêm và những thứ mỗi nền tảng cần có.
+
+E: Your first app
+V: App đầu tiên của bạn
+
+E: Create an app and open it in a native window:
+V: Tạo một app và mở nó trong cửa sổ gốc:
+
+E: Save a change to <1/> and the running app updates, keeping its state:
+V: Lưu thay đổi vào <1/> là app đang chạy tự cập nhật, giữ nguyên trạng thái:

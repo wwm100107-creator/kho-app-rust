@@ -1,0 +1,31 @@
+# Rocket | rwf2/Rocket
+
+E: Rocket is an async web framework for Rust with a focus on usability, security, extensibility, and speed.
+V: Rocket là framework web bất đồng bộ cho Rust, chú trọng dễ dùng, bảo mật, mở rộng được và tốc độ.
+
+E: Visiting <1/>, for example, will trigger the <2/> route resulting in the string <3/> being sent to the browser. If an <4/> string was passed in that can't be parsed as a <5/>, the route won't get called, resulting in a 404 error.
+V: Ví dụ, mở <1/> sẽ gọi route <2/> và gửi chuỗi <3/> về trình duyệt. Nếu chuỗi <4/> truyền vào không đọc được thành <5/>, route sẽ không được gọi và trả về lỗi 404.
+
+E: Rocket is extensively documented:
+V: Rocket có tài liệu rất đầy đủ:
+
+E: <1>Overview</1>: A brief look at what makes Rocket special.
+V: <1>Tổng quan</1>: nhìn nhanh xem Rocket có gì đặc biệt.
+
+E: <1>Quickstart</1>: How to get started as quickly as possible.
+V: <1>Bắt đầu nhanh</1>: cách bắt đầu nhanh nhất có thể.
+
+E: <1>Getting Started</1>: How to start your first Rocket project.
+V: <1>Khởi đầu</1>: cách tạo dự án Rocket đầu tiên.
+
+E: <1>Guide</1>: A detailed guide and reference to Rocket.
+V: <1>Hướng dẫn</1>: hướng dẫn và tra cứu chi tiết về Rocket.
+
+E: <1>API Documentation</1>: The "rustdocs".
+V: <1>Tài liệu API</1>: bản "rustdoc".
+
+E: Documentation for the <1/> branch is available at <2/> and <3/>.
+V: Tài liệu của nhánh <1/> có ở <2/> và <3/>.
+
+E: Documentation for major release version <1/> is available at <2/>. For example, the v0.4 docs are available at <3/> and <4/>.
+V: Tài liệu của bản phát hành chính <1/> có ở <2/>. Ví dụ, tài liệu v0.4 có ở <3/> và <4/>.

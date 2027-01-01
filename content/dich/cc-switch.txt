@@ -1,0 +1,25 @@
+# CC Switch | farion1231/cc-switch
+
+E: The All-in-One Manager for Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, WorkBuddy Code, ZCode, Qoder CLI & Step Code
+V: Một app quản lý hết: Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes Agent, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, WorkBuddy Code, ZCode, Qoder CLI và Step Code
+
+E: <1>Switch API providers in one click and manage MCP, Skills, and Prompts in one place — no more hand-editing JSON / TOML / YAML config files.</1>
+V: <1>Đổi nhà cung cấp API bằng một cú bấm, quản lý MCP, Skills và Prompts ở cùng một chỗ, không phải tự tay sửa file cấu hình JSON / TOML / YAML nữa.</1>
+
+E: 🌐 The Only Official Website: <1><2>ccswitch.io</2></1>
+V: 🌐 Trang web chính thức duy nhất: <1><2>ccswitch.io</2></1>
+
+E: <1><2>Download</2> · <3>Quick Start</3> · <4>Features</4> · <5>FAQ</5> · <6>User Manual</6></1>
+V: <1><2>Tải về</2> · <3>Bắt đầu nhanh</3> · <4>Tính năng</4> · <5>Câu hỏi thường gặp</5> · <6>Hướng dẫn sử dụng</6></1>
+
+E: Why CC Switch?
+V: Vì sao nên dùng CC Switch?
+
+E: AI coding tools like Claude Code, Codex, and Gemini CLI each have their own configuration format. Switching API providers means hand-editing JSON, TOML, YAML, or <1/> files, and MCP, Skills, and prompts have to be maintained separately in every tool.
+V: Các công cụ viết code bằng AI như Claude Code, Codex và Gemini CLI mỗi thứ một kiểu cấu hình. Muốn đổi nhà cung cấp API, bạn phải tự sửa file JSON, TOML, YAML hoặc <1/>, còn MCP, Skills và prompt thì phải giữ riêng ở từng công cụ.
+
+E: <1>CC Switch</1> brings all of this into a single desktop app: pick a preset, enter your key, and switch in one click. Switching replaces only the connection details — endpoint, key, and model — so plugins, hooks, MCP, and comments you added yourself stay as they are.
+V: <1>CC Switch</1> gom tất cả vào một app trên máy tính: chọn mẫu có sẵn, nhập key, bấm một cái là đổi xong. Khi đổi, app chỉ thay thông tin kết nối (địa chỉ, key và mô hình), nên plugin, hook, MCP và các ghi chú bạn tự thêm vẫn nguyên vẹn.
+
+E: <1>One App, Twenty Tools</1> — Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, WorkBuddy Code, ZCode, Qoder CLI, and Step Code
+V: <1>Một app, hai mươi công cụ</1>: Claude Code, Claude Desktop, Codex, Gemini CLI, Grok Build, OpenCode, OpenClaw, Hermes, Pi, MiniMax Code, Kimi Code, DeepSeek Harness, Antigravity, Oh My Pi, GitHub Copilot CLI, WorkBuddy, WorkBuddy Code, ZCode, Qoder CLI và Step Code

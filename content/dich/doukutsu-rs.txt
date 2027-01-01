@@ -1,0 +1,46 @@
+# doukutsu-rs | doukutsu-rs/doukutsu-rs
+
+E: A reimplementation of the Cave Story (Doukutsu Monogatari) engine with many quality-of-life improvements. It lets you enjoy the 2004 indie classic like a modern game, with support for the original freeware, Cave Story+, and Nintendo Switch data files.
+V: Bản viết lại engine của Cave Story (Doukutsu Monogatari) với nhiều cải tiến cho dễ chơi. Nhờ nó, bạn chơi game indie kinh điển năm 2004 này như một game hiện đại, dùng được dữ liệu của bản miễn phí gốc, Cave Story+ và bản Nintendo Switch.
+
+E: <1>Join the Discord server</1>
+V: <1>Vào máy chủ Discord</1>
+
+E: Get stable/beta builds from
+V: Lấy bản ổn định/beta từ
+
+E: <1>GitHub Releases</1>
+V: <1>Trang phát hành trên GitHub</1>
+
+E: <1>Flatpak</1> (Linux only)
+V: <1>Flatpak</1> (chỉ cho Linux)
+
+E: Get nightly builds (has latest fixes and improvements) from
+V: Lấy bản nightly (có các sửa lỗi và cải tiến mới nhất) từ
+
+E: Permalinks to latest builds from <1/> branch:
+V: Link cố định tới bản build mới nhất của nhánh <1/>:
+
+E: <1>Windows (64-bit)</1>
+V: <1>Windows (64-bit)</1>
+
+E: <1>Windows (32-bit)</1>
+V: <1>Windows (32-bit)</1>
+
+E: <1>macOS (Intel, 64-bit, 10.14+)</1>
+V: <1>macOS (Intel, 64-bit, 10.14 trở lên)</1>
+
+E: <1>macOS (Apple M1, 11.0+)</1>
+V: <1>macOS (Apple M1, 11.0 trở lên)</1>
+
+E: <1>Linux (64-bit)</1>
+V: <1>Linux (64-bit)</1>
+
+E: <1>Android (armv7/arm64/x86)</1>
+V: <1>Android (armv7/arm64/x86)</1>
+
+E: macOS note: If you get a <1/> message, right-click doukutsu-rs.app and click open.
+V: Lưu ý cho macOS: nếu gặp thông báo <1/>, bấm chuột phải vào doukutsu-rs.app rồi chọn Open.
+
+E: If you get issues with Epic Games Store version, scroll down for instructions.
+V: Nếu gặp vấn đề với bản trên Epic Games Store, kéo xuống để xem hướng dẫn.

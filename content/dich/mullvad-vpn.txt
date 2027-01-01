@@ -1,0 +1,22 @@
+# Mullvad VPN | mullvad/mullvadvpn-app
+
+E: Mullvad VPN desktop and mobile app
+V: App Mullvad VPN cho máy tính và điện thoại
+
+E: Welcome to the Mullvad VPN client app source code repository. This is the VPN client software for the Mullvad VPN service. For more information about the service, please visit our website, <1>mullvad.net</1> (Also accessible via Tor on our <2>onion service</2>).
+V: Chào mừng bạn tới repo mã nguồn của app Mullvad VPN. Đây là app dùng cho dịch vụ Mullvad VPN. Muốn biết thêm về dịch vụ, mời bạn xem trang web <1>mullvad.net</1> (cũng vào được qua Tor bằng <2>địa chỉ onion</2> của chúng tôi).
+
+E: This repository contains all the source code for the desktop and mobile versions of the app. For desktop this includes the system service/daemon (<1><2/></1>), a graphical user interface (<3>GUI</3>) and a command line interface (<4>CLI</4>). The Android app uses the same backing system service for the tunnel and security but has a dedicated frontend in <5>android/</5>. iOS consists of a completely standalone implementation that resides in <6>ios/</6>.
+V: Repo này chứa toàn bộ mã nguồn của app cho máy tính và điện thoại. Bản máy tính gồm dịch vụ hệ thống (<1><2/></1>), giao diện đồ họa (<3>GUI</3>) và giao diện dòng lệnh (<4>CLI</4>). App Android dùng chung dịch vụ hệ thống đó cho đường hầm và bảo mật, nhưng có giao diện riêng trong <5>android/</5>. Bản iOS được viết độc lập hoàn toàn, nằm trong <6>ios/</6>.
+
+E: There are built and signed releases for macOS, Windows, Linux and Android available on <1>our website</1> and on <2>GitHub</2>. The Android app is also available on <3>Google Play</3> and <4>F-Droid</4> and the iOS version on <5>App Store</5>.
+V: Bản build sẵn, đã ký số cho macOS, Windows, Linux và Android có ở <1>trang web của chúng tôi</1> và trên <2>GitHub</2>. App Android cũng có trên <3>Google Play</3> và <4>F-Droid</4>, bản iOS có trên <5>App Store</5>.
+
+E: You can find our code signing keys as well as instructions for how to cryptographically verify your download on <1>Mullvad's Open Source page</1>.
+V: Khóa ký số và hướng dẫn kiểm chứng file tải về có ở <1>trang mã nguồn mở của Mullvad</1>.
+
+E: Platform/OS support
+V: Hệ điều hành được hỗ trợ
+
+E: See <1>Supported Platforms</1> for details on which operating systems, versions and architectures are supported, and which ones are covered by our automated test suite.
+V: Xem <1>Supported Platforms</1> để biết chi tiết hệ điều hành, phiên bản và kiến trúc nào được hỗ trợ, và những cái nào được bộ thử tự động của chúng tôi kiểm tra.

@@ -1,0 +1,28 @@
+# turbovec | RyanCodrai/turbovec
+
+E: <1>Python</1> · <2>Rust</2> · <3>How it compares</3> · <4>When to use something else</4> · <5>API reference</5> · <6>Benchmarks</6>
+V: <1>Python</1> · <2>Rust</2> · <3>So với công cụ khác</3> · <4>Khi nào nên dùng thứ khác</4> · <5>Tra cứu API</5> · <6>Kết quả đo</6>
+
+E: <1>Ten million 768-dimensional embeddings take 31 GB of RAM as float32. turbovec holds them in 4 GB and searches them 4.4× faster than FAISS, at matching recall.</1>
+V: <1>Mười triệu embedding 768 chiều tốn 31 GB RAM nếu lưu dạng float32. turbovec chứa chúng trong 4 GB và tìm nhanh gấp 4,4 lần FAISS, với độ chính xác tương đương.</1>
+
+E: turbovec is an in-process vector index for Python and Rust. It stores each vector at 2 or 4 bits per dimension using Google Research's <1>TurboQuant</1> and searches that compressed form directly with agent-optimised SIMD kernels.
+V: turbovec là chỉ mục vector chạy ngay trong tiến trình, cho Python và Rust. Nó lưu mỗi chiều của vector bằng 2 hoặc 4 bit theo thuật toán <1>TurboQuant</1> của Google Research, rồi tìm thẳng trên dạng nén đó bằng các lõi SIMD được agent tối ưu.
+
+E: <1>Fast.</1> 4.4× FAISS FastScan at 4-bit and 2.2× at 2-bit, on ARM and x86. A staged search scans one bit plane and rescores the shortlist exactly.
+V: <1>Nhanh.</1> Gấp 4,4 lần FAISS FastScan ở mức 4 bit và 2,2 lần ở mức 2 bit, trên ARM và x86. Tìm theo từng bước: quét một lớp bit, rồi chấm lại chính xác danh sách rút gọn.
+
+E: <1>Low memory.</1> 7.8× smaller than float32 at 4-bit, 15.5× at 2-bit, at the same recall as FAISS.
+V: <1>Ít tốn bộ nhớ.</1> Nhỏ hơn float32 7,8 lần ở mức 4 bit, 15,5 lần ở mức 2 bit, độ chính xác ngang FAISS.
+
+E: <1>Online.</1> No training step, no rebuilds: the codebook comes from the maths, not your data. Add a vector and it is searchable; remove one in microseconds.
+V: <1>Dùng ngay.</1> Không cần huấn luyện, không phải dựng lại: bảng mã lấy từ công thức toán, không lấy từ dữ liệu của bạn. Thêm vector là tìm được ngay; xóa một vector chỉ mất vài micro giây.
+
+E: <1>Incremental.</1> <2/> writes only what changed since the last call — one fsync, crash-safe at any byte, milliseconds however large the index.
+V: <1>Lưu dần.</1> <2/> chỉ ghi phần đã đổi kể từ lần gọi trước: một lần fsync, sập ở byte nào cũng không hỏng, chỉ vài mili giây dù chỉ mục lớn tới đâu.
+
+E: <1>Local.</1> A library, not a service: nothing leaves your process. Pair it with an open-source embedding model for a fully offline stack.
+V: <1>Chạy trên máy.</1> Là thư viện, không phải dịch vụ: không có gì rời khỏi tiến trình của bạn. Ghép với một mô hình embedding mã nguồn mở là có bộ công cụ chạy hoàn toàn không cần mạng.
+
+E: <1>Filtered.</1> Pass an allowlist of ids or a bitmask; the kernel skips what the filter excludes and returns up to <2/> results from the allowed set.
+V: <1>Lọc được.</1> Đưa vào danh sách ID cho phép hoặc một bitmask; lõi tìm kiếm bỏ qua những gì bị loại và trả về tối đa <2/> kết quả trong nhóm được phép.

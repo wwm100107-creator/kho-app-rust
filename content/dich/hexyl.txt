@@ -1,0 +1,16 @@
+# hexyl | sharkdp/hexyl
+
+E: <1/> is a hex viewer for the terminal. It uses a colored output to distinguish different categories of bytes (NULL bytes, printable ASCII characters, ASCII whitespace characters, other ASCII characters and non-ASCII).
+V: <1/> là công cụ xem file dạng hex trong terminal. Nó dùng màu để phân biệt các loại byte (byte NULL, ký tự ASCII in được, ký tự khoảng trắng ASCII, ký tự ASCII khác và ngoài ASCII).
+
+E: If you run Ubuntu 19.10 (Eoan Ermine) or newer, you can install the <1>officially maintained package</1>:
+V: Nếu dùng Ubuntu 19.10 (Eoan Ermine) trở lên, bạn cài được <1>gói chính thức</1>:
+
+E: If you use an older version of Ubuntu, you can download the latest <1/> package from the release page and install it via:
+V: Nếu dùng Ubuntu cũ hơn, tải gói <1/> mới nhất từ trang phát hành rồi cài bằng:
+
+E: If you run Debian Buster or newer, you can install the <1>officially maintained Debian package</1>:
+V: Nếu dùng Debian Buster trở lên, bạn cài được <1>gói Debian chính thức</1>:
+
+E: If you run an older version of Debian, see above for instructions on how to manually install <1/>.
+V: Nếu dùng Debian cũ hơn, xem ở trên để biết cách cài <1/> thủ công.

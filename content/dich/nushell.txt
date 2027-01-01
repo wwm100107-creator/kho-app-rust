@@ -1,0 +1,31 @@
+# Nushell | nushell/nushell
+
+E: A new type of shell.
+V: Một kiểu shell mới.
+
+E: This project has reached a minimum-viable-product level of quality. Many people use it as their daily driver, but it may be unstable for some commands. Nu's design is subject to change as it matures.
+V: Dự án đã đạt mức dùng được. Nhiều người dùng hằng ngày, nhưng vài lệnh có thể chưa ổn định. Thiết kế của Nu còn có thể thay đổi khi dự án trưởng thành.
+
+E: Learning About Nu
+V: Tìm hiểu Nu
+
+E: The <1>Nushell book</1> is the primary source of Nushell documentation. You can find <2>a full list of Nu commands in the book</2>, and we have many examples of using Nu in our <3>cookbook</3>.
+V: <1>Sách Nushell</1> là nguồn tài liệu chính. Trong đó có <2>danh sách đầy đủ các lệnh của Nu</2>, và chúng tôi có nhiều ví dụ dùng Nu trong <3>sổ tay công thức</3>.
+
+E: We're also active on <1>Discord</1>; come and chat with us!
+V: Chúng tôi cũng hoạt động trên <1>Discord</1>; vào trò chuyện cùng nhé!
+
+E: To quickly install Nu:
+V: Để cài Nu nhanh:
+
+E: With Nix flakes enabled, run <1/>. See the <2>Nix guide</2> for development shells, overlays, and building Nu with selected plugins using Naersk.
+V: Nếu đã bật Nix flakes, chạy <1/>. Xem <2>hướng dẫn Nix</2> để biết về shell phát triển, overlay và cách build Nu với các plugin chọn sẵn bằng Naersk.
+
+E: To use <1/> in GitHub Action, check <2>setup-nu</2> for more detail.
+V: Để dùng <1/> trong GitHub Action, xem <2>setup-nu</2>.
+
+E: Detailed installation instructions can be found in the <1>installation chapter of the book</1>. Nu is available via many package managers:
+V: Hướng dẫn cài chi tiết có trong <1>chương cài đặt của sách</1>. Nu có trên nhiều trình quản lý gói:
+
+E: For details about which platforms the Nushell team actively supports, see <1>our platform support policy</1>.
+V: Muốn biết nhóm Nushell hỗ trợ những nền tảng nào, xem <1>chính sách hỗ trợ nền tảng</1>.

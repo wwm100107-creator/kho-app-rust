@@ -1,0 +1,28 @@
+# weathr | Veirt/weathr
+
+E: A terminal weather app with ASCII animations driven by real-time weather data.
+V: App thời tiết trong terminal với hình động ASCII theo dữ liệu thời tiết thật.
+
+E: Features real-time weather from Open-Meteo with animated rain, snow, thunderstorms, flying airplanes, day/night cycles, and auto-location detection.
+V: Lấy thời tiết thời gian thực từ Open-Meteo, có hình động mưa, tuyết, dông, máy bay bay qua, ngày và đêm, và tự nhận ra vị trí của bạn.
+
+E: Thunderstorm Night
+V: Đêm dông
+
+E: Snow
+V: Tuyết
+
+E: Night
+V: Ban đêm
+
+E: Quick Install (macOS, Linux, FreeBSD)
+V: Cài nhanh (macOS, Linux, FreeBSD)
+
+E: Download and install the latest binary with one command:
+V: Tải và cài file chạy mới nhất bằng một lệnh:
+
+E: Run the published image from GHCR:
+V: Chạy image đã phát hành trên GHCR:
+
+E: Mount your config if you want to use your existing settings:
+V: Gắn file cấu hình của bạn vào nếu muốn dùng thiết lập sẵn có:

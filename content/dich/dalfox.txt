@@ -1,0 +1,31 @@
+# Dalfox | hahwul/dalfox
+
+E: Dalfox is a powerful open-source tool that focuses on automation, making it ideal for quickly scanning for XSS flaws and analyzing parameters. Its advanced testing engine and niche features are designed to streamline the process of detecting and verifying vulnerabilities.
+V: Dalfox là công cụ mã nguồn mở mạnh, chú trọng tự động hóa, rất hợp để quét nhanh lỗi XSS và phân tích tham số. Engine kiểm thử nâng cao và các tính năng chuyên biệt giúp việc phát hiện và xác minh lỗ hổng gọn hơn.
+
+E: Subcommands: <1/> (URL / file / pipe / raw-HTTP / HAR, auto-detected), <2/> (DOM XSS in local files, no requests), <3/>, <4/>, <5/>, <6/>
+V: Lệnh con: <1/> (URL / file / ống lệnh / HTTP thô / HAR, tự nhận dạng), <2/> (XSS kiểu DOM trong file trên máy, không gửi yêu cầu), <3/>, <4/>, <5/>, <6/>
+
+E: Discovery: Parameter analysis, static analysis, BAV testing, parameter mining
+V: Khám phá: phân tích tham số, phân tích tĩnh, kiểm thử BAV, dò tham số
+
+E: XSS Scanning: Reflected, Stored (SXSS), DOM-based, with optimization and DOM/AST verification
+V: Quét XSS: phản hồi (reflected), lưu lại (stored, SXSS), dựa trên DOM, có tối ưu và xác minh bằng DOM/AST
+
+E: WAF: Fingerprinting with confidence scoring, bypass tracking, and tunable <1/>
+V: WAF: nhận dạng kèm điểm tin cậy, theo dõi cách vượt qua, và <1/> chỉnh được
+
+E: HTTP Options: Custom headers, cookies, methods, proxy, and more
+V: Tùy chọn HTTP: header, cookie, phương thức, proxy riêng và nhiều thứ khác
+
+E: Output: JSON/JSONL/Plain/Markdown/SARIF/TOML formats, silence mode, detailed reports
+V: Kết quả: định dạng JSON/JSONL/Plain/Markdown/SARIF/TOML, chế độ im lặng, báo cáo chi tiết
+
+E: Extensibility: REST API, MCP stdio server, custom payloads, remote wordlists
+V: Mở rộng: REST API, máy chủ MCP stdio, payload riêng, danh sách từ lấy từ xa
+
+E: And the various options required for the testing :D
+V: Và đủ các tùy chọn cần cho việc kiểm thử :D
+
+E: Download Dalfox from this repository's <1>GitHub Releases</1> or use a method listed in the official <2>installation guide</2>. The Windows release ZIP contains <3/>.
+V: Tải Dalfox từ <1>GitHub Releases</1> của repo này, hoặc dùng một cách trong <2>hướng dẫn cài</2> chính thức. File ZIP cho Windows có sẵn <3/>.

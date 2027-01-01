@@ -1,0 +1,28 @@
+# Czkawka | qarmin/czkawka
+
+E: <1>Krokiet</1> ((IPA: [ˈkrɔcɛt]), "croquette" in Polish) new generation GUI frontend, a free, open source and multiplatform app that helps you take control of your disk space. It offers a set of tools, from finding duplicates, similar media and empty folders to a disk usage map and a fast file search, so you can see what fills your disk and clean it up.
+V: <1>Krokiet</1> (IPA: [ˈkrɔcɛt], tiếng Ba Lan nghĩa là "bánh croquette") là giao diện thế hệ mới: app miễn phí, mã nguồn mở, chạy trên nhiều hệ điều hành, giúp bạn làm chủ dung lượng ổ đĩa. App có nhiều công cụ, từ tìm file trùng, ảnh và video giống nhau, thư mục trống cho tới bản đồ dung lượng và tìm file nhanh, để bạn thấy thứ gì đang chiếm ổ đĩa rồi dọn đi.
+
+E: <1>Czkawka</1> (<2>tch•kav•ka</2> (IPA: [ˈʧ̑kafka]), "hiccup" in Polish) older gtk4 GUI frontend, superseded by Krokiet. <3>Version 12.0 is the last released version</3> - no new binaries will be provided. New users and existing users are encouraged to switch to Krokiet.
+V: <1>Czkawka</1> (đọc là <2>tch•kav•ka</2>, IPA: [ˈʧ̑kafka], tiếng Ba Lan nghĩa là "nấc cụt") là giao diện cũ viết bằng gtk4, nay đã được Krokiet thay thế. <3>Bản 12.0 là bản cuối cùng</3>, sẽ không có file chạy mới. Người dùng mới lẫn cũ nên chuyển sang Krokiet.
+
+E: <1>Cedinia</1> - Android touch friendly GUI frontend for Czkawka Core, built with zelazo.
+V: <1>Cedinia</1> - giao diện cảm ứng cho Android, dùng lõi Czkawka Core, làm bằng zelazo.
+
+E: <1>Written in memory-safe Rust</1> - almost 100% unsafe code free
+V: <1>Viết bằng Rust, an toàn bộ nhớ</1> - gần như 100% không có mã unsafe
+
+E: <1>Amazingly fast</1> - due multithreading and efficient algorithms
+V: <1>Nhanh kinh ngạc</1> - nhờ chạy đa luồng và thuật toán hiệu quả
+
+E: <1>Free, Open Source without any ads</1>
+V: <1>Miễn phí, mã nguồn mở, không quảng cáo</1>
+
+E: <1>Multiplatform</1> - runs on Linux, Windows, macOS, FreeBSD, x86, ARM, RISC-V and even Android
+V: <1>Chạy ở nhiều nơi</1> - Linux, Windows, macOS, FreeBSD, x86, ARM, RISC-V và cả Android
+
+E: <1>Cache support</1> - second and further scans should be much faster than the first one
+V: <1>Có bộ nhớ đệm</1> - từ lần quét thứ hai sẽ nhanh hơn lần đầu rất nhiều
+
+E: <1>Easy to run, easy to compile</1> - minimal runtime and build dependencies, portable version available
+V: <1>Dễ chạy, dễ build</1> - cần rất ít gói phụ thuộc, có bản portable

@@ -1,0 +1,58 @@
+# Loro | loro-dev/loro
+
+E: <1>Make your JSON data collaborative and version-controlled 🦜</1>
+V: <1>Cho nhiều người cùng sửa dữ liệu JSON, có lịch sử phiên bản 🦜</1>
+
+E: <1> <2>Documentation</2> </1> | <3> <4>Getting Started</4> </3> | <5> <6>Rust Doc</6> </5>
+V: <1> <2>Tài liệu</2> </1> | <3> <4>Bắt đầu</4> </3> | <5> <6>Tài liệu Rust</6> </5>
+
+E: ✨ Loro 1.0 is out! Read the <1>announcement</1>.
+V: ✨ Loro 1.0 đã ra! Đọc <1>thông báo</1>.
+
+E: Loro is a <1>CRDTs(Conflict-free Replicated Data Types)</1> library that makes building <2>local-first</2> and collaborative apps easier. You can now use it in Rust, JS (via WASM), and Swift.
+V: Loro là thư viện <1>CRDT (kiểu dữ liệu sao chép không xung đột)</1>, giúp làm app <2>ưu tiên chạy trên máy</2> và app cộng tác dễ hơn. Hiện dùng được trong Rust, JS (qua WASM) và Swift.
+
+E: <1>Features Provided by CRDTs</1>
+V: <1>Những gì CRDT mang lại</1>
+
+E: P2P Synchronization
+V: Đồng bộ trực tiếp giữa các máy
+
+E: Automatic Merging
+V: Tự gộp thay đổi
+
+E: Local Availability
+V: Luôn dùng được ngay trên máy
+
+E: Scalability
+V: Mở rộng tốt
+
+E: Delta Updates
+V: Chỉ gửi phần thay đổi
+
+E: <1>Supported CRDT Algorithms</1>
+V: <1>Các thuật toán CRDT được hỗ trợ</1>
+
+E: 📝 Text Editing with <1>Fugue</1>
+V: 📝 Soạn chữ bằng <1>Fugue</1>
+
+E: 📙 <1>Rich Text CRDT</1>
+V: 📙 <1>CRDT cho chữ có định dạng</1>
+
+E: 🌲 <1>Moveable Tree</1>
+V: 🌲 <1>Cây di chuyển được</1>
+
+E: 🚗 <1>Moveable List</1>
+V: 🚗 <1>Danh sách di chuyển được</1>
+
+E: 🗺️ <1>Last-Write-Wins Map</1>
+V: 🗺️ <1>Map lấy lần ghi cuối</1>
+
+E: 🤝 Mergeable map-key children via <1/> / <2/> for lazy child container creation
+V: 🤝 Phần con trong map gộp được qua <1/> / <2/>, chỉ tạo khi cần
+
+E: <1>Advanced Features in Loro</1>
+V: <1>Tính năng nâng cao của Loro</1>
+
+E: 🚀 <1>Fast Document Loading</1>
+V: 🚀 <1>Mở tài liệu nhanh</1>

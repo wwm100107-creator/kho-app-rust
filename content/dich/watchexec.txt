@@ -1,0 +1,46 @@
+# watchexec | watchexec/watchexec
+
+E: Software development often involves running the same commands over and over. Boring!
+V: Làm phần mềm hay phải chạy đi chạy lại cùng một lệnh. Chán!
+
+E: <1/> is a simple, standalone tool that watches a path and runs a command whenever it detects modifications.
+V: <1/> là công cụ đơn giản, chạy độc lập, theo dõi một đường dẫn và chạy lệnh mỗi khi thấy có thay đổi.
+
+E: Example use cases:
+V: Ví dụ dùng để:
+
+E: Automatically run unit tests
+V: Tự chạy kiểm thử
+
+E: Run linters/syntax checkers
+V: Chạy công cụ soi lỗi, kiểm cú pháp
+
+E: Rebuild artifacts
+V: Build lại
+
+E: Simple invocation and use, does not require a cryptic command line involving <1/>
+V: Gọi và dùng đơn giản, không cần dòng lệnh khó hiểu với <1/>
+
+E: Runs on OS X, Linux, and Windows
+V: Chạy trên OS X, Linux và Windows
+
+E: Monitors current directory and all subdirectories for changes
+V: Theo dõi thư mục hiện tại và mọi thư mục con
+
+E: Coalesces multiple filesystem events into one, for editors that use swap/backup files during saving
+V: Gộp nhiều sự kiện file thành một, cho những trình soạn thảo dùng file tạm khi lưu
+
+E: Loads <1/> and <2/> files
+V: Đọc file <1/> và <2/>
+
+E: Uses process groups to keep hold of forking programs
+V: Dùng nhóm tiến trình để giữ được các chương trình tự tách tiến trình
+
+E: Provides the paths that changed in environment variables or STDIN
+V: Đưa đường dẫn đã thay đổi vào biến môi trường hoặc STDIN
+
+E: Does not require a language runtime, not tied to any particular language or ecosystem
+V: Không cần môi trường chạy của ngôn ngữ nào, không gắn với hệ sinh thái nào
+
+E: Watch all JavaScript, CSS and HTML files in the current directory and all subdirectories for changes, running <1/> when a change is detected:
+V: Theo dõi mọi file JavaScript, CSS và HTML trong thư mục hiện tại và các thư mục con, chạy <1/> khi có thay đổi:

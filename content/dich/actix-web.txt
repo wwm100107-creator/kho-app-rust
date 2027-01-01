@@ -1,0 +1,52 @@
+# Actix Web | actix/actix-web
+
+E: <1>Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust</1>
+V: <1>Actix Web là framework web mạnh, thực dụng và cực nhanh cho Rust</1>
+
+E: Supports <1>HTTP/1.x</1> and <2>HTTP/2</2>
+V: Hỗ trợ <1>HTTP/1.x</1> và <2>HTTP/2</2>
+
+E: Streaming and pipelining
+V: Truyền dữ liệu dần (streaming) và xử lý nối tiếp (pipelining)
+
+E: Powerful <1>request routing</1> with optional macros
+V: <1>Định tuyến yêu cầu</1> mạnh, có thể dùng macro
+
+E: Full <1>Tokio</1> compatibility
+V: Tương thích hoàn toàn với <1>Tokio</1>
+
+E: Keep-alive and slow requests handling
+V: Giữ kết nối và xử lý yêu cầu chậm
+
+E: Client/server <1>WebSockets</1> support
+V: Hỗ trợ <1>WebSockets</1> cả hai phía, gọi và phục vụ
+
+E: Transparent content compression/decompression (br, gzip, deflate, zstd)
+V: Tự nén và giải nén nội dung (br, gzip, deflate, zstd)
+
+E: Multipart streams
+V: Nhận dữ liệu nhiều phần (multipart)
+
+E: Static assets
+V: File tĩnh
+
+E: SSL support using OpenSSL or Rustls
+V: Hỗ trợ SSL bằng OpenSSL hoặc Rustls
+
+E: Middlewares (<1>Logger, Session, CORS, etc</1>)
+V: Middleware (<1>Logger, Session, CORS…</1>)
+
+E: Integrates with the <1><2/> HTTP client</1>
+V: Kết hợp với <1>thư viện gọi HTTP <2/></1>
+
+E: Runs on stable Rust 1.89+
+V: Chạy với Rust ổn định từ 1.89 trở lên
+
+E: Experimental features
+V: Tính năng thử nghiệm
+
+E: To enable faster release iterations, we mark some features as experimental. These features are prefixed with <1/> and a breaking change may happen at any release. Please use them in a production environment at your own risk.
+V: Để ra bản mới nhanh hơn, chúng tôi đánh dấu vài tính năng là thử nghiệm. Các tính năng này có tiền tố <1/> và có thể thay đổi khác hẳn ở bất kỳ bản nào. Nếu dùng cho hệ thống chạy thật, bạn tự chịu rủi ro.
+
+E: <1/>: exposes route and method reporting helpers for local diagnostics and tooling. See <2><3/></2> and <4><5/></4>.
+V: <1/>: mở ra các hàm liệt kê route và phương thức, để chẩn đoán trên máy và làm công cụ. Xem <2><3/></2> và <4><5/></4>.

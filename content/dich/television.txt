@@ -1,0 +1,25 @@
+# television | alexpasmantier/television
+
+E: Television (tv)
+V: Television (tv)
+
+E: <1>A very fast, portable and hackable fuzzy finder.</1>
+V: <1>Công cụ tìm gần đúng rất nhanh, gọn và dễ tùy biến.</1>
+
+E: Television is a fast, portable fuzzy finder for the terminal. It lets you search in real-time through any kind of data source such as files, text, git repositories, environment variables, docker containers, and more.
+V: Television là công cụ tìm gần đúng nhanh, gọn cho terminal. Bạn tìm được ngay lập tức trong mọi nguồn dữ liệu: file, nội dung chữ, repo git, biến môi trường, container docker và nhiều thứ khác.
+
+E: <1><2>Read the documentation</2></1>
+V: <1><2>Đọc tài liệu</2></1>
+
+E: For a complete introduction, see the <1>Quickstart Guide</1>.
+V: Phần giới thiệu đầy đủ có trong <1>hướng dẫn nhanh</1>.
+
+E: Quick Install (Recommended)
+V: Cài nhanh (nên dùng)
+
+E: <1>Arch Linux</1>
+V: <1>Arch Linux</1>
+
+E: <1>Zed</1>: <2>Telescope-style setup</2>
+V: <1>Zed</1>: <2>cài theo kiểu Telescope</2>

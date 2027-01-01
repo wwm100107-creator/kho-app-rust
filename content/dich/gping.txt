@@ -1,0 +1,64 @@
+# gping | orf/gping
+
+E: Ping, but with a graph.
+V: Lệnh ping, nhưng có biểu đồ.
+
+E: Comes with the following super-powers:
+V: Có sẵn mấy "siêu năng lực" sau:
+
+E: Graph the ping time for multiple hosts
+V: Vẽ biểu đồ thời gian ping cho nhiều máy
+
+E: Graph the <1>execution time</1> for commands via the <2/> flag
+V: Vẽ biểu đồ <1>thời gian chạy</1> của lệnh bằng cờ <2/>
+
+E: Custom colours
+V: Tự chọn màu
+
+E: Windows, Mac and Linux support
+V: Chạy trên Windows, Mac và Linux
+
+E: <1>Install 💿</1>
+V: <1>Cài đặt 💿</1>
+
+E: <1>Usage 🎷</1>
+V: <1>Cách dùng 🎷</1>
+
+E: Install 💿
+V: Cài đặt 💿
+
+E: <1>Homebrew</1>: <2/>
+V: <1>Homebrew</1>: <2/>
+
+E: <1>MacPorts</1>: <2/>
+V: <1>MacPorts</1>: <2/>
+
+E: Linux (Homebrew): <1/>
+V: Linux (Homebrew): <1/>
+
+E: CentOS (and other distributions with an old glibc): Download the MUSL build from the latest release
+V: CentOS (và các bản Linux dùng glibc cũ): tải bản MUSL từ lần phát hành mới nhất
+
+E: Windows/ARM:
+V: Windows/ARM:
+
+E: Scoop: <1/>
+V: Scoop: <1/>
+
+E: Chocolatey: <1/>
+V: Chocolatey: <1/>
+
+E: WinGet: <1/>
+V: WinGet: <1/>
+
+E: Download the latest release from <1>the github releases page</1>
+V: Tải bản mới nhất từ <1>trang phát hành trên GitHub</1>
+
+E: Fedora (<1>COPR</1>): <2/>
+V: Fedora (<1>COPR</1>): <2/>
+
+E: openSUSE: <1/>
+V: openSUSE: <1/>
+
+E: Cargo (<1>This requires <2/> version 1.67.0 or greater</1>): <3/>
+V: Cargo (<1>cần <2/> bản 1.67.0 trở lên</1>): <3/>

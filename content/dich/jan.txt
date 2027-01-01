@@ -1,0 +1,37 @@
+# Jan | janhq/jan
+
+E: Jan - Open-source ChatGPT replacement
+V: Jan: app mã nguồn mở thay cho ChatGPT
+
+E: <1>Getting Started</1> - <2>Community</2> - <3>Changelog</3> - <4>Bug reports</4>
+V: <1>Bắt đầu</1> - <2>Cộng đồng</2> - <3>Lịch sử thay đổi</3> - <4>Báo lỗi</4>
+
+E: Jan is bringing the best of open-source AI in an easy-to-use product. Download and run LLMs with <1>full control</1> and <2>privacy</2>.
+V: Jan gói những gì tốt nhất của AI mã nguồn mở vào một app dễ dùng. Bạn tải mô hình ngôn ngữ (LLM) về máy rồi chạy, <1>toàn quyền kiểm soát</1> và <2>giữ được riêng tư</2>.
+
+E: The easiest way to get started is by downloading one of the following versions for your respective operating system:
+V: Cách dễ nhất để bắt đầu là tải một trong các bản dưới đây, đúng với hệ điều hành của bạn:
+
+E: <1>Windows</1>
+V: <1>Windows</1>
+
+E: <1>Linux (deb)</1>
+V: <1>Linux (deb)</1>
+
+E: <1>Linux (AppImage)</1>
+V: <1>Linux (AppImage)</1>
+
+E: <1>Linux (Arm64)</1>
+V: <1>Linux (Arm64)</1>
+
+E: <1>How-to</1>
+V: <1>Cách cài</1>
+
+E: Download from <1>jan.ai</1> or <2>GitHub Releases</2>.
+V: Tải từ <1>jan.ai</1> hoặc <2>GitHub Releases</2>.
+
+E: <1>Local AI Models</1>: Download and run LLMs (Llama, Gemma, Qwen, GPT-oss etc.) from HuggingFace
+V: <1>Mô hình AI chạy trên máy</1>: tải về và chạy các LLM (Llama, Gemma, Qwen, GPT-oss…) từ HuggingFace
+
+E: <1>Cloud Integration</1>: Connect to GPT models via OpenAI, Claude models via Anthropic, Mistral, Groq, MiniMax, and others
+V: <1>Kết nối dịch vụ đám mây</1>: dùng mô hình GPT qua OpenAI, Claude qua Anthropic, cùng Mistral, Groq, MiniMax và nhiều nơi khác

@@ -1,0 +1,40 @@
+# Polars | pola-rs/polars
+
+E: <1>Documentation</1>: <2>Python</2> - <3>Rust</3> - <4>Node.js</4> - <5>R</5> - <6>SQL</6> | <7>Agents</7>: <8>Skill</8> - <9>MCP</9> | <10>User guide</10> | <11>Discord</11>
+V: <1>Tài liệu</1>: <2>Python</2> - <3>Rust</3> - <4>Node.js</4> - <5>R</5> - <6>SQL</6> | <7>Agent</7>: <8>Skill</8> - <9>MCP</9> | <10>Hướng dẫn sử dụng</10> | <11>Discord</11>
+
+E: Polars: Extremely fast Query Engine for DataFrames and SQL
+V: Polars: engine truy vấn cực nhanh cho DataFrame và SQL
+
+E: Polars is an analytical query engine written in Rust. Write your queries with the DataFrame API, in SQL, or mix both: they run through the same optimizer and the same engine. It is designed to be fast, easy to use and expressive. Key features are:
+V: Polars là engine truy vấn phân tích viết bằng Rust. Viết truy vấn bằng API DataFrame, bằng SQL hoặc trộn cả hai: tất cả đi qua cùng một bộ tối ưu và cùng một engine. Polars được thiết kế để nhanh, dễ dùng và diễn đạt được nhiều. Điểm chính:
+
+E: <1>Fast</1>: written from the ground up in Rust with multi-threaded, vectorized (SIMD) execution
+V: <1>Nhanh</1>: viết từ đầu bằng Rust, chạy đa luồng và xử lý theo vector (SIMD)
+
+E: <1>Spill to disk</1>: Operations that exceed available RAM can spill to disk
+V: <1>Tràn ra ổ đĩa</1>: phép tính vượt quá RAM có thể tạm ghi ra ổ đĩa
+
+E: <1>Expressive API</1>: compose complex queries with powerful expressions
+V: <1>API diễn đạt tốt</1>: ghép truy vấn phức tạp từ các biểu thức mạnh
+
+E: <1>Extensible</1>: extend Polars natively with custom code through <2>I/O and Expression plugins</2>
+V: <1>Mở rộng được</1>: thêm code của riêng bạn qua <2>plugin đọc ghi và plugin biểu thức</2>
+
+E: <1>GPU support</1>: optionally accelerate queries on NVIDIA GPUs
+V: <1>Hỗ trợ GPU</1>: có thể tăng tốc truy vấn bằng GPU NVIDIA
+
+E: <1>Interoperable</1>: uses the <2>Apache Arrow Columnar Format</2> for zero-copy data sharing
+V: <1>Dùng chung được với công cụ khác</1>: dùng <2>định dạng cột Apache Arrow</2> để chia sẻ dữ liệu mà không phải sao chép
+
+E: To learn more, read the <1>user guide</1> or install this <2>skill</2> in your coding agent.
+V: Muốn biết thêm, đọc <1>hướng dẫn sử dụng</1> hoặc cài <2>skill</2> này vào agent viết code của bạn.
+
+E: Polars in action
+V: Xem Polars làm việc
+
+E: DataFrame API
+V: API DataFrame
+
+E: Queries are composed from expressions or SQL. This lazy query gets optimized out of the box and runs in parallel across all available cores:
+V: Truy vấn được ghép từ biểu thức hoặc SQL. Truy vấn "lười" này được tự động tối ưu và chạy song song trên mọi nhân CPU:

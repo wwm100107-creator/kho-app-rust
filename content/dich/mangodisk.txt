@@ -1,0 +1,37 @@
+# MangoDisk | harry0703/MangoDisk
+
+E: Open-source disk cleanup and storage analysis for <1>macOS</1>, <2>Windows</2>, and <3>Linux</3>
+V: App mã nguồn mở dọn ổ đĩa và xem thứ gì chiếm chỗ, cho <1>macOS</1>, <2>Windows</2> và <3>Linux</3>
+
+E: <2>GitHub Releases</2> · <3>Installation guide</3>
+V: <2>GitHub Releases</2> · <3>Hướng dẫn cài</3>
+
+E: What MangoDisk Can Do
+V: MangoDisk làm được gì
+
+E: 1. Deep Cleanup
+V: 1. Dọn kỹ
+
+E: Find caches, build artifacts, and local AI models left by apps and developer tools, even in hidden folders.
+V: Tìm bộ nhớ đệm, file sinh ra khi build và mô hình AI mà app và công cụ lập trình để lại, kể cả trong thư mục ẩn.
+
+E: <1>System and user caches</1>: Clear temporary system files, diagnostic data, and caches that can be rebuilt.
+V: <1>Bộ nhớ đệm của hệ thống và người dùng</1>: xóa file tạm của hệ thống, dữ liệu chẩn đoán và bộ nhớ đệm có thể tạo lại.
+
+E: <1>Application caches</1>: Clear caches, logs, update packages, and temporary files left by apps.
+V: <1>Bộ nhớ đệm của app</1>: xóa bộ nhớ đệm, log, gói cập nhật và file tạm mà app để lại.
+
+E: <1>Browser data</1>: Clear caches and temporary web data from Chrome, Edge, Firefox, Brave, Arc, Opera, and other browsers.
+V: <1>Dữ liệu trình duyệt</1>: xóa bộ nhớ đệm và dữ liệu web tạm của Chrome, Edge, Firefox, Brave, Arc, Opera và các trình duyệt khác.
+
+E: <1>Developer tools and Xcode</1>: Clear caches from package managers, IDEs, and compilers, as well as Xcode development data.
+V: <1>Công cụ lập trình và Xcode</1>: xóa bộ nhớ đệm của trình quản lý gói, IDE và trình biên dịch, cùng dữ liệu phát triển của Xcode.
+
+E: <1>Container caches</1>: Remove unused build caches and other data that Docker and similar tools can regenerate.
+V: <1>Bộ nhớ đệm của container</1>: xóa bộ nhớ đệm build không dùng và dữ liệu khác mà Docker cùng các công cụ tương tự tạo lại được.
+
+E: <1>Project build artifacts</1>: Clean up regenerable dependencies, caches, and build directories from Node.js, Rust, Gradle, Swift, Python, .NET, Godot, CMake, and other projects.
+V: <1>File sinh ra khi build dự án</1>: dọn gói phụ thuộc, bộ nhớ đệm và thư mục build tạo lại được của Node.js, Rust, Gradle, Swift, Python, .NET, Godot, CMake và các dự án khác.
+
+E: <1>AI tools</1>: Remove caches, old logs, and temporary downloads from ChatGPT, Codex, Claude, and similar apps.
+V: <1>Công cụ AI</1>: xóa bộ nhớ đệm, log cũ và file tải tạm của ChatGPT, Codex, Claude và các app tương tự.

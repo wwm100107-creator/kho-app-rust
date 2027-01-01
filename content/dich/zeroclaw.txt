@@ -1,0 +1,31 @@
+# ZeroClaw | zeroclaw-labs/zeroclaw
+
+E: 🦀 ZeroClaw — Personal AI Assistant
+V: 🦀 ZeroClaw: trợ lý AI cá nhân
+
+E: <1>You own the agent. You own the data. You own the machine it runs on.</1>
+V: <1>Agent là của bạn. Dữ liệu là của bạn. Máy chạy nó cũng là của bạn.</1>
+
+E: ZeroClaw is an agent runtime — a single Rust binary you configure and run. It talks to LLM providers (Anthropic, OpenAI, Ollama, and ~20 others), reaches the world through 30+ channels (Discord, Telegram, Matrix, email, voice, webhooks, your own CLI), and acts through tools (shell, browser, HTTP, hardware, custom MCP servers). Everything runs on your machine, with your keys, in your workspace.
+V: ZeroClaw là môi trường chạy agent: một file Rust duy nhất để bạn cấu hình và chạy. Nó nói chuyện với các nhà cung cấp LLM (Anthropic, OpenAI, Ollama và khoảng 20 nơi khác), liên lạc với bên ngoài qua hơn 30 kênh (Discord, Telegram, Matrix, email, giọng nói, webhook, dòng lệnh của bạn), và làm việc bằng công cụ (shell, trình duyệt, HTTP, phần cứng, MCP server riêng). Mọi thứ chạy trên máy bạn, bằng key của bạn, trong thư mục làm việc của bạn.
+
+E: Read the <1>Philosophy</1> for the four opinions that shape it.
+V: Đọc <1>Philosophy</1> để biết bốn quan điểm đã định hình nó.
+
+E: Coming from Hermes Agent or OpenClaw? See how ZeroClaw compares: <1>vs Hermes Agent</1> · <2>vs OpenClaw</2>.
+V: Bạn đến từ Hermes Agent hay OpenClaw? Xem ZeroClaw khác gì: <1>so với Hermes Agent</1> · <2>so với OpenClaw</2>.
+
+E: Unix (recommended)
+V: Unix (nên dùng)
+
+E: Windows (recommended)
+V: Windows (nên dùng)
+
+E: Use the Rust-free <1>prebuilt PowerShell path</1> in the Windows setup guide. It installs the current release, updates PATH, and runs Quickstart.
+V: Dùng <1>cách cài bằng PowerShell có sẵn bản build</1>, không cần Rust, trong hướng dẫn cài cho Windows. Cách này cài bản hiện tại, cập nhật PATH rồi chạy Quickstart.
+
+E: For the guided Unix installer, source builds, app and feature selection, and PATH behavior, compare the <1>installation paths</1>.
+V: Muốn biết về bộ cài có hướng dẫn cho Unix, tự build, chọn app và tính năng, và cách xử lý PATH, xem <1>so sánh các cách cài</1>.
+
+E: Built and maintained by the community — original creator <1>@theonlyhennygod</1>; project lead <2>@JordanTheJet</2>. Full maintainer list in <3>Communication</3>.
+V: Do cộng đồng xây dựng và duy trì — người tạo ra ban đầu: <1>@theonlyhennygod</1>; trưởng dự án: <2>@JordanTheJet</2>. Danh sách đầy đủ người duy trì có trong <3>Communication</3>.

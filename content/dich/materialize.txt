@@ -1,0 +1,22 @@
+# Materialize | MaterializeInc/materialize
+
+E: Materialize is the live context layer for agents and apps. Use SQL to turn operational data into business objects that agents can understand, like a customer, an order, or a shipment. Materialize keeps them up to date so agents always act on fresh, trustworthy context.
+V: Materialize là lớp ngữ cảnh sống cho agent và app. Dùng SQL để biến dữ liệu vận hành thành những đối tượng kinh doanh mà agent hiểu được, như khách hàng, đơn hàng hay chuyến giao. Materialize giữ chúng luôn mới, để agent luôn làm việc trên ngữ cảnh mới và đáng tin.
+
+E: Enterprises including Notion, Bilt Rewards, General Mills, Mercari and Crane Worldwide Logistics use Materialize to handle:
+V: Các doanh nghiệp như Notion, Bilt Rewards, General Mills, Mercari và Crane Worldwide Logistics dùng Materialize để lo:
+
+E: <1>Live business objects for context layers</1>: Turn the data siloed across your microservices into business objects that agents and apps can use, kept up to date as the data changes.
+V: <1>Đối tượng kinh doanh luôn mới cho lớp ngữ cảnh</1>: biến dữ liệu nằm rải rác trong các microservice thành đối tượng mà agent và app dùng được, tự cập nhật khi dữ liệu thay đổi.
+
+E: <1>Proactive agents</1>: Define business events in SQL. Materialize pushes each one the moment it happens, so agents wake up when the business needs them instead of polling.
+V: <1>Agent chủ động</1>: khai báo sự kiện kinh doanh bằng SQL. Materialize báo từng sự kiện ngay khi nó xảy ra, nên agent thức dậy khi cần thay vì phải hỏi đi hỏi lại.
+
+E: <1>Vector search pipelines</1>: Keep search and vector indexes current as operational data changes, without rebuilding them.
+V: <1>Đường ống tìm vector</1>: giữ chỉ mục tìm kiếm và vector luôn mới khi dữ liệu vận hành thay đổi, không phải dựng lại.
+
+E: <1>Query offload</1>: Move the heavy, joined queries that agents and apps run off the databases that run your business.
+V: <1>Giảm tải truy vấn</1>: chuyển các truy vấn nặng, nối nhiều bảng của agent và app ra khỏi cơ sở dữ liệu đang chạy việc kinh doanh.
+
+E: Paste this prompt into your coding agent. It installs the Materialize agent skills, starts the Materialize Emulator locally, and builds a live demo on simulated data shaped like yours.
+V: Dán prompt này vào agent viết code. Nó sẽ cài các skill Materialize, mở Materialize Emulator trên máy và dựng bản thử chạy thật trên dữ liệu giả lập giống dữ liệu của bạn.

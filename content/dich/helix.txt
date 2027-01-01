@@ -1,0 +1,40 @@
+# Helix | helix-editor/helix
+
+E: A <1>Kakoune</1> / <2>Neovim</2> inspired editor, written in Rust.
+V: Trình soạn code lấy cảm hứng từ <1>Kakoune</1> / <2>Neovim</2>, viết bằng Rust.
+
+E: The editing model is very heavily based on Kakoune; during development I found myself agreeing with most of Kakoune's design decisions.
+V: Cách soạn thảo dựa rất nhiều vào Kakoune; khi làm, mình thấy mình đồng ý với hầu hết quyết định thiết kế của Kakoune.
+
+E: For more information, see the <1>website</1> or <2>documentation</2>.
+V: Xem thêm ở <1>trang web</1> hoặc <2>tài liệu</2>.
+
+E: All shortcuts/keymaps can be found <1>in the documentation on the website</1>.
+V: Mọi phím tắt đều có <1>trong tài liệu trên trang web</1>.
+
+E: Vim-like modal editing
+V: Soạn thảo theo chế độ kiểu Vim
+
+E: Multiple selections
+V: Chọn nhiều chỗ cùng lúc
+
+E: Built-in language server support
+V: Có sẵn hỗ trợ language server
+
+E: Smart, incremental syntax highlighting and code editing via tree-sitter
+V: Tô màu cú pháp thông minh, cập nhật dần, và sửa code dựa trên tree-sitter
+
+E: Although it's primarily a terminal-based editor, I am interested in exploring a custom renderer (similar to Emacs) using wgpu.
+V: Tuy chủ yếu chạy trong terminal, mình cũng muốn thử làm bộ hiển thị riêng (như Emacs) bằng wgpu.
+
+E: Note: Only certain languages have indentation definitions at the moment. Check <1/> for <2/>.
+V: Lưu ý: hiện chỉ một số ngôn ngữ có quy tắc thụt dòng. Xem các file <2/> trong <1/>.
+
+E: <1>Installation documentation</1>.
+V: <1>Tài liệu cài đặt</1>.
+
+E: Your question might already be answered on the <1>FAQ</1>.
+V: Câu hỏi của bạn có thể đã được trả lời ở <1>mục câu hỏi thường gặp</1>.
+
+E: Discuss the project on the community <1>Matrix Space</1> (make sure to join <2/> if you're on a client that doesn't support Matrix Spaces yet).
+V: Trao đổi về dự án ở <1>Matrix Space</1> của cộng đồng (nhớ vào <2/> nếu app bạn dùng chưa hỗ trợ Matrix Spaces).

@@ -1,0 +1,40 @@
+# hyperfine | sharkdp/hyperfine
+
+E: A command-line benchmarking tool.
+V: Công cụ đo tốc độ lệnh trong terminal.
+
+E: <1>(hyperfine in action, benchmarking <2><3/></2> and <4><5/></4>)</1>
+V: <1>(hyperfine đang chạy, so sánh <2><3/></2> và <4><5/></4>)</1>
+
+E: Statistical analysis across multiple runs.
+V: Phân tích thống kê qua nhiều lần chạy.
+
+E: Support for various performance metrics and hardware counters.
+V: Hỗ trợ nhiều chỉ số hiệu năng và bộ đếm phần cứng.
+
+E: Support for arbitrary shell commands.
+V: Đo được lệnh shell bất kỳ.
+
+E: Constant feedback about the benchmark progress and current estimates.
+V: Luôn báo tiến độ và ước lượng hiện tại.
+
+E: Warmup runs can be executed before the actual benchmark.
+V: Chạy khởi động được vài lần trước khi đo thật.
+
+E: Cache-clearing commands can be set up before each benchmark run.
+V: Đặt được lệnh xóa bộ nhớ đệm trước mỗi lần đo.
+
+E: Statistical outlier detection to detect interference from other programs and caching effects.
+V: Phát hiện số liệu bất thường do chương trình khác hoặc bộ nhớ đệm gây ra.
+
+E: Export results to various formats: CSV, JSON, Markdown, AsciiDoc.
+V: Xuất kết quả ra nhiều định dạng: CSV, JSON, Markdown, AsciiDoc.
+
+E: Parameterized benchmarks (e.g. vary the number of threads).
+V: Đo theo tham số (ví dụ thay đổi số luồng).
+
+E: Basic benchmarks
+V: Đo cơ bản
+
+E: To run a benchmark, you can simply call <1/>. Each argument is an executable and its arguments. Commands run directly by default; use <2/> for shell syntax such as pipes, redirections, and wildcards. For example:
+V: Để đo, bạn chỉ cần gọi <1/>. Mỗi tham số là một chương trình và các tham số của nó. Mặc định lệnh được chạy trực tiếp; dùng <2/> khi cần cú pháp shell như ống dẫn, chuyển hướng và ký tự đại diện. Ví dụ:

@@ -1,0 +1,43 @@
+# Flow | meta/flow
+
+E: Flow is a static typechecker for JavaScript. To find out more about Flow, check out <1>flow.org</1>.
+V: Flow là công cụ kiểm tra kiểu tĩnh cho JavaScript. Tìm hiểu thêm tại <1>flow.org</1>.
+
+E: Flow works with:
+V: Flow chạy trên:
+
+E: macOS (arm64)
+V: macOS (arm64)
+
+E: Linux (x86_64 and arm64)
+V: Linux (x86_64 và arm64)
+
+E: Windows (x86_64, Windows 10 recommended)
+V: Windows (x86_64, nên dùng Windows 10)
+
+E: There are <1>binary distributions</1> for each of these platforms and you can also build it from source on any of them as well.
+V: Mỗi nền tảng này đều có <1>file chạy sẵn</1>, và bạn cũng có thể tự build từ mã nguồn.
+
+E: Using Flow
+V: Dùng Flow
+
+E: Check out the <1>installation instructions</1>, and then <2>the usage docs</2>.
+V: Xem <1>hướng dẫn cài</1>, rồi tới <2>tài liệu sử dụng</2>.
+
+E: Using Flow's parser from JavaScript
+V: Dùng bộ phân tích của Flow từ JavaScript
+
+E: Flow's parser is available as a compiled-to-JavaScript module published to npm, named <1>flow-parser</1>. <2>Most end users of Flow will not need to use this parser directly</2>, but JavaScript packages which make use of parsing Flow-typed JavaScript can use this to generate Flow's syntax tree with annotated types attached.
+V: Bộ phân tích cú pháp của Flow có dạng module đã biên dịch sang JavaScript, phát hành trên npm với tên <1>flow-parser</1>. <2>Hầu hết người dùng Flow không cần dùng trực tiếp</2>, nhưng các gói JavaScript cần phân tích mã có kiểu Flow có thể dùng nó để tạo cây cú pháp kèm thông tin kiểu.
+
+E: Building Flow from source
+V: Tự build Flow từ mã nguồn
+
+E: Flow is written in Rust. GitHub CI builds Flow from the Cargo workspace at the repository root with Rust 1.100.0 and <1/>.
+V: Flow viết bằng Rust. CI trên GitHub build Flow từ Cargo workspace ở gốc repo bằng Rust 1.100.0 và <1/>.
+
+E: Install system dependencies:
+V: Cài các gói hệ thống cần có:
+
+E: Install <1>Rust via rustup</1>.
+V: Cài <1>Rust qua rustup</1>.

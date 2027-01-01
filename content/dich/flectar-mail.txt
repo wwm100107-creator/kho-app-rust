@@ -1,0 +1,28 @@
+# Flectar Mail | flectar/mail
+
+E: Email, made fast again
+V: Email lại nhanh như xưa
+
+E: Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.
+V: Viết từ đầu với mục tiêu tốc độ. Flectar Mail chạy thẳng trên máy, mở tức thì, và chỉ dùng khoảng 20 MB bộ nhớ riêng khi rảnh.
+
+E: <1>Website</1> · <2>Download</2> · <3>Report an issue</3> · <4>Contribute</4>
+V: <1>Trang web</1> · <2>Tải về</2> · <3>Báo lỗi</3> · <4>Đóng góp</4>
+
+E: Flectar Mail is a lightweight, native home for your email, calendars, and contacts. It is engineered to open instantly, stay responsive, and use a fraction of the memory of a typical web-based mail client.
+V: Flectar Mail là nơi gọn nhẹ cho email, lịch và danh bạ của bạn, chạy thẳng trên máy. App được làm để mở tức thì, luôn phản hồi nhanh, và chỉ dùng một phần nhỏ bộ nhớ so với app email làm bằng web.
+
+E: 🎨 Looks
+V: 🎨 Giao diện
+
+E: Flectar Mail has a look of its own, the one above and in the other pictures on this page. On Omarchy it can follow the system's theme, from <1>Look</1> in its <2>appearance settings</2>. From 0.1.0-beta.2 on, the downloads for Windows, macOS, iOS and Android also carry the look of their own system, in the design of Windows 11, of Apple's systems or of Android, each with that system's font, icons and window. <3>Look</3> chooses it there too, and Flectar Mail's own look stays the default. A build from source has one look, set by a <4>build option</4>.
+V: Flectar Mail có giao diện riêng, như hình trên và các hình khác ở trang này. Trên Omarchy, app có thể theo theme của hệ thống, chọn ở <1>Look</1> trong <2>phần cài đặt giao diện</2>. Từ bản 0.1.0-beta.2, các bản cho Windows, macOS, iOS và Android còn có thêm giao diện đúng kiểu của hệ điều hành đó: Windows 11, hệ Apple hoặc Android, với phông chữ, icon và cửa sổ của từng hệ. Ở đó bạn cũng chọn bằng <3>Look</3>, và giao diện riêng của Flectar Mail vẫn là mặc định. Bản tự build chỉ có một giao diện, đặt bằng <4>tùy chọn build</4>.
+
+E: Windows-style
+V: Kiểu Windows
+
+E: Material-style, on a tablet
+V: Kiểu Material, trên máy tính bảng
+
+E: Apple-style
+V: Kiểu Apple

@@ -1,0 +1,31 @@
+# Handy | cjpais/Handy
+
+E: <1>A free, open source, and extensible speech-to-text application that works completely offline.</1>
+V: <1>App chuyển giọng nói thành chữ, miễn phí, mã nguồn mở, mở rộng được và chạy hoàn toàn không cần mạng.</1>
+
+E: Handy is a cross-platform desktop application that provides simple, privacy-focused speech transcription. Press a shortcut, speak, and have your words appear in any text field. This happens on your own computer without sending any information to the cloud.
+V: Handy là app trên máy tính, chạy được trên nhiều hệ điều hành, chuyển giọng nói thành chữ đơn giản và tôn trọng riêng tư. Bấm phím tắt, nói, và chữ hiện ra trong bất kỳ ô nhập nào. Mọi thứ diễn ra ngay trên máy bạn, không gửi gì lên đám mây.
+
+E: Why Handy?
+V: Vì sao có Handy?
+
+E: Handy was created to fill the gap for a truly open source, extensible speech-to-text tool. As stated on <1>handy.computer</1>:
+V: Handy ra đời vì còn thiếu một công cụ chuyển giọng nói thành chữ thật sự mở mã nguồn và mở rộng được. Trang <1>handy.computer</1> viết:
+
+E: <1>Free</1>: Accessibility tooling belongs in everyone's hands, not behind a paywall
+V: <1>Miễn phí</1>: công cụ hỗ trợ người khuyết tật là để ai cũng dùng được, không phải trả tiền mới có
+
+E: <1>Open Source</1>: Together we can build further. Extend Handy for yourself and contribute to something bigger
+V: <1>Mã nguồn mở</1>: cùng làm thì đi được xa hơn. Bạn có thể mở rộng Handy theo ý mình và góp sức vào một thứ lớn hơn
+
+E: <1>Private</1>: Your voice stays on your computer. Get transcriptions without sending audio to the cloud
+V: <1>Riêng tư</1>: giọng nói của bạn ở lại trên máy. Có văn bản mà không phải gửi âm thanh lên đám mây
+
+E: <1>Simple</1>: One tool, one job. Transcribe what you say and put it into a text box
+V: <1>Đơn giản</1>: một công cụ, một việc. Chép lại lời bạn nói rồi đặt vào ô nhập chữ
+
+E: <1>Press</1> a configurable keyboard shortcut: hold it to record and release to stop, or tap it to toggle recording on and off (Hold-only and Toggle-only modes are also available)
+V: <1>Bấm</1> phím tắt (đổi được): giữ để ghi âm, thả ra để dừng; hoặc bấm một lần để bật, bấm lần nữa để tắt (cũng có chế độ chỉ giữ và chế độ chỉ bật/tắt)
+
+E: <1>Speak</1> your words while the shortcut is active
+V: <1>Nói</1> trong lúc đang ghi âm

@@ -1,0 +1,34 @@
+# iroh | n0-computer/iroh
+
+E: What is iroh?
+V: iroh là gì?
+
+E: Iroh gives you an API for dialing by public key. You say “connect to that phone”, iroh will find & maintain the fastest connection for you, regardless of where it is.
+V: Iroh cho bạn một API để kết nối bằng khóa công khai. Bạn nói "nối tới điện thoại kia", iroh sẽ tìm và giữ kết nối nhanh nhất, bất kể nó đang ở đâu.
+
+E: Hole-punching
+V: Nối thẳng xuyên NAT
+
+E: The fastest route is a direct connection, so if necessary, iroh tries to hole-punch. Should this fail, it can fall back to an open ecosystem of public relay servers. To ensure these connections are as fast as possible, we <1>continuously measure iroh</1>.
+V: Đường nhanh nhất là nối trực tiếp, nên khi cần, iroh sẽ thử "đục lỗ" qua NAT. Nếu không được, nó chuyển sang dùng mạng máy chủ chuyển tiếp công khai. Để các kết nối nhanh hết mức, chúng tôi <1>liên tục đo iroh</1>.
+
+E: Built on <1>QUIC</1>
+V: Xây trên <1>QUIC</1>
+
+E: Iroh uses <1>noq</1> to establish <2>QUIC</2> connections between endpoints. This way you get authenticated encryption, concurrent streams with stream priorities, a datagram transport and avoid head-of-line-blocking out of the box.
+V: Iroh dùng <1>noq</1> để tạo kết nối <2>QUIC</2> giữa các máy. Nhờ vậy bạn có ngay mã hóa kèm xác thực, nhiều luồng cùng lúc có thứ tự ưu tiên, gửi được gói rời, và một gói bị nghẽn không kéo theo cả hàng.
+
+E: Compose Protocols
+V: Ghép các giao thức
+
+E: Use pre-existing protocols built on iroh instead of writing your own:
+V: Dùng các giao thức có sẵn xây trên iroh thay vì tự viết:
+
+E: <1>iroh-blobs</1> for <2>BLAKE3</2>-based content-addressed blob transfer scaling from kilobytes to terabytes
+V: <1>iroh-blobs</1> để truyền dữ liệu định danh theo nội dung dựa trên <2>BLAKE3</2>, từ vài kilobyte tới hàng terabyte
+
+E: <1>iroh-gossip</1> for establishing publish-subscribe overlay networks that scale, requiring only resources that your average phone can handle
+V: <1>iroh-gossip</1> để dựng mạng phát và nhận tin mở rộng tốt, chỉ cần tài nguyên mà một chiếc điện thoại bình thường kham được
+
+E: <1>iroh-docs</1> for an eventually-consistent key-value store of <2>iroh-blobs</2> blobs
+V: <1>iroh-docs</1> là kho key-value chứa các blob của <2>iroh-blobs</2>, các máy dần đồng bộ về cùng một trạng thái

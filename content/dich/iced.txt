@@ -1,0 +1,49 @@
+# iced | iced-rs/iced
+
+E: A cross-platform GUI library for Rust focused on simplicity and type-safety. Inspired by <1>Elm</1>.
+V: Thư viện giao diện cho Rust, chạy trên nhiều hệ điều hành, chú trọng đơn giản và an toàn kiểu. Lấy cảm hứng từ <1>Elm</1>.
+
+E: Simple, easy-to-use, batteries-included API
+V: API đơn giản, dễ dùng, có sẵn mọi thứ
+
+E: Type-safe, reactive programming model
+V: Mô hình lập trình phản ứng, an toàn về kiểu
+
+E: <1>Cross-platform support</1> (Windows, macOS, Linux, and the Web)
+V: <1>Chạy trên nhiều hệ điều hành</1> (Windows, macOS, Linux và web)
+
+E: Responsive layout
+V: Bố cục tự điều chỉnh theo cỡ màn hình
+
+E: Built-in widgets (including <1>text inputs</1>, <2>scrollables</2>, and more!)
+V: Có sẵn các widget (gồm <1>ô nhập chữ</1>, <2>vùng cuộn</2> và nhiều thứ khác!)
+
+E: Custom widget support (create your own!)
+V: Tự làm widget riêng (tạo cái của bạn!)
+
+E: <1>Debug tooling with performance metrics and time traveling</1>
+V: <1>Công cụ gỡ lỗi có đo hiệu năng và quay ngược thời gian</1>
+
+E: First-class support for async actions (use futures!)
+V: Hỗ trợ trọn vẹn tác vụ bất đồng bộ (dùng future!)
+
+E: Modular ecosystem split into reusable parts:
+V: Chia thành các phần dùng lại được:
+
+E: A <1>renderer-agnostic native runtime</1> enabling integration with existing systems
+V: <1>Môi trường chạy gốc không phụ thuộc bộ vẽ</1>, ghép được vào hệ thống sẵn có
+
+E: Two built-in renderers leveraging <1><2/></1> and <3><4/></3>
+V: Hai bộ vẽ có sẵn, dựa trên <1><2/></1> và <3><4/></3>
+
+E: <1><2/></1> supporting Vulkan, Metal and DX12
+V: <1><2/></1> hỗ trợ Vulkan, Metal và DX12
+
+E: <1><2/></1> offering a software alternative as a fallback
+V: <1><2/></1> vẽ bằng phần mềm, dùng làm phương án dự phòng
+
+E: A <1>windowing shell</1>
+V: <1>Phần quản lý cửa sổ</1>
+
+E: <1>Iced is currently experimental software.</1> <2>Take a look at the roadmap</2> and <3>check out the issues</3>.
+V: <1>Iced hiện vẫn là phần mềm thử nghiệm.</1> <2>Xem kế hoạch</2> và <3>các issue</3>.

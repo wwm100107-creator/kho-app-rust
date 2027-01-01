@@ -1,0 +1,40 @@
+# navi | denisidoro/navi
+
+E: An interactive cheatsheet tool for the command-line.
+V: Sổ tay lệnh tương tác cho dòng lệnh.
+
+E: <1>Maintenance mode.</1> navi still gets bug fixes, but no new features are planned. For a more modern alternative, check out <2>ezlo</2>.
+V: <1>Chỉ còn bảo trì.</1> navi vẫn được sửa lỗi, nhưng không có kế hoạch thêm tính năng mới. Muốn thứ hiện đại hơn, bạn xem <2>ezlo</2>.
+
+E: <1>navi</1> allows you to browse through cheatsheets (that you may write yourself or download from maintainers) and execute commands. Suggested values for arguments are dynamically displayed in a list.
+V: <1>navi</1> cho bạn duyệt các sổ tay lệnh (tự viết hoặc tải từ người bảo trì) và chạy lệnh ngay. Giá trị gợi ý cho tham số được hiện thành danh sách để chọn.
+
+E: Pros
+V: Điểm hay
+
+E: it will spare you from knowing CLIs by heart
+V: khỏi phải thuộc lòng các lệnh
+
+E: it will spare you from copy-pasting output from intermediate commands
+V: khỏi phải chép dán kết quả của các lệnh trung gian
+
+E: it will teach you new one-liners
+V: học thêm được những lệnh một dòng hay
+
+E: It uses <1>fzf</1> or <2>skim</2> under the hood and it can be either used as a command or as a shell widget (<3>à la</3> Ctrl-R).
+V: Bên trong nó dùng <1>fzf</1> hoặc <2>skim</2>, và dùng được như một lệnh hoặc như widget của shell (<3>giống</3> Ctrl-R).
+
+E: The recommended way to install <1>navi</1> is by running:
+V: Cách cài <1>navi</1> nên dùng là chạy:
+
+E: For more details on how to install Navi, see <1>docs/installation</1>
+V: Xem chi tiết cách cài Navi ở <1>docs/installation</1>
+
+E: <1>navi</1> can be installed with the following package managers:
+V: <1>navi</1> cài được bằng các trình quản lý gói sau:
+
+E: There are multiple ways to use <1>navi</1>:
+V: Có nhiều cách dùng <1>navi</1>:
+
+E: it will make you type less
+V: bạn sẽ phải gõ ít hơn

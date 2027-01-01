@@ -1,0 +1,25 @@
+# RustPython | RustPython/RustPython
+
+E: A Python-3 (CPython >= 3.15.0) Interpreter written in Rust 🐍 😱 🤘.
+V: Trình thông dịch Python 3 (CPython >= 3.15.0) viết bằng Rust 🐍 😱 🤘.
+
+E: <1>Check out our <2>online demo</2> running on WebAssembly.</1>
+V: <1>Xem <2>bản chạy thử trên mạng</2>, chạy bằng WebAssembly.</1>
+
+E: RustPython requires Rust latest stable version (e.g 1.92.0 as of Jan 7 2026). If you don't currently have Rust installed on your system you can do so by following the instructions at <1>rustup.rs</1>.
+V: RustPython cần Rust bản ổn định mới nhất (ví dụ 1.92.0 vào ngày 7/1/2026). Nếu máy chưa có Rust, bạn cài theo hướng dẫn ở <1>rustup.rs</1>.
+
+E: To check the version of Rust you're currently running, use <1/>. If you wish to update, <2/> will update your Rust installation to the most recent stable release.
+V: Để xem phiên bản Rust đang dùng, chạy <1/>. Muốn cập nhật, <2/> sẽ đưa Rust lên bản ổn định mới nhất.
+
+E: To build RustPython locally, first, clone the source code:
+V: Để build RustPython trên máy, trước hết tải mã nguồn về:
+
+E: RustPython uses symlinks to manage python libraries in <1/>. If on windows, running the following helps:
+V: RustPython dùng liên kết tượng trưng để quản lý thư viện Python trong <1/>. Trên Windows, chạy lệnh sau sẽ giúp:
+
+E: Then you can change into the RustPython directory and run the demo (Note: <1/> is needed to prevent stack overflow on Windows):
+V: Rồi vào thư mục RustPython và chạy bản thử (lưu ý: cần <1/> để không bị tràn ngăn xếp trên Windows):
+
+E: Or use the interactive shell:
+V: Hoặc dùng shell tương tác:

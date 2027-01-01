@@ -1,0 +1,13 @@
+# tokei | XAMPPRocky/tokei
+
+E: Tokei (<1>時計</1>)
+V: Tokei (<1>時計</1>)
+
+E: Tokei is a program that displays statistics about your code. Tokei will show the number of files, total lines within those files and code, comments, and blanks grouped by language.
+V: Tokei là chương trình thống kê mã nguồn của bạn. Nó cho biết số file, tổng số dòng trong các file đó, và số dòng code, chú thích, dòng trống, chia theo ngôn ngữ.
+
+E: Tokei is <1>very fast</1>, and is able to count millions of lines of code in seconds. Check out the <2>11.0.0 release</2> to see how Tokei's speed compares to others.
+V: Tokei <1>rất nhanh</1>, đếm được hàng triệu dòng code trong vài giây. Xem <2>bản 11.0.0</2> để biết tốc độ của Tokei so với công cụ khác.
+
+E: Tokei is <1>accurate</1>, Tokei correctly handles multi line comments, nested comments, and not counting comments that are in strings. Providing an accurate code statistics.
+V: Tokei <1>chính xác</1>: xử lý đúng chú thích nhiều dòng, chú thích lồng nhau, và không đếm nhầm chú thích nằm trong chuỗi ký tự. Nhờ vậy số liệu thống kê đúng.

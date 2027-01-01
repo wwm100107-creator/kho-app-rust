@@ -1,0 +1,31 @@
+# Foundry | foundry-rs/foundry
+
+E: <1><2>Install</2></1> | <3>Docs</3> | <4>Benchmarks</4> | <5>Developer Guidelines</5> | <6>Contributing</6> | <7>Crate Docs</7>
+V: <1><2>Cài đặt</2></1> | <3>Tài liệu</3> | <4>Kết quả đo</4> | <5>Hướng dẫn cho lập trình viên</5> | <6>Đóng góp</6> | <7>Tài liệu crate</7>
+
+E: Blazing fast, portable and modular toolkit for Ethereum application development, written in Rust.
+V: Bộ công cụ nhanh như chớp, gọn, chia module để phát triển app Ethereum, viết bằng Rust.
+
+E: <1><2>Forge</2></1> — Build, test, fuzz, debug and deploy Solidity contracts.
+V: <1><2>Forge</2></1>: build, kiểm thử, fuzz, gỡ lỗi và triển khai hợp đồng Solidity.
+
+E: <1><2>Cast</2></1> — Swiss Army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
+V: <1><2>Cast</2></1>: "dao đa năng" để làm việc với hợp đồng thông minh EVM, gửi giao dịch và lấy dữ liệu chuỗi.
+
+E: <1><2>Anvil</2></1> — Fast local Ethereum development node.
+V: <1><2>Anvil</2></1>: máy Ethereum chạy nhanh ngay trên máy bạn để phát triển.
+
+E: <1><2>Chisel</2></1> — Fast, utilitarian and verbose Solidity REPL.
+V: <1><2>Chisel</2></1>: REPL Solidity nhanh, tiện và hiện chi tiết.
+
+E: See the <1>installation guide</1> for more details.
+V: Xem chi tiết trong <1>hướng dẫn cài</1>.
+
+E: Initialize a new project, build and test:
+V: Tạo dự án mới, build và kiểm thử:
+
+E: Interact with a live network:
+V: Làm việc với một mạng đang chạy thật:
+
+E: Fork mainnet locally:
+V: Tạo bản sao mainnet trên máy:

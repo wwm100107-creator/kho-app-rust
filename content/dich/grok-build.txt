@@ -1,0 +1,25 @@
+# Grok Build | xai-org/grok-build
+
+E: <1/> <2/> Grok Build (<3/>)
+V: <1/> <2/> Grok Build (<3/>)
+
+E: <1>Grok Build</1> is SpaceXAI's terminal-based AI coding agent. It runs as a full-screen TUI that understands your codebase, edits files, executes shell commands, searches the web, and manages long-running tasks — interactively, headlessly for scripting/CI, or embedded in editors via the Agent Client Protocol (ACP).
+V: <1>Grok Build</1> là AI agent viết code chạy trong terminal của SpaceXAI. Nó chạy toàn màn hình, hiểu mã nguồn của bạn, sửa file, chạy lệnh shell, tìm trên web và quản lý việc dài hơi: dùng trực tiếp, chạy không giao diện cho script/CI, hoặc gắn vào trình soạn code qua Agent Client Protocol (ACP).
+
+E: <1>Learn more about Grok Build at <2>x.ai/cli</2></1>
+V: <1>Tìm hiểu thêm về Grok Build tại <2>x.ai/cli</2></1>
+
+E: This repository contains the Rust source for the <1/> CLI/TUI and its agent runtime. It is synced periodically from the SpaceXAI monorepo.
+V: Repo này chứa mã nguồn Rust của <1/> (dòng lệnh, giao diện terminal) và phần chạy agent. Nó được đồng bộ định kỳ từ monorepo của SpaceXAI.
+
+E: A small <1/> file at the root records the full monorepo commit SHA for the version of the code present in this tree.
+V: File nhỏ <1/> ở thư mục gốc ghi mã commit đầy đủ trong monorepo của phiên bản code đang có ở đây.
+
+E: Installing the released binary
+V: Cài bản đã phát hành
+
+E: Prebuilt binaries are published for macOS, Linux, and Windows:
+V: Có file chạy sẵn cho macOS, Linux và Windows:
+
+E: See the <1>changelog</1> for the latest fixes, features, and improvements in each release.
+V: Xem <1>lịch sử thay đổi</1> để biết các sửa lỗi, tính năng và cải tiến mới nhất của từng bản.

@@ -1,0 +1,34 @@
+# Anchor | otter-sec/anchor
+
+E: <1>Solana Program Framework</1>
+V: <1>Bộ khung viết chương trình Solana</1>
+
+E: <1>Anchor</1> is a framework providing several convenient developer tools for writing Solana programs (sometimes called 'smart contracts').
+V: <1>Anchor</1> là bộ khung có sẵn nhiều công cụ tiện lợi để viết chương trình Solana (đôi khi gọi là "hợp đồng thông minh").
+
+E: Rust eDSL for writing Solana programs
+V: Ngôn ngữ riêng nhúng trong Rust để viết chương trình Solana
+
+E: <1>IDL</1> specification
+V: Đặc tả <1>IDL</1>
+
+E: TypeScript package for generating clients from IDL
+V: Gói TypeScript để tạo client từ IDL
+
+E: CLI and workspace management for developing complete applications
+V: Dòng lệnh và quản lý workspace để phát triển app hoàn chỉnh
+
+E: Anchor is the most popular framework for Solana programs.
+V: Anchor là bộ khung phổ biến nhất cho chương trình Solana.
+
+E: If you're familiar with developing in Ethereum's <1>Solidity</1>, <2>Truffle</2>, <3>web3.js</3>, then using Anchor will be familiar. Although the DSL syntax and semantics are targeted at Solana, the high level flow of writing RPC request handlers, emitting an IDL, and generating clients from IDL is the same.
+V: Nếu đã quen phát triển với <1>Solidity</1>, <2>Truffle</2>, <3>web3.js</3> của Ethereum, bạn sẽ thấy Anchor quen thuộc. Cú pháp và ngữ nghĩa nhắm tới Solana, nhưng trình tự chung vẫn vậy: viết hàm xử lý yêu cầu RPC, xuất IDL, rồi tạo client từ IDL.
+
+E: For a quickstart guide and in depth tutorials, see the <1>Anchor documentation</1>.
+V: Hướng dẫn nhanh và bài học chi tiết có trong <1>tài liệu Anchor</1>.
+
+E: To jump straight to examples, go <1>here</1>. For the latest Rust and TypeScript API documentation, see <2>docs.rs</2> and the <3>typedoc</3>.
+V: Muốn vào thẳng ví dụ, xem <1>ở đây</1>. Tài liệu API Rust và TypeScript mới nhất xem ở <2>docs.rs</2> và <3>typedoc</3>.
+
+E: The recommended way to install the Anchor CLI is with the Anchor Version Manager (AVM).
+V: Cách nên dùng để cài Anchor CLI là qua Anchor Version Manager (AVM).

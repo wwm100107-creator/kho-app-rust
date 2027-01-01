@@ -1,0 +1,16 @@
+# Sonic | valeriansaliou/sonic
+
+E: 📢 Heads up! Sonic is undergoing a big rework and contributions on the <1/> branch are now bug fixes only. All of our efforts go to the <2/> branch, where we are introducing long-awaited features. Sonic v2 will support Terabyte-scale ingestion/storage along with BM25 scoring and snippet retrieval (among other things). Stay tuned!
+V: 📢 Lưu ý! Sonic đang được làm lại lớn, nhánh <1/> giờ chỉ nhận sửa lỗi. Mọi công sức đổ vào nhánh <2/>, nơi có những tính năng được mong đợi từ lâu. Sonic v2 sẽ nhận và lưu được dữ liệu cỡ terabyte, chấm điểm theo BM25 và trả về đoạn trích (cùng nhiều thứ khác). Bạn đón chờ nhé!
+
+E: Until Sonic v2 is released, don’t waste time diving into the source code of Sonic, as most of it will be completely different in v2. Outside contributions will be limited to short bug fixes until we consider Sonic stable again.
+V: Khi Sonic v2 chưa ra, đừng mất công đọc mã nguồn hiện tại, vì phần lớn sẽ khác hẳn trong v2. Đóng góp từ bên ngoài tạm chỉ nhận các sửa lỗi ngắn cho tới khi chúng tôi thấy Sonic ổn định trở lại.
+
+E: <1>Sonic is a fast, lightweight and schema-less search backend. It ingests search texts and identifier tuples that can then be queried against in a microsecond's time.</1>
+V: <1>Sonic là phần máy chủ tìm kiếm nhanh, nhẹ, không cần khai báo cấu trúc dữ liệu. Nó nhận các cặp nội dung cần tìm và mã định danh, rồi trả lời truy vấn chỉ trong vài micro giây.</1>
+
+E: Sonic can be used as a simple alternative to super-heavy and full-featured search backends such as Elasticsearch in some use-cases. It is capable of normalizing natural language search queries, auto-completing a search query and providing the most relevant results for a query. Sonic is an identifier index, rather than a document index; when queried, it returns IDs that can then be used to refer to the matched documents in an external database.
+V: Trong một số trường hợp, Sonic là lựa chọn đơn giản thay cho các hệ thống tìm kiếm rất nặng và nhiều tính năng như Elasticsearch. Nó chuẩn hóa được câu tìm bằng ngôn ngữ thường, gợi ý hoàn tất câu tìm và trả về kết quả sát nhất. Sonic lưu mã định danh chứ không lưu tài liệu: khi tìm, nó trả về các ID để bạn tra tài liệu tương ứng trong cơ sở dữ liệu khác.
+
+E: A strong attention to performance and code cleanliness has been given when designing Sonic. It aims at being crash-free, super-fast and puts minimum strain on server resources (our measurements have shown that Sonic - when under load - responds to search queries in the μs range, eats ~30MB RAM and has a low CPU footprint; <1>see our benchmarks</1>).
+V: Khi thiết kế Sonic, chúng tôi rất chú ý tới hiệu năng và sự sạch sẽ của code. Mục tiêu là không bị sập, cực nhanh và ít tốn tài nguyên máy chủ nhất (chúng tôi đo được: khi tải nặng, Sonic trả lời trong khoảng micro giây, tốn khoảng 30MB RAM và ít CPU; <1>xem kết quả đo</1>).

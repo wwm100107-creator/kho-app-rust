@@ -1,0 +1,43 @@
+# Binwalk | ReFirmLabs/binwalk
+
+E: Binwalk v3
+V: Binwalk v3
+
+E: This is an updated version of the Binwalk firmware analysis tool, re-written in Rust for speed and accuracy.
+V: Đây là bản mới của công cụ phân tích firmware Binwalk, viết lại bằng Rust để nhanh và chính xác hơn.
+
+E: What does it do?
+V: Nó làm được gì?
+
+E: Binwalk can identify, and optionally extract, files and data that have been embedded inside of other files.
+V: Binwalk nhận ra, và lấy ra nếu bạn muốn, những file và dữ liệu nằm lẫn bên trong file khác.
+
+E: While its primary focus is firmware analysis, it supports a <1>wide variety</1> of file and data types.
+V: Tuy chủ yếu để phân tích firmware, nó hỗ trợ <1>rất nhiều</1> loại file và dữ liệu.
+
+E: Through <1>entropy analysis</1>, it can even help to identify unknown compression or encryption!
+V: Nhờ <1>phân tích độ hỗn loạn (entropy)</1>, nó còn giúp nhận ra dữ liệu bị nén hay mã hóa theo cách chưa biết!
+
+E: Binwalk can be customized and <1>integrated</1> into your own Rust projects.
+V: Binwalk tùy chỉnh được và <1>gắn được</1> vào dự án Rust của bạn.
+
+E: How do I get it?
+V: Lấy về bằng cách nào?
+
+E: The easiest way to install Binwalk and all dependencies is to <1>build a Docker image</1>.
+V: Cách dễ nhất để cài Binwalk cùng mọi gói phụ thuộc là <1>build một image Docker</1>.
+
+E: Binwalk can also be <1>installed</1> via the Rust package manager.
+V: Binwalk cũng <1>cài</1> được bằng trình quản lý gói của Rust.
+
+E: Or, you can <1>compile from source</1>!
+V: Hoặc bạn có thể <1>biên dịch từ mã nguồn</1>!
+
+E: How do I use it?
+V: Dùng thế nào?
+
+E: Usage is <1><2>simple</2></1>, analysis is <3><4>fast</4></3>, and results are <5><6>detailed</6></5>:
+V: Cách dùng <1><2>đơn giản</2></1>, phân tích <3><4>nhanh</4></3>, kết quả <5><6>chi tiết</6></5>:
+
+E: Use <1/>, or check out the <2>Wiki</2> for more advanced options!
+V: Dùng <1/>, hoặc xem <2>Wiki</2> để biết thêm tùy chọn nâng cao!

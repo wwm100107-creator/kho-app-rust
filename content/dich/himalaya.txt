@@ -1,0 +1,13 @@
+# Himalaya | pimalaya/himalaya
+
+E: CLI to manage emails
+V: Công cụ dòng lệnh quản lý email
+
+E: <1>JSON output</1> of every command, described by <2/>, for scripts, frontends and agents
+V: <1>Xuất JSON</1> cho mọi lệnh, có <2/> mô tả, để dùng trong script, giao diện và agent
+
+E: <1>Unified API</1> for mailboxes, envelopes, flags, messages and attachments, the same on every backend
+V: <1>API thống nhất</1> cho hộp thư, tiêu đề thư, cờ, nội dung và file đính kèm, giống nhau với mọi dịch vụ phía sau
+
+E: <1>Protocol-specific APIs</1> exposing the full surface of IMAP, SMTP, ManageSieve, JMAP, Gmail and Microsoft Graph
+V: <1>API riêng theo giao thức</1>, mở ra trọn vẹn IMAP, SMTP, ManageSieve, JMAP, Gmail và Microsoft Graph

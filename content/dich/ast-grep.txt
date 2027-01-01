@@ -1,0 +1,25 @@
+# ast-grep | ast-grep/ast-grep
+
+E: ast-grep(sg)
+V: ast-grep(sg)
+
+E: ast-grep(sg) is a CLI tool for code structural search, lint, and rewriting.
+V: ast-grep(sg) là công cụ dòng lệnh để tìm, soi lỗi và viết lại code theo cấu trúc.
+
+E: ast-grep is an <1>abstract syntax tree</1> based tool to search code by pattern code. Think of it as your old-friend <2><3/></2>, but matching AST nodes instead of text. You can write patterns as if you are writing ordinary code. It will match all code that has the same syntactical structure. You can use <4/> sign + upper case letters as a <5>wildcard</5>, e.g. <6/>, to match any single AST node. Think of it as <7>regular expression dot</7> <8/>, except it is not textual.
+V: ast-grep là công cụ dựa trên <1>cây cú pháp trừu tượng</1>, tìm code bằng mẫu viết bằng chính code. Cứ coi nó như người bạn cũ <2><3/></2>, nhưng so khớp nút cú pháp thay vì chữ. Bạn viết mẫu y như viết code bình thường, và nó sẽ tìm ra mọi đoạn code có cùng cấu trúc. Dùng dấu <4/> + chữ in hoa làm <5>ký tự đại diện</5>, ví dụ <6/>, để khớp một nút bất kỳ. Nó giống <7>dấu chấm trong biểu thức chính quy</7> <8/>, chỉ khác là không tính theo chữ.
+
+E: Try the <1>online playground</1> for a taste!
+V: Thử ngay trên <1>trang chạy thử</1> cho biết!
+
+E: See more screenshots on the <1>website</1>.
+V: Xem thêm ảnh chụp trên <1>trang web</1>.
+
+E: You can install it from <1>npm</1>, <2>pip</2>, <3>cargo</3>, <4>cargo-binstall</4>, <5>homebrew</5>, <6>scoop</6>, <7>mise</7> or <8>MacPorts</8>!
+V: Bạn có thể cài từ <1>npm</1>, <2>pip</2>, <3>cargo</3>, <4>cargo-binstall</4>, <5>homebrew</5>, <6>scoop</6>, <7>mise</7> hoặc <8>MacPorts</8>!
+
+E: Installing from npm requires Node.js 20 or later.
+V: Cài từ npm cần Node.js 20 trở lên.
+
+E: Click for more installation methods
+V: Bấm để xem thêm cách cài

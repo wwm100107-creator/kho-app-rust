@@ -1,0 +1,31 @@
+# Tokio | tokio-rs/tokio
+
+E: A runtime for writing reliable, asynchronous, and slim applications with the Rust programming language. It is:
+V: Nền tảng để viết app bất đồng bộ, đáng tin và gọn nhẹ bằng Rust. Tokio:
+
+E: <1>Fast</1>: Tokio's zero-cost abstractions give you bare-metal performance.
+V: <1>Nhanh</1>: các lớp trừu tượng không tốn thêm chi phí, cho tốc độ gần như chạy thẳng trên phần cứng.
+
+E: <1>Reliable</1>: Tokio leverages Rust's ownership, type system, and concurrency model to reduce bugs and ensure thread safety.
+V: <1>Đáng tin</1>: Tokio tận dụng cơ chế sở hữu, hệ thống kiểu và cách xử lý đồng thời của Rust để bớt lỗi và an toàn đa luồng.
+
+E: <1>Scalable</1>: Tokio has a minimal footprint, and handles backpressure and cancellation naturally.
+V: <1>Mở rộng tốt</1>: Tokio tốn rất ít tài nguyên, và xử lý tự nhiên việc quá tải cũng như hủy tác vụ.
+
+E: <1>Website</1> | <2>Guides</2> | <3>API Docs</3> | <4>Chat</4>
+V: <1>Trang web</1> | <2>Hướng dẫn</2> | <3>Tài liệu API</3> | <4>Trò chuyện</4>
+
+E: Tokio is an event-driven, non-blocking I/O platform for writing asynchronous applications with the Rust programming language. At a high level, it provides a few major components:
+V: Tokio là nền tảng đọc ghi không chặn, chạy theo sự kiện, để viết app bất đồng bộ bằng Rust. Nhìn tổng thể, Tokio có vài phần chính:
+
+E: These components provide the runtime components necessary for building an asynchronous application.
+V: Các phần này là những thứ cần có để dựng một app bất đồng bộ.
+
+E: A basic TCP echo server with Tokio.
+V: Một máy chủ TCP đơn giản gửi trả lại những gì nhận được, viết bằng Tokio.
+
+E: Make sure you enable the full features of the tokio crate on Cargo.toml:
+V: Nhớ bật đủ tính năng (full) của crate tokio trong Cargo.toml:
+
+E: Then, on your main.rs:
+V: Rồi trong main.rs:

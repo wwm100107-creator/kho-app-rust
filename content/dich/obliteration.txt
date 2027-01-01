@@ -1,0 +1,25 @@
+# Obliteration | obhq/obliteration
+
+E: Obliteration is a free and open-source PlayStation 4 kernel rewritten in Rust. Our goal is not running on the PlayStation 4 but to run the dumped PlayStation 4 system software on Windows, Linux and macOS using a custom made virtualization stack optimized specifically for Obliteration.
+V: Obliteration là nhân (kernel) PlayStation 4 miễn phí, mã nguồn mở, viết lại bằng Rust. Mục tiêu không phải là chạy trên máy PlayStation 4, mà là chạy phần mềm hệ thống PlayStation 4 đã trích ra trên Windows, Linux và macOS, bằng lớp ảo hóa tự viết, tối ưu riêng cho Obliteration.
+
+E: This project started as a hard-fork from <1>Kyty</1>. Then we decided to rewrite the whole project from scratch by using Kyty and <2>Uplift</2> as a reference to help us getting started with the project.
+V: Dự án khởi đầu là bản tách hẳn từ <1>Kyty</1>. Sau đó chúng tôi quyết định viết lại toàn bộ từ đầu, lấy Kyty và <2>Uplift</2> làm tài liệu tham khảo.
+
+E: Our ultimate goal is to become a permissive free and open-source operating system optimized for gaming that can run on a variety of hardware. The reason we want to built this because:
+V: Đích cuối cùng là trở thành một hệ điều hành mã nguồn mở, giấy phép thoáng, tối ưu cho chơi game và chạy được trên nhiều loại phần cứng. Chúng tôi muốn làm điều này vì:
+
+E: Windows is bloated and Microsoft keep pushing too many things into it.
+V: Windows cồng kềnh và Microsoft cứ nhồi thêm quá nhiều thứ.
+
+E: Linux is a nightmare for beginners. Its license also making it not an ideal choice for a proprietary hardware.
+V: Linux là ác mộng với người mới. Giấy phép của nó cũng khiến nó không lý tưởng cho phần cứng đóng.
+
+E: macOS has a limited set of hardware and its price too expensive. You can get a PC with high-end graphic card at the same price.
+V: macOS chỉ chạy trên ít phần cứng và giá quá đắt. Cùng số tiền đó, bạn mua được PC có card đồ họa cao cấp.
+
+E: FreeBSD and the others was not designed for gaming. Their goal are either a server or a general desktop.
+V: FreeBSD và các hệ khác không được thiết kế cho chơi game. Chúng nhắm tới máy chủ hoặc máy tính để bàn thông thường.
+
+E: So we want to take this opportunity to go beyond a PlayStation 4 emulator since we already building an operating system kernel.
+V: Vì đằng nào cũng đang viết nhân hệ điều hành, chúng tôi muốn nhân cơ hội này đi xa hơn một trình giả lập PlayStation 4.

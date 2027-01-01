@@ -1,0 +1,19 @@
+# XERJ | xerj-org/xerj
+
+E: An AI-native search engine in one Rust binary.
+V: Công cụ tìm kiếm làm ra cho AI, gói trong một file Rust.
+
+E: XERJ in brief (v1.0.0-rc.107)
+V: XERJ nói ngắn gọn (v1.0.0-rc.107)
+
+E: A new way for AI to search for data. XERJ is a local-first search engine and MCP server for AI agents (<1/>).
+V: Một cách mới để AI tìm dữ liệu. XERJ là công cụ tìm kiếm kiêm MCP server cho AI agent, chạy ngay trên máy (<1/>).
+
+E: <1>Benchmarks (<2/>):</1> -88.1% wire tokens vs raw JSON across the 16-harness x 10-use-case release gate (LEANE Default: 686 vs 5,785 o200k tokens), -65.3% wire tokens and 3x fewer turns vs plain grep (Antigravity 5-task harness), and -99.3% Claude Code PostToolUse Grep compaction. Reference coding: 6.5x cheaper runs ($21.90 to $3.38), 21/21 tasks solved vs 1/21 from model memory alone, and 2.7x fewer output tokens at 16/16 solve rate. Engine speed: 55 wins, 26 ties, 4 losses on the 88-cell Elasticsearch 8.x board; 0.32 ms cold kNN@10 vs Qdrant 0.87 ms, Weaviate 1.45 ms, Meilisearch 2.10 ms; 11.7 ms single-index identifier lookup vs Zoekt 15.3 ms and cold ripgrep 260 ms.
+V: <1>Kết quả đo (<2/>):</1> giảm 88,1% số token truyền đi so với JSON thô, trên bộ kiểm trước khi phát hành gồm 16 công cụ x 10 việc (LEANE mặc định: 686 so với 5.785 token o200k); giảm 65,3% token truyền đi và ít hơn 3 lần số lượt so với grep thường (bộ 5 việc của Antigravity); và rút gọn 99,3% kết quả Grep ở PostToolUse của Claude Code. Viết code theo mẫu: chi phí rẻ hơn 6,5 lần (từ 21,90 USD còn 3,38 USD), làm được 21/21 việc so với 1/21 khi mô hình chỉ dựa vào trí nhớ, và ít hơn 2,7 lần token đầu ra ở mức 16/16 việc làm được. Tốc độ engine: thắng 55, hòa 26, thua 4 trên bảng 88 ô so với Elasticsearch 8.x; kNN@10 lần đầu 0,32 ms, so với Qdrant 0,87 ms, Weaviate 1,45 ms, Meilisearch 2,10 ms; tra tên trong một chỉ mục 11,7 ms, so với Zoekt 15,3 ms và ripgrep chạy lần đầu 260 ms.
+
+E: <1>Use cases (<2/>):</1> Local MCP search for 16 coding-agent harnesses with native grep-rewriting hooks; zero-config <3/> across 36 code languages (tree-sitter), Markdown docs, SQL DDL/schemas, Protobuf, GraphQL, Terraform/HCL, OpenAPI, Kubernetes YAML, JSONL/CSV, PDFs, and logs; hybrid BM25 + HNSW vector search with built-in offline embedder (<4/>), per-agent memory (<5/>), offline Corpus Hub packs (<6/>), on-prem RAG (including Cohere), AI security review, log/observability analytics, Elasticsearch 8.x replacement (1,574 ES-YAML conformance tests passed, 0 failed), and optional local neurosymbolic Q&A (Query-1 / Query-1.5 over <7/>).
+V: <1>Dùng để (<2/>):</1> Tìm kiếm trên máy qua MCP cho 16 công cụ agent viết code, tự chuyển lệnh grep sang XERJ; <3/> không cần cấu hình cho 36 ngôn ngữ lập trình (tree-sitter), tài liệu Markdown, cấu trúc SQL, Protobuf, GraphQL, Terraform/HCL, OpenAPI, YAML của Kubernetes, JSONL/CSV, PDF và log; tìm kết hợp BM25 + vector HNSW với bộ tạo embedding có sẵn, không cần mạng (<4/>), trí nhớ riêng cho từng agent (<5/>), gói Corpus Hub dùng khi không có mạng (<6/>), RAG trên máy chủ riêng (kể cả Cohere), rà soát bảo mật cho AI, phân tích log và theo dõi hệ thống, thay cho Elasticsearch 8.x (vượt qua 1.574 bài thử tương thích ES-YAML, 0 bài hỏng), và hỏi đáp neurosymbolic trên máy nếu muốn (Query-1 / Query-1.5 qua <7/>).
+
+E: <1>Sharing</1> for <2/>: read-only guest access to one indexed folder through a link and a passcode, what a guest can and cannot reach, and the threat model.
+V: <1>Chia sẻ</1>, cho lệnh <2/>: cho khách xem (chỉ đọc) một thư mục đã lập chỉ mục qua link và mã truy cập, khách vào được và không vào được những gì, cùng mô hình mối đe dọa.

@@ -1,0 +1,19 @@
+# mold | rui314/mold
+
+E: mold: A Modern Linker
+V: mold: trình liên kết hiện đại
+
+E: mold is a high-performance drop-in replacement for existing Unix linkers, designed to speed up builds. In our August 2026 benchmarks, it links 4.9x faster than <1>LLVM lld</1> and 1.9x faster than <2>wild</2> at the median; see <3>Benchmark</3> for the full results.
+V: mold là trình liên kết (linker) hiệu năng cao, thay thẳng cho các trình liên kết Unix sẵn có, giúp build nhanh hơn. Trong lần đo tháng 8/2026 của chúng tôi, tính theo trung vị, nó liên kết nhanh gấp 4,9 lần <1>LLVM lld</1> và 1,9 lần <2>wild</2>; kết quả đầy đủ ở <3>Benchmark</3>.
+
+E: mold is written by the original developer of LLVM lld, the linker that Android, Chrome, FreeBSD, PlayStation, Nintendo Switch, and other production systems are built with. mold started as an effort to build an even faster linker from scratch, free of the architectural limits its author had run into while optimizing lld. It has been in production use since 2021, and today it is the default linker of many large open-source projects and is used internally by many companies.
+V: mold do người đầu tiên viết LLVM lld làm ra; lld là trình liên kết dùng để build Android, Chrome, FreeBSD, PlayStation, Nintendo Switch và nhiều hệ thống lớn khác. mold bắt đầu từ ý muốn viết lại từ đầu một trình liên kết còn nhanh hơn, không vướng những giới hạn kiến trúc mà tác giả gặp khi tối ưu lld. mold được dùng thật từ năm 2021, hiện là trình liên kết mặc định của nhiều dự án mã nguồn mở lớn và được nhiều công ty dùng nội bộ.
+
+E: mold supports x86-64, i386, ARM 32/64, RISC-V 32/64, PowerPC 32/64, s390x, LoongArch 32/64, MIPS O32/N32/N64, SPARC64, m68k, and SH-4.
+V: mold hỗ trợ x86-64, i386, ARM 32/64, RISC-V 32/64, PowerPC 32/64, s390x, LoongArch 32/64, MIPS O32/N32/N64, SPARC64, m68k và SH-4.
+
+E: mold can also link programs for macOS and <1>Windows</1>. These two are still in beta.
+V: mold cũng liên kết được chương trình cho macOS và <1>Windows</1>. Hai phần này vẫn đang beta.
+
+E: Why does linking speed matter?
+V: Vì sao tốc độ liên kết lại quan trọng?

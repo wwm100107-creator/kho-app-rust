@@ -1,0 +1,10 @@
+# Git AI | git-ai-project/git-ai
+
+E: Git AI is an open source git extension that tracks the AI-generated code in your repositories. After installing the extension, every line of AI code is linked to the <1>agent, model, and prompts</1> that generated it — so you never lose the intent, requirements, and architecture decisions behind your code.
+V: Git AI là phần mở rộng mã nguồn mở cho git, theo dõi đoạn code do AI tạo trong repo của bạn. Sau khi cài, mỗi dòng code do AI viết được gắn với <1>agent, mô hình và prompt</1> đã tạo ra nó, nên bạn không bao giờ mất ý định, yêu cầu và quyết định kiến trúc đằng sau code.
+
+E: <1>Just prompt and commit</1> — no workflow changes:
+V: <1>Cứ viết prompt rồi commit</1>, không phải đổi cách làm việc:
+
+E: Background Agents
+V: Agent chạy nền

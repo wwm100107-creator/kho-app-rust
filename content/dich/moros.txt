@@ -1,0 +1,34 @@
+# MOROS | vinc/moros
+
+E: MOROS: Obscure Rust Operating System
+V: MOROS: Obscure Rust Operating System
+
+E: MOROS is a text-based hobby operating system written in Rust by <1>Vincent Ollivier</1>.
+V: MOROS là hệ điều hành chạy bằng chữ, viết bằng Rust, do <1>Vincent Ollivier</1> làm cho vui.
+
+E: It targets computers with a x86-64 architecture and a BIOS, drawing inspiration from Unix, Plan 9, and DOS to provide a simple and efficient environment for computing and communication from the command line.
+V: Nó dành cho máy tính kiến trúc x86-64 có BIOS, lấy cảm hứng từ Unix, Plan 9 và DOS, để có một môi trường đơn giản và hiệu quả cho việc tính toán và liên lạc từ dòng lệnh.
+
+E: This project started from the <1>seventh post</1> of the second edition of <2>Writing an OS in Rust</2> by Philipp Oppermann and aims to showcase what can be accomplished after completing an OSDev tutorial, while reading the <3>OSDev wiki</3> along with many open source kernels.
+V: Dự án bắt đầu từ <1>bài thứ bảy</1> trong loạt <2>Writing an OS in Rust</2> (bản thứ hai) của Philipp Oppermann, và muốn cho thấy có thể làm được gì sau khi học xong một hướng dẫn viết hệ điều hành, vừa đọc <3>OSDev wiki</3> vừa đọc nhiều nhân mã nguồn mở.
+
+E: <1>Note:</1> the kernel is currently being refactored to support the i686 architecture in addition to x86-64.
+V: <1>Lưu ý:</1> nhân đang được sửa cấu trúc để hỗ trợ kiến trúc i686 bên cạnh x86-64.
+
+E: External bootloader (using <1>bootloader</1>)
+V: Trình khởi động bên ngoài (dùng <1>bootloader</1>)
+
+E: AMD64 CPU support (using <1>x86_64</1>)
+V: Hỗ trợ CPU AMD64 (dùng <1>x86_64</1>)
+
+E: PS/2 keyboard with customizable layout (using <1>pc-keyboard</1>)
+V: Bàn phím PS/2, đổi được sơ đồ phím (dùng <1>pc-keyboard</1>)
+
+E: VGA text mode and 320x200 graphics buffer (for games and images) with customizable font and color palette
+V: Chế độ chữ VGA và đồ họa 320x200 (cho game và ảnh), tùy chỉnh được phông chữ và bảng màu
+
+E: Serial output (using <1>uart_16550</1>)
+V: Xuất ra cổng nối tiếp (dùng <1>uart_16550</1>)
+
+E: Heap allocation (using <1>linked_list_allocator</1>)
+V: Cấp phát bộ nhớ heap (dùng <1>linked_list_allocator</1>)

@@ -1,0 +1,25 @@
+# RMK | rmk-rs/rmk
+
+E: A modern, easy-to-use, and feature-rich keyboard firmware written in Rust.
+V: Firmware bàn phím hiện đại, dễ dùng, nhiều tính năng, viết bằng Rust.
+
+E: 👉 Join our <1>Discord server</1> for discussions, support, and community collaboration!
+V: 👉 Vào <1>Discord</1> của chúng tôi để trò chuyện, nhờ hỗ trợ và cùng làm với cộng đồng!
+
+E: <1>Broad microcontroller compatibility</1>: Leveraging <2>embassy</2>, RMK supports a comprehensive range of microcontrollers, including stm32, nRF, rp2040(w), esp32, etc
+V: <1>Chạy trên nhiều vi điều khiển</1>: nhờ <2>embassy</2>, RMK hỗ trợ rất nhiều vi điều khiển, gồm stm32, nRF, rp2040(w), esp32…
+
+E: <1>Dynamic keymap customization</1>: RMK offers real-time keymap modifications through <2>Vial</2>, or its native <3>Rynk</3> protocol (experimental). You can even edit keymaps over BLE connections wirelessly
+V: <1>Đổi sơ đồ phím tức thì</1>: RMK cho bạn sửa sơ đồ phím ngay lúc dùng qua <2>Vial</2>, hoặc qua giao thức riêng <3>Rynk</3> (thử nghiệm). Sửa không dây qua BLE cũng được
+
+E: <1>Advanced keyboard functionality</1>: RMK comes with lots of advanced keyboard features by default, including layer switching, media controls, system commands, mouse control, and more
+V: <1>Tính năng bàn phím nâng cao</1>: RMK có sẵn nhiều tính năng nâng cao, gồm chuyển lớp phím, điều khiển nhạc và phim, lệnh hệ thống, điều khiển chuột và nhiều thứ khác
+
+E: <1>Wireless connectivity</1>: BLE wireless support with automatic reconnection and multi-device capabilities for nRF52, nRF54, esp32, Pi Pico W and SF32LB52 microcontrollers, tested on nRF52840, nRF54L15, nRF54LM20, esp32c3, esp32c6, esp32h2, esp32s3, Pi Pico W
+V: <1>Kết nối không dây</1>: hỗ trợ BLE, tự kết nối lại và dùng với nhiều thiết bị, cho các vi điều khiển nRF52, nRF54, esp32, Pi Pico W và SF32LB52; đã thử trên nRF52840, nRF54L15, nRF54LM20, esp32c3, esp32c6, esp32h2, esp32s3, Pi Pico W
+
+E: <1>Easy configuration</1>: RMK simplifies keyboard development through a single <2/> configuration file. For Rust enthusiasts, the firmware remains highly customizable using Rust code
+V: <1>Cấu hình dễ</1>: RMK giúp làm bàn phím đơn giản hơn với một file cấu hình <2/> duy nhất. Nếu thích Rust, bạn vẫn tùy chỉnh sâu firmware bằng code Rust
+
+E: <1>Optimized performance</1>: RMK achieves approximately 2ms latency in wired mode and 10ms in wireless mode. With the <2/> feature enabled, power consumption is significantly reduced—a 2000mAh battery can power your keyboard for several months
+V: <1>Hiệu năng tối ưu</1>: RMK có độ trễ khoảng 2ms khi cắm dây và 10ms khi không dây. Bật tính năng <2/> thì điện tiêu thụ giảm đáng kể: pin 2000mAh dùng cho bàn phím được vài tháng

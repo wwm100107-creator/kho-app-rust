@@ -1,0 +1,31 @@
+# pastel | sharkdp/pastel
+
+E: <1/> is a command-line tool to generate, analyze, convert and manipulate colors. It supports many different color formats and color spaces like RGB (sRGB), HSL, CIELAB, CIELCh as well as ANSI 8-bit and 24-bit representations.
+V: <1/> là công cụ dòng lệnh để tạo, phân tích, chuyển đổi và chỉnh màu. Nó hỗ trợ nhiều định dạng và không gian màu như RGB (sRGB), HSL, CIELAB, CIELCh, cùng dạng ANSI 8 bit và 24 bit.
+
+E: In action
+V: Xem thử
+
+E: <1/> provides a number of commands like <2/>, <3/> or <4/>. To see a complete list, you can simply run
+V: <1/> có nhiều lệnh như <2/>, <3/> hay <4/>. Để xem danh sách đầy đủ, chỉ cần chạy
+
+E: To get more information about a specific subcommand (say <1/>), you can call <2/> or <3/>.
+V: Muốn biết thêm về một lệnh con (ví dụ <1/>), gọi <2/> hoặc <3/>.
+
+E: Composition
+V: Ghép lệnh
+
+E: Many <1/> commands can be composed by piping the output of one command to another, for example:
+V: Nhiều lệnh <1/> ghép được với nhau bằng cách nối kết quả của lệnh này sang lệnh kia, ví dụ:
+
+E: Specifying colors
+V: Cách ghi màu
+
+E: Colors can be specified in many different formats:
+V: Màu có thể ghi theo nhiều định dạng:
+
+E: Colors can be passed as positional arguments, for example:
+V: Có thể đưa màu vào làm tham số, ví dụ:
+
+E: They can also be read from standard input. So this is equivalent:
+V: Cũng có thể đọc từ đầu vào chuẩn. Nên lệnh này cho kết quả tương đương:

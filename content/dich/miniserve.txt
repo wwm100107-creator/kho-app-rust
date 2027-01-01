@@ -1,0 +1,28 @@
+# miniserve | svenstaro/miniserve
+
+E: miniserve - a CLI tool to serve files and dirs over HTTP
+V: miniserve - công cụ dòng lệnh chia sẻ file và thư mục qua HTTP
+
+E: <1>For when you really just want to serve some files over HTTP right now!</1>
+V: <1>Dành cho lúc bạn chỉ muốn đưa vài file lên HTTP ngay bây giờ!</1>
+
+E: <1>miniserve</1> is a small, self-contained cross-platform CLI tool that allows you to just grab the binary and serve some file(s) via HTTP. Sometimes this is just a more practical and quick way than doing things properly.
+V: <1>miniserve</1> là công cụ dòng lệnh nhỏ, độc lập, chạy trên nhiều hệ điều hành: lấy file chạy về là chia sẻ được file qua HTTP. Đôi khi cách này tiện và nhanh hơn làm bài bản.
+
+E: Serve a directory:
+V: Chia sẻ một thư mục:
+
+E: Serve a single file:
+V: Chia sẻ một file:
+
+E: Set a custom index file to serve instead of a file listing:
+V: Chọn file mở đầu riêng thay cho danh sách file:
+
+E: Serve an SPA (Single Page Application) so that non-existent paths are forwarded to the SPA's router instead
+V: Chạy một SPA (app web một trang), để đường dẫn không có thật được chuyển cho bộ định tuyến của SPA
+
+E: Require username/password:
+V: Bắt nhập tên và mật khẩu:
+
+E: Require username/password as hash:
+V: Bắt nhập tên và mật khẩu dạng băm:

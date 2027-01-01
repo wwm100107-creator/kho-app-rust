@@ -1,0 +1,31 @@
+# Koharu | koharu-rs/koharu
+
+E: ML-powered manga translator, written in <1>Rust</1>.
+V: App dịch truyện tranh bằng máy học, viết bằng <1>Rust</1>.
+
+E: <1>Getting Started</1> · <2>Docs</2> · <3>Bug reports</3> · <4>Discord</4>
+V: <1>Bắt đầu</1> · <2>Tài liệu</2> · <3>Báo lỗi</3> · <4>Discord</4>
+
+E: Koharu introduces a local-first workflow for manga translation, utilizing the power of ML to automate the process. It combines the capabilities of object detection, OCR, inpainting, and LLMs to create a seamless translation experience.
+V: Koharu đưa ra cách dịch truyện tranh ngay trên máy, dùng máy học để tự động hóa. App kết hợp nhận diện đối tượng, đọc chữ trong ảnh (OCR), vẽ bù nền và LLM để việc dịch trôi chảy từ đầu tới cuối.
+
+E: Koharu runs its vision models and LLMs <1>locally</1> on your machine to keep your data private and secure.
+V: Koharu chạy các mô hình thị giác và LLM <1>ngay trên máy</1> bạn, nên dữ liệu luôn riêng tư và an toàn.
+
+E: Join our <1>Discord server</1> for support and discussion.
+V: Vào <1>máy chủ Discord</1> của chúng tôi để được hỗ trợ và trao đổi.
+
+E: <1>Projects</1> from PNG, JPEG, WebP, AVIF, and JPEG XL images, archives, and PDFs, with long webtoon strips cut into pages and embedded ICC profiles, such as Adobe RGB, converted to sRGB
+V: <1>Dự án</1> mở từ ảnh PNG, JPEG, WebP, AVIF và JPEG XL, file nén và PDF; truyện webtoon dài được cắt thành trang, và hồ sơ màu ICC nhúng sẵn như Adobe RGB được chuyển sang sRGB
+
+E: <1>Gallery</1> for finding series on built-in manga sites and opening a chapter as a project
+V: <1>Thư viện</1> để tìm truyện trên các trang truyện có sẵn trong app và mở một chương thành dự án
+
+E: <1>Selective pipeline</1> for detection, OCR, translation, and inpainting at page or project scope
+V: <1>Chọn từng bước</1> cho nhận diện, OCR, dịch và vẽ bù nền, áp dụng cho một trang hoặc cả dự án
+
+E: <1>Detection, segmentation, and OCR</1> for panels, speech bubbles, text, and sound effects, reading Japanese, Chinese, Korean, and English manga text
+V: <1>Nhận diện, tách vùng và OCR</1> cho khung truyện, bóng thoại, chữ và hiệu ứng âm thanh; đọc được chữ trong truyện Nhật, Trung, Hàn và Anh
+
+E: <1>Local GGUF inference and hosted providers</1> for LLM translation, including ChatGPT, GitHub Copilot, and Grok sign-in
+V: <1>Chạy mô hình GGUF trên máy hoặc dùng dịch vụ trên mạng</1> để dịch bằng LLM, có cả đăng nhập ChatGPT, GitHub Copilot và Grok

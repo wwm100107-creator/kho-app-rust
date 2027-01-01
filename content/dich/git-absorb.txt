@@ -1,0 +1,13 @@
+# git-absorb | tummychow/git-absorb
+
+E: This is a port of Facebook's <1><2/></1>, which I first read about on <3>mozilla.dev.version-control</3>:
+V: Đây là bản chuyển của <1><2/></1> của Facebook, thứ mình đọc được lần đầu trên <3>mozilla.dev.version-control</3>:
+
+E: Facebook demoed <1/> which is probably the coolest workflow enhancement I've seen to version control in years. Essentially, when your working directory has uncommitted changes on top of draft changesets, you can run <2/> and the uncommitted modifications are automagically folded ("absorbed") into the appropriate draft ancestor changesets. This is essentially doing <3/> + "roll" actions without having to make a commit or manually make history modification rules. The command essentially looks at the lines that were modified, finds a changeset modifying those lines, and amends that changeset to include your uncommitted changes. If the changes can't be made without conflicts, they remain uncommitted. This workflow is insanely useful for things like applying review feedback. You just make file changes, run <4/> and the mapping of changes to commits sorts itself out. It is magical.
+V: Facebook đã trình diễn <1/>, có lẽ là cải tiến hay nhất cho việc quản lý phiên bản mà mình thấy trong nhiều năm. Nói gọn: khi thư mục làm việc có thay đổi chưa commit nằm trên các commit nháp, bạn chạy <2/> và những thay đổi đó tự động được gộp ("hấp thụ") vào đúng commit nháp trước đó. Nó giống như chạy <3/> + "roll" mà không phải tạo commit hay tự viết quy tắc sửa lịch sử. Lệnh này xem những dòng đã sửa, tìm commit từng sửa các dòng đó, rồi bổ sung thay đổi của bạn vào commit ấy. Nếu không làm được mà không xung đột, thay đổi vẫn để nguyên chưa commit. Cách làm này cực kỳ hữu ích cho những việc như sửa theo góp ý duyệt code. Bạn chỉ cần sửa file, chạy <4/>, và thay đổi nào về commit nào tự nó lo. Thật kỳ diệu.
+
+E: Elevator Pitch
+V: Giới thiệu nhanh
+
+E: You have a feature branch with a few commits. Your teammate reviewed the branch and pointed out a few bugs. You have fixes for the bugs, but you don't want to shove them all into an opaque commit that says <1/>, because you believe in atomic commits. Instead of manually finding commit SHAs for <2/>, or running a manual interactive rebase, do this:
+V: Bạn có một nhánh tính năng với vài commit. Đồng đội duyệt nhánh và chỉ ra vài lỗi. Bạn đã có bản sửa, nhưng không muốn nhét hết vào một commit mù mờ ghi <1/>, vì bạn tin vào commit gọn từng việc. Thay vì tự tìm mã SHA của commit cho <2/>, hoặc chạy rebase tương tác bằng tay, hãy làm thế này:

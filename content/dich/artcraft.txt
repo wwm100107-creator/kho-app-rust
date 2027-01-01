@@ -1,0 +1,31 @@
+# ArtCraft | storytold/artcraft
+
+E: <1>The IDE for artists.</1>
+V: <1>IDE dành cho người làm nghệ thuật.</1>
+
+E: <1>Watch the two-minute ArtCraft demo on YouTube</1>
+V: <1>Xem video giới thiệu ArtCraft dài hai phút trên YouTube</1>
+
+E: <1>Download ArtCraft</1> · <2>GitHub releases</2> · <3>Build from source</3>
+V: <1>Tải ArtCraft</1> · <2>Bản phát hành trên GitHub</2> · <3>Tự build từ mã nguồn</3>
+
+E: ArtCraft is the IDE for interactive AI image and video creation. Compose in 2D, stage scenes in 3D, and choose the models that fit your work. Turn prompting into <1>crafting</1> with visual tools for precise, repeatable results.
+V: ArtCraft là môi trường làm việc để tạo ảnh và video bằng AI theo kiểu tương tác. Bạn bố cục trong 2D, dựng cảnh trong 3D, và chọn mô hình hợp với việc của mình. Công cụ trực quan giúp biến việc gõ prompt thành <1>chế tác</1>, cho kết quả chính xác và lặp lại được.
+
+E: Show, Don't Tell: Advanced Crafting Features
+V: Xem tận mắt: các tính năng nâng cao
+
+E: Artists need control over composition, character identity, and camera placement. Build the scene before you generate it. Click any preview to view it at full size.
+V: Người làm nghệ thuật cần kiểm soát bố cục, diện mạo nhân vật và góc máy. Hãy dựng cảnh trước khi tạo ảnh. Bấm vào ảnh xem trước để xem cỡ đầy đủ.
+
+E: <1>Image to Location</1><2/>Place virtual actors in a consistent environment and plan multiple shots in the same room.
+V: <1>Từ ảnh tới bối cảnh</1><2/>Đặt diễn viên ảo vào một không gian nhất quán và lên kế hoạch nhiều cảnh quay trong cùng căn phòng.
+
+E: <1>3D Image Compositing</1><2/>Layer backdrops, foregrounds, and props in 3D to build compositions with depth.
+V: <1>Ghép ảnh trong 3D</1><2/>Xếp phông nền, tiền cảnh và đạo cụ trong 3D để bố cục có chiều sâu.
+
+E: <1>2D Image Compositing</1><2/>Compose a scene with image layers, background removal, and drawing tools.
+V: <1>Ghép ảnh trong 2D</1><2/>Dựng cảnh bằng các layer ảnh, xóa nền và công cụ vẽ.
+
+E: <1>Image to 3D Mesh</1><2/>Turn an image into a 3D object you can position, rotate, and frame precisely.
+V: <1>Từ ảnh thành khối 3D</1><2/>Biến ảnh thành vật thể 3D để đặt, xoay và căn khung chính xác.

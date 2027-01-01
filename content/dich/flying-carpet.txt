@@ -1,0 +1,34 @@
+# Flying Carpet | spieglt/FlyingCarpet
+
+E: Version 10 adds a Shared Network mode, for when you want to use a preexisting WiFi or wired network rather than create a hotspot.
+V: Bản 10 thêm chế độ Shared Network, để dùng khi bạn muốn đi qua mạng WiFi hoặc mạng dây có sẵn thay vì tạo điểm phát (hotspot).
+
+E: <1>Version 10 is a breaking change:</1> devices running version 10 cannot transfer with version 9 or earlier — you'll get a version-mismatch message instead. Update Flying Carpet on every device you transfer between.
+V: <1>Bản 10 không dùng chung được với bản cũ:</1> máy chạy bản 10 không gửi nhận được với bản 9 trở về trước, bạn sẽ thấy thông báo lệch phiên bản. Hãy cập nhật Flying Carpet trên mọi thiết bị mà bạn gửi nhận.
+
+E: Download for Android:
+V: Tải cho Android:
+
+E: Or if you prefer to sideload, the APK is available on the <1>releases</1> page.
+V: Nếu muốn tự cài ngoài cửa hàng, bạn lấy file APK ở trang <1>phát hành</1>.
+
+E: Download for iOS:
+V: Tải cho iOS:
+
+E: Or search the App Store for "Flying Carpet File Transfer".
+V: Hoặc tìm "Flying Carpet File Transfer" trên App Store.
+
+E: Linux, macOS, and Windows versions are available on the <1>releases</1> page. Installers and standalone executable versions available.
+V: Các bản cho Linux, macOS và Windows có ở trang <1>phát hành</1>. Có cả bộ cài lẫn file chạy ngay không cần cài.
+
+E: On Windows, you can also run <1/> in PowerShell.
+V: Trên Windows, bạn cũng có thể chạy <1/> trong PowerShell.
+
+E: Flying Carpet
+V: Flying Carpet
+
+E: Send and receive files between Android, iOS, Linux, macOS, and Windows: either over ad hoc WiFi with one device acting as hotspot, or over a network shared by both devices. No internet or cell connection required, just two devices with WiFi or ethernet (and optionally Bluetooth) chips (in close range if using hotspot mode).
+V: Gửi và nhận file giữa Android, iOS, Linux, macOS và Windows: hoặc qua WiFi nối trực tiếp, một máy làm điểm phát, hoặc qua mạng mà cả hai máy cùng dùng. Không cần Internet hay sóng di động, chỉ cần hai máy có chip WiFi hoặc cổng mạng (có thể thêm Bluetooth), và ở gần nhau nếu dùng chế độ điểm phát.
+
+E: Don't have a flash drive? Don't have access to a wireless network? Need to move a file larger than 2GB between different filesystems but don't want to set up a network share? Try it out!
+V: Không có USB? Không có mạng không dây? Cần chuyển file hơn 2GB giữa các hệ thống file khác nhau mà ngại thiết lập thư mục chia sẻ? Dùng thử xem!

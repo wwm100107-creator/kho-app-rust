@@ -1,0 +1,19 @@
+# Harper | Automattic/harper
+
+E: Harper is an English grammar checker designed to be <1>just right.</1> I created it after years of dealing with the shortcomings of the competition.
+V: Harper là công cụ kiểm ngữ pháp tiếng Anh, được làm ra để <1>vừa đủ.</1> Mình tạo ra nó sau nhiều năm chịu đựng khuyết điểm của các công cụ khác.
+
+E: Grammarly was too expensive and too overbearing. Its suggestions lacked context, and were often just plain <1>wrong</1>. Not to mention: it's a privacy nightmare. Everything you write with Grammarly is sent to their servers. Their privacy policy claims they don't sell the data, but that doesn't mean they don't use it to train large language models and god knows what else. Not only that, but the round-trip-time of the network request makes revising your work all the more tedious.
+V: Grammarly quá đắt và quá áp đặt. Gợi ý của nó thiếu ngữ cảnh, nhiều khi <1>sai</1> hẳn. Chưa kể: đó là cơn ác mộng về riêng tư. Mọi thứ bạn viết với Grammarly đều được gửi về máy chủ của họ. Chính sách của họ nói không bán dữ liệu, nhưng không có nghĩa là họ không dùng nó để huấn luyện mô hình ngôn ngữ lớn và những việc trời mới biết. Không chỉ vậy, thời gian chờ gửi đi rồi nhận về càng khiến việc sửa bài thêm mệt.
+
+E: LanguageTool is great, if you have gigabytes of RAM to spare and are willing to download the ~16GB n-gram dataset. Besides the memory requirements, I found LanguageTool too slow: it would take several seconds to lint even a moderate-size document.
+V: LanguageTool rất tốt, nếu bạn có dư vài gigabyte RAM và chịu tải bộ dữ liệu n-gram khoảng 16GB. Ngoài chuyện tốn bộ nhớ, mình thấy LanguageTool quá chậm: mất vài giây để soi cả một tài liệu cỡ vừa.
+
+E: That's why I created Harper: it is the grammar checker that fits my needs. Not only does it take milliseconds to lint a document, take less than 1/50th of LanguageTool's memory footprint, but it is also completely private.
+V: Vì thế mình làm ra Harper: công cụ kiểm ngữ pháp vừa ý mình. Nó soi một tài liệu chỉ trong vài mili giây, tốn chưa tới 1/50 bộ nhớ của LanguageTool, và hoàn toàn riêng tư.
+
+E: Harper is even small enough to load via <1>WebAssembly.</1>
+V: Harper còn nhỏ tới mức nạp được qua <1>WebAssembly.</1>
+
+E: Harper currently only supports English, but the core is extensible to support other languages, so we welcome contributions that allow for other language support.
+V: Harper hiện chỉ hỗ trợ tiếng Anh, nhưng phần lõi mở rộng được cho ngôn ngữ khác, nên chúng tôi rất mong nhận đóng góp thêm ngôn ngữ mới.

@@ -1,0 +1,28 @@
+# Anarlog | fastrepl/anarlog
+
+E: <1>The local-first, open-source AI notepad for meetings.</1>
+V: <1>Sổ ghi chú cuộc họp có AI, mã nguồn mở, dữ liệu nằm trên máy bạn.</1>
+
+E: <1>Website</1> • <2>Download</2> • <3>Docs</3> • <4>EU & GDPR</4> • <5>Security</5> • <6>Discord</6> • <7>r/anarlog</7> • <8>@anarlogapp</8>
+V: <1>Trang web</1> • <2>Tải về</2> • <3>Tài liệu</3> • <4>EU và GDPR</4> • <5>Bảo mật</5> • <6>Discord</6> • <7>r/anarlog</7> • <8>@anarlogapp</8>
+
+E: On macOS 15 or later:
+V: Trên macOS 15 trở lên:
+
+E: On Windows 10 or 11, x64 (beta), in PowerShell:
+V: Trên Windows 10 hoặc 11, x64 (beta), chạy trong PowerShell:
+
+E: The first command adds the Microsoft Visual C++ runtime that anarlog needs. The second installs anarlog from Microsoft Store.
+V: Lệnh đầu thêm bộ Microsoft Visual C++ runtime mà anarlog cần. Lệnh thứ hai cài anarlog từ Microsoft Store.
+
+E: On Linux (beta), copy the commands for <1>Debian and Ubuntu</1>, <2>Arch Linux</2>, or <3>another distribution</3>.
+V: Trên Linux (beta), chép lệnh dành cho <1>Debian và Ubuntu</1>, <2>Arch Linux</2>, hoặc <3>bản phân phối khác</3>.
+
+E: Windows and Linux builds (beta) and the macOS DMG are on <1>anarlog.so/download</1>. Every option is under <2>Install</2>.
+V: Bản cho Windows và Linux (beta) và file DMG cho macOS có ở <1>anarlog.so/download</1>. Mọi cách cài nằm trong mục <2>Install</2>.
+
+E: anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database.
+V: anarlog là lựa chọn mã nguồn mở thay cho Granola. App ghi chú cuộc họp mà không cần đưa bot vào cuộc gọi: nó nghe âm thanh của máy, có thể chép lời ngay trên máy bạn, và giữ ghi chú trong một cơ sở dữ liệu SQLite trên máy.
+
+E: If anarlog fits how you work, <1>star the repository</1>. It helps other people find it.
+V: Nếu anarlog hợp với cách làm việc của bạn, hãy <1>tặng repo một sao</1>. Việc đó giúp người khác tìm thấy app.

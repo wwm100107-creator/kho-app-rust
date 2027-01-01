@@ -1,0 +1,31 @@
+# Rig | 0xPlaygrounds/rig
+
+E: Rig is a harness: a Rust library for writing AI agents, and a coding agent built on top of it.
+V: Rig gồm một thư viện Rust để viết AI agent, và một agent viết code xây trên chính thư viện đó.
+
+E: The coding agent
+V: Agent viết code
+
+E: A terminal coding agent you can take apart. Its tools, commands, sessions, sign-in and terminal view are each a Bevy plugin, so any of them can be turned off, replaced or added to. Change one, and <1/> rebuilds the agent around you while the session carries on.
+V: Agent viết code trong terminal mà bạn tháo rời ra được. Công cụ, lệnh, phiên, đăng nhập và khung hiển thị của nó đều là plugin Bevy, nên phần nào cũng tắt, thay hoặc thêm được. Đổi một phần, <1/> sẽ build lại agent ngay quanh bạn trong khi phiên vẫn tiếp tục.
+
+E: It runs on Linux and macOS with Rust 1.97.1 or newer.
+V: Chạy trên Linux và macOS, cần Rust 1.97.1 trở lên.
+
+E: <1/> lists the plugins and turns each one on or off.
+V: <1/> liệt kê các plugin và bật tắt từng cái.
+
+E: <1/> lists every command.
+V: <1/> liệt kê mọi lệnh.
+
+E: <1/> answers one prompt and exits. Add <2/> to get the run as JSON lines.
+V: <1/> trả lời một câu rồi thoát. Thêm <2/> để nhận kết quả theo từng dòng JSON.
+
+E: <1/> stays running for a script or another agent to drive: one request per line on stdin, one event per line on stdout, until stdin closes. <2/> prints the whole protocol.
+V: <1/> chạy liên tục để script hoặc agent khác điều khiển: mỗi yêu cầu một dòng ở stdin, mỗi sự kiện một dòng ở stdout, cho tới khi stdin đóng. <2/> in ra toàn bộ giao thức.
+
+E: The <1>agent guide</1> covers the rest, and the <2>plugin guide</2> shows how to write a plugin.
+V: Phần còn lại xem trong <1>hướng dẫn agent</1>, còn <2>hướng dẫn plugin</2> chỉ cách viết plugin.
+
+E: Already paying for another coding agent? The optional <1><2/></1> plugin uses Claude Code, Codex, Grok Build, Antigravity, Muse or Copilot CLI as a model provider, with that program's own sign-in and no API key. Rig keeps the conversation and tools.
+V: Bạn đang trả tiền cho một agent viết code khác? Plugin tùy chọn <1><2/></1> dùng Claude Code, Codex, Grok Build, Antigravity, Muse hoặc Copilot CLI làm nguồn mô hình, bằng chính tài khoản đã đăng nhập ở app đó, không cần API key. Rig vẫn giữ cuộc trò chuyện và công cụ.

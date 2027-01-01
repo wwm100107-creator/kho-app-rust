@@ -1,0 +1,34 @@
+# Windhawk | ramensoftware/windhawk
+
+E: <1>The customization marketplace for Windows and programs.</1> Customize the Windows taskbar, Start menu, File Explorer and more with community-made mods, or create your own in C++.
+V: <1>Kho bản tùy biến cho Windows và các chương trình.</1> Tùy biến taskbar, menu Start, File Explorer của Windows và nhiều thứ khác bằng các mod do cộng đồng làm, hoặc tự viết mod bằng C++.
+
+E: Download the installer from <1>the official website</1> or from <2>GitHub Releases</2>. The installer can also extract a portable version.
+V: Tải bộ cài từ <1>trang web chính thức</1> hoặc từ <2>GitHub Releases</2>. Bộ cài cũng có thể giải nén ra bản portable.
+
+E: Windhawk can also be installed with winget:
+V: Cũng có thể cài Windhawk bằng winget:
+
+E: Browse and install mods from a catalog of community-made mods. The source code of every mod is available to view before installing it.
+V: Duyệt và cài mod từ danh mục do cộng đồng làm. Mod nào cũng xem được mã nguồn trước khi cài.
+
+E: Adjust mods through their settings, no coding required.
+V: Chỉnh mod ngay trong phần cài đặt của nó, không cần biết lập trình.
+
+E: Create your own mods in C++ with the built-in mod editor.
+V: Tự viết mod bằng C++ với trình soạn mod có sẵn.
+
+E: Available in more than 30 languages.
+V: Có hơn 30 ngôn ngữ.
+
+E: For more details, see <1>the announcement</1>.
+V: Xem chi tiết trong <1>bài giới thiệu</1>.
+
+E: Popular mods
+V: Mod được dùng nhiều
+
+E: <1>Windows 11 Taskbar Styler</1>: Customize the taskbar with themes contributed by others or create your own.
+V: <1>Windows 11 Taskbar Styler</1>: đổi giao diện taskbar bằng theme do người khác làm hoặc tự làm.
+
+E: <1>Windows 11 Start Menu Styler</1>: Customize the Start menu with themes contributed by others or create your own.
+V: <1>Windows 11 Start Menu Styler</1>: đổi giao diện menu Start bằng theme do người khác làm hoặc tự làm.

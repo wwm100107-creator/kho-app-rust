@@ -7,7 +7,7 @@ on:
       full: { type: boolean, default: false, description: "Quét toàn bộ repo" }
   push:
     branches: [main]
-    paths: [apps.json, ignore.json, "scripts/**", "!scripts/thu*", "!scripts/cau-thu.json", "!scripts/pages.mjs", "!scripts/cai.mjs", "!scripts/anh-chia-se.mjs", "!scripts/lich-su-sao.mjs", "!scripts/trang-chu.mjs", "!scripts/khoi-phuc.mjs"]
+    paths: [apps.json, ignore.json, "scripts/**", "!scripts/thu*", "!scripts/cau-thu.json", "!scripts/pages.mjs", "!scripts/cai.mjs", "!scripts/anh-chia-se.mjs", "!scripts/lich-su-sao.mjs", "!scripts/trang-chu.mjs", "!scripts/khoi-phuc.mjs", "!scripts/dich-tay.mjs"]
 permissions:
   contents: write
   actions: write   # để khởi động lại hen-gio.yml khi cần

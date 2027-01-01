@@ -1,0 +1,31 @@
+# presenterm | mfontanini/presenterm
+
+E: <1>presenterm</1> lets you create presentations in markdown format and run them from your terminal, with support for image and animated gifs, highly customizable themes, code highlighting, exporting presentations into PDF format, and plenty of other features. This is how the <2>demo presentation</2> looks like when running in the <3>kitty terminal</3>:
+V: <1>presenterm</1> cho bạn viết bài trình chiếu bằng Markdown và chạy ngay trong terminal, có ảnh và ảnh động gif, giao diện màu tùy chỉnh nhiều, tô màu code, xuất ra PDF và nhiều tính năng khác. Đây là <2>bài trình chiếu mẫu</2> khi chạy trong <3>terminal kitty</3>:
+
+E: Check the rest of the example presentations in the <1>examples directory</1>.
+V: Xem các bài mẫu khác trong <1>thư mục examples</1>.
+
+E: Visit the <1>documentation</1> to get started.
+V: Đọc <1>tài liệu</1> để bắt đầu.
+
+E: Presentations consist of one <1>or more</1> markdown files.
+V: Bài trình chiếu gồm một <1>hoặc nhiều</1> file Markdown.
+
+E: <1>Images and animated gifs</1> on terminals like <2>kitty</2>, <3>iterm2</3>, <4>wezterm</4>, <5>ghostty</5> and <6>foot</6>.
+V: <1>Ảnh và ảnh động gif</1> trên các terminal như <2>kitty</2>, <3>iterm2</3>, <4>wezterm</4>, <5>ghostty</5> và <6>foot</6>.
+
+E: <1>Customizable themes</1> including colors, margins, layout (left/center aligned content), footer for every slide, etc. Several <2>built-in themes</2> can give your presentation the look you want without having to define your own.
+V: <1>Giao diện tùy chỉnh được</1>: màu, lề, bố cục (canh trái hoặc giữa), chân trang cho mọi slide… Có sẵn vài <2>giao diện màu</2> để bài của bạn đẹp mà không phải tự làm.
+
+E: Code highlighting for a <1>wide list of programming languages</1>.
+V: Tô màu code cho <1>rất nhiều ngôn ngữ lập trình</1>.
+
+E: <1>Font sizes</1> for terminals that support them.
+V: <1>Nhiều cỡ chữ</1> với terminal có hỗ trợ.
+
+E: <1>Selective/dynamic</1> code highlighting that only highlights portions of code at a time.
+V: Tô màu code <1>có chọn lọc/động</1>, mỗi lúc chỉ làm nổi một phần code.
+
+E: <1>Column layouts</1>.
+V: <1>Chia cột</1>.

@@ -1,0 +1,16 @@
+# Rolldown | rolldown/rolldown
+
+E: Rolldown is a JavaScript/TypeScript bundler written in Rust intended to serve as the future bundler used in <1>Vite</1>. It provides Rollup-compatible APIs and plugin interface, but will be more similar to esbuild in scope.
+V: Rolldown là công cụ đóng gói JavaScript/TypeScript viết bằng Rust, làm ra để trở thành bộ đóng gói tương lai của <1>Vite</1>. Nó có API và cách viết plugin tương thích Rollup, nhưng phạm vi gần với esbuild hơn.
+
+E: For more information, please check out the documentation at <1>rolldown.rs</1>.
+V: Xem thêm trong tài liệu tại <1>rolldown.rs</1>.
+
+E: VoidZero Inc.
+V: VoidZero Inc.
+
+E: Rolldown is a project of <1>VoidZero</1>, see our announcement <2>Announcing VoidZero - Next Generation Toolchain for JavaScript</2>.
+V: Rolldown là dự án của <1>VoidZero</1>, xem bài thông báo <2>Announcing VoidZero - Next Generation Toolchain for JavaScript</2>.
+
+E: If you have requirements for JavaScript tools at scale, please <1>get in touch</1>!
+V: Nếu bạn cần công cụ JavaScript ở quy mô lớn, hãy <1>liên hệ</1>!

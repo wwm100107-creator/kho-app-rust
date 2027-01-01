@@ -1,0 +1,13 @@
+# Ratatui | ratatui/ratatui
+
+E: <3>Ratatui Website</3> · <4>Docs</4> · <5>Widget Examples</5> · <6>App Examples</6> · <7>Changelog</7> <8/><9>Breaking Changes</9> · <10>Contributing</10> · <11>Report a bug</11> · <12>Request a Feature</12>
+V: <3>Trang web Ratatui</3> · <4>Tài liệu</4> · <5>Ví dụ widget</5> · <6>Ví dụ app</6> · <7>Lịch sử thay đổi</7> <8/><9>Thay đổi làm hỏng code cũ</9> · <10>Đóng góp</10> · <11>Báo lỗi</11> · <12>Đề nghị tính năng</12>
+
+E: <1>Ratatui</1> (<2>ˌræ.təˈtu.i</2>) is a Rust crate for cooking up terminal user interfaces (TUIs). It provides a simple and flexible way to create text-based user interfaces in the terminal, which can be used for command-line applications, dashboards, and other interactive console programs.
+V: <1>Ratatui</1> (<2>ˌræ.təˈtu.i</2>) là crate Rust để "nấu" giao diện trong terminal. Nó cho một cách đơn giản, linh hoạt để làm giao diện bằng chữ trong terminal, dùng cho app dòng lệnh, bảng điều khiển và các chương trình tương tác khác.
+
+E: Ratatui has <1>templates</1> available to help you get started quickly. You can use the <2><3/></2> command to create a new project with Ratatui:
+V: Ratatui có sẵn <1>mẫu dự án</1> để bạn bắt đầu nhanh. Dùng lệnh <2><3/></2> để tạo dự án mới với Ratatui:
+
+E: Selecting the Hello World template produces the following application:
+V: Chọn mẫu Hello World sẽ cho ra app sau:

@@ -1,0 +1,19 @@
+# Topcoat | tokio-rs/topcoat
+
+E: The full full-stack framework for Rust
+V: Bộ khung web trọn gói thật sự cho Rust
+
+E: Topcoat is a modular, batteries-included Rust framework for building full-stack apps. It prioritizes simplicity and productivity. See <1>Learn Topcoat</1> to get started, or the <2>Roadmap</2> for what's coming next.
+V: Topcoat là bộ khung Rust chia module, có sẵn mọi thứ, để làm app từ giao diện tới máy chủ. Nó ưu tiên sự đơn giản và năng suất. Xem <1>Learn Topcoat</1> để bắt đầu, hoặc <2>kế hoạch</2> để biết sắp có gì.
+
+E: <1>Early-stage and experimental. Expect breaking changes.</1>
+V: <1>Còn rất mới và đang thử nghiệm. Code cũ có thể không chạy với bản sau.</1>
+
+E: What makes Topcoat different
+V: Topcoat khác ở chỗ nào
+
+E: Client reactivity without the boilerplate
+V: Giao diện phản ứng mà không phải viết nhiều code lặp
+
+E: Topcoat renders all markup on the server: components can be async and query the database directly, eliminating all the traditional boilerplate needed for a separate API layer. Interactivity does not have to cost a round-trip, though. A <1/> expression is ordinary type-checked Rust that Topcoat evaluates on the server for the initial render and also translates to JavaScript, so it re-runs instantly in the browser. No wasm bundle, no client build step:
+V: Topcoat tạo toàn bộ trang trên máy chủ: thành phần có thể là async và truy vấn thẳng cơ sở dữ liệu, bỏ hết phần code lặp vốn cần cho một lớp API riêng. Nhưng tương tác không nhất thiết phải tốn một lượt đi về máy chủ. Biểu thức <1/> là Rust bình thường, có kiểm tra kiểu; Topcoat tính nó trên máy chủ ở lần vẽ đầu, đồng thời dịch sang JavaScript để chạy lại tức thì trong trình duyệt. Không có gói wasm, không có bước build cho trình duyệt:

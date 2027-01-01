@@ -1,0 +1,34 @@
+# Tabiew | shshemi/tabiew
+
+E: Tabiew is a lightweight TUI application that allows users to view and query tabular data files, such as CSV, Parquet, Arrow, and ...
+V: Tabiew là app gọn nhẹ trong terminal để xem và truy vấn file dữ liệu dạng bảng như CSV, Parquet, Arrow và ...
+
+E: ⌨️ Vim-style keybindings
+V: ⌨️ Phím tắt kiểu Vim
+
+E: 🛠️ SQL support
+V: 🛠️ Hỗ trợ SQL
+
+E: 📊 Support for CSV, TSV, Parquet, Vortex, JSON, JSONL, Arrow, FWF, Sqlite, Excel, Logfmt, HTML, and Markdown
+V: 📊 Hỗ trợ CSV, TSV, Parquet, Vortex, JSON, JSONL, Arrow, FWF, Sqlite, Excel, Logfmt, HTML và Markdown
+
+E: 🔍 Fuzzy search
+V: 🔍 Tìm gần đúng
+
+E: 🗂️ Multi-table functionality
+V: 🗂️ Làm việc với nhiều bảng
+
+E: 📈 Plotting
+V: 📈 Vẽ biểu đồ
+
+E: 🎛️ Remote control
+V: 🎛️ Điều khiển từ xa
+
+E: 🎨 More than 400 beautiful themes
+V: 🎨 Hơn 400 giao diện màu đẹp
+
+E: Wiki
+V: Wiki
+
+E: Tabiew started as a humble hobby TUI project for viewing CSV data but has evolved to incorporate various features and improvements from valuable community feedbacks. As the project expanded, so did the need for comprehensive documentation, leading to the creation of the <1>wiki page</1>. The wiki offers explanations of features and the best practices to get the most out of Tabiew.
+V: Tabiew khởi đầu là một dự án nhỏ làm cho vui để xem dữ liệu CSV trong terminal, rồi lớn dần với nhiều tính năng và cải tiến nhờ góp ý quý giá của cộng đồng. Dự án lớn lên thì cần tài liệu đầy đủ hơn, nên có <1>trang wiki</1>. Wiki giải thích các tính năng và cách dùng tốt nhất để khai thác hết Tabiew.

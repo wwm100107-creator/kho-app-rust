@@ -1,0 +1,25 @@
+# Embassy | embassy-rs/embassy
+
+E: Embassy is the next-generation framework for embedded applications. Write safe, correct, and energy-efficient embedded code faster, using the Rust programming language, its async facilities, and the Embassy libraries.
+V: Embassy là bộ khung thế hệ mới cho app nhúng. Viết code nhúng an toàn, đúng đắn và tiết kiệm điện, nhanh hơn, bằng ngôn ngữ Rust, khả năng async của nó và các thư viện Embassy.
+
+E: Rust + async ❤️ embedded
+V: Rust + async ❤️ nhúng
+
+E: The Rust programming language is blazingly fast and memory-efficient, with no runtime, garbage collector, or OS. It catches a wide variety of bugs at compile time, thanks to its full memory- and thread-safety, and expressive type system.
+V: Rust cực nhanh và ít tốn bộ nhớ, không cần môi trường chạy, bộ dọn rác hay hệ điều hành. Nó bắt được rất nhiều loại lỗi ngay lúc biên dịch, nhờ an toàn hoàn toàn về bộ nhớ và luồng, cùng hệ thống kiểu giàu khả năng diễn đạt.
+
+E: Rust's <1>async/await</1> allows for unprecedentedly easy and efficient multitasking in embedded systems. Tasks get transformed at compile time into state machines that get run cooperatively. It requires no dynamic memory allocation and runs on a single stack, so no per-task stack size tuning is required. It obsoletes the need for a traditional RTOS with kernel context switching, and is <2>faster and smaller than one!</2>
+V: <1>async/await</1> của Rust khiến việc chạy nhiều tác vụ trên hệ thống nhúng dễ và hiệu quả chưa từng có. Lúc biên dịch, tác vụ được biến thành máy trạng thái và chạy nhường nhau. Không cần cấp phát bộ nhớ động, chạy trên một ngăn xếp duy nhất, nên khỏi phải chỉnh cỡ ngăn xếp cho từng tác vụ. Nó khiến RTOS truyền thống với kiểu chuyển ngữ cảnh ở nhân không còn cần thiết, mà <2>còn nhanh và nhỏ hơn!</2>
+
+E: Batteries included
+V: Có sẵn mọi thứ
+
+E: <1>Hardware Abstraction Layers</1>
+V: <1>Lớp trừu tượng phần cứng (HAL)</1>
+
+E: HALs implement safe, idiomatic Rust APIs to use the hardware capabilities, so raw register manipulation is not needed. The Embassy project maintains HALs for select hardware, but you can still use HALs from other projects with Embassy.
+V: HAL cho bạn API Rust an toàn, đúng kiểu để dùng khả năng của phần cứng, không phải đụng thẳng vào thanh ghi. Dự án Embassy duy trì HAL cho một số phần cứng, nhưng bạn vẫn dùng được HAL của dự án khác với Embassy.
+
+E: <1>embassy-stm32</1>, for all STM32 microcontroller families.
+V: <1>embassy-stm32</1>, cho mọi dòng vi điều khiển STM32.

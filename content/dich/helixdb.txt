@@ -1,0 +1,34 @@
+# HelixDB | HelixDB/helix-db
+
+E: <1>Website</1> | <2>Docs</2> | <3>Discord</3> | <4>X</4>
+V: <1>Trang web</1> | <2>Tài liệu</2> | <3>Discord</3> | <4>X</4>
+
+E: HelixDB is an open-source (Apache 2.0) graph database with native vector search and BM25 full-text search, built in Rust on object storage. Store entities, relationships, embeddings, and text in one transactional engine and query them together from Rust, TypeScript, Go, or Python.
+V: HelixDB là cơ sở dữ liệu đồ thị mã nguồn mở (Apache 2.0), có sẵn tìm vector và tìm toàn văn BM25, viết bằng Rust trên lưu trữ đối tượng. Lưu thực thể, quan hệ, embedding và chữ trong một engine có giao dịch, rồi truy vấn chung từ Rust, TypeScript, Go hoặc Python.
+
+E: Graph
+V: Đồ thị
+
+E: Vector
+V: Vector
+
+E: Full-text
+V: Toàn văn
+
+E: Model entities, relationships, and typed properties as a labeled property graph.
+V: Mô tả thực thể, quan hệ và thuộc tính có kiểu thành một đồ thị thuộc tính có nhãn.
+
+E: Approximate nearest-neighbor search, prefiltered by graph traversal.
+V: Tìm gần đúng các điểm gần nhất, lọc trước bằng cách đi theo đồ thị.
+
+E: BM25 keyword search over node and edge properties.
+V: Tìm từ khóa BM25 trên thuộc tính của nút và cạnh.
+
+E: Helix Foundry
+V: Helix Foundry
+
+E: <1>Helix Foundry</1> connects your databases, apps and documents, has an agent draft an ontology over them, and loads it into HelixDB as one graph you can explore and ask questions of, with every value traced to the row or quote it came from. <2>Try it on a sample company</2>, free with no install, or run it yourself from <3>HelixDB/helix-foundry</3> (Apache 2.0).
+V: <1>Helix Foundry</1> nối cơ sở dữ liệu, app và tài liệu của bạn, cho một agent phác ra sơ đồ khái niệm chung, rồi nạp vào HelixDB thành một đồ thị để bạn khám phá và đặt câu hỏi; giá trị nào cũng lần được về dòng dữ liệu hoặc câu trích gốc. <2>Thử với một công ty mẫu</2>, miễn phí và không cần cài, hoặc tự chạy từ <3>HelixDB/helix-foundry</3> (Apache 2.0).
+
+E: Install the CLI. On macOS and Linux:
+V: Cài công cụ dòng lệnh. Trên macOS và Linux:

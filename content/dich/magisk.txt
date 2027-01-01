@@ -1,0 +1,40 @@
+# Magisk | topjohnwu/Magisk
+
+E: Magisk is a suite of open source software for customizing Android, supporting devices higher than Android 7.0.<1/> Some highlight features:
+V: Magisk là bộ phần mềm mã nguồn mở để tùy biến Android, hỗ trợ thiết bị từ Android 7.0 trở lên.<1/> Vài tính năng nổi bật:
+
+E: <1>MagiskSU</1>: Provide root access for applications
+V: <1>MagiskSU</1>: cấp quyền root cho app
+
+E: <1>Magisk Modules</1>: Modify read-only partitions by installing modules
+V: <1>Magisk Modules</1>: sửa các phân vùng chỉ đọc bằng cách cài module
+
+E: <1>MagiskBoot</1>: The most complete tool for unpacking and repacking Android boot images
+V: <1>MagiskBoot</1>: công cụ đầy đủ nhất để tháo và đóng lại boot image của Android
+
+E: <1>Zygisk</1>: Run code in every Android applications' processes
+V: <1>Zygisk</1>: chạy code trong tiến trình của mọi app Android
+
+E: <1>Github</1> is the only source where you can get official Magisk information and downloads.
+V: <1>GitHub</1> là nơi duy nhất có thông tin và bản tải Magisk chính thức.
+
+E: <1>Installation Instruction</1>
+V: <1>Hướng dẫn cài</1>
+
+E: <1>Building and Development</1>
+V: <1>Build và phát triển</1>
+
+E: <1>Magisk Documentation</1>
+V: <1>Tài liệu Magisk</1>
+
+E: <1>Zygisk module sample</1>
+V: <1>Module Zygisk mẫu</1>
+
+E: Bug Reports
+V: Báo lỗi
+
+E: <1>Only bug reports from Debug builds will be accepted.</1>
+V: <1>Chỉ nhận báo lỗi từ bản Debug.</1>
+
+E: For installation issues, upload both boot image and install logs.<1/> For Magisk issues, upload boot logcat or dmesg.<2/> For Magisk app crashes, record and upload the logcat when the crash occurs.
+V: Lỗi khi cài: gửi kèm cả boot image và log cài đặt.<1/> Lỗi của Magisk: gửi logcat lúc khởi động hoặc dmesg.<2/> App Magisk tự thoát: ghi lại và gửi logcat lúc app thoát.

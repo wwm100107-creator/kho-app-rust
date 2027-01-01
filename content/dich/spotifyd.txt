@@ -1,0 +1,16 @@
+# Spotifyd | Spotifyd/spotifyd
+
+E: An open source Spotify client running as a UNIX daemon.
+V: App Spotify mã nguồn mở chạy ngầm trên hệ UNIX.
+
+E: <1>Project Website</1>
+V: <1>Trang web dự án</1>
+
+E: Spotifyd streams music just like the official client, but is more lightweight and supports more platforms. Spotifyd also supports the Spotify Connect protocol, which makes it show up as a device that can be controlled from the official clients.
+V: Spotifyd phát nhạc y như app chính thức, nhưng nhẹ hơn và chạy được trên nhiều nền tảng hơn. Spotifyd còn hỗ trợ giao thức Spotify Connect, nên nó hiện ra như một thiết bị mà bạn điều khiển được từ app chính thức.
+
+E: <1>Note:</1> Spotifyd requires a Spotify Premium account.
+V: <1>Lưu ý:</1> Spotifyd cần tài khoản Spotify Premium.
+
+E: <1>To read about how to install and configure Spotifyd, take a look at our <2>wiki</2>!</1>
+V: <1>Cách cài và cấu hình Spotifyd xem ở <2>wiki</2> của chúng tôi!</1>

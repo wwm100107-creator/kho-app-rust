@@ -1,0 +1,58 @@
+# Espanso | espanso/espanso
+
+E: <1>A cross-platform Text Expander written in Rust</1>
+V: <1>Công cụ gõ tắt chạy trên nhiều hệ điều hành, viết bằng Rust</1>
+
+E: Example: 2019
+V: Ví dụ: 2019
+
+E: Example: 2025
+V: Ví dụ: 2025
+
+E: <1>espanso website</1>
+V: <1>trang web của espanso</1>
+
+E: <1>espanso hub</1>
+V: <1>kho gói espanso hub</1>
+
+E: What is a Text Expander?
+V: Công cụ gõ tắt (text expander) là gì?
+
+E: A <1>text expander</1> is a program that detects when you type a specific <2>keyword</2> and replaces it with <3>something else</3>. This is useful in many ways:
+V: <1>Công cụ gõ tắt</1> là chương trình nhận ra khi bạn gõ một <2>từ khóa</2> nào đó rồi thay nó bằng <3>nội dung khác</3>. Nó có ích trong nhiều việc:
+
+E: <1>Save a lot of typing</1>, expanding common sentences
+V: <1>Đỡ phải gõ nhiều</1>, vì câu hay dùng tự bung ra
+
+E: Create <1>system-wide</1> code snippets
+V: Tạo các đoạn code mẫu dùng được ở <1>mọi app trên máy</1>
+
+E: Execute <1>custom scripts</1>
+V: Chạy <1>script của riêng bạn</1>
+
+E: Use <1>emojis</1> like a pro
+V: Dùng <1>emoji</1> thành thạo
+
+E: System-wide 'autocorrect' specific to you
+V: 'Tự sửa lỗi gõ' theo thói quen của riêng bạn, ở mọi app
+
+E: Cross-platform (<1>Windows</1>, <2>macOS</2>, <3>Linux</3>)
+V: Chạy trên nhiều hệ điều hành (<1>Windows</1>, <2>macOS</2>, <3>Linux</3>)
+
+E: Privacy-first (100% local, no tracking)
+V: Ưu tiên riêng tư (100% chạy trên máy, không theo dõi)
+
+E: Works with almost <1>any program</1>
+V: Dùng được với hầu hết <1>mọi chương trình</1>
+
+E: <1>Emoji</1> support 😄
+V: Hỗ trợ <1>emoji</1> 😄
+
+E: <1>Image</1> support
+V: Hỗ trợ <1>hình ảnh</1>
+
+E: Includes a powerful <1>Search Bar</1> 🔎
+V: Có <1>thanh tìm kiếm</1> mạnh 🔎
+
+E: <1>Date</1> expansion support
+V: Tự chèn <1>ngày tháng</1>

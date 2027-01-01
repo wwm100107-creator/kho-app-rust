@@ -5,8 +5,9 @@ import { marked, parseFragment } from './_thu-vien.mjs';
 import { fromAdoc, fromRst } from './_dinh-dang.mjs';
 import EMOJI from './_emoji.mjs';
 import FIX from './_sua.mjs';
+import { ALL, OWN, WORDS as KNOWN, key } from './_tay.mjs';
 
-export const VERSION = 12;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
+export const VERSION = 13;     // đổi cách đọc trang gốc thì tăng số này, máy đọc lại dần, đoạn nào đã dịch thì dùng lại
 export const STYLE = 2;       // đổi cách dịch thì đặt bằng VERSION mới: bản dịch từ trước số này bị bỏ, dịch lại từ đầu
 
 const RAWGIT = process.env.TEST_README_HOST || 'https://raw.githubusercontent.com';
@@ -15,6 +16,7 @@ const IN_ENGLISH = ['README.en.md', 'README_EN.md', 'README_en.md', 'README-en.m
 const LICENSES = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENSE-MIT', 'LICENSE-APACHE', 'COPYING', 'license', 'License', 'LICENCE', 'LICENSE_MIT', 'LICENSE.MIT', 'LICENSE-MIT.txt', 'LICENSE-APACHE-2.0', 'COPYING.md', 'LICENSES/MIT.txt', 'LICENSE.rst', 'LICENSE-GPL', 'LICENSE-AGPL', 'UNLICENSE', 'license.txt', 'License.txt', 'COPYRIGHT', 'LICENSE-CODE', 'LICENCE-MIT', 'license-mit', 'LICENSE-MIT.md', 'LICENSE-APACHE.md', 'LICENSES/Apache-2.0.txt', 'LICENSE_MIT_EVERYTHING_OUTSIDE_ANY_CARGO_APP_LIBRARY', 'LICENSE.TXT'];
 export const LIMIT = 90000;   // trang quá dài thì cắt, còn lại đọc ở trang gốc
 
+const digest = s => createHash('sha256').update(s).digest('hex').slice(0, 16);
 const get = async (repo, file) => { const r = await fetch(`${RAWGIT}/${repo}/HEAD/${file}`, { signal: AbortSignal.timeout(12000) }); if (r.status === 404) return null; if (!r.ok) throw new Error('GitHub ' + r.status); return r.text(); };
 const first = async (repo, list) => { for (let i = 0; i < list.length; i += 4) { const got = await Promise.all(list.slice(i, i + 4).map(f => get(repo, f))), k = got.findIndex(x => x?.trim()); if (k >= 0) return { file: list[i + k], text: got[k], all: got }; } return null; };
 
@@ -234,50 +236,145 @@ const bare = s => s.replace(TAG, ' ').replace(/https?:\S+/g, ' ');
 export const isViet = s => (bare(s).match(VIET) ?? []).length > bare(s).length * .06;
 // Đoạn chỉ có mã, số, tên riêng một chữ hay đã là tiếng Việt thì khỏi dịch.
 export const needs = s => { const b = bare(s).trim(); return LETTERS.test(b) && !isViet(s) && !/^v?\d[\w.+-]*$/.test(b) && !(/^[\w.+#/-]+$/.test(b) && /[A-Z_.\d/]/.test(b.slice(1))); };
+// Chữ Trung, Nhật, Hàn dồn nhiều nghĩa vào một ký tự: đổi ra độ dài tương đương rồi mới so, không thì câu dịch đúng cũng bị coi là quá dài.
+const span = s => { const b = bare(s).trim(), n = r => (b.match(r) ?? []).length; return b.length + n(/[\u3400-\u9fff]/g) * 2 + n(/[\u3040-\u30ff\uac00-\ud7af]/g) * .8; };
 export function valid(src, out) {
   if (typeof out !== 'string' || !out.trim()) return false;
   const want = [...src.matchAll(TAG)].map(m => m[0]).sort().join(), got = [...out.matchAll(TAG)], open = [];
   if (got.map(m => m[0]).sort().join() !== want) return false;
   for (const [, c, n, s] of got) if (s) continue; else if (!c) open.push(n); else if (open.pop() !== n) return false;
-  const a = bare(src).trim().length, b = bare(out).trim().length; return !open.length && (a < 25 ? b < 160 : b > a * .35 && b < a * 3.2);
+  const a = span(src), b = span(out); return !open.length && (a < 25 ? b < 160 : b > a * .35 && b < a * 3.2);
 }
 // Bỏ thẻ chữ đậm, nghiêng, gạch: đoạn nhiều thẻ quá thì mô hình hay làm rơi thẻ.
 export const plainer = (s, tags) => s.replace(TAG, (m, c, n, x) => (x || /^<a /.test(tags[n - 1]?.[0] ?? '') ? m : ''));
+// Câu đã dịch tay (content/dich/) thì luôn dùng câu đó. Tiêu đề, nút, nhãn bảng hay gặp thì tra từ điển chung, để mọi trang gọi giống nhau.
+const SHELL = /^((?:<\d+\/?>|[^\p{L}\p{N}<`"“])*)([\s\S]*?)((?:<\/\d+>|<\d+\/>|[\s:：.!…→↗»])*)$/u;
+const lookup = s => {
+  if (s.length > 160) return; const m = s.match(SHELL), v = m?.[2] && KNOWN.get(m[2].toLowerCase().replace(/’/g, "'")); if (!v) return;
+  return m[1] + (/[A-Z]{4}/.test(m[2]) && m[2] === m[2].toUpperCase() ? v.toUpperCase() : /^\p{Ll}/u.test(m[2]) && /^\p{Lu}\p{Ll}/u.test(v) ? v[0].toLowerCase() + v.slice(1) : v) + m[3];
+};
+export const byHand = (repo, s) => { const k = key(s), v = OWN[repo]?.[k] ?? ALL[k]; return v === '' ? s : v; };
+export const ready = (repo, s) => byHand(repo, s) ?? lookup(s);
 // Thống nhất từ ngữ với phần còn lại của web.
 const NB = '(?<![\\p{L}\\p{N}_-])', NA = '(?![\\p{L}\\p{N}_-])', w = (a, b, f = 'gu') => [new RegExp(NB + '(?:' + a + ')' + NA, f), b];
-const WORDS = [w('Điều kiện tiên quyết', 'Cần chuẩn bị'), w('điều kiện tiên quyết', 'thứ cần chuẩn bị'), w('Tải xuống', 'Tải về'), w('tải xuống', 'tải về'), w('tệp(?: tin)?', 'file'), w('Tệp(?: tin)?', 'File'), w('kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'repo'), w('Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'Repo'), [/(bức )?tường phí/g, 'khoản phí'], w('phiên bản sản xuất', 'bản chính thức'), [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'],
+// "Sử dụng" nói gọn là "dùng", trừ những cụm đã quen: hướng dẫn sử dụng, điều khoản sử dụng, mức sử dụng…
+const KEEP = 'tái|lịch sử|hướng dẫn|điều khoản|điều kiện|chính sách|quyền|mức|mức độ|tỷ lệ|tỉ lệ|lượng|hạn mức|giới hạn|thống kê|phân tích|số liệu|dữ liệu|báo cáo|thông tin|tình trạng|tình hình|tần suất|thời gian|thời lượng|công suất|hiệu suất|nhu cầu|mục đích|phạm vi|chi phí|trường hợp|kịch bản|thói quen|rào cản|đồng bộ|đồng bộ hóa|theo dõi|đưa vào|qua|và|hoặc', USE = '(?<!(?:' + KEEP.split('|').map(x => '[' + x[0] + x[0].toUpperCase() + ']' + x.slice(1)).join('|') + ') )';
+const WORDS = [w('(Người|người|Cách|cách|Việc|việc) sử dụng', '$1 dùng'), w(USE + 'sử dụng(?! (?:thương mại|cá nhân|hợp lý))', 'dùng'), [/^((?:<\d+>|\*\*)*)Sử dụng(?= \p{L})/u, '$1Dùng'], [/(?<=[.!?:] )Sử dụng(?= \p{L})/gu, 'Dùng'], w('giao diện người dùng', 'giao diện'), w('Giao diện người dùng', 'Giao diện'), w('Điều kiện tiên quyết', 'Cần chuẩn bị'), w('điều kiện tiên quyết', 'thứ cần chuẩn bị'), w('Tải xuống', 'Tải về'), w('tải xuống', 'tải về'), w('tệp(?: tin)?', 'file'), w('Tệp(?: tin)?', 'File'), [...w('kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'repo'), 'repo'], [...w('Kho lưu trữ(?! (?:đối tượng|dữ liệu|khóa|đám mây|file))', 'Repo'), 'repo'], [/(bức )?tường phí/g, 'khoản phí'], w('phiên bản sản xuất', 'bản chính thức'), [/(?<=các |những )phụ thuộc(?! vào)/g, 'gói phụ thuộc'],
   [/ một cách (dễ dàng|nhanh chóng|an toàn|tự động|hiệu quả|đơn giản|trực quan|tương tác|chính xác|linh hoạt|thông minh|rõ ràng|liền mạch|mượt mà|độc lập|trực tiếp|hoàn hảo|đáng tin cậy)/g, ' $1'], [/Vui lòng (\p{L})/gu, (m, c) => 'Hãy ' + c], [/ vui lòng /g, ' hãy '], [/hãy hãy/g, 'hãy'],
-  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), w('máy khách', 'client'), w('trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), [/(^|[.!] )Nếu bạn (thích|muốn|cần) ([^.,?!]{3,45})\?/g, '$1Bạn $2 $3?'], [/được cấp phép theo (?:giấy phép )?/g, 'dùng giấy phép '], [/ và nhiều hơn (?:thế )?nữa/g, ' và nhiều thứ khác'], w('tác nhân AI', 'AI agent'), [/Bồ Đa(?:-la|\s?la)?(?!\p{L}| Nha|o)/gu, 'Bồ Đào Nha'],
+  w('(?:phần mềm|ứng dụng) khách(?! hàng)', 'app'), [...w('máy khách', 'client'), 'client'], [...w('(?<!quy |Quy )trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'driver'), 'driver'], [...w('Trình điều khiển(?! (?:từ xa|game|trò chơi|cuộc))', 'Driver'), 'driver'], w('trình bao bọc', 'lớp bọc'), w('tìm kiếm mờ(?: \\(fuzzy(?: finder| search)?\\))?', 'tìm gần đúng'), w('Tìm kiếm mờ', 'Tìm gần đúng'), w('tất-cả-trong-một', 'tất cả trong một'), w('hộp cát', 'sandbox'), w('chìa khóa API', 'khóa API'), w('(?:các )?yêu cầu kéo(?: \\((?:pull request|PR)s?\\))?', 'pull request'), w('Hình ảnh (container|Docker)', 'Image $1'), w('hình ảnh (container|Docker)', 'image $1'), w('Ảnh (container|Docker)(?! Desktop)', 'Image $1'), w('ảnh (container|Docker)(?! Desktop)', 'image $1'), [/(^|[.!] )Nếu bạn (thích|muốn|cần) ([^.,?!]{3,45})\?/g, '$1Bạn $2 $3?'], [/được cấp phép theo (?:giấy phép )?/g, 'dùng giấy phép '], [/ và nhiều hơn (?:thế )?nữa/g, ' và nhiều thứ khác'], w('tác nhân AI', 'AI agent'), [/Bồ Đa(?:-la|\s?la)?(?!\p{L}| Nha|o)/gu, 'Bồ Đào Nha'],
   w('(?<!Chạy |chạy )mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1chạy trên máy'), w('mô hình (AI )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'mô hình $1ngay trên máy'), w('chạy (?:hoàn toàn )?(?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', 'chạy ngay trên máy'), w('lưu(?: trữ)? cục bộ(?! trên (?:máy|thiết bị))', 'lưu trên máy'), w('(dữ liệu|file|ảnh|thư viện nhạc|file nhạc) (?:cục bộ|nội bộ)(?! trên (?:máy|thiết bị))', '$1 trên máy')];
 const DEVICE = /điện thoại|máy ảnh|camera|phần cứng|laptop|card đồ họa|GPU|bàn phím|chuột|tai nghe|receiver/i, MODEL = new RegExp(NB + 'models?' + NA, 'gu');   // model máy móc thì để nguyên, model AI thì là mô hình
+const named = s => s.split(/(\([^()]*\))/).map((x, i) => (i % 2 && x.search(VIET) < 0 ? x : x.replace(MODEL, 'mô hình'))).join('');   // chữ tiếng Anh ghi trong ngoặc, như "(world model)", thì để nguyên
 // "được viết bởi X" là văn dịch, người Việt nói "được X viết". Chỉ đổi khi X gọn và thẻ trong X còn đủ cặp.
 const BY = /(?<!\p{L})(được) ((?:<\d+>)?(?:tạo ra|tạo|viết|xây dựng|phát triển|duy trì|thiết kế|tài trợ|hỗ trợ|làm|build|quản lý|vận hành|kiểm tra|xác nhận|cung cấp|dùng|sử dụng|tin dùng|truyền cảm hứng)(?:<\/\d+>)?) bởi ((?:<\/?\d+\/?>|[^.,;:()<>!?\n—–]){2,60}?)(?=\s*(?:\.(?:\s|$)|[;:()!?—–]|$)| (?:bằng|để|từ|trong|trên|nhằm|khi|nên|vì) )/giu;
 const active = s => s.replace(BY, (m, d, v, x) => { const open = [], ok = [...(v + x).matchAll(TAG)].every(([, c, n, z]) => z || (!c ? open.push(n) : open.pop() === n)); if (!ok || open.length) return m; return /^Đ/.test(d) ? 'Do ' + x.trim() + ' ' + v : d + ' ' + x.trim() + ' ' + v; });
-export const soft = s => { s = s.normalize('NFC').replace(/\s+/g, ' ').trim(); return s.search(VIET) < 0 ? s : active(WORDS.reduce((x, [a, b]) => x.replace(a, b), DEVICE.test(s) ? s : s.replace(MODEL, 'mô hình'))); };
+// Ba chữ dưới đây chỉ đổi khi câu gốc đúng là nói tới thứ đó: "secret store" là kho lưu trữ, không phải repo; "controller" là trình điều khiển, không phải driver.
+const SAYS = { repo: /repo|\bgit|fork|\bclon(?:e|ing)|checkout|checked out|committed|仓库|源码|リポジトリ|저장소/i, driver: /driver|驱动|ドライバ/i, client: /client|客户端|クライアント/i };
+// Bản dịch cất từ trước đã bị đổi nhầm thì trả lại chữ cũ.
+const BACK = [[/\bstor(?:e|es|age)\b|\bvaults?\b/i, 'repo', w('repo', 'kho lưu trữ'), w('Repo', 'Kho lưu trữ')], [/control|operat|driven/i, 'driver', w('(?<=[Qq]uy )driver', 'trình điều khiển'), w('driver', 'trình điều khiển'), w('Driver', 'Trình điều khiển')]];
+// Chữ phải nhìn câu gốc mới biết là sai: [câu gốc có, câu gốc không có, đổi chữ gì thành chữ gì].
+const NONE = /^$/, DAY = /(?:19|20)\d\d-[01]\d-[0-3]\d/;
+// Ngày ghi kiểu 2026-11-20 thì đổi hết về 20/11/2026, để một danh sách không lúc thế này lúc thế kia. Ngày nằm trong tên bản, tên file hoặc kèm giờ thì để nguyên.
+const DAYS = /(?<![\p{L}\p{N}_./-]|(?:phiên bản|bản|giao thức|đặc tả|spec|version|MCP|API) )(?:((?:19|20)\d\d)-([01]\d)-([0-3]\d)|([0-3]\d)-([01]\d)-((?:19|20)\d\d))(?![\p{L}\p{N}_/-]|\.\w| \d\d:\d\d)/gu;
+const TURN = [
+  [/\btabs?\b/i, /\b(?:tags?|cards?|tokens?|badges?)\b/i, w('thẻ', 'tab'), w('Thẻ', 'Tab')],
+  [/\bportable\b/i, /mobile|phone|tablet|handheld/i, w('(?<![Tt]ính )di động(?: \\([Pp]ortable[^)]*\\))?', 'portable')],   // bản không cần cài, không phải bản cho điện thoại
+  [/\bbinar(?:y|ies)\b/i, /\bbinary(?:[/,]| (?:data|formats?|files?|streams?|messages?|protocol|spec|parser|records?|wheels?|packages?|distributions?|prefix|threshold|grids?|modes?|content|or|and|search|tree|diff|blobs?|\.deb|websocket))/i, w('file nhị phân(?= chạy)', 'file'), w('File nhị phân(?= chạy)', 'File'), w('file nhị phân', 'file chạy'), w('File nhị phân', 'File chạy')],
+  [/\bpills?\b/i, /pill[- ](?:shaped|like)/i, w('viên thuốc', 'viên nhỏ'), w('Viên thuốc', 'Viên nhỏ')],
+  [/\bissues?\b/i, NONE, [/(?<!\p{L})([Xx]em|[Tt]ìm(?: kiếm)?|[Kk]iểm tra) (các )?vấn đề (?=(?:này|đã có|hiện có|mở|đang mở|đã đóng|liên quan)(?!\p{L}))/gu, '$1 $2issue '], [/(?<!\p{L})(?:(?:Mọi|Các) vấn đề|Vấn đề)(?= (?:và|hoặc|hay) (?:các )?(?:pull request|PR)(?!\p{L}))/gu, 'Báo lỗi']],
+  [/\bstacks?\b/i, /call stack|stack (?:trace|overflow|frame|pointer|size)|\bpush|\bpop\b|folded|collapsed/i, w('ngăn xếp(?: \\(stack\\))?', 'stack'), w('Ngăn xếp', 'Stack')],
+  [/(?:up|down)stream/i, NONE, w('thượng nguồn(?: \\(upstream\\))?', 'upstream'), w('hạ nguồn(?: \\(downstream\\))?', 'downstream')],
+  [/benchmark/i, NONE, w('(?:bảng )?điểm chuẩn', 'benchmark'), w('Điểm chuẩn', 'Benchmark')],
+  [/pipeline/i, NONE, w('đường ống(?: \\(pipelines?\\))?', 'pipeline'), w('Đường ống', 'Pipeline')],
+  [/toolchain/i, NONE, w('chuỗi công cụ', 'bộ công cụ'), w('Chuỗi công cụ', 'Bộ công cụ')],
+  [/lazy[- ]load/i, NONE, w('tải lười(?: \\(lazy loading\\))?', 'tải khi cần (lazy loading)')],
+  [/hot[- ]reload/i, NONE, w('tải lại nóng(?: \\(hot[- ]reload(?:ing)?\\))?', 'hot reload'), w('Tải lại nóng(?: \\(hot[- ]reload(?:ing)?\\))?', 'Hot reload')],
+  [/wheels?\b/i, NONE, [/bánh xe(?= (?:chỉnh |cân )?màu)/g, 'vòng']],
+  [/\b(?:apps?|applications?)\b/i, /(?:different|practical|real-world|industrial|many|other) applications|application layer/i, w('(?<!(?:tầng|lớp|cấp|mức|tính|khả năng|phạm vi) )ứng dụng(?! (?:thực tế|của \\p{Lu}))', 'app'), w('Ứng dụng(?! (?:thực tế|của \\p{Lu}))', 'App')],
+  [/performan/i, /portfolio|invest|trading|trader|\breturns\b|stock/i, w('hiệu suất', 'hiệu năng'), w('Hiệu suất', 'Hiệu năng')],
+  [/\bagent/i, /user[- ]agent/i, w('tác nhân', 'agent'), w('Tác nhân', 'Agent')],
+  [/sources? of truth/i, NONE, w('nguồn sự thật(?: duy nhất)?', 'nguồn dữ liệu gốc'), w('Nguồn sự thật(?: duy nhất)?', 'Nguồn dữ liệu gốc')],
+  [/\bshadows?\b.*\b(?:highlights?|midtones?|nois\w*|tint|exposure|tones?)\b|\b(?:highlights?|midtones?|nois\w*|tint|exposure|tones?|lift\w*)\b.*\bshadows?\b/i, NONE, w('bóng tối', 'vùng tối'), w('Bóng tối', 'Vùng tối')]   // vùng tối và vùng sáng của ảnh
+];
+export const soft = (s, src) => {
+  s = s.normalize('NFC').replace(/\s+/g, ' ').trim(); if (s.search(VIET) < 0) return s;
+  s = active(WORDS.reduce((x, [a, b, only]) => (only && src && !SAYS[only].test(src) ? x : x.replace(a, b)), DEVICE.test(s) ? s : named(s)));
+  if (!src) return s;
+  for (const [when, what, ...to] of BACK) if (when.test(src) && !SAYS[what].test(src)) s = to.reduce((x, [a, b]) => x.replace(a, b), s);
+  for (const [when, not, ...to] of TURN) if (when.test(src) && !not.test(src)) s = to.reduce((x, [a, b]) => x.replace(a, b), s);
+  if (DAY.test(src)) s = s.replace(DAYS, (m, y, mo, d, d2, mo2, y2) => (y ? `${d}/${mo}/${y}` : src.includes(`${y2}-${mo2}-${d2}`) ? `${d2}/${mo2}/${y2}` : m));
+  return /["“”]/.test(src) ? s : s.replace(/[”"]+$/, '');
+};
 // Dịch đủ chưa: không rút gọn đoạn dài, không cắt danh sách, còn đủ con số, giữ nguyên tên mục trong menu. Trượt thì cho dịch lại một lần.
 const clear = s => s.replace(TAG, ' ').replace(/\x60[^\x60]*\x60/g, ' ').replace(/https?:\S+/g, ' ').replace(/\s+/g, ' ').trim();
-const SEP = /\s*[›▸➔→»]\s*|\s+>\s+/, HEAD = /^(?:[A-Z][\w'’&/+-]*\s?)+/, TAIL = /(?:[A-Z][\w'’&/+-]*\s?)+$/, DO = /^(?:Add|Toggle|Click|Select|Open|Choose|Press|Go|Run|Enter|Set|Save|Download|Install|Use|Turn|Enable|Drag|Type|Pick|Create|Start|Copy|Then|The|A|In|On|If|This)$/;
+const SEP = /\s*[›▸➔→»]\s*|\s+>\s+/, HEAD = /^(?:[A-Z][\w'’&/+-]*\s?)+/, TAIL = /(?:[A-Z][\w'’&/+-]*\s?)+$/, DO = /^(?:Add|Toggle|Click|Select|Open|Choose|Press|Go|Run|Enter|Set|Save|Download|Install|Use|Turn|Enable|Drag|Type|Pick|Create|Start|Copy|Then|The|A|In|On|If|This|See|Right-click|While|When)$/;
 export const menus = s => {
-  const p = clear(s).split(SEP).map(x => x.trim()), o = []; if (p.length < 2) return o; const put = t => { t = (t ?? '').trim(); if (t.length > 2 && !DO.test(t.split(' ')[0])) o.push(t); };
+  const p = clear(s).split(SEP).map(x => x.trim()), o = []; if (p.length < 2) return o; const put = t => { t = (t ?? '').replace(/^.*['’]s\s+/, '').trim(); if (t.length > 2 && !DO.test(t.split(' ')[0])) o.push(t); };
   for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; if (!a || !b) continue; const x = a.match(TAIL)?.[0], y = b.match(HEAD)?.[0]; if (x && y) { put(x); put(y); } }
   return [...new Set(o)];
 };
 // Tên ngôn ngữ là chỗ dịch nhầm mà đọc lướt không thấy (từng bị: Chinese → tiếng Nhật).
 const TONGUES = Object.entries({ Chinese: 'trung|phồn thể|giản thể|hoa', Japanese: 'nhật', Korean: 'hàn', Vietnamese: 'việt', Portuguese: 'bồ đào nha', Spanish: 'tây ban nha', German: 'đức', French: 'pháp', Italian: '(?<!\\p{L})ý(?!\\p{L})', Russian: 'nga', Turkish: 'thổ nhĩ kỳ', Polish: 'ba lan', Dutch: 'hà lan', Greek: 'hy lạp', Arabic: 'ả rập', Czech: 'séc', Ukrainian: 'ukrain', Swedish: 'thụy điển', Hungarian: 'hung', Finnish: 'phần lan', Danish: 'đan mạch', Norwegian: 'na uy' }).map(([k, v]) => [new RegExp('\\b' + k + '\\b'), new RegExp(v + '|' + k, 'iu')]);
-const figures = s => (clear(s).match(/\d+(?:[.,]\d+)*/g) ?? []).map(x => x.replace(/[.,]/g, '')).filter(x => x.length > 1);
-export const CHECKED = 12;     // bản dịch cất trước số này chưa qua phép kiểm dưới đây
-export function careful(src, out, menu = true) {
-  const a = clear(src), b = clear(out), low = b.toLowerCase(), cjk = /[\u3040-\u30ff\u4e00-\u9fff]/.test(a), many = (a.match(/,/g) ?? []).length;
-  if (!cjk && a.length > 90 && b.length < a.length * .66) return false; if (many >= 6 && (b.match(/[,;]| và /g) ?? []).length < many * .55) return false;
-  const got = new Set(figures(out)); if (figures(src).some(x => !got.has(x) && !got.has(x.replace(/^0+/, '')))) return false;
-  if (TONGUES.some(([k, v]) => k.test(a) && !v.test(b))) return false;
-  if (/(?:^|[\s(·])\+\d+ [a-z]/.test(a) && !/\+\d|thêm|nhiều hơn|hơn/.test(b)) return false; return !menu || menus(src).every(x => low.includes(x.toLowerCase()));
+const figures = s => (clear(s).replace(/(\d+(?:\.\d+)?) ?([万萬亿億])/g, (m, n, x) => Math.round(n * (/[万萬]/.test(x) ? 1e4 : 1e8))).replace(/(\d+(?:[.,]\d+)?) ?(?:[kK](?![\p{L}\p{N}])|nghìn|ngàn)/gu, (m, n) => Math.round(parseFloat(n.replace(',', '.')) * 1e3)).match(/\d+(?:[.,]\d+)*/g) ?? []).map(x => x.replace(/[.,]/g, '')).filter(x => x.length > 1);
+export const CHECKED = 13;     // bản dịch cất trước số này chưa qua phép kiểm dưới đây
+const HAN = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, count = (s, r) => (s.match(r) ?? []).length;
+// Chữ nối hay gặp của tiếng Anh: câu có từ hai chữ này trở lên mà không có dấu tiếng Việt nào là câu còn bỏ nguyên.
+const GLUE = /(?<![\w'’-])(?:the|and|with|for|your|from|that|this|are|you|when|which|have|will|into|its|their|they|has|was|were|been|not|but|also|than|then|only|more|most|can|is|to|of|in|on|or|by|as|it|be|an|if)(?![\w'’-])/gi;
+const loose = s => s.replace(/"[^"]*"|“[^”]*”|「[^」]*」|'[^']*'|\([^)]*\)|<(\d+)>(?:(?!<\/\1>).)*<\/\1>/g, ' ');   // bỏ tên bài, tên riêng nằm trong ngoặc, link, chữ đậm
+const CITE = /\b(?:19|20)\d\d\b.*(?:Proceedings|Symposium|\bACM\b|IEEE|arXiv|Journal|\bpp?\.)/;
+const english = s => s.split(/(?<=[.!?:;])\s+/).some(x => count(x, VIET) === 0 && (x.match(/[A-Za-z][\w'’-]*/g) ?? []).length >= 5 && count(x, GLUE) >= 2);
+const TWICE = /(?<!\p{L})(của|các|những|là|và|để|cho|trong|với|được|không|này|một|bạn|trên|bằng|khi|thì|đã|sẽ|hãy|vào|hoặc|nếu|như|app|file|repo|dùng|chạy) \1(?!\p{L})/iu, solid = s => s.replace(/<\d+\/>/g, '▪').replace(TAG, '');
+// Mô hình đôi khi lẫn một chữ Ả Rập, chữ Thái vào giữa câu, có lần viết cả câu bằng tiếng Ba Lan. Chữ cái không có trong tiếng Việt mà câu gốc cũng không có là chữ lạc.
+const MARKS = 'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ', STRAY = new RegExp('[^\\P{L}a-z' + MARKS + ']', 'gu'), MARK = new RegExp('[' + MARKS + ']'), LATIN = /[\p{Script=Latin}\p{Script=Greek}]/u;
+const stray = (a, b, cjk) => {
+  a = a.toLowerCase().normalize('NFC'); b = b.normalize('NFC'); const low = b.toLowerCase(), l = (low.match(STRAY) ?? []).filter(x => !a.includes(x) && !(cjk && x.search(HAN) >= 0));
+  return l.length > 1 || l.some(x => !LATIN.test(x)) || (!MARK.test(low) && (b.match(/(?<![\p{L}\p{N}_/.-])\p{Ll}{2,}(?![\p{L}\p{N}_/-])/gu) ?? []).filter(x => !a.includes(x)).length >= 8);
+};
+// Có lúc máy viết dính hai chữ ("quyềnriêng tư") hoặc vỡ chữ ("theoữ cảnh", "tiêu direệt"): chữ có dấu tiếng Việt mà không đánh vần được thành một tiếng, câu gốc cũng không có chữ đó.
+const TONES = /[\u0300\u0301\u0303\u0309\u0323]/g, SYLLABLE = new RegExp('^(?:ngh?|nh|gh?|gi|kh|ph|t[hr]?|ch?|qu|[bdđhklmnprsvx])?(?:' + ['a(?:ch?|[impotuy]|n[gh]?)?', 'ă(?:[cmpt]|ng?)', 'â(?:[cmptuy]|ng?)', 'e(?:[cmopt]|ng?)?', 'ê(?:ch?|[mptu]|n[h]?)?', 'i(?:ch?|[amptu]|nh?|ê(?:[cmptu]|ng?))?', 'o(?:[cimopt]|ng?|oc|ong|a(?:ch?|[imopty]|n[gh]?)?|ă(?:[cmpt]|ng?)|e[not]?)?', 'ô(?:[cimpt]|ng?)?', 'ơ[imnpt]?', 'u(?:[acimptơ]|ng?|â(?:[ty]|ng?)|ê(?:ch|nh)?|ô(?:[cimt]|ng?)|y(?:[aptu]|ch|nh|ê[nt])?)?', 'ư(?:[aimtuc]|ng?|ơ(?:[cimptu]|ng?))?', 'y(?:[tu]|nh|ê(?:[mtu]|ng?))?'].join('|') + ')$');
+const unmark = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, ''), broken = (a, b) => { const from = unmark(a); return (b.normalize('NFC').match(/(?<![\p{L}\p{N}])\p{L}+(?![\p{L}\p{N}])/gu) ?? []).some(w => { const x = w.toLowerCase(); return w !== w.toUpperCase() && MARK.test(x) && !SYLLABLE.test(x.normalize('NFD').replace(TONES, '').normalize('NFC')) && !from.includes(unmark(x)); }); };   // tên riêng như Bézier, café thì câu gốc có sẵn, có dấu hay không đều được
+// Chữ hay bị dịch sai nghĩa: [câu gốc nói, câu dịch viết, nghĩa đúng].
+const WRONG = [
+  [/notari[sz]/i, /công chứng/, 'notarized là đã được Apple kiểm duyệt'], [/\breleases?\b/i, /bản (?:giải phóng|phóng thích)/, 'release là bản phát hành'], [/\bhandles?\b/i, /tay cầm/, 'handle trong app vẽ là điểm kéo'],
+  [/\bnative(?!.*speaker)/i, /(?<!người )bản (?:địa|xứ)/, 'native là app gốc, chạy thẳng trên máy'], [/first-class/i, /hạng nhất/, 'first-class là được hỗ trợ đầy đủ'], [/footprint/i, /dấu chân/, 'footprint là phần tài nguyên phải dùng'],
+  [/re-?exports?\b(?!.*countr)/i, /xuất khẩu/, 're-export là xuất lại cho module khác dùng'], [/^(?!.*(?:repo|\bgit|fork|clon|checkout|\bapt\b|pkg)).*\barchives?\b/i, /(?<!\p{L})repo(?!\p{L})/iu, 'archive là file nén hoặc kho lưu trữ, không phải repo'], [/transports?\b/i, /vận chuyển/, 'transport là cách truyền dữ liệu'], [/headless/i, /không đầu/, 'headless là chạy không cần giao diện'], [/\bbare[- ]metal/i, /kim loại/, 'bare metal là chạy thẳng trên phần cứng'],
+  [/\bcrates?\b/i, /(?:chiếc|cái|những|các) thùng/, 'crate là gói thư viện Rust, để nguyên chữ crate'], [/under the hood/i, /mui xe|nắp capo/, 'under the hood là bên trong'], [/out of the box/i, /(?:khỏi|ngoài) hộp/, 'out of the box là dùng được ngay'], [/\blegacy\b/i, /di sản/, 'legacy là đời cũ'], [/coding agents?/i, /tác nhân/, 'agent để nguyên']
+];
+// Trả về lý do bản dịch chưa đạt, đạt thì rỗng. Lý do được nói lại cho máy dịch ở lần sau: mã ngắn thì tra HINT, không thì là nguyên câu nhắc.
+export function flaw(src, out, menu = true) {
+  const a = clear(src), b = clear(out), low = b.toLowerCase(), cjk = a.search(HAN) >= 0, many = count(a, /,/g);
+  if (cjk && count(clear(out.replace(/\([^)]*\)|「[^」]*」/g, ' ')), HAN) > Math.max(5, b.length * .15)) return 'han';
+  if (!cjk && !isViet(src) && !CITE.test(a) && english(clear(loose(out)))) return 'anh';
+  if (stray(a, b, cjk)) return 'la';
+  if (broken(a, b)) return 'vo';
+  const off = WRONG.find(([x, y]) => x.test(a) && y.test(b)); if (off) return 'Lần trước dịch sai nghĩa: ' + off[2] + '.';
+  if (!cjk && a.length > 90 && b.length < a.length * .66) return 'ngan'; if (many >= 6 && count(b, /[,;]| và /g) < many * .55) return 'ngan';
+  const got = new Set(figures(out)); if (figures(src.replace(/(?<![\d.,])100 ?%/g, '')).some(x => !got.has(x) && !got.has(x.replace(/^0+/, '')))) return 'so';
+  if (TONGUES.some(([k, v]) => k.test(a) && !v.test(b))) return 'tieng';
+  if (/(?:^|[\s(·])\+\d+ [a-z]/.test(a) && !/\+\d|thêm|nhiều hơn|hơn/.test(b)) return 'so';
+  if (menu && !menus(src).every(x => low.includes(x.toLowerCase()))) return 'menu';
+  if (TWICE.test(solid(out)) && !TWICE.test(solid(src))) return 'lap';
+  for (const [x, y] of ['()', '“”', '[]']) if (count(b, new RegExp('\\' + x, 'g')) !== count(b, new RegExp('\\' + y, 'g')) && count(a, new RegExp('\\' + x, 'g')) === count(a, new RegExp('\\' + y, 'g'))) return 'dau';
+  return '';
 }
-const fill = (s, tags) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
-const said = (d, i) => { let s = soft(d.d[i]); for (const [a, b] of FIX[d.repo] ?? []) s = s.replaceAll(a, b); return s; };
-export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi && d.d?.[i] ? said(d, i) : d.u[i], d.t[i])).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'TAITRO' ? (vi ? 'Nhà tài trợ của dự án, không liên quan tới Kiến Tha.' : "The project's own sponsors, not affiliated with Kien Tha.") : x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
+export const careful = (src, out, menu) => !flaw(src, out, menu);
+export const HINT = {
+  han: 'Lần trước còn sót chữ Trung, Nhật, Hàn. Dịch hết sang tiếng Việt, tên riêng thì ghi bằng chữ Latin.', anh: 'Lần trước còn câu để nguyên tiếng Anh. Dịch hết sang tiếng Việt, chỉ giữ tên riêng, tên lệnh và tên nút.',
+  la: 'Lần trước lẫn chữ của một thứ tiếng khác. Viết hoàn toàn bằng tiếng Việt.',
+  vo: 'Lần trước có chữ viết dính vào nhau hoặc vỡ chữ. Viết đúng chính tả, mỗi tiếng cách nhau một dấu cách.',
+  ngan: 'Lần trước dịch thiếu. Dịch đủ mọi ý và mọi mục trong danh sách.', so: 'Lần trước sót hoặc sai con số. Giữ đủ mọi con số, số phiên bản.', tieng: 'Lần trước dịch sai tên một ngôn ngữ. Xem lại từng tên.',
+  menu: 'Lần trước dịch cả tên menu. Tên mục trong menu, nút bấm và đường dẫn trong app phải để nguyên tiếng Anh.', lap: 'Lần trước có chữ bị lặp hai lần liền nhau.', dau: 'Lần trước thiếu hoặc thừa dấu ngoặc.'
+};
+// Nhãn viết kiểu mã mà là chữ Trung, như `💻 写代码`: có trong từ điển chung thì hiện chữ Việt.
+const label = x => x.replace(/^<code>([^<]*[\u3400-\u9fff][^<]*)<\/code>$/, (m, c) => { const v = KNOWN.get(c.trim().toLowerCase()); return v ? `<code>${esc(v)}</code>` : m; });
+const fill = (s, tags, vi) => { let o = '', at = 0; for (const m of s.matchAll(TAG)) { o += esc(s.slice(at, m.index)); const x = tags[m[2] - 1]; if (x) o += m[1] ? x[1] ?? '' : vi ? label(x[0]) : x[0]; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
+export const said = (d, i) => { const hand = ready(d.repo, d.u[i]); if (hand != null || !d.d?.[i]) return hand ?? d.u[i]; let s = soft(d.d[i], d.u[i]); for (const [a, b] of FIX[d.repo] ?? []) s = s.replaceAll(a, b); return s; };
+export const render = (d, vi, proxy = x => x) => d.k.replace(/\u0002(\d+)\u0002/g, (m, i) => fill(vi ? said(d, i) : d.u[i], d.t[i], vi)).replace(/\u0004(\w+)\u0004/g, (m, x) => (x === 'TAITRO' ? (vi ? 'Nhà tài trợ của dự án, không liên quan tới Kiến Tha.' : "The project's own sponsors, not affiliated with Kien Tha.") : x === 'SODO' ? (vi ? 'Sơ đồ, dạng mã' : 'Diagram source') : vi ? ALERT[x] : x[0] + x.slice(1).toLowerCase())).replace(/ class="(ngay|dem)"/g, ' class="nen-$1"').replace(/\u0005([\w-]+)\u0005/g, (m, x) => esc(proxy(Buffer.from(x, 'base64url').toString())));
 
-export async function fetchDoc(repo, name) {
+// Trang đã đọc bằng cách đọc này rồi thì chỉ tải lại đúng file đó: không đổi chữ nào là xong, khỏi hỏi cả chục tên file và giấy phép. Một tháng vẫn đọc lại đủ một lần.
+export const AGED = 30 * 864e5;
+export async function fetchDoc(repo, name, old) {
+  if (old?.sha && old.file && old.v === VERSION && Date.now() - Date.parse(old.at) < AGED) { const t = await get(repo, old.file); if (t?.trim() && digest(t) === old.sha) return { same: true }; }
   const [me, lic] = await Promise.all([first(repo, NAMES), first(repo, LICENSES)]);
   if (!me) return { loi: 'khong-co' };
   // README là lối tắt: nội dung chỉ có đường dẫn tới tệp thật.
@@ -288,5 +385,5 @@ export async function fetchDoc(repo, name) {
   if (!l) for (const f of LICENSES) { if (l) break; if (lic && LICENSES.indexOf(f) <= LICENSES.indexOf(lic.file)) continue; const x = await get(repo, f).catch(() => null); if (x) l = licenseOf(x); }
   if (!l) return { loi: 'giay-phep' };
   const p = parse(me.text, repo, me.file, name ?? repo.split('/')[1]); if (!p.u.length) return { loi: 'khong-co' };
-  return { v: VERSION, sha: createHash('sha256').update(me.text).digest('hex').slice(0, 16), lic: l, file: me.file, ...p };
+  return { v: VERSION, sha: digest(me.text), lic: l, file: me.file, ...p };
 }

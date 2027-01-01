@@ -1,0 +1,46 @@
+# tokscale | junhoyeo/tokscale
+
+E: A high-performance CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents.
+V: Công cụ dòng lệnh hiệu năng cao kèm bảng biểu đồ, theo dõi lượng token và chi phí của nhiều agent viết code.
+
+E: I drop new open-source work every week. Don't miss the next one.
+V: Tuần nào mình cũng ra dự án mã nguồn mở mới. Đừng bỏ lỡ cái tiếp theo.
+
+E: Follow <1>@Tokscale</1> on X for release notes and updates.
+V: Theo dõi <1>@Tokscale</1> trên X để biết bản phát hành và tin mới.
+
+E: Come hang out in our <1>Discord</1> — and surround yourself with the world's top-tier vibers.
+V: Vào <1>Discord</1> chơi với chúng tôi, gặp những người viết code cùng AI cừ nhất thế giới.
+
+E: Support Tokscale's continued development through <1>GitHub Sponsors</1>.
+V: Ủng hộ việc phát triển Tokscale qua <1>GitHub Sponsors</1>.
+
+E: Follow <1>@junhoyeo</1> on GitHub for more projects. Hacking on AI, infra, and everything in between.
+V: Theo dõi <1>@junhoyeo</1> trên GitHub để xem thêm dự án về AI, hạ tầng và mọi thứ ở giữa.
+
+E: Daily Summary
+V: Tóm tắt trong ngày
+
+E: Stats
+V: Số liệu
+
+E: Session Details
+V: Chi tiết phiên
+
+E: Hourly
+V: Theo giờ
+
+E: Frontend (3D Contributions Graph)
+V: Giao diện web (biểu đồ đóng góp 3D)
+
+E: Wrapped 2025
+V: Tổng kết 2025
+
+E: disabled
+V: tắt
+
+E: unset
+V: chưa đặt
+
+E: auto-detected
+V: tự nhận

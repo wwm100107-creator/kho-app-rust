@@ -1,0 +1,34 @@
+# OpenIDEA | l0ng-ai/openidea
+
+E: The IDE you know, rebuilt in Rust.
+V: IDE bạn đã quen, viết lại bằng Rust.
+
+E: <1><2>Download</2></1> · <3>Website</3> · <4>Docs</4> · <5>Benchmark</5> · <6>Plugins</6> · <7>Community</7>
+V: <1><2>Tải về</2></1> · <3>Trang web</3> · <4>Tài liệu</4> · <5>Đo tốc độ</5> · <6>Plugin</6> · <7>Cộng đồng</7>
+
+E: OpenIDEA brings the IntelliJ IDEA way of working — its keymap, its tool windows, its search-everything habits — to a native app with a Rust core.
+V: OpenIDEA mang cách làm việc của IntelliJ IDEA (bộ phím tắt, các cửa sổ công cụ, thói quen tìm mọi thứ ở một chỗ) vào một app gốc có lõi Rust.
+
+E: Editor, code insight, debugger, Git, terminal, database and HTTP clients, for 60+ languages. Builds for macOS, Windows and Linux.
+V: Có trình soạn code, phân tích code, gỡ lỗi, Git, terminal, app cơ sở dữ liệu và gửi yêu cầu HTTP, cho hơn 60 ngôn ngữ. Có bản cho macOS, Windows và Linux.
+
+E: OpenIDEA Mobile for iPhone, iPad and Android connects to your computer or server: see <1>Connect from a phone</1>.
+V: OpenIDEA Mobile cho iPhone, iPad và Android kết nối tới máy tính hoặc máy chủ của bạn: xem <1>Connect from a phone</1>.
+
+E: On macOS you can also install it with Homebrew:
+V: Trên macOS, bạn cũng có thể cài bằng Homebrew:
+
+E: Opening <1>freqtrade</1> (Python, ~770 files) with warm caches, median of 5 runs:
+V: Mở <1>freqtrade</1> (Python, khoảng 770 file) khi bộ nhớ đệm đã sẵn, trung vị của 5 lần chạy:
+
+E: IntelliJ IDEA 2026.2.3
+V: IntelliJ IDEA 2026.2.3
+
+E: Window with the project
+V: Hiện cửa sổ có dự án
+
+E: Ready (CPU settled)
+V: Sẵn sàng (CPU đã yên)
+
+E: Memory (USS, all processes)
+V: Bộ nhớ (USS, tính mọi tiến trình)

@@ -1,0 +1,49 @@
+# Ox | curlpipe/ox
+
+E: Ox editor
+V: Trình soạn thảo Ox
+
+E: The simple but flexible text editor
+V: Trình soạn văn bản đơn giản mà linh hoạt
+
+E: Ox is a text editor that can be used to write everything from text to code.
+V: Ox là trình soạn văn bản dùng để viết mọi thứ, từ chữ thường tới code.
+
+E: If you're looking for a text editor that...
+V: Nếu bạn đang tìm trình soạn văn bản...
+
+E: 🪶 Is lightweight and efficient
+V: 🪶 Gọn nhẹ và chạy hiệu quả
+
+E: 🔧 Can be configured to your heart's content
+V: 🔧 Cấu hình được thoải mái theo ý bạn
+
+E: 📦 Has useful features out of the box and a library of plug-ins for everything else
+V: 📦 Có sẵn tính năng hữu ích, và một thư viện plugin cho những thứ còn lại
+
+E: ...then Ox is right up your street
+V: ...thì Ox đúng là dành cho bạn
+
+E: It runs in your terminal as a text-user-interface, just like vim, nano and micro, however, it is not based on any existing editors and has been built from the ground up.
+V: Nó chạy trong terminal với giao diện chữ, giống vim, nano và micro, nhưng không dựa trên trình soạn thảo nào có sẵn mà được xây từ đầu.
+
+E: It works best on linux, but macOS and Windows are also supported.
+V: Chạy tốt nhất trên linux, nhưng macOS và Windows cũng được hỗ trợ.
+
+E: Selling Points
+V: Điểm đáng chú ý
+
+E: Strong configurability
+V: Cấu hình sâu
+
+E: 🔌 Plug-In system where you can write your own plug-ins or choose from pre-existing ones
+V: 🔌 Hệ thống plugin: tự viết hoặc chọn plugin có sẵn
+
+E: 💬 Discord RPC
+V: 💬 Hiện trạng thái trên Discord (RPC)
+
+E: 📗 Git integration
+V: 📗 Tích hợp Git
+
+E: 🕸️ Emmet and HTML viewer
+V: 🕸️ Emmet và trình xem HTML

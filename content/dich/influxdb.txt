@@ -1,0 +1,43 @@
+# InfluxDB | influxdata/influxdb
+
+E: InfluxDB 3 Core
+V: InfluxDB 3 Core
+
+E: Open source time series database for real-time events, analytics, and monitoring--powered by Apache Arrow, DataFusion, and Parquet.
+V: Cơ sở dữ liệu chuỗi thời gian mã nguồn mở cho sự kiện tức thời, phân tích và theo dõi, chạy trên Apache Arrow, DataFusion và Parquet.
+
+E: InfluxDB 3 Core is a database built to collect, process, transform, and store event and time series data. It is ideal for use cases that require real-time ingest and fast query response times to build user interfaces, monitoring, and automation solutions.
+V: InfluxDB 3 Core là cơ sở dữ liệu làm ra để thu thập, xử lý, biến đổi và lưu dữ liệu sự kiện và chuỗi thời gian. Nó hợp cho những việc cần nhận dữ liệu tức thời và trả lời truy vấn nhanh, để làm giao diện, theo dõi và tự động hóa.
+
+E: Common use cases include:
+V: Các việc hay dùng:
+
+E: Monitoring sensor data
+V: Theo dõi dữ liệu cảm biến
+
+E: Server monitoring
+V: Theo dõi máy chủ
+
+E: Application performance monitoring
+V: Theo dõi hiệu năng app
+
+E: Network monitoring
+V: Theo dõi mạng
+
+E: Financial market and trading analytics
+V: Phân tích thị trường tài chính và giao dịch
+
+E: Behavioral analytics
+V: Phân tích hành vi
+
+E: InfluxDB is optimized for scenarios where near real-time data monitoring is essential and queries need to return quickly to support user experiences such as dashboards and interactive user interfaces.
+V: InfluxDB được tối ưu cho những nơi cần theo dõi dữ liệu gần như tức thời và truy vấn phải trả về nhanh, như bảng điều khiển và giao diện tương tác.
+
+E: InfluxDB 3 Core’s feature highlights include:
+V: Điểm nổi bật của InfluxDB 3 Core:
+
+E: Diskless architecture with object storage support (or local disk with no dependencies)
+V: Kiến trúc không cần ổ đĩa, lưu trên kho đối tượng (hoặc ổ đĩa trên máy, không cần cài thêm gì)
+
+E: Fast query response times (under 10ms for last-value queries, or 30ms for distinct metadata)
+V: Trả lời truy vấn nhanh (dưới 10ms khi lấy giá trị mới nhất, hoặc 30ms khi lấy danh sách metadata không trùng)

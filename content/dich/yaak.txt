@@ -1,0 +1,31 @@
+# Yaak | mountain-loop/yaak
+
+E: 💫 Yaak ➟ Desktop API Client 💫
+V: 💫 Yaak ➟ App gửi thử API trên máy tính 💫
+
+E: A fast, privacy-first API client for REST, GraphQL, SSE, WebSocket, and gRPC – built with Tauri, Rust, and React.
+V: App gửi thử API nhanh, ưu tiên riêng tư, hỗ trợ REST, GraphQL, SSE, WebSocket và gRPC, làm bằng Tauri, Rust và React.
+
+E: Development is funded by community-purchased <1>licenses</1>. You can also <2>become a sponsor</2> to have your logo appear below. 💖
+V: Tiền phát triển đến từ <1>giấy phép</1> do cộng đồng mua. Bạn cũng có thể <2>làm nhà tài trợ</2> để logo của mình hiện ở dưới. 💖
+
+E: Download Yaak for macOS, Windows, or Linux from <1>yaak.app/download</1>. Package managers and other install methods are in the <2>installation docs</2>.
+V: Tải Yaak cho macOS, Windows hoặc Linux tại <1>yaak.app/download</1>. Cách cài bằng trình quản lý gói và các cách khác có trong <2>tài liệu cài đặt</2>.
+
+E: Yaak is an offline-first API client designed to stay out of your way while giving you everything you need when you need it. Built with <1>Tauri</1>, Rust, and React, it’s fast, lightweight, and private. No telemetry, no VC funding, and no cloud lock-in.
+V: Yaak là app gửi thử API ưu tiên chạy không cần mạng, không làm vướng bạn mà vẫn có đủ thứ khi bạn cần. Làm bằng <1>Tauri</1>, Rust và React nên nhanh, gọn nhẹ và riêng tư. Không thu thập dữ liệu sử dụng, không nhận vốn đầu tư mạo hiểm, không trói bạn vào đám mây.
+
+E: 🌐 Work with any API
+V: 🌐 Dùng với mọi loại API
+
+E: Import collections from Postman, Insomnia, OpenAPI, Swagger, or Curl.
+V: Nhập bộ sưu tập từ Postman, Insomnia, OpenAPI, Swagger hoặc Curl.
+
+E: Send requests via REST, GraphQL, gRPC, WebSocket, or Server-Sent Events.
+V: Gửi yêu cầu qua REST, GraphQL, gRPC, WebSocket hoặc Server-Sent Events.
+
+E: Filter and inspect responses with JSONPath or XPath.
+V: Lọc và xem kết quả trả về bằng JSONPath hoặc XPath.
+
+E: 🔐 Stay secure
+V: 🔐 Giữ an toàn

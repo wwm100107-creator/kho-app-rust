@@ -1,0 +1,28 @@
+# Cua | trycua/cua
+
+E: <1>Automate any desktop with Cua Driver. Scale to Dedicated macOS environments on Cua Cloud.</1><2/>Cua Driver gives any agent open-source GUI and browser automation over CLI and MCP. When you need parallel runs or isolated macOS desktops, Cua Cloud runs Dedicated macOS environments on dedicated Apple silicon with the same tool schema. This repository also holds Cua Spaces (the free bring-your-own-computer desktop app), the Cua SDK and CLI, Lume, and Cua Bench.
+V: <1>Tự động hóa mọi máy tính với Cua Driver. Mở rộng lên môi trường macOS riêng trên Cua Cloud.</1><2/>Cua Driver cho agent bất kỳ khả năng tự thao tác giao diện và trình duyệt, mã nguồn mở, qua dòng lệnh và MCP. Khi cần chạy song song hoặc cần máy macOS tách riêng, Cua Cloud chạy môi trường macOS riêng trên máy Apple silicon riêng với cùng bộ lệnh. Repo này còn có Cua Spaces (app máy tính miễn phí, dùng máy của chính bạn), Cua SDK và CLI, Lume, và Cua Bench.
+
+E: <1><2>Install Cua Driver</2></1> · <3><4>Explore Cua Cloud</4></3> · <5>Cua Spaces (free)</5>
+V: <1><2>Cài Cua Driver</2></1> · <3><4>Xem Cua Cloud</4></3> · <5>Cua Spaces (miễn phí)</5>
+
+E: Choose your path
+V: Chọn hướng đi của bạn
+
+E: Start locally with <1>Cua Driver</1>, then scale the same MCP workflow to <2>Dedicated macOS environments</2> on <3>Cua Cloud</3> when you need parallel runs or isolated macOS desktops.
+V: Bắt đầu trên máy mình với <1>Cua Driver</1>, rồi đưa đúng quy trình MCP đó lên <2>môi trường macOS riêng</2> của <3>Cua Cloud</3> khi cần chạy song song hoặc cần máy macOS tách riêng.
+
+E: <1>Cua Cloud:</1> <2>Run Dedicated macOS environments on dedicated Apple silicon</2>.
+V: <1>Cua Cloud:</1> <2>Chạy môi trường macOS riêng trên máy Apple silicon riêng</2>.
+
+E: <1>Cua Live:</1> <2>Talk or type from your Mac or phone while your agent works live</2>.
+V: <1>Cua Live:</1> <2>Nói hoặc gõ từ máy Mac hay điện thoại trong khi agent đang làm việc trực tiếp</2>.
+
+E: <1>Cua Driver:</1> <2>Operate Calculator and verify its result</2>.
+V: <1>Cua Driver:</1> <2>Điều khiển app Calculator và kiểm lại kết quả</2>.
+
+E: <1>Lume:</1> <2>Create a Tahoe VM and connect over SSH</2>.
+V: <1>Lume:</1> <2>Tạo máy ảo Tahoe rồi kết nối qua SSH</2>.
+
+E: Registry
+V: Kho gói

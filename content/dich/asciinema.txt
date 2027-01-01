@@ -1,0 +1,25 @@
+# asciinema | asciinema/asciinema
+
+E: <1>asciinema</1> (aka asciinema CLI or asciinema recorder) is a command-line tool for recording and live streaming terminal sessions.
+V: <1>asciinema</1> (còn gọi là asciinema CLI hay asciinema recorder) là công cụ dòng lệnh để ghi lại và phát trực tiếp phiên làm việc trong terminal.
+
+E: Unlike typical <1>screen</1> recording software, which records visual output of a screen into a heavyweight video files (<2/>, <3/>), asciinema CLI runs <4>inside a terminal</4>, capturing terminal session output into a lightweight recording files in the <5>asciicast</5> format (<6/>), or streaming it live to viewers in real-time.
+V: Khác với phần mềm quay <1>màn hình</1> thông thường, vốn ghi hình ảnh thành file video nặng (<2/>, <3/>), asciinema CLI chạy <4>ngay trong terminal</4>, ghi lại những gì terminal in ra vào file gọn nhẹ theo định dạng <5>asciicast</5> (<6/>), hoặc phát trực tiếp cho người xem ngay lúc đó.
+
+E: The recordings can be replayed in a terminal, embedded on a web page with the <1>asciinema player</1>, or published to an <2>asciinema server</2>, such as <3>asciinema.org</3>, for further sharing. Live streams allow viewers to watch terminal sessions as they happen.
+V: Bản ghi phát lại được trong terminal, nhúng vào trang web bằng <1>asciinema player</1>, hoặc đăng lên một <2>máy chủ asciinema</2> như <3>asciinema.org</3> để chia sẻ. Khi phát trực tiếp, người xem thấy phiên terminal ngay lúc nó diễn ra.
+
+E: asciinema runs on GNU/Linux, macOS and FreeBSD.
+V: asciinema chạy trên GNU/Linux, macOS và FreeBSD.
+
+E: Notable features:
+V: Tính năng đáng chú ý:
+
+E: recording of terminal sessions to a file, with optional <1>keyboard input capture</1> and configurable environment variable capture,
+V: ghi phiên terminal vào file, có thể kèm <1>các phím đã gõ</1> và chọn được biến môi trường cần ghi,
+
+E: replaying of recordings inside a terminal, with adjustable speed, looping, idle time limiting, step-by-step navigation, pause-on-<1>markers</1>, and optional terminal auto-resize,
+V: phát lại bản ghi trong terminal, chỉnh được tốc độ, lặp lại, giới hạn thời gian chờ, đi từng bước, tự dừng ở <1>điểm đánh dấu</1>, và có thể tự chỉnh cỡ terminal,
+
+E: local and remote <1>live streaming</1> of terminal sessions to multiple viewers in real-time, including a built-in HTTP server with an embedded web player for LAN/localhost viewing,
+V: <1>phát trực tiếp</1> phiên terminal trong mạng nội bộ hoặc từ xa cho nhiều người xem cùng lúc, có sẵn máy chủ HTTP kèm trình xem trên web để xem trong mạng LAN hoặc ngay trên máy,

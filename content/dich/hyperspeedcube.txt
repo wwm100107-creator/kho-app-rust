@@ -1,0 +1,22 @@
+# Hyperspeedcube | HactarCE/Hyperspeedcube
+
+E: 🚧 Hyperspeedcube 2.0 is a work-in-progress 🚧
+V: 🚧 Hyperspeedcube 2.0 đang được làm dở 🚧
+
+E: Hyperspeedcube is currently undergoing a major rewrite. See the <1><2/> branch</1> for the stable version.
+V: Hyperspeedcube đang được viết lại lớn. Xem <1>nhánh <2/></1> để lấy bản ổn định.
+
+E: Hyperspeedcube is a modern, beginner-friendly 3D and 4D Rubik's cube simulator with thousands of puzzles, customizable mouse and keyboard controls, and a <1>domain-specific scripting language for creating new puzzles</1>. It has been used to break numerous speedsolving records and is the software of choice in the <2>Hypercubing community</2>.
+V: Hyperspeedcube là trình mô phỏng khối Rubik 3D và 4D hiện đại, dễ cho người mới, với hàng nghìn khối, chỉnh được cách điều khiển bằng chuột và bàn phím, và có <1>ngôn ngữ script riêng để tạo khối mới</1>. Nó đã được dùng để phá nhiều kỷ lục giải nhanh và là phần mềm được chọn nhiều nhất trong <2>cộng đồng Hypercubing</2>.
+
+E: For more info, see <1>ajfarkas.dev/hyperspeedcube</1>
+V: Xem thêm ở <1>ajfarkas.dev/hyperspeedcube</1>
+
+E: LLM policy
+V: Quy định về dùng LLM
+
+E: Hyperspeedcube is the pet project of me, Andrew Farkas. My views on LLMs are evolving, and are currently best captured by sixfold's <1>"There is a Wave on the Horizon"</1>. Please read that before you judge. I am using Hyperspeedcube to learn how to swim.
+V: Hyperspeedcube là dự án riêng của mình, Andrew Farkas. Quan điểm của mình về LLM vẫn đang thay đổi, và hiện được nói đúng nhất trong bài <1>"There is a Wave on the Horizon"</1> của sixfold. Mong bạn đọc bài đó trước khi phán xét. Mình đang dùng Hyperspeedcube để tập bơi.
+
+E: That being said, the individual lines of code of Hyperspeedcube are currently and will continue to be almost entirely human-written. My use of LLMs on Hyperspeedcube is likely to be limited to refactoring, debugging, and brainstorming. Documentation, including all markdown files in this repository except <1/> files, will always use my own words; users and future maintainers will never need to read LLM prose.
+V: Dù vậy, từng dòng code của Hyperspeedcube hiện nay và sau này gần như đều do người viết. Mình chỉ dùng LLM cho Hyperspeedcube để sắp xếp lại code, gỡ lỗi và nghĩ ý tưởng. Tài liệu, gồm mọi file markdown trong repo này trừ các file <1/>, sẽ luôn là lời của chính mình; người dùng và người bảo trì sau này sẽ không bao giờ phải đọc văn do LLM viết.

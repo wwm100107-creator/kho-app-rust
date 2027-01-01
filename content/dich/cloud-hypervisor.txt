@@ -1,0 +1,61 @@
+# Cloud Hypervisor | cloud-hypervisor/cloud-hypervisor
+
+E: 1. What is Cloud Hypervisor?
+V: 1. Cloud Hypervisor là gì?
+
+E: Cloud Hypervisor is an open source Virtual Machine Monitor (VMM) that runs on top of the <1>KVM</1> hypervisor and the Microsoft Hypervisor (MSHV).
+V: Cloud Hypervisor là trình giám sát máy ảo (VMM) mã nguồn mở, chạy trên <1>KVM</1> và Microsoft Hypervisor (MSHV).
+
+E: The project focuses on running modern, <1>Cloud Workloads</1>, on specific, common, hardware architectures. In this case <2>Cloud Workloads</2> refers to those that are run by customers inside a Cloud Service Provider. This means modern operating systems with most I/O handled by paravirtualised devices (e.g. <3>virtio</3>), no requirement for legacy devices, and 64-bit CPUs.
+V: Dự án tập trung chạy <1>các công việc trên đám mây</1> hiện đại, trên một số kiến trúc phần cứng thông dụng. <2>Công việc trên đám mây</2> ở đây là những gì khách hàng chạy trong một nhà cung cấp đám mây. Tức là hệ điều hành hiện đại, phần lớn vào/ra do thiết bị ảo hóa một phần lo (ví dụ <3>virtio</3>), không cần thiết bị đời cũ, và CPU 64 bit.
+
+E: Cloud Hypervisor is implemented in <1>Rust</1> and is based on the <2>Rust VMM</2> crates.
+V: Cloud Hypervisor viết bằng <1>Rust</1>, dựa trên các crate của <2>Rust VMM</2>.
+
+E: Objectives
+V: Mục tiêu
+
+E: High Level
+V: Tổng quát
+
+E: Runs on KVM or MSHV
+V: Chạy trên KVM hoặc MSHV
+
+E: Minimal emulation
+V: Giả lập ít nhất có thể
+
+E: Low latency
+V: Độ trễ thấp
+
+E: Low memory footprint
+V: Ít tốn bộ nhớ
+
+E: Low complexity
+V: Ít phức tạp
+
+E: High performance
+V: Hiệu năng cao
+
+E: Small attack surface
+V: Ít chỗ để tấn công
+
+E: 64-bit support only
+V: Chỉ hỗ trợ 64 bit
+
+E: CPU, memory, PCI hotplug
+V: Cắm nóng CPU, bộ nhớ, PCI
+
+E: Machine to machine migration
+V: Chuyển máy ảo từ máy này sang máy khác
+
+E: Architectures
+V: Kiến trúc
+
+E: Hot Plug
+V: Cắm nóng thiết bị (hot plug)
+
+E: Device Model
+V: Mô hình thiết bị
+
+E: Mailing list
+V: Danh sách email

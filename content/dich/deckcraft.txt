@@ -1,0 +1,22 @@
+# DeckCraft | storytold/deckcraft
+
+E: <1>Presentations and slide shows; an open-source, modern presentation and slide designer, built in pure Rust.</1>
+V: <1>Bài trình chiếu: app thiết kế slide hiện đại, mã nguồn mở, viết hoàn toàn bằng Rust.</1>
+
+E: Build decks with themes, layouts, shapes, pictures, tables, charts, transitions and animations, open and save .pptx presentation files, open PowerPoint 97–2003 .ppt/.pot/.pps files (import only), and present them full screen. Native on macOS, Windows, Linux and FreeBSD, and in the browser. Every button is also a command that the CLI and AI agents (through MCP) can drive.
+V: Làm bài trình chiếu với theme, bố cục, hình khối, ảnh, bảng, biểu đồ, hiệu ứng chuyển trang và chuyển động; mở và lưu file .pptx, mở file .ppt/.pot/.pps của PowerPoint 97–2003 (chỉ nhập), và trình chiếu toàn màn hình. Chạy thẳng trên macOS, Windows, Linux và FreeBSD, và trên trình duyệt. Mỗi nút cũng là một lệnh mà dòng lệnh và AI agent (qua MCP) gọi được.
+
+E: <1><2>DeckCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>DeckCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: What works today
+V: Những gì đã chạy được
+
+E: DeckCraft is in alpha, heading for beta (see the <1>roadmap</1>). Today it can:
+V: DeckCraft đang ở giai đoạn alpha, hướng tới beta (xem <1>kế hoạch</1>). Hiện app làm được:
+
+E: <1>Make decks</1>: slide masters and eleven layouts with placeholders that inherit position and formatting, eight original themes with colour and font schemes, sections, notes, comments, headers and footers, custom slide sizes.
+V: <1>Làm slide</1>: trang mẫu và mười một bố cục, ô nội dung tự theo vị trí và định dạng của trang mẫu, tám theme gốc có bộ màu và phông chữ, phân mục, ghi chú, bình luận, đầu trang và chân trang, cỡ slide tùy chọn.
+
+E: <1>Draw</1>: ~180 preset shapes with adjust handles, connectors that stay glued to shapes, freeform, curve and scribble tools, merge shapes (union, combine, fragment, intersect, subtract), gradient, picture and pattern fills, outlines with dashes and arrowheads, shadows, glow, soft edges and reflections.
+V: <1>Vẽ</1>: khoảng 180 hình có sẵn kèm điểm kéo chỉnh, đường nối dính vào hình, công cụ vẽ tự do, vẽ cong và vẽ nguệch ngoạc, gộp hình (hợp, kết hợp, tách mảnh, giao, trừ), tô chuyển màu, tô ảnh và tô họa tiết, viền nét đứt và đầu mũi tên, bóng đổ, hào quang, viền mềm và phản chiếu.

@@ -1,0 +1,25 @@
+# LightCraft | storytold/lightcraft
+
+E: Your photos. Your pixels. Your machine.
+V: Ảnh của bạn. Từng điểm ảnh của bạn. Máy của bạn.
+
+E: <1>Photo library and raw development; an open-source, non-destructive photo library and raw developer, built in pure Rust.</1><2/> Native on macOS, Windows and Linux. In the browser via WebAssembly. Drivable end to end by AI agents over MCP.
+V: <1>Thư viện ảnh và xử lý ảnh RAW: app mã nguồn mở, không làm hỏng ảnh gốc, viết hoàn toàn bằng Rust.</1><2/> Chạy thẳng trên macOS, Windows và Linux. Chạy trên trình duyệt nhờ WebAssembly. AI agent điều khiển được từ đầu tới cuối qua MCP.
+
+E: <1><2>LightCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>LightCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/> <3><4>Ansel Adams, "The Tetons and the Snake River" (1942). Public domain, U.S. National Archives. Developed in LightCraft.</4></3>
+V: <1/> <2/> <3><4>Ansel Adams, "The Tetons and the Snake River" (1942). Thuộc phạm vi công cộng, Cục Lưu trữ Quốc gia Mỹ. Xử lý bằng LightCraft.</4></3>
+
+E: Edit like you mean it
+V: Chỉnh ảnh cho ra chỉnh
+
+E: LightCraft is a complete darkroom in a single native app. Every adjustment is <1>non-destructive</1>, so your originals are never touched. Every slider renders through a <2>scene-referred, wide-gamut, 32-bit float pipeline</2>: highlights roll off like film, shadows open up without halos, and colour stays clean from capture to export.
+V: LightCraft là một phòng tối hoàn chỉnh gói trong một app gốc. Mọi chỉnh sửa đều <1>không đụng tới ảnh gốc</1>. Mọi thanh trượt đều chạy qua <2>quy trình 32-bit, dải màu rộng, tính theo ánh sáng thật của cảnh</2>: vùng sáng dịu dần như phim, vùng tối mở ra mà không có quầng, màu luôn trong từ lúc chụp tới lúc xuất.
+
+E: ☀️ Light
+V: ☀️ Ánh sáng
+
+E: <1>Exposure, Contrast, Highlights, Shadows, Whites, Blacks</1>, with edge-aware local tone mapping (a guided filter on log-luminance). Pulling −100 Highlights recovers a blown sky without the grey halos you'd get from a naive curve.
+V: <1>Exposure, Contrast, Highlights, Shadows, Whites, Blacks</1>, kèm cách cân sáng theo từng vùng có nhận biết đường viền (bộ lọc dẫn hướng trên log độ sáng). Kéo Highlights về −100 cứu được bầu trời cháy sáng mà không để lại quầng xám như khi chỉnh bằng đường cong đơn giản.

@@ -1,0 +1,37 @@
+# Lighthouse | sigp/lighthouse
+
+E: Lighthouse: Ethereum consensus client
+V: Lighthouse: client đồng thuận cho Ethereum
+
+E: An open-source Ethereum consensus client, written in Rust and maintained by Sigma Prime.
+V: Client đồng thuận Ethereum mã nguồn mở, viết bằng Rust, do Sigma Prime bảo trì.
+
+E: Lighthouse is:
+V: Lighthouse:
+
+E: Ready for use on Ethereum consensus mainnet.
+V: Sẵn sàng dùng trên mạng đồng thuận chính (mainnet) của Ethereum.
+
+E: Fully open-source, licensed under Apache 2.0.
+V: Mã nguồn mở hoàn toàn, theo giấy phép Apache 2.0.
+
+E: Security-focused. Fuzzing techniques have been continuously applied and several external security reviews have been performed.
+V: Chú trọng bảo mật. Liên tục được thử bằng dữ liệu ngẫu nhiên (fuzzing) và đã qua nhiều lần đánh giá bảo mật từ bên ngoài.
+
+E: Built in <1>Rust</1>, a modern language providing unique safety guarantees and excellent performance (comparable to C++).
+V: Viết bằng <1>Rust</1>, ngôn ngữ hiện đại có các bảo đảm an toàn đặc biệt và hiệu năng xuất sắc (ngang C++).
+
+E: Funded by various organisations, including Sigma Prime, the Ethereum Foundation, Consensys, the Decentralization Foundation and private individuals.
+V: Được nhiều tổ chức tài trợ, gồm Sigma Prime, Ethereum Foundation, Consensys, Decentralization Foundation và các cá nhân.
+
+E: Actively involved in the specification and security analysis of the Ethereum proof-of-stake consensus specification.
+V: Tham gia tích cực vào việc viết đặc tả và phân tích bảo mật cho cơ chế đồng thuận proof-of-stake của Ethereum.
+
+E: Staking Deposit Contract
+V: Hợp đồng gửi tiền staking
+
+E: The Lighthouse team acknowledges <1><2/></1> as the canonical staking deposit contract address.
+V: Nhóm Lighthouse công nhận <1><2/></1> là địa chỉ hợp đồng gửi tiền staking chính thức.
+
+E: The <1>Lighthouse Book</1> contains information for users and developers.
+V: <1>Lighthouse Book</1> có thông tin cho người dùng và lập trình viên.

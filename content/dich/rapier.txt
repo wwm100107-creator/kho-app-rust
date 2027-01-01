@@ -1,0 +1,34 @@
+# Rapier | dimforge/rapier
+
+E: <1> <2>Website</2> | <3>Documentation</3> </1>
+V: <1> <2>Trang web</2> | <3>Tài liệu</3> </1>
+
+E: <1>2D and 3D physics engines</1> <2>for the Rust programming language.</2>
+V: <1>Engine vật lý 2D và 3D</1> <2>cho ngôn ngữ Rust.</2>
+
+E: What is Rapier?
+V: Rapier là gì?
+
+E: Rapier is a set of 2D and 3D physics engines for games, animation, and robotics. These crates are <1/>, <2/>, <3/>, and <4/>. They are written with the Rust programming language, by the <5>Dimforge</5> organization. It is forever free and open-source!
+V: Rapier là bộ engine vật lý 2D và 3D cho game, hoạt hình và robot. Gồm các crate <1/>, <2/>, <3/> và <4/>. Chúng viết bằng Rust, do tổ chức <5>Dimforge</5> làm. Mãi mãi miễn phí và mã nguồn mở!
+
+E: The easiest way to get started with Rapier is to:
+V: Cách dễ nhất để bắt đầu với Rapier:
+
+E: Read the <1>user-guides</1>.
+V: Đọc <1>hướng dẫn sử dụng</1>.
+
+E: Play with the examples: <1/> and <2/>. The examples of every language and integration are listed <3>below</3>.
+V: Nghịch các ví dụ: <1/> và <2/>. Ví dụ cho mọi ngôn ngữ và cách tích hợp được liệt kê <3>bên dưới</3>.
+
+E: Don't hesitate to ask for help on <1>Discord</1>, or by opening an issue on GitHub.
+V: Cứ thoải mái hỏi trên <1>Discord</1>, hoặc mở issue trên GitHub.
+
+E: Variant
+V: Biến thể
+
+E: User-guide snippets
+V: Đoạn code trong hướng dẫn
+
+E: <1><2/></1>, testbed scenes in <3><4/></3> and <5><6/></5>
+V: <1><2/></1>, cảnh thử trong <3><4/></3> và <5><6/></5>

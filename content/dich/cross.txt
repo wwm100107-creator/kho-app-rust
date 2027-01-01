@@ -1,0 +1,28 @@
+# cross | cross-rs/cross
+
+E: “Zero setup” cross compilation and “cross testing” of Rust crates
+V: Biên dịch chéo và "kiểm thử chéo" crate Rust mà không phải cài đặt gì
+
+E: This project is developed and maintained by the <1>cross-rs</1> team. It was previously maintained by the Rust Embedded Working Group Tools team. New contributors are welcome! Please join our <2>Matrix room</2> and say hi.
+V: Dự án do nhóm <1>cross-rs</1> phát triển và duy trì. Trước đây do nhóm công cụ của Rust Embedded Working Group duy trì. Rất mong người đóng góp mới! Mời bạn vào <2>phòng Matrix</2> chào một tiếng.
+
+E: <1/> <2/> <3>`cross test`ing a crate for the aarch64-unknown-linux-gnu target</3>
+V: <1/> <2/> <3>Chạy `cross test` cho một crate trên đích aarch64-unknown-linux-gnu</3>
+
+E: <1/> will provide all the ingredients needed for cross compilation without touching your system installation.
+V: <1/> lo đủ mọi thứ cần cho biên dịch chéo mà không đụng tới hệ thống của bạn.
+
+E: <1/> provides an environment, cross toolchain and cross compiled libraries, that produces the most portable binaries.
+V: <1/> có sẵn môi trường, bộ công cụ và thư viện đã biên dịch chéo, cho ra file chạy dùng được trên nhiều máy nhất.
+
+E: “cross testing”, <1/> can test crates for architectures other than i686 and x86_64.
+V: "Kiểm thử chéo": <1/> thử được crate cho kiến trúc khác ngoài i686 và x86_64.
+
+E: The stable, beta and nightly channels are supported.
+V: Hỗ trợ cả kênh stable, beta và nightly.
+
+E: It's also possible to directly download the pre-compiled <1>release binaries</1> or use <2>cargo-binstall</2>.
+V: Bạn cũng có thể tải thẳng <1>file chạy đã phát hành</1> hoặc dùng <2>cargo-binstall</2>.
+
+E: <1/> has the exact same CLI as <2>Cargo</2> but relies on Docker or Podman. For Docker, you'll have to start the daemon before you can use it.
+V: <1/> có lệnh y hệt <2>Cargo</2> nhưng chạy nhờ Docker hoặc Podman. Với Docker, bạn phải mở dịch vụ Docker trước khi dùng.

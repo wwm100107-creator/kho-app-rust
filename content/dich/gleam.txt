@@ -1,0 +1,13 @@
+# Gleam | gleam-lang/gleam
+
+E: Gleam is a friendly language for building type-safe systems that scale! For more information see <1>the website</1>.
+V: Gleam là ngôn ngữ thân thiện để xây những hệ thống an toàn về kiểu và mở rộng được! Xem thêm ở <1>trang web</1>.
+
+E: Support Gleam!
+V: Ủng hộ Gleam!
+
+E: Gleam is not owned by a corporation, instead it is kindly supported by its sponsors. If you like Gleam please consider <1>sponsoring the project or members of the core team</1>.
+V: Gleam không thuộc về công ty nào, mà được các nhà tài trợ nuôi. Nếu bạn thích Gleam, hãy cân nhắc <1>tài trợ cho dự án hoặc các thành viên chính</1>.
+
+E: Thank you so much! 💖
+V: Cảm ơn bạn rất nhiều! 💖

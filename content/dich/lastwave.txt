@@ -1,0 +1,37 @@
+# LastWave | Clash-Projects/LastWave-Desktop
+
+E: <1>YouTube Client built with Rust & Tauri — infinite customization via community plugins.</1>
+V: <1>App YouTube làm bằng Rust và Tauri, tùy biến không giới hạn nhờ plugin của cộng đồng.</1>
+
+E: LastWave Desktop is a fast, native desktop YouTube Music client built with <1>Rust</1>, <2>Tauri v2</2>, and <3>Svelte</3> for Windows, Linux, and macOS. It delivers high-fidelity audio playback, native YouTube video playback up to <4>4K</4>, and a fluid interface that adapts to your music.
+V: LastWave Desktop là app YouTube Music nhanh cho máy tính, làm bằng <1>Rust</1>, <2>Tauri v2</2> và <3>Svelte</3>, cho Windows, Linux và macOS. App phát âm thanh chất lượng cao, phát video YouTube tới <4>4K</4>, và có giao diện mượt tự đổi theo nhạc.
+
+E: For audio lovers, LastWave Desktop packs Bit-Perfect audio output, Lossless FLAC addon support, 15-band parametric equalizer, smooth Automix transitions, Spotify Canvas & integration, and real-time synchronized lyrics, all in a lightweight desktop application.
+V: Với người mê âm thanh, LastWave Desktop có đầu ra Bit-Perfect, tiện ích thêm FLAC không nén mất, equalizer tham số 15 dải, chuyển bài mượt Automix, Spotify Canvas và kết nối Spotify, lời bài hát chạy theo nhạc, tất cả trong một app gọn nhẹ.
+
+E: Playback
+V: Phát nhạc
+
+E: Stream any track or video from YouTube Music
+V: Phát bất kỳ bài hát hay video nào từ YouTube Music
+
+E: Native YouTube video playback up to 4K
+V: Phát video YouTube tới 4K ngay trong app
+
+E: Background audio playback & system media controls
+V: Phát nhạc nền và điều khiển bằng nút media của hệ thống
+
+E: High-res audio downloads with embedded metadata & <1/> lyrics
+V: Tải âm thanh chất lượng cao, kèm thông tin bài và lời <1/>
+
+E: Download & cache for offline listening
+V: Tải về và lưu đệm để nghe khi không có mạng
+
+E: Skip silence & sleep timer
+V: Bỏ qua khoảng lặng và hẹn giờ ngủ
+
+E: Audio
+V: Âm thanh
+
+E: Bit-Perfect audio output (direct hardware bypass)
+V: Đầu ra Bit-Perfect (đi thẳng tới phần cứng)

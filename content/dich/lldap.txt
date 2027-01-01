@@ -1,0 +1,34 @@
+# LLDAP | lldap/lldap
+
+E: lldap - Light LDAP implementation for authentication
+V: lldap - máy chủ LDAP gọn nhẹ để xác thực
+
+E: <1>LDAP made easy.</1>
+V: <1>LDAP thật dễ.</1>
+
+E: <1>Slowed development!</1> This project relies on a single maintainer, and life is too busy right now. Expect PR reviews to take months, including for non-critical security fixes.
+V: <1>Phát triển chậm lại!</1> Dự án chỉ có một người bảo trì, và lúc này cuộc sống đang quá bận. PR có thể phải chờ vài tháng mới được xem, kể cả bản sửa bảo mật không nghiêm trọng.
+
+E: This is not a vibe-coded slop project, but LLM usage is not forbidden. See the <1>FAQ</1>.
+V: Đây không phải dự án làm ẩu bằng AI, nhưng dùng LLM thì không bị cấm. Xem <1>câu hỏi thường gặp</1>.
+
+E: This project is a lightweight authentication server that provides an opinionated, simplified LDAP interface for authentication. It integrates with many backends, from KeyCloak to Authelia to Nextcloud and <1>more</1>!
+V: Dự án này là máy chủ xác thực gọn nhẹ, cho một giao diện LDAP đơn giản với cách làm định sẵn. Nó kết hợp được với nhiều phần mềm, từ KeyCloak, Authelia tới Nextcloud và <1>nhiều thứ khác</1>!
+
+E: It comes with a frontend that makes user management easy, and allows users to edit their own details or reset their password by email.
+V: Nó có giao diện web giúp quản lý người dùng dễ dàng, và cho người dùng tự sửa thông tin hoặc đặt lại mật khẩu qua email.
+
+E: The goal is <1>not</1> to provide a full LDAP server; if you're interested in that, check out OpenLDAP. This server is a user management system that is:
+V: Mục tiêu <1>không</1> phải là một máy chủ LDAP đầy đủ; nếu cần thứ đó, hãy xem OpenLDAP. Đây là hệ thống quản lý người dùng:
+
+E: simple to setup (no messing around with <1/>),
+V: dễ cài (không phải vật lộn với <1/>),
+
+E: simple to manage (friendly web UI),
+V: dễ quản lý (giao diện web thân thiện),
+
+E: low resources,
+V: ít tốn máy,
+
+E: opinionated with basic defaults so you don't have to understand the subtleties of LDAP.
+V: có sẵn thiết lập cơ bản, nên bạn không cần hiểu những điều rắc rối của LDAP.

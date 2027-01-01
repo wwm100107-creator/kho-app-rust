@@ -1,0 +1,52 @@
+# GitUI | gitui-org/gitui
+
+E: GitUI provides you with the comfort of a git GUI but right in your terminal
+V: GitUI cho bạn sự thoải mái của giao diện git đồ họa, ngay trong terminal
+
+E: 1. Features <1><2><3>Top ▲</3></2></1>
+V: 1. Tính năng <1><2><3>Lên đầu ▲</3></2></1>
+
+E: Fast and intuitive <1>keyboard only</1> control
+V: Điều khiển nhanh, dễ hiểu, <1>chỉ bằng bàn phím</1>
+
+E: Context based help (<1>no need to memorize</1> tons of hot-keys)
+V: Trợ giúp theo ngữ cảnh (<1>không cần nhớ</1> hàng tá phím tắt)
+
+E: Inspect, commit, and amend changes (incl. hooks: <1>pre-commit</1>,<2>commit-msg</2>,<3>post-commit</3>,<4>prepare-commit-msg</4>)
+V: Xem, commit và sửa commit (gồm cả hook: <1>pre-commit</1>,<2>commit-msg</2>,<3>post-commit</3>,<4>prepare-commit-msg</4>)
+
+E: Stage, unstage, revert and reset files, hunks and lines
+V: Đưa vào stage, bỏ khỏi stage, hoàn tác và đặt lại file, đoạn và dòng
+
+E: Stashing (save, pop, apply, drop, and inspect)
+V: Cất tạm (stash: lưu, lấy ra, áp dụng, bỏ và xem)
+
+E: Push / Fetch to / from remote
+V: Push / Fetch với remote
+
+E: Branch List (create, rename, delete, checkout, remotes)
+V: Danh sách nhánh (tạo, đổi tên, xóa, chuyển sang, nhánh remote)
+
+E: Browse / <1>Search</1> commit log, diff committed changes
+V: Duyệt / <1>tìm</1> lịch sử commit, so sánh các thay đổi đã commit
+
+E: Responsive terminal UI
+V: Giao diện terminal phản hồi nhanh
+
+E: Async git API for fluid control
+V: API git bất đồng bộ nên thao tác mượt
+
+E: Submodule support
+V: Hỗ trợ submodule
+
+E: gpg commit signing with shortcomings (see <1>#97</1>))
+V: Ký commit bằng gpg, còn vài hạn chế (xem <1>#97</1>))
+
+E: 2. Motivation <1><2><3>Top ▲</3></2></1>
+V: 2. Vì sao có GitUI <1><2><3>Lên đầu ▲</3></2></1>
+
+E: I do most of my git work in a terminal but I frequently found myself using git GUIs for some use-cases like: index, commit, diff, stash, blame and log.
+V: Mình làm phần lớn việc git trong terminal, nhưng hay phải mở app git đồ họa cho vài việc như: index, commit, diff, stash, blame và log.
+
+E: Unfortunately popular git GUIs all fail on giant repositories or become unresponsive and unusable.
+V: Tiếc là các app git đồ họa thông dụng đều chịu thua với repo khổng lồ, hoặc bị đơ và không dùng được.

@@ -1,0 +1,37 @@
+# Dioxus | DioxusLabs/dioxus
+
+E: <1> Website </1> | <2> Examples </2> | <3> Tutorial </3> | <4> 中文 </4> | <5> PT-BR </5> | <6> 日本語 </6> | <7> Türkçe </7> | <8> 한국어 </8>
+V: <1> Trang web </1> | <2> Ví dụ </2> | <3> Hướng dẫn </3> | <4> Tiếng Trung </4> | <5> Tiếng Bồ (Brazil) </5> | <6> Tiếng Nhật </6> | <7> Tiếng Thổ Nhĩ Kỳ </7> | <8> Tiếng Hàn </8>
+
+E: Build for web, desktop, and mobile, and more with a single codebase. Zero-config setup, integrated hot-reloading, and signals-based state management. Add backend functionality with Server Functions and bundle with our CLI.
+V: Làm app cho web, máy tính, điện thoại và nhiều nơi khác từ một bộ code. Không cần cấu hình, có sẵn nạp lại tức thì và quản lý trạng thái bằng signal. Thêm phần xử lý phía máy chủ bằng Server Functions và đóng gói bằng công cụ dòng lệnh của chúng tôi.
+
+E: ⭐️ Unique features:
+V: ⭐️ Điểm riêng:
+
+E: Cross-platform apps in three lines of code (web, desktop, mobile, server, and more)
+V: App chạy nhiều nền tảng chỉ với ba dòng code (web, máy tính, điện thoại, máy chủ và hơn nữa)
+
+E: <1>Ergonomic state management</1> combines the best of React, Solid, and Svelte
+V: <1>Quản lý trạng thái dễ chịu</1>, gộp điểm hay nhất của React, Solid và Svelte
+
+E: Built-in featureful, type-safe, fullstack web framework
+V: Có sẵn framework web trọn gói, nhiều tính năng, an toàn về kiểu
+
+E: Integrated bundler for deploying to the web, macOS, Linux, and Windows
+V: Có sẵn bộ đóng gói để phát hành lên web, macOS, Linux và Windows
+
+E: Subsecond Rust hot-patching and asset hot-reloading
+V: Vá code Rust khi đang chạy trong chưa tới một giây, và nạp lại tài nguyên tức thì
+
+E: And more! <1>Take a tour of Dioxus</1>.
+V: Và còn nữa! <1>Dạo một vòng Dioxus</1>.
+
+E: Instant hot-reloading
+V: Nạp lại tức thì
+
+E: With one command, <1/> and your app is running. Edit your markup, styles, and see changes in milliseconds. Use our experimental <2/> to update Rust code in real time.
+V: Chỉ một lệnh <1/> là app chạy. Sửa giao diện, kiểu dáng và thấy thay đổi sau vài mili giây. Dùng tính năng thử nghiệm <2/> để cập nhật code Rust ngay khi đang chạy.
+
+E: <1>Server-side Rendering</1>
+V: <1>Dựng trang phía máy chủ (SSR)</1>

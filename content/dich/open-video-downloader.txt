@@ -1,0 +1,34 @@
+# Open Video Downloader | jely2002/youtube-dl-gui
+
+E: Open Video Downloader (youtube-dl-gui)
+V: Open Video Downloader (youtube-dl-gui)
+
+E: Open Video Downloader is a simple, cross-platform desktop application that lets you download videos, audio, subtitles and metadata from hundreds of supported websites, not just YouTube.<1/>It provides an easy-to-use interface around <2>yt-dlp</2> so you don’t have to touch the command line.
+V: Open Video Downloader là app máy tính đơn giản, chạy trên nhiều hệ điều hành, giúp bạn tải video, âm thanh, phụ đề và thông tin video từ hàng trăm trang web, không chỉ YouTube.<1/>App là giao diện dễ dùng cho <2>yt-dlp</2>, nên bạn không phải đụng tới dòng lệnh.
+
+E: <1>Cross-platform:</1> works on Windows, macOS and Linux.
+V: <1>Chạy ở nhiều nơi:</1> Windows, macOS và Linux.
+
+E: <1>Audio or video downloads:</1> grab full videos or extract only the audio track.
+V: <1>Tải video hoặc âm thanh:</1> lấy cả video hoặc chỉ tách phần tiếng.
+
+E: <1>Subtitles and metadata:</1> automatically saves available captions and video information.
+V: <1>Phụ đề và thông tin:</1> tự lưu phụ đề sẵn có và thông tin của video.
+
+E: <1>Quality control:</1> choose your preferred resolution, frame rate, and output format like MP4 or MKV.
+V: <1>Chọn chất lượng:</1> chọn độ phân giải, tốc độ khung hình và định dạng bạn muốn, như MP4 hay MKV.
+
+E: <1>Playlists:</1> download entire playlists in one go.
+V: <1>Danh sách phát:</1> tải cả danh sách trong một lần.
+
+E: <1>Custom output:</1> set your download location and control filenames using presets or custom templates.
+V: <1>Tùy chỉnh nơi lưu:</1> chọn thư mục lưu và cách đặt tên file bằng mẫu có sẵn hoặc mẫu tự làm.
+
+E: <1>Smart queueing:</1> OVD balances multiple downloads automatically so your computer doesn’t slow down.
+V: <1>Xếp hàng thông minh:</1> OVD tự cân đối nhiều lượt tải để máy bạn không bị chậm.
+
+E: <1>Authentication:</1> supports browser cookie files, basic auth and video passwords.
+V: <1>Đăng nhập:</1> hỗ trợ file cookie của trình duyệt, đăng nhập cơ bản và mật khẩu video.
+
+E: <1>Automatic updates:</1> both the app and yt-dlp are kept up to date automatically.
+V: <1>Tự cập nhật:</1> cả app lẫn yt-dlp đều tự được cập nhật.

@@ -1,0 +1,13 @@
+# Evcxr | evcxr/evcxr
+
+E: An evaluation context for Rust.
+V: Môi trường chạy thử từng đoạn code Rust.
+
+E: This project consists of several related crates.
+V: Dự án gồm vài crate liên quan với nhau.
+
+E: If you think you'd like a REPL, I'd definitely recommend checking out the Jupyter kernel. It's pretty much a REPL experience, but in a web browser.
+V: Nếu bạn muốn có một REPL, mình rất khuyên xem thử Jupyter kernel. Dùng nó gần như một REPL, nhưng trong trình duyệt.
+
+E: To see what it can do, it's probably best to start with a <1>tour of the Jupyter kernel</1>. Github should allow you to preview this, or you can load it from Jupyter Notebook and run it yourself.
+V: Muốn biết nó làm được gì, tốt nhất là bắt đầu với <1>phần giới thiệu Jupyter kernel</1>. GitHub xem trước được, hoặc bạn mở trong Jupyter Notebook và tự chạy.

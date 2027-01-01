@@ -1,0 +1,55 @@
+# ytm-rs | grapedjuice/ytm-rs
+
+E: Aeri
+V: Aeri
+
+E: <1>YouTube Music in a fast, native desktop app.</1>
+V: <1>YouTube Music trong một app máy tính gốc, chạy nhanh.</1>
+
+E: Built in Rust with egui and rodio. No Electron, no browser-based player, and around 27 to 40 MB of memory while playing on Windows.
+V: Viết bằng Rust với egui và rodio. Không Electron, không phát nhạc qua trình duyệt, và chỉ tốn khoảng 27 tới 40 MB bộ nhớ khi phát nhạc trên Windows.
+
+E: Aeri used to be called ytm-rs. This repository, the command and some file names still use that name.
+V: Aeri trước đây tên là ytm-rs. Repo này, tên lệnh và vài tên file vẫn dùng tên đó.
+
+E: <1>Website</1> · <2>Download</2> · <3>Features</3> · <4>Installation</4> · <5>Build from source</5> · <6>Discussions</6> · <7>Discord</7>
+V: <1>Trang web</1> · <2>Tải về</2> · <3>Tính năng</3> · <4>Cài đặt</4> · <5>Tự build từ mã nguồn</5> · <6>Thảo luận</6> · <7>Discord</7>
+
+E: Why Aeri
+V: Vì sao có Aeri
+
+E: Most YouTube Music desktop apps are the website running in a hidden browser. Aeri draws everything itself, so it starts quickly, stays light and leaves your memory for everything else.
+V: Hầu hết app YouTube Music cho máy tính chỉ là trang web chạy trong một trình duyệt ẩn. Aeri tự vẽ mọi thứ, nên mở nhanh, luôn nhẹ và để dành bộ nhớ cho việc khác.
+
+E: YouTube Music in Chrome
+V: YouTube Music trong Chrome
+
+E: Pear Desktop
+V: Pear Desktop
+
+E: Memory with a song playing
+V: Bộ nhớ khi đang phát nhạc
+
+E: <1>27–40 MB</1>
+V: <1>27–40 MB</1>
+
+E: 496 MB
+V: 496 MB
+
+E: 638 MB
+V: 638 MB
+
+E: Windows download
+V: Dung lượng tải cho Windows
+
+E: <1>11 MB</1>
+V: <1>11 MB</1>
+
+E: 107 MB
+V: 107 MB
+
+E: Installed size
+V: Dung lượng sau khi cài
+
+E: <1>36 MB</1>
+V: <1>36 MB</1>

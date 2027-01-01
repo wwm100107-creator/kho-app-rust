@@ -1,0 +1,49 @@
+# Vibe | thewh1teagle/vibe
+
+E: Vibe - Transcribe on your own!
+V: Vibe - tự chép lời ngay trên máy!
+
+E: <1>⌨️ Transcribe audio and video right on your device</1>
+V: <1>⌨️ Chép lời âm thanh và video ngay trên máy bạn</1>
+
+E: <1> 🔗 Download Vibe </1> | Give it a Star ⭐ | <2>Support the project 🤝</2>
+V: <1> 🔗 Tải Vibe </1> | Tặng một sao ⭐ | <2>Ủng hộ dự án 🤝</2>
+
+E: Features 🌟
+V: Tính năng 🌟
+
+E: 🌍 Transcribe almost every language
+V: 🌍 Chép lời gần như mọi ngôn ngữ
+
+E: 🔒 Ultimate privacy: fully offline transcription, no data ever leaves your device
+V: 🔒 Riêng tư tuyệt đối: chép lời hoàn toàn không cần mạng, dữ liệu không bao giờ rời máy bạn
+
+E: 🎨 User friendly design
+V: 🎨 Giao diện dễ dùng
+
+E: 🎙️ Transcribe audio / video
+V: 🎙️ Chép lời âm thanh, video
+
+E: 🎶 Option to transcribe audio from popular websites (YouTube, Vimeo, Facebook, Twitter and more!)
+V: 🎶 Chép được cả âm thanh từ các trang phổ biến (YouTube, Vimeo, Facebook, Twitter và nhiều trang khác!)
+
+E: 📂 Batch transcribe multiple files!
+V: 📂 Chép nhiều file cùng lúc!
+
+E: 📝 Support <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/> formats
+V: 📝 Hỗ trợ các định dạng <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/>
+
+E: 👀 Realtime preview
+V: 👀 Xem trước ngay khi đang chép
+
+E: 🤖 Supports Whisper, Nemotron 3.5, and Parakeet TDT v3 models
+V: 🤖 Dùng được các mô hình Whisper, Nemotron 3.5 và Parakeet TDT v3
+
+E: ✨ Summarize transcripts: Get quick, multilingual summaries using the Claude API
+V: ✨ Tóm tắt bản chép lời: tóm tắt nhanh, nhiều ngôn ngữ, bằng Claude API
+
+E: 🧠 Ollama support: Do local AI analysis and batch summaries with Ollama
+V: 🧠 Hỗ trợ Ollama: phân tích bằng AI ngay trên máy và tóm tắt hàng loạt với Ollama
+
+E: 🌐 Translate to English from any language
+V: 🌐 Dịch sang tiếng Anh từ mọi ngôn ngữ

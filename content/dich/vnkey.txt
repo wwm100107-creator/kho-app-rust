@@ -1,0 +1,7 @@
+# VnKey | marixdev/vnkey
+
+E: <1>Kiểu gõ:</1> Telex, Simple Telex, VNI, VIQR (Windows có thêm MS Vietnamese)
+V: <1>Kiểu gõ:</1> Telex, Simple Telex, VNI, VIQR (Windows có thêm MS Vietnamese)
+
+E: <1>Bảng mã:</1> 15 bảng mã — Unicode UTF-8, TCVN3, VNI Windows, VISCII, VPS, VIQR, NCR, CP-1258, …
+V: <1>Bảng mã:</1> 15 bảng mã — Unicode UTF-8, TCVN3, VNI Windows, VISCII, VPS, VIQR, NCR, CP-1258, …

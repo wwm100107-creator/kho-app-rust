@@ -1,0 +1,34 @@
+# Kiri | libracoder/kiri
+
+E: A drop-in, Docker-compatible Rust container runtime for macOS, Windows, and Linux (Docker API 1.48 and, on Linux, Kubernetes CRI v1).<1/> Starts containers 8x faster than Docker Desktop on macOS (<2>15 of 17 benchmarks</2> against Docker Desktop, OrbStack, and Colima), with native <3/> via hook-free CDI (beta), built-in Kubernetes, and instant public links via <4/>.
+V: Trình chạy container viết bằng Rust, tương thích Docker và thay thẳng vào được, cho macOS, Windows và Linux (Docker API 1.48, và trên Linux có Kubernetes CRI v1).<1/> Khởi động container nhanh gấp 8 lần Docker Desktop trên macOS (<2>thắng 15 trên 17 phép đo</2> khi so với Docker Desktop, OrbStack và Colima), hỗ trợ sẵn <3/> qua CDI không cần hook (beta), có sẵn Kubernetes, và tạo link công khai tức thì bằng <4/>.
+
+E: <1> <2>Install</2> · <3>Docs</3> · <4>Features</4> · <5>Download</5> · <6>Security</6> · <7>简体中文</7> </1>
+V: <1> <2>Cài đặt</2> · <3>Tài liệu</3> · <4>Tính năng</4> · <5>Tải về</5> · <6>Bảo mật</6> · <7>Tiếng Trung</7> </1>
+
+E: <1>Latest release: Kiri 0.4.0.</1> Adds full Kiri Machines (desktop UI, mounts, SSH agent, multi-editor launcher, clone, snapshots, YAML/<2/>, and opt-in host browser/clipboard bridge), Hypervisor.framework (<3/>) default on Apple silicon with major VirtioFS/network speedups, on-demand static QEMU 10.2.3 multi-arch emulation on macOS, <4/> agent sandboxes and Linux KVM microVMs, interactive xterm.js PTY terminals, and transactional <5/> state storage. See the <6>release notes</6> and <7>downloads</7>.
+V: <1>Bản mới nhất: Kiri 0.4.0.</1> Thêm Kiri Machines đầy đủ (giao diện máy tính, gắn thư mục, SSH agent, mở bằng nhiều trình soạn code, nhân bản, ảnh chụp trạng thái, YAML/<2/>, và cầu nối trình duyệt, clipboard với máy thật nếu bạn bật), dùng Hypervisor.framework (<3/>) làm mặc định trên Apple silicon với VirtioFS và mạng nhanh hơn nhiều, giả lập nhiều kiến trúc trên macOS bằng QEMU 10.2.3 tĩnh khi cần, sandbox cho agent bằng <4/> và microVM KVM trên Linux, terminal PTY tương tác bằng xterm.js, và lưu trạng thái <5/> theo giao dịch. Xem <6>ghi chú phát hành</6> và <7>trang tải về</7>.
+
+E: This README describes <1/>. Items marked <2>(unreleased)</2> are merged on <3/> but are not part of 0.4.0.
+V: README này mô tả <1/>. Những mục ghi <2>(unreleased)</2> đã được gộp vào <3/> nhưng chưa có trong 0.4.0.
+
+E: What Kiri is
+V: Kiri là gì
+
+E: This repository is <1>Kiri Runtime</1>, a container engine written in Rust. It implements the Docker Engine API (1.48, minimum 1.24) and, on Linux, the Kubernetes CRI v1. It has its own container runtime, image store, build engine (Kiri Forge) and, on macOS, its own virtual machine monitor. It does not use <2/>, <3/>, <4/> or a per-container shim.
+V: Repo này là <1>Kiri Runtime</1>, engine container viết bằng Rust. Nó làm theo Docker Engine API (1.48, tối thiểu 1.24) và, trên Linux, theo Kubernetes CRI v1. Nó có trình chạy container, kho image, engine build (Kiri Forge) và, trên macOS, trình giám sát máy ảo của riêng mình. Nó không dùng <2/>, <3/>, <4/> hay shim riêng cho từng container.
+
+E: <1>Containers</1>
+V: <1>Container</1>
+
+E: Containers
+V: Container
+
+E: <1>Images</1>
+V: <1>Image</1>
+
+E: Images
+V: Image
+
+E: Networks, volumes, system
+V: Mạng, volume, hệ thống

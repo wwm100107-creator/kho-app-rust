@@ -1,0 +1,34 @@
+# BongoCat | ayangweb/BongoCat
+
+E: Windows
+V: Windows
+
+E: BongoCat is a desktop companion for Windows and macOS. A Live2D cat lives on your screen, its eyes and paws follow your mouse, and it reacts to every key, mouse button and gamepad button you press. Bring your own models, move the window wherever you like, and it stays out of your way until you want it again.
+V: BongoCat là bạn đồng hành trên màn hình cho Windows và macOS. Một chú mèo Live2D sống trên màn hình của bạn, mắt và chân dõi theo con chuột, và phản ứng với từng phím, nút chuột, nút tay cầm bạn bấm. Bạn có thể dùng mẫu mèo của riêng mình, kéo cửa sổ tới đâu tùy thích, và mèo sẽ không làm vướng cho tới khi bạn cần.
+
+E: Inspired by <1>Bongo-Cat-Mver</1> by <2>MMmmmoko</2>.
+V: Lấy cảm hứng từ <1>Bongo-Cat-Mver</1> của <2>MMmmmoko</2>.
+
+E: Runs on macOS and Windows.
+V: Chạy trên macOS và Windows.
+
+E: Matches the right motion to every key, mouse button or gamepad button you press.
+V: Mỗi phím, nút chuột hay nút tay cầm bạn bấm đều có động tác khớp theo.
+
+E: Bring your own Live2D models and make the cat your own.
+V: Thêm mẫu Live2D của bạn để mèo thành của riêng mình.
+
+E: Fully open source, public code, and no collection of user data.
+V: Mã nguồn mở hoàn toàn, ai cũng xem được, không thu thập dữ liệu người dùng.
+
+E: Works offline with no network access, so your privacy is protected.
+V: Chạy không cần mạng, nên quyền riêng tư của bạn được bảo vệ.
+
+E: More models
+V: Thêm mẫu mèo
+
+E: You can browse and download more cat models, or share your own, in <1>Awesome-BongoCat</1>.
+V: Bạn có thể xem và tải thêm mẫu mèo, hoặc chia sẻ mẫu của mình, tại <1>Awesome-BongoCat</1>.
+
+E: QQ Group 1
+V: Nhóm QQ 1

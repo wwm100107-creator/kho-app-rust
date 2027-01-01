@@ -1,0 +1,28 @@
+# ForgeCode | tailcallhq/forgecode
+
+E: ⚒️ Forge: AI-Enhanced Terminal Development Environment
+V: ⚒️ Forge: môi trường phát triển trong terminal có AI
+
+E: A comprehensive coding agent that integrates AI capabilities with your development environment
+V: Agent viết code toàn diện, đưa khả năng của AI vào môi trường phát triển của bạn
+
+E: To get started with Forge, run the command below:
+V: Để bắt đầu với Forge, chạy lệnh dưới đây:
+
+E: On first run, Forge will guide you through setting up your AI provider credentials using the interactive login flow. Alternatively, you can configure providers beforehand:
+V: Lần chạy đầu, Forge sẽ hướng dẫn bạn nhập thông tin nhà cung cấp AI qua các bước đăng nhập. Hoặc bạn cấu hình trước:
+
+E: That's it! Forge is now ready to assist you with your development tasks.
+V: Vậy là xong! Forge đã sẵn sàng giúp bạn phát triển phần mềm.
+
+E: Forge can be used in different ways depending on your needs. Here are some common usage patterns:
+V: Forge dùng được theo nhiều cách tùy nhu cầu. Vài cách hay gặp:
+
+E: <1>Code Understanding</1>
+V: <1>Hiểu code</1>
+
+E: Forge will analyze your project's structure, identify authentication-related files, and provide a detailed explanation of the authentication flow, including the relationships between different components.
+V: Forge sẽ phân tích cấu trúc dự án, tìm các file liên quan tới xác thực, và giải thích chi tiết luồng xác thực, gồm cả quan hệ giữa các thành phần.
+
+E: Project-local
+V: Riêng cho dự án

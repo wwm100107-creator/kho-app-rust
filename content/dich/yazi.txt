@@ -1,0 +1,28 @@
+# yazi | sxyazi/yazi
+
+E: <1><2/><3/><4>Warp, built for coding with multiple AI agents</4><5/><6>Available for macOS, Linux and Windows</6></1>
+V: <1><2/><3/><4>Warp, làm ra để viết code cùng nhiều AI agent</4><5/><6>Có cho macOS, Linux và Windows</6></1>
+
+E: Yazi - ⚡️ Blazing Fast Terminal File Manager
+V: Yazi - ⚡️ Trình quản lý file trong terminal, nhanh như chớp
+
+E: Yazi (means "duck") is a terminal file manager written in Rust, based on non-blocking async I/O. It aims to provide an efficient, user-friendly, and customizable file management experience.
+V: Yazi (tiếng Trung nghĩa là "con vịt") là trình quản lý file trong terminal viết bằng Rust, đọc ghi bất đồng bộ nên không bị chặn. Dự án muốn việc quản lý file hiệu quả, dễ dùng và tùy chỉnh được.
+
+E: 💡 A new article explaining its internal workings: <1>Why is Yazi Fast?</1>
+V: 💡 Bài viết mới giải thích bên trong hoạt động thế nào: <1>Why is Yazi Fast?</1>
+
+E: 🚀 <1>Full Asynchronous Support</1>: All I/O operations are asynchronous, CPU tasks are spread across multiple threads, making the most of available resources.
+V: 🚀 <1>Bất đồng bộ hoàn toàn</1>: mọi thao tác đọc ghi đều bất đồng bộ, việc nặng cho CPU được chia ra nhiều luồng, tận dụng hết sức máy.
+
+E: 💪 <1>Powerful Async Task Scheduling and Management</1>: Provides real-time progress updates, task cancellation, and internal task priority assignment.
+V: 💪 <1>Sắp xếp và quản lý tác vụ mạnh</1>: hiện tiến độ tức thời, hủy được tác vụ, và tự xếp ưu tiên bên trong.
+
+E: 🖼️ <1>Built-in Support for Multiple Image Protocols</1>: Also integrated with Überzug++ and Chafa, covering almost all terminals.
+V: 🖼️ <1>Có sẵn nhiều cách hiện ảnh</1>: kết hợp cả Überzug++ và Chafa, dùng được trên gần như mọi terminal.
+
+E: 🌟 <1>Built-in Code Highlighting and Image Decoding</1>: Combined with the pre-loading mechanism, greatly accelerates image and normal file loading.
+V: 🌟 <1>Có sẵn tô màu code và giải mã ảnh</1>: cùng với cách nạp trước, mở ảnh và file thường nhanh hơn hẳn.
+
+E: 🔌 <1>Concurrent Plugin System</1>: UI plugins (rewriting most of the UI), functional plugins, custom previewer/preloader/spotter/fetcher; Just some pieces of Lua.
+V: 🔌 <1>Hệ thống plugin chạy đồng thời</1>: plugin giao diện (viết lại được gần hết giao diện), plugin chức năng, tự làm previewer/preloader/spotter/fetcher, chỉ cần vài dòng Lua.

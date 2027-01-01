@@ -1,0 +1,34 @@
+# DashBeam | tonyantony300/dashbeam
+
+E: File transfer doesn't need to be complicated
+V: Gửi file không cần phải phức tạp
+
+E: <1>DashBeam Pro is coming.</1> Help decide what gets built: <2><3>take the 1-minute survey →</3></2>
+V: <1>Sắp có DashBeam Pro.</1> Góp ý xem nên làm gì trước: <2><3>làm khảo sát 1 phút →</3></2>
+
+E: A free and open-source file transfer tool that harnesses the power of cutting-edge peer-to-peer networking, letting you transfer files directly without storing them on cloud servers.
+V: Công cụ gửi file miễn phí, mã nguồn mở, nối thẳng từ máy tới máy (peer-to-peer), nên file đi trực tiếp mà không phải lưu trên máy chủ đám mây.
+
+E: Why rely on WeTransfer, Dropbox, or Google Drive when you can reliably and easily transfer files directly, end-to-end encrypted and without revealing any personal information?
+V: Sao phải nhờ tới WeTransfer, Dropbox hay Google Drive, khi bạn có thể gửi file trực tiếp, ổn định và dễ dàng, mã hóa đầu cuối, không lộ thông tin cá nhân nào?
+
+E: <1>Cross-platform</1> - Desktop, Android, CLI, and browser - no install on the web
+V: <1>Chạy ở nhiều nơi</1> - máy tính, Android, dòng lệnh và trình duyệt; dùng trên web thì không cần cài
+
+E: <1>Any file, any size</1> - Files or folders, BLAKE3-verified
+V: <1>File nào, cỡ nào cũng được</1> - gửi file hoặc thư mục, có kiểm bằng BLAKE3
+
+E: <1>Multi-gigabit speeds</1> - Saturates fast connections
+V: <1>Tốc độ nhiều gigabit</1> - tận dụng hết đường truyền nhanh
+
+E: <1>Nearby</1> - LAN auto-discovery; Pair & Send
+V: <1>Máy ở gần</1> - tự tìm thấy nhau trong mạng LAN; ghép đôi rồi gửi
+
+E: <1>Paired devices</1> - Pair once with a code (remote) or Nearby; send without tickets
+V: <1>Thiết bị đã ghép đôi</1> - ghép một lần bằng mã (khi ở xa) hoặc bằng mục Nearby; sau đó gửi không cần vé (ticket)
+
+E: <1>Trusted devices</1> - Opt a paired device into auto-accept; its files land without a prompt
+V: <1>Thiết bị tin cậy</1> - cho phép một thiết bị đã ghép được tự nhận; file của nó tới nơi mà không hỏi lại
+
+E: <1>Receive links</1>
+V: <1>Link để nhận</1>

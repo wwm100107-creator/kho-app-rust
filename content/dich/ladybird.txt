@@ -1,0 +1,31 @@
+# Ladybird | LadybirdBrowser/ladybird
+
+E: <1>Ladybird</1> is a truly independent web browser, using a novel engine based on web standards.
+V: <1>Ladybird</1> là trình duyệt web thật sự độc lập, dùng engine hoàn toàn mới dựa trên các chuẩn web.
+
+E: Ladybird is alpha software, so some websites won’t work, and it will crash sometimes. When that happens, tell us! You can report a broken site from inside the browser. After a crash, you can read the crash report and decide whether to send it. Our <1>privacy policy</1> has the details.
+V: Ladybird đang ở giai đoạn alpha, nên một số trang web chưa chạy được và thỉnh thoảng app sẽ tự thoát. Khi gặp, hãy báo cho chúng tôi! Bạn có thể báo trang bị lỗi ngay trong trình duyệt. Sau khi app tự thoát, bạn đọc báo cáo lỗi rồi quyết định có gửi đi hay không. Chi tiết có trong <1>chính sách quyền riêng tư</1>.
+
+E: We aim to build a complete, usable browser for the modern web.
+V: Chúng tôi muốn làm ra một trình duyệt đầy đủ, dùng được thật cho web ngày nay.
+
+E: Ladybird uses a <1>multi-process architecture</1> with a main UI process, WebContent renderer processes, and helper processes for tasks such as networking, image decoding, compositing and media.
+V: Ladybird <1>chia thành nhiều tiến trình</1>: một tiến trình chính cho giao diện, các tiến trình WebContent để hiển thị trang, và các tiến trình phụ lo kết nối mạng, giải mã ảnh, ghép hình và media.
+
+E: Documents from different sites run in separate renderer processes, each sandboxed from the rest of the system. Image decoding and network connections are done out of process, separately for each site, to be more robust against malicious content.
+V: Các trang web khác nhau chạy trong tiến trình hiển thị riêng, mỗi tiến trình nằm trong sandbox, tách khỏi phần còn lại của máy. Giải mã ảnh và kết nối mạng cũng chạy ở tiến trình khác, riêng cho từng trang web, để chống nội dung độc hại tốt hơn.
+
+E: At the moment, many core library support components are inherited from SerenityOS:
+V: Hiện nhiều thư viện lõi được kế thừa từ SerenityOS:
+
+E: LibWeb: Web rendering engine
+V: LibWeb: engine hiển thị web
+
+E: LibJS: JavaScript engine
+V: LibJS: engine JavaScript
+
+E: LibWasm: WebAssembly implementation
+V: LibWasm: phần chạy WebAssembly
+
+E: LibCrypto/LibTLS: Cryptography primitives and Transport Layer Security
+V: LibCrypto/LibTLS: các hàm mã hóa và bảo mật kết nối (TLS)

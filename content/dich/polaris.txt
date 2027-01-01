@@ -1,0 +1,43 @@
+# Polaris | agersant/polaris
+
+E: Polaris is a self-hosted music streaming server, to enjoy your music collection from any computer or mobile device. It is free and open-source software, without any kind of premium version.
+V: Polaris là máy chủ phát nhạc tự dựng, để bạn nghe bộ sưu tập nhạc của mình từ bất kỳ máy tính hay điện thoại nào. Đây là phần mềm tự do, mã nguồn mở, không có bản trả phí nào.
+
+E: The goals of this project are:
+V: Mục tiêu của dự án:
+
+E: 🔥 Exceptional performance and responsiveness
+V: 🔥 Hiệu năng và độ phản hồi vượt trội
+
+E: 📚️ First-class support for large music collections (100,000+ songs)
+V: 📚️ Hỗ trợ tốt bộ sưu tập nhạc lớn (trên 100.000 bài)
+
+E: 📦️ Ease of installation, deployment and maintenance
+V: 📦️ Dễ cài, dễ triển khai và bảo trì
+
+E: ✨ Beautiful user interface
+V: ✨ Giao diện đẹp
+
+E: 🖥️ Runs on Windows, Linux, BSD, or through Docker
+V: 🖥️ Chạy trên Windows, Linux, BSD hoặc qua Docker
+
+E: 🔊 Support for <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/>, <8/> and <9/> files
+V: 🔊 Hỗ trợ file <1/>, <2/>, <3/>, <4/>, <5/>, <6/>, <7/>, <8/> và <9/>
+
+E: 🌈 Dark mode variants and customizable color palette
+V: 🌈 Có giao diện tối và bảng màu tùy chỉnh
+
+E: 💿️ Browse your music by album, artist or genre
+V: 💿️ Duyệt nhạc theo album, nghệ sĩ hoặc thể loại
+
+E: 📂 Browse your music as a file tree
+V: 📂 Duyệt nhạc theo cây thư mục
+
+E: 🌊 Song audio-waveform visualization
+V: 🌊 Hiện dạng sóng của bài hát
+
+E: 🏷️ Support for multi-value fields in song metadata (eg. multiple artists per song)
+V: 🏷️ Hỗ trợ thông tin bài hát có nhiều giá trị (ví dụ nhiều nghệ sĩ trong một bài)
+
+E: 🔍️ Powerful search functionality with per-field queries
+V: 🔍️ Tìm kiếm mạnh, truy vấn được theo từng trường

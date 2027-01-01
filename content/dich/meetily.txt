@@ -1,0 +1,22 @@
+# Meetily | Zackriya-Solutions/meetily
+
+E: <1/> <2/> Privacy-First AI Meeting Assistant
+V: <1/> <2/> Trợ lý cuộc họp bằng AI, ưu tiên riêng tư
+
+E: Open Core • Privacy-First • Enterprise-Ready
+V: Lõi mã nguồn mở • Ưu tiên riêng tư • Sẵn sàng cho doanh nghiệp
+
+E: Get latest <1><2>Product updates</2></1> <3/><4/> <5><6>Website</6></5> • <7><8>LinkedIn</8></7> • <9><10>Meetily Discord</10></9> • <11><12>Privacy-First AI</12></11> • <13><14>Reddit</14></13>
+V: Xem <1><2>tin mới về sản phẩm</2></1> <3/><4/> <5><6>Trang web</6></5> • <7><8>LinkedIn</8></7> • <9><10>Meetily Discord</10></9> • <11><12>AI ưu tiên riêng tư</12></11> • <13><14>Reddit</14></13>
+
+E: A privacy-first AI meeting assistant that captures, transcribes, and summarizes meetings entirely on your infrastructure. Built by expert AI engineers passionate about data sovereignty and open source solutions. Perfect for enterprises that need advanced meeting intelligence without compromising on privacy, compliance, or control.
+V: Trợ lý cuộc họp bằng AI ưu tiên riêng tư: ghi âm, chép lời và tóm tắt cuộc họp hoàn toàn trên hạ tầng của bạn. Do các kỹ sư AI nhiều kinh nghiệm, tâm huyết với chủ quyền dữ liệu và mã nguồn mở làm ra. Hợp với doanh nghiệp cần phân tích cuộc họp ở mức cao mà không phải đánh đổi riêng tư, tuân thủ quy định hay quyền kiểm soát.
+
+E: <1/> <2/> <3>View full Demo Video</3>
+V: <1/> <2/> <3>Xem video giới thiệu đầy đủ</3>
+
+E: <1>Meetily PRO Upgrade Offer</1> - Meetily PRO is available for users who need speaker identification, API, MCP and other integrations, advanced exports, custom summary workflows, and team-ready features. Use coupon code <2>LAUNCH20</2> for <3>20% off</3> until the next Meetily Community Edition release. Pro adds speaker identification (who said what), custom summary templates, PDF/DOCX export, and MCP, CLI and webhook integrations. <4>Explore Meetily PRO →</4>
+V: <1>Ưu đãi nâng cấp Meetily PRO</1> - Meetily PRO dành cho người cần nhận biết người nói, API, MCP và các kết nối khác, xuất file nâng cao, tự đặt quy trình tóm tắt và các tính năng cho nhóm. Nhập mã <2>LAUNCH20</2> để <3>giảm 20%</3> cho tới khi Meetily Community Edition ra bản mới. Bản Pro thêm nhận biết người nói (ai nói gì), mẫu tóm tắt tự làm, xuất PDF/DOCX, và kết nối MCP, dòng lệnh, webhook. <4>Xem Meetily PRO →</4>
+
+E: Meetily is a privacy-first AI meeting assistant that runs entirely on your local machine. It captures your meetings, transcribes them in real-time, and generates summaries with a local model by default. Audio and transcription never leave your device. If you choose a cloud AI provider for summaries, only the transcript text is sent to it. This makes it the perfect solution for professionals and enterprises who need to maintain complete control over their sensitive information.
+V: Meetily là trợ lý cuộc họp bằng AI ưu tiên riêng tư, chạy hoàn toàn trên máy bạn. App ghi lại cuộc họp, chép lời ngay khi đang nói, và mặc định tóm tắt bằng mô hình chạy trên máy. Âm thanh và bản chép lời không bao giờ rời thiết bị. Nếu bạn chọn nhà cung cấp AI trên đám mây để tóm tắt, chỉ phần chữ của bản chép lời được gửi đi. Vì vậy app rất hợp với người đi làm và doanh nghiệp cần giữ trọn quyền kiểm soát thông tin nhạy cảm.

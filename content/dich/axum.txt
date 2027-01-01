@@ -1,0 +1,37 @@
+# Axum | tokio-rs/axum
+
+E: <1/> is an HTTP routing and request-handling library that focuses on ergonomics and modularity.
+V: <1/> là thư viện định tuyến và xử lý yêu cầu HTTP, chú trọng dễ dùng và chia module.
+
+E: More information about this crate can be found in the <1>crate documentation</1>.
+V: Thông tin thêm về crate này có trong <1>tài liệu của crate</1>.
+
+E: High level features
+V: Tính năng chính
+
+E: Route requests to handlers with a macro free API.
+V: Định tuyến yêu cầu tới hàm xử lý bằng API không cần macro.
+
+E: Declaratively parse requests using extractors.
+V: Phân tích yêu cầu theo kiểu khai báo, bằng extractor.
+
+E: Simple and predictable error handling model.
+V: Cách xử lý lỗi đơn giản, dễ đoán.
+
+E: Generate responses with minimal boilerplate.
+V: Tạo phản hồi mà không phải viết nhiều code lặt vặt.
+
+E: Take full advantage of the <1><2/></1> and <3><4/></3> ecosystem of middleware, services, and utilities.
+V: Tận dụng trọn hệ sinh thái middleware, dịch vụ và tiện ích của <1><2/></1> và <3><4/></3>.
+
+E: In particular the last point is what sets <1/> apart from other libraries / frameworks. <2/> doesn't have its own middleware system but instead uses <3><4/></3>. This means <5/> gets timeouts, tracing, compression, authorization, and more, for free. It also enables you to share middleware with applications written using <6><7/></6> or <8><9/></8>.
+V: Điểm cuối chính là thứ làm <1/> khác các thư viện / framework khác. <2/> không có hệ thống middleware riêng mà dùng <3><4/></3>. Nhờ vậy <5/> có sẵn giới hạn thời gian, theo dõi, nén, phân quyền và nhiều thứ khác mà không phải viết thêm. Bạn cũng dùng chung được middleware với app viết bằng <6><7/></6> hoặc <8><9/></8>.
+
+E: ⚠ Breaking changes ⚠
+V: ⚠ Thay đổi làm hỏng code cũ ⚠
+
+E: We are currently working towards axum 0.9 so the <1/> branch contains breaking changes. See the <2><3/></2> branch for what's released to crates.io.
+V: Chúng tôi đang làm axum 0.9 nên nhánh <1/> có những thay đổi làm code cũ không chạy. Xem nhánh <2><3/></2> để biết bản đã phát hành trên crates.io.
+
+E: Usage example
+V: Ví dụ cách dùng

@@ -1,0 +1,31 @@
+# bandwhich | imsnif/bandwhich
+
+E: This is a CLI utility for displaying current network utilization by process, connection and remote IP/hostname
+V: Công cụ dòng lệnh cho biết mạng đang được dùng ra sao, theo tiến trình, kết nối và IP hoặc tên máy ở đầu bên kia
+
+E: This project is in passive maintenance. Critical issues will be addressed, but no new features are being worked on. However, this is due to a lack of funding and/or manpower more than anything else, so pull requests are more than welcome. In addition, if you are able and willing to contribute to this project long-term, we would like to invite you to apply for co-maintainership.
+V: Dự án đang ở chế độ bảo trì cầm chừng. Lỗi nghiêm trọng vẫn được xử lý, nhưng không làm thêm tính năng mới. Lý do chủ yếu là thiếu tiền và thiếu người, nên pull request rất được hoan nghênh. Nếu bạn có khả năng và muốn góp sức lâu dài, mời bạn đăng ký làm người cùng bảo trì.
+
+E: For more details, see <1>The Future of Bandwhich #275</1>.
+V: Chi tiết xem ở <1>The Future of Bandwhich #275</1>.
+
+E: How does it work?
+V: Nó hoạt động thế nào?
+
+E: <1/> sniffs a given network interface and records IP packet size, cross referencing it with the <2/> filesystem on linux, <3/> on macOS, or using WinApi on windows. It is responsive to the terminal window size, displaying less info if there is no room for it. It will also attempt to resolve ips to their host name in the background using reverse DNS on a best effort basis.
+V: <1/> nghe trên một card mạng và ghi lại kích thước gói IP, rồi đối chiếu với hệ thống file <2/> trên Linux, <3/> trên macOS, hoặc WinApi trên Windows. Nó tự chỉnh theo cỡ cửa sổ terminal: hết chỗ thì hiện ít thông tin hơn. Nó cũng cố đổi IP thành tên máy ở chế độ nền bằng DNS ngược, được tới đâu hay tới đó.
+
+E: Downstream packaging status
+V: Tình trạng đóng gói ở các nơi
+
+E: For detailed instructions for each platform, see <1>INSTALL.md</1>.
+V: Hướng dẫn chi tiết cho từng nền tảng xem ở <1>INSTALL.md</1>.
+
+E: Download a prebuilt binary
+V: Tải file chạy sẵn
+
+E: We offer several generic binaries in <1>releases</1> for various OSes.
+V: Chúng tôi có vài file chạy chung cho nhiều hệ điều hành trong <1>mục phát hành</1>.
+
+E: Cross-compiling
+V: Biên dịch chéo

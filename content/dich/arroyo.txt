@@ -1,0 +1,40 @@
+# Arroyo | ArroyoSystems/arroyo
+
+E: <1>Getting started</1> | <2>Docs</2> | <3>Discord</3> | <4>Website</4>
+V: <1>Bắt đầu</1> | <2>Tài liệu</2> | <3>Discord</3> | <4>Trang web</4>
+
+E: <1>Arroyo</1> is a distributed stream processing engine written in Rust, designed to efficiently perform stateful computations on streams of data. Unlike traditional batch processing, streaming engines can operate on both bounded and unbounded sources, emitting results as soon as they are available.
+V: <1>Arroyo</1> là engine xử lý luồng phân tán viết bằng Rust, làm ra để tính toán hiệu quả có lưu trạng thái trên luồng dữ liệu. Khác với xử lý theo lô truyền thống, engine xử lý luồng làm được với cả nguồn có điểm dừng lẫn không có điểm dừng, và cho kết quả ngay khi có.
+
+E: In short: Arroyo lets you ask complex questions of high-volume real-time data with subsecond results.
+V: Nói gọn: Arroyo cho bạn đặt những câu hỏi phức tạp trên lượng lớn dữ liệu thời gian thực, và có kết quả chưa tới một giây.
+
+E: 🦀 SQL streaming pipelines
+V: 🦀 Đường ống xử lý luồng bằng SQL
+
+E: 🚀 Scales up to millions of events per second
+V: 🚀 Mở rộng tới hàng triệu sự kiện mỗi giây
+
+E: 🪟 Stateful operations including windows and joins
+V: 🪟 Thao tác có lưu trạng thái, gồm cửa sổ thời gian và nối dữ liệu
+
+E: 🔥State checkpointing for fault-tolerance and recovery of pipelines
+V: 🔥Lưu điểm khôi phục để chịu lỗi và chạy tiếp đường ống
+
+E: 🕒 Time-oriented stream processing via the <1>Dataflow model</1>
+V: 🕒 Xử lý luồng theo thời gian, dựa trên <1>mô hình Dataflow</1>
+
+E: 🔌 A wide variety of <1>connectors</1>, including Kafka and Iceberg
+V: 🔌 Rất nhiều <1>phần kết nối</1>, gồm Kafka và Iceberg
+
+E: Some example use cases include:
+V: Vài ví dụ dùng để:
+
+E: Detecting fraud and security incidents
+V: Phát hiện gian lận và sự cố bảo mật
+
+E: Real-time product and business analytics
+V: Phân tích sản phẩm và kinh doanh theo thời gian thực
+
+E: Real-time ingestion into your data warehouse or data lake
+V: Nạp dữ liệu theo thời gian thực vào kho dữ liệu hoặc hồ dữ liệu

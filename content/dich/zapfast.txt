@@ -1,0 +1,25 @@
+# ZapFast | crmne/zapfast
+
+E: <1>WhatsApp, native and fast.</1><2/>A lightweight WhatsApp app for Linux, macOS, and Windows.
+V: <1>WhatsApp, chạy thẳng trên máy và nhanh.</1><2/>App WhatsApp gọn nhẹ cho Linux, macOS và Windows.
+
+E: ZapFast is a WhatsApp client written in Rust with <1>egui</1> and <2>fastframe</2>, the framework behind a family of native desktop apps. It links to your phone as a companion device through <3>whatsapp-rust</3> and has no browser engine. In our Linux test it opens in under a second and uses about 200 MB of idle RAM, against 1.13 GB for WhatsApp Web. <4>See the measurements</4>.
+V: ZapFast là app WhatsApp viết bằng Rust với <1>egui</1> và <2>fastframe</2>, bộ khung đứng sau cả một họ app máy tính. App nối với điện thoại của bạn như một thiết bị liên kết thông qua <3>whatsapp-rust</3>, và không nhúng trình duyệt. Khi chúng tôi thử trên Linux, app mở chưa tới một giây và dùng khoảng 200 MB RAM lúc rảnh, so với 1,13 GB của WhatsApp Web. <4>Xem kết quả đo</4>.
+
+E: The interface is available in English, Chinese (Simplified and Traditional), Arabic, Czech, Dutch, French, German, Hebrew, Indonesian, Italian, Javanese, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Sundanese, Turkish, and Ukrainian.
+V: Giao diện có các thứ tiếng Anh, Trung (giản thể và phồn thể), Ả Rập, Séc, Hà Lan, Pháp, Đức, Do Thái, Indonesia, Ý, Java, Ba Lan, Bồ Đào Nha (Brazil và Bồ Đào Nha), Nga, Tây Ban Nha, Sunda, Thổ Nhĩ Kỳ và Ukraina.
+
+E: <1>Watch ZapFast in action</1>
+V: <1>Xem ZapFast hoạt động</1>
+
+E: Your chats, on your desktop
+V: Trò chuyện ngay trên máy tính
+
+E: <1>Messages</1>
+V: <1>Tin nhắn</1>
+
+E: Send formatted text, replies, edits, reactions, forwards, pictures, files, stickers, GIFs, polls, and voice messages.
+V: Gửi chữ có định dạng, trả lời, sửa tin, thả cảm xúc, chuyển tiếp, ảnh, file, sticker, GIF, bình chọn và tin nhắn thoại.
+
+E: <1>Media in the chat</1>
+V: <1>Xem media ngay trong cuộc trò chuyện</1>

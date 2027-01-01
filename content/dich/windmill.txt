@@ -1,0 +1,22 @@
+# Windmill | windmill-labs/windmill
+
+E: Open-source, self-hostable code-first platform for workflows, apps and AI agents, running on the fastest self-hostable orchestrator. Engineers write code in 20+ languages and sync it with Git. Business teams build on the same platform with AI, while review, promotion between environments and isolated workers keep engineers in control of what ships. Self-hostable alternative to Lovable, Retool, n8n and a simplified Temporal.
+V: Nền tảng mã nguồn mở, tự cài được, lấy code làm gốc, để làm quy trình, app và AI agent, chạy trên bộ điều phối tự cài nhanh nhất. Kỹ sư viết code bằng hơn 20 ngôn ngữ và đồng bộ với Git. Nhóm kinh doanh dùng AI để làm trên cùng nền tảng, còn bước duyệt, chuyển giữa các môi trường và worker tách riêng giúp kỹ sư kiểm soát những gì được phát hành. Là lựa chọn tự cài thay cho Lovable, Retool, n8n và một phiên bản đơn giản của Temporal.
+
+E: Scripts are turned into sharable UIs, APIs and cron jobs automatically, and can be composed together into flows, data pipelines, AI agents or full-code React and Svelte apps. Supported languages: Python, TypeScript, Go, Bash, SQL, GraphQL, PowerShell, Rust, and more.
+V: Script tự biến thành giao diện chia sẻ được, API và tác vụ hẹn giờ, và ghép lại được thành quy trình, đường ống dữ liệu, AI agent hoặc app React và Svelte viết bằng code. Ngôn ngữ hỗ trợ: Python, TypeScript, Go, Bash, SQL, GraphQL, PowerShell, Rust và nhiều thứ khác.
+
+E: <1>Try it</1> - <2>Website</2> - <3>Docs</3> - <4>Discord</4> - <5>Hub</5> - <6>Contributing</6>
+V: <1>Dùng thử</1> - <2>Trang web</2> - <3>Tài liệu</3> - <4>Discord</4> - <5>Hub</5> - <6>Đóng góp</6>
+
+E: Windmill - Code-first platform for workflows, apps and AI agents
+V: Windmill - Nền tảng lấy code làm gốc cho quy trình, app và AI agent
+
+E: Windmill is fully open-sourced (AGPLv3) and Windmill Labs offers dedicated instances and commercial support and licenses.
+V: Windmill mở mã nguồn hoàn toàn (AGPLv3). Windmill Labs có máy chủ riêng, hỗ trợ và giấy phép thương mại.
+
+E: Build with AI, ship with review
+V: Làm bằng AI, phát hành có duyệt
+
+E: Business teams and engineers build on the same Windmill instance. What the AI builds is an ordinary script, flow or app, and goes through the same review as code written by engineers:
+V: Nhóm kinh doanh và kỹ sư cùng làm trên một Windmill. Những gì AI làm ra là script, quy trình hoặc app bình thường, và phải qua bước duyệt giống hệt code do kỹ sư viết:

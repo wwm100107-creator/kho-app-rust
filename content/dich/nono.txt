@@ -1,0 +1,22 @@
+# nono | nolabs-ai/nono
+
+E: Built by the team that brought you <1><2>Sigstore</2></1> <3/> <4>The standard for secure software attestation, used by PyPI, npm, brew, and Maven Central</4>
+V: Của nhóm đã làm ra <1><2>Sigstore</2></1> <3/> <4>Chuẩn xác thực phần mềm an toàn, đang dùng ở PyPI, npm, brew và Maven Central</4>
+
+E: In the lead-up to a 1.0 release, APIs are stabilizing. API changes may still occur where necessary, but will be kept to a minimum.
+V: Trước khi ra bản 1.0, các API đang dần ổn định. API vẫn có thể thay đổi khi cần, nhưng sẽ hạn chế tối đa.
+
+E: <1>nono is a complete agent runtime security tool.</1> Secure your agents, their tools, their credentials, and the skills and instructions they follow, with low latency, a minimal footprint, and zero setup. Kernel-enforced sandboxing is the foundation for a complete workflow of protection, verification, audit, and recovery.
+V: <1>nono là công cụ bảo mật trọn vẹn cho agent khi chạy.</1> Bảo vệ agent, công cụ, thông tin đăng nhập, cùng các skill và chỉ dẫn mà chúng theo, với độ trễ thấp, rất gọn và không phải cài đặt gì. Nền tảng là sandbox do nhân hệ điều hành áp đặt, từ đó có trọn quy trình bảo vệ, kiểm chứng, ghi vết và phục hồi.
+
+E: Bring your agent: Claude Code, Codex, Copilot, OpenCode, Goose, OpenClaw, Hermes, Pi, or your own built with frameworks like ADK, Mastra, Pydantic AI and LangChain. With ease you can onboard your own custom developed agents into nono’s secure environment, and immediately benefit from its comprehensive security features.
+V: Mang agent của bạn tới: Claude Code, Codex, Copilot, OpenCode, Goose, OpenClaw, Hermes, Pi, hoặc agent tự làm bằng các framework như ADK, Mastra, Pydantic AI và LangChain. Bạn dễ dàng đưa agent tự phát triển vào môi trường an toàn của nono và có ngay mọi tính năng bảo mật.
+
+E: nono supports macOS, Linux, and Windows (WSL2).
+V: nono hỗ trợ macOS, Linux và Windows (WSL2).
+
+E: <1>Unprivileged, and runs anywhere.</1> A single binary, with no root privileges required. Run nono on a developer’s laptop, inside a Kubernetes pod, in a CI workflow, a container, or a microVM. It composes with your existing infrastructure for defence in depth.
+V: <1>Không cần quyền cao, chạy ở đâu cũng được.</1> Một file chạy duy nhất, không cần quyền root. Chạy nono trên laptop của lập trình viên, trong pod Kubernetes, trong CI, trong container hoặc microVM. Nó ghép với hạ tầng sẵn có để bảo vệ nhiều lớp.
+
+E: What nono protects
+V: nono bảo vệ những gì

@@ -1,0 +1,46 @@
+# Ruff | astral-sh/ruff
+
+E: <1><2>Docs</2></1> | <3><4>Playground</4></3>
+V: <1><2>Tài liệu</2></1> | <3><4>Chạy thử</4></3>
+
+E: An extremely fast Python linter and code formatter, written in Rust.
+V: Công cụ soi lỗi và định dạng code Python cực nhanh, viết bằng Rust.
+
+E: <1>Linting the CPython codebase from scratch.</1>
+V: <1>Soi toàn bộ mã nguồn CPython từ đầu.</1>
+
+E: Ruff aims to be orders of magnitude faster than alternative tools while integrating more functionality behind a single, common interface.
+V: Ruff muốn nhanh hơn các công cụ khác hàng chục lần, đồng thời gộp nhiều chức năng vào một cách dùng chung.
+
+E: Ruff can be used to replace <1>Flake8</1> (plus dozens of plugins), <2>Black</2>, <3>isort</3>, <4>pydocstyle</4>, <5>pyupgrade</5>, <6>autoflake</6>, and more, all while executing tens or hundreds of times faster than any individual tool.
+V: Ruff thay được cho <1>Flake8</1> (cùng hàng chục plugin), <2>Black</2>, <3>isort</3>, <4>pydocstyle</4>, <5>pyupgrade</5>, <6>autoflake</6> và nhiều thứ khác, mà chạy nhanh hơn từng công cụ đó hàng chục tới hàng trăm lần.
+
+E: Ruff is actively developed and used in major open-source projects like:
+V: Ruff được phát triển liên tục và đang dùng trong các dự án mã nguồn mở lớn như:
+
+E: <1>Apache Airflow</1>
+V: <1>Apache Airflow</1>
+
+E: <1>Apache Superset</1>
+V: <1>Apache Superset</1>
+
+E: <1>Hugging Face</1>
+V: <1>Hugging Face</1>
+
+E: <1>Pandas</1>
+V: <1>Pandas</1>
+
+E: Ruff is backed by <1>Astral</1>, the creators of <2>uv</2> and <3>ty</3>.
+V: Ruff do <1>Astral</1> hậu thuẫn, nhóm làm ra <2>uv</2> và <3>ty</3>.
+
+E: Read the <1>launch post</1>, or the original <2>project announcement</2>.
+V: Đọc <1>bài ra mắt</1>, hoặc <2>thông báo đầu tiên của dự án</2>.
+
+E: Testimonials
+V: Người dùng nói gì
+
+E: <1><2>Sebastián Ramírez</2></1>, creator of <3>FastAPI</3>:
+V: <1><2>Sebastián Ramírez</2></1>, tác giả <3>FastAPI</3>:
+
+E: Ruff is so fast that sometimes I add an intentional bug in the code just to confirm it's actually running and checking the code.
+V: Ruff nhanh tới mức đôi khi tôi cố ý chèn một lỗi vào code chỉ để chắc là nó thật sự đang chạy và kiểm tra.

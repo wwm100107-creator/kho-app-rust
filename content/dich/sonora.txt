@@ -1,0 +1,28 @@
+# Sonora | sonorahq/sonora
+
+E: <1>Changelog</1> · <2>Docs</2> · <3>FAQ</3>
+V: <1>Lịch sử thay đổi</1> · <2>Tài liệu</2> · <3>Câu hỏi thường gặp</3>
+
+E: A native, familiar music streaming client
+V: App nghe nhạc trực tuyến quen thuộc, chạy thẳng trên máy
+
+E: Stream from your favorite services and play local files — all in one <1>native</1> app.
+V: Nghe từ các dịch vụ bạn thích và phát file trên máy, tất cả trong một app <1>gốc</1>.
+
+E: <1> Adaptive themes are optional. Everything is (or will be) customizable. </1>
+V: <1> Theme tự đổi theo nhạc là tùy chọn. Mọi thứ đều (hoặc sẽ) chỉnh được. </1>
+
+E: <1>Sonora is not a piracy tool.</1>
+V: <1>Sonora không phải công cụ nghe lậu.</1>
+
+E: Sonora is not a platform for obtaining or sharing copyrighted material. We will not implement any functions that can be used to export decrypted streams, DRM licenses, content keys, or to convert protected streams into media files.
+V: Sonora không phải nơi lấy hay chia sẻ nội dung có bản quyền. Chúng tôi sẽ không làm bất kỳ chức năng nào để xuất luồng đã giải mã, giấy phép DRM, khóa nội dung, hay biến luồng được bảo vệ thành file nhạc.
+
+E: Sonora is not designed to circumvent subscriptions or other restrictions put in place by music streaming platforms. If the service demands that you have a valid subscription in order to play back their tracks, so will Sonora.
+V: Sonora không nhằm vượt qua gói đăng ký hay các giới hạn khác của dịch vụ nhạc. Dịch vụ đòi gói đăng ký hợp lệ mới cho nghe thì Sonora cũng vậy.
+
+E: Features aimed at ripping, downloading, distributing, or gaining access to protected streaming content are out of scope for the project.
+V: Các tính năng nhằm sao chép, tải về, phát tán hoặc truy cập nội dung được bảo vệ nằm ngoài phạm vi dự án.
+
+E: Install with <1>Brew</1>:
+V: Cài bằng <1>Brew</1>:

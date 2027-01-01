@@ -1,0 +1,19 @@
+# Craft Launcher | storytold/craft-launcher
+
+E: ArtCraft Launcher
+V: ArtCraft Launcher
+
+E: <1>One place to install, update and open every app in the Craft App Suite, rebuilt in pure Rust.</1><2/> PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, PdfCraft, EffectCraft, AniCraft, WordCraft,<3/> DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft, Craft Anything, TextureCraft, MaterialCraft and the community apps SolidCraft, MailCraft and NoteCraft: the right build for your computer, kept up to date.
+V: <1>Một chỗ để cài, cập nhật và mở mọi app trong bộ Craft, viết lại hoàn toàn bằng Rust.</1><2/> PhotoCraft, LightCraft, FilmCraft, DesignCraft, VectorCraft, PdfCraft, EffectCraft, AniCraft, WordCraft,<3/> DeckCraft, GridCraft, CADCraft, SoundCraft, FigCraft, Craft Anything, TextureCraft, MaterialCraft và các app của cộng đồng SolidCraft, MailCraft, NoteCraft: luôn đúng bản cho máy bạn và luôn được cập nhật.
+
+E: <1><2>Download ArtCraft Launcher</2></1> · <3>ArtCraft</3> · <4>The Craft App Suite</4>
+V: <1><2>Tải ArtCraft Launcher</2></1> · <3>ArtCraft</3> · <4>Bộ app Craft</4>
+
+E: <1>What it does</1> · <2>Features</2> · <3>Downloads</3> · <4>Build from source</4> · <5>Craft App Suite</5> · <6>Discord</6>
+V: <1>App làm gì</1> · <2>Tính năng</2> · <3>Tải về</3> · <4>Tự build từ mã nguồn</4> · <5>Bộ app Craft</5> · <6>Discord</6>
+
+E: <1/><2/> <3>Design mock-ups of the grid and list views. The current build doesn't match them yet.</3>
+V: <1/><2/> <3>Hình phác thiết kế cho kiểu xem lưới và kiểu xem danh sách. Bản hiện tại chưa giống hẳn.</3>
+
+E: The Craft apps each ship their own builds for every platform. ArtCraft Launcher saves you from hunting through a dozen release pages: it lists every app in the suite, shows which ones you have and which version, installs the right build for your operating system and processor, and tells you when an update is out. It is a small native app that can sit in your menu bar or system tray.
+V: Mỗi app Craft phát hành bản riêng cho từng hệ điều hành. ArtCraft Launcher giúp bạn khỏi lục từng trang một: app liệt kê mọi app trong bộ, cho biết bạn có app nào, phiên bản nào, cài đúng bản cho hệ điều hành và bộ xử lý của máy, và báo khi có bản cập nhật. Đây là một app gốc nhỏ gọn, có thể nằm ở thanh menu hoặc khay hệ thống.

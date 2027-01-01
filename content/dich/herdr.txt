@@ -1,0 +1,25 @@
+# herdr | herdrdev/herdr
+
+E: <1>herdr.dev</1> · <2>install</2> · <3>quick start</3> · <4>docs</4>
+V: <1>herdr.dev</1> · <2>cài đặt</2> · <3>bắt đầu nhanh</3> · <4>tài liệu</4>
+
+E: <1>the runtime your coding agents live on.</1>
+V: <1>nơi các agent viết code của bạn sống và chạy.</1>
+
+E: <1>detach without stopping work</1> — herdr keeps terminals running in a background server when you close the client or lose your SSH connection. after a server or machine restart, herdr restores the saved layout and can resume supported agent sessions; the original processes do not survive. <2>session state →</2>
+V: <1>rời ra mà việc không dừng</1>: herdr giữ terminal chạy trong một máy chủ nền khi bạn đóng app hoặc mất kết nối SSH. Khi máy chủ hay máy tính khởi động lại, herdr dựng lại bố cục đã lưu và chạy tiếp được các phiên agent có hỗ trợ; các tiến trình cũ thì không còn. <2>trạng thái phiên →</2>
+
+E: <1>several machines, one window</1> — keep local work and saved ssh machines together, with a combined agent list and independent reconnects. <2>remote machines →</2>
+V: <1>nhiều máy, một cửa sổ</1>: để việc trên máy này và các máy ssh đã lưu ở cùng một chỗ, có danh sách agent chung và tự nối lại từng máy. <2>máy ở xa →</2>
+
+E: <1>never hunt for the stuck one</1> — every pane is marked working, blocked, or idle. when an agent stops and needs an answer, herdr says so.
+V: <1>khỏi phải đi tìm agent bị kẹt</1>: mỗi khung được đánh dấu đang làm, bị kẹt hay đang rảnh. Khi một agent dừng lại chờ trả lời, herdr báo cho bạn.
+
+E: <1>agent-native</1> — agents drive herdr through the cli and socket api: they can spawn panes, prompt each other, and wait until another agent is genuinely blocked. <2>agent skill →</2>
+V: <1>làm ra cho agent</1>: agent điều khiển herdr qua dòng lệnh và socket API: mở khung mới, giao việc cho nhau, và chờ tới khi agent khác thật sự bị kẹt. <2>skill cho agent →</2>
+
+E: <1>runs what you already run</1> — claude code, codex, cursor, opencode, grok and the rest. herdr doesn't wrap or replace them; it owns their terminals. building an agent? <2>add herdr support →</2>
+V: <1>chạy đúng thứ bạn đang dùng</1>: claude code, codex, cursor, opencode, grok và những cái khác. herdr không bọc hay thay chúng, chỉ giữ terminal của chúng. Bạn đang làm một agent? <2>thêm hỗ trợ herdr →</2>
+
+E: <1>keyboard and mouse, both first-class</1> — tmux-style prefix keys <2>and</2> click, drag, split. pick per moment, not per tool.
+V: <1>bàn phím và chuột đều dùng thoải mái</1>: có phím tiền tố kiểu tmux <2>và</2> cả bấm, kéo, chia khung. Chọn theo từng lúc, không phải theo từng công cụ.

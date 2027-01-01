@@ -1,0 +1,13 @@
+# gitlogue | unhappychoice/gitlogue
+
+E: <1>A cinematic Git commit replay tool for the terminal.</1><2/> <3>Turn your Git history into a living, animated story — typing, syntax highlighting, file tree transitions.</3>
+V: <1>Công cụ phát lại commit Git như phim, ngay trong terminal.</1><2/> <3>Biến lịch sử Git thành câu chuyện sống động: gõ chữ, tô màu cú pháp, cây file chuyển động.</3>
+
+E: Watch commits unfold with realistic typing animations, syntax highlighting, and file tree transitions, transforming code changes into a visual experience.
+V: Xem commit diễn ra với hiệu ứng gõ phím như thật, tô màu cú pháp và cây file chuyển động, biến thay đổi code thành thứ để xem.
+
+E: Using Install Script (Recommended)
+V: Dùng script cài (nên dùng)
+
+E: Using Nix
+V: Dùng Nix

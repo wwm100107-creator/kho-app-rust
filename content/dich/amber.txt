@@ -1,0 +1,13 @@
+# Amber | amber-lang/amber
+
+E: Programming language that compiles to Bash. It's a high level programming language that makes it easy to create shell scripts. It's particularly well suited for cloud services.
+V: Ngôn ngữ lập trình biên dịch ra Bash. Đây là ngôn ngữ bậc cao giúp viết script shell dễ dàng, đặc biệt hợp với các dịch vụ đám mây.
+
+E: This software is not ready for extended usage.
+V: Phần mềm này chưa sẵn sàng để dùng rộng rãi.
+
+E: <1>Join our Discord</1> or #amber-lang on irc.oftc.net (irc://irc.oftc.net/#amber-lang) or <2>Join our Matrix room</2>
+V: <1>Vào Discord</1> hoặc #amber-lang trên irc.oftc.net (irc://irc.oftc.net/#amber-lang), hoặc <2>vào phòng Matrix</2>
+
+E: You can find an installation guide on the <1>documentation website</1>.
+V: Hướng dẫn cài có trên <1>trang tài liệu</1>.

@@ -1,0 +1,13 @@
+# Sandstorm | deeplethe/sandstorm
+
+E: <1>One machine, thousands of sandboxes.</1> Sandstorm pauses idle sandboxes and snapshots them to disk, then restores them quickly when a request arrives, so one machine can hold far more sandboxes than it could run at once. It supports two sandbox backends, <2>gVisor</2> containers and <3>Firecracker</3> microVMs. Every sandbox has its own network namespace, and both backends can run in one fleet, each forming a resource pool of its own. The master serves a web console for viewing and managing sandboxes and scheduling across the fleet.
+V: <1>Một máy, hàng nghìn sandbox.</1> Sandstorm tạm dừng các sandbox đang rảnh, lưu trạng thái ra ổ đĩa, rồi khôi phục nhanh khi có yêu cầu, nên một máy chứa được nhiều sandbox hơn hẳn số nó chạy cùng lúc. Nó hỗ trợ hai kiểu sandbox: container <2>gVisor</2> và microVM <3>Firecracker</3>. Sandbox nào cũng có không gian mạng riêng, và cả hai kiểu chạy được trong cùng một cụm, mỗi kiểu là một nhóm tài nguyên riêng. Máy chính có trang web để xem, quản lý sandbox và phân việc trên cả cụm.
+
+E: <1>The 64 MiB app, p50 of 20 started one at a time, log scales. Each panel is ranked on its own, best first, in gold; Sandstorm's other rows are in blue. FC: <2>Firecracker</2>. Cube: <3>CubeSandbox</3>. Also shown: <4>microsandbox</4>, <5>Kata</5>, <6>Docker</6>, <7>Podman</7>, <8>bubblewrap</8>. Warm: restored from an image of the app already started. Cloud VM: six 2-core, 2 GB nodes for <9>gVisor</9> and containers; one 2-core, 3.6 GB VM under <10>PVM</10> for Firecracker and CubeSandbox. KVM machine: 2 × Xeon E5-2637 v2, 31 GB. Clones are of a running app, until all 20 answer (microsandbox: until running).</1>
+V: <1>App 64 MiB, p50 của 20 sandbox mở lần lượt từng cái, thang log. Mỗi bảng xếp hạng riêng, tốt nhất ở trên, màu vàng; các dòng khác của Sandstorm màu xanh. FC: <2>Firecracker</2>. Cube: <3>CubeSandbox</3>. Còn có: <4>microsandbox</4>, <5>Kata</5>, <6>Docker</6>, <7>Podman</7>, <8>bubblewrap</8>. Warm: khôi phục từ bản chụp của app đã chạy sẵn. Máy ảo đám mây: sáu máy 2 nhân, 2 GB cho <9>gVisor</9> và container; một máy ảo 2 nhân, 3,6 GB dưới <10>PVM</10> cho Firecracker và CubeSandbox. Máy KVM: 2 × Xeon E5-2637 v2, 31 GB. Bản nhân là từ app đang chạy, tính tới khi cả 20 đều trả lời (microsandbox: tới khi chạy).</1>
+
+E: Adaptive Sandbox Lifecycle
+V: Vòng đời sandbox tự thích ứng
+
+E: Agents spend much of their time waiting. Sandstorm is designed around this behavior, with four sandbox tiers that progressively suspend idle sandboxes and quickly wake them when requests arrive.
+V: Agent dành phần lớn thời gian để chờ. Sandstorm được thiết kế quanh điều đó, với bốn mức: sandbox càng rảnh lâu càng được cho ngủ sâu, và thức dậy nhanh khi có yêu cầu.

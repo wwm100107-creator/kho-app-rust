@@ -1,0 +1,31 @@
+# Hyperswitch | juspay/hyperswitch
+
+E: Composable Open-Source Payments Infrastructure
+V: Hạ tầng thanh toán mã nguồn mở, lắp ghép được
+
+E: What Can I Do with Hyperswitch?
+V: Dùng Hyperswitch làm được gì?
+
+E: Hyperswitch offers a modular, open-source payments infrastructure designed for flexibility and control. Apart from our Payment Suite offering, this solution allows businesses to pick and integrate only the modules they need on top of their existing payment stack — without unnecessary complexity or vendor lock-in.
+V: Hyperswitch là hạ tầng thanh toán mã nguồn mở chia theo module, thiết kế để linh hoạt và dễ kiểm soát. Ngoài bộ Payment Suite, doanh nghiệp có thể chỉ chọn và lắp những module cần thiết vào hệ thống thanh toán đang có, không thêm rắc rối, không bị trói vào một nhà cung cấp.
+
+E: Each module is independent and purpose-built to optimize different aspects of payment processing.
+V: Mỗi module đứng độc lập và làm riêng cho một phần của việc xử lý thanh toán.
+
+E: Learn More About The Payment Modules
+V: Tìm hiểu thêm về các module thanh toán
+
+E: <1>Cost Observability</1><2/>Advanced observability tools to audit, monitor, and optimize your payment costs. Detect hidden fees, downgrades, and penalties with self-serve dashboards and actionable insights.<3/><4><5>Read more</5></4>
+V: <1>Theo dõi chi phí</1><2/>Công cụ để kiểm tra, theo dõi và tối ưu chi phí thanh toán. Phát hiện phí ẩn, giao dịch bị hạ bậc và tiền phạt, với bảng điều khiển tự xem và gợi ý làm được ngay.<3/><4><5>Đọc thêm</5></4>
+
+E: <1>Revenue Recovery</1><2/>Combat passive churn with intelligent retry strategies tuned by card bin, region, method, and more. Offers fine-grained control over retry algorithms, penalty budgets, and recovery transparency.<3/><4><5>Read more</5></4>
+V: <1>Cứu doanh thu</1><2/>Giảm mất khách do thanh toán hỏng, bằng cách thử lại thông minh theo đầu số thẻ, khu vực, phương thức và nhiều yếu tố khác. Kiểm soát chi tiết cách thử lại, hạn mức tiền phạt và xem rõ kết quả thu hồi.<3/><4><5>Đọc thêm</5></4>
+
+E: <1>Vault</1><2/>A PCI-compliant vault service to store cards, tokens, wallets, and bank credentials. Provides a unified, secure, and reusable store of customer-linked payment methods. Also supports bring-your-own-vault to connect existing providers including VGS and TokenEx without re-tokenizing or migrating stored cards.<3/><4><5>Read more</5></4>
+V: <1>Két lưu thẻ</1><2/>Dịch vụ két đạt chuẩn PCI để lưu thẻ, token, ví và thông tin ngân hàng. Là nơi lưu thống nhất, an toàn, dùng lại được cho các cách thanh toán của khách. Cũng cho dùng két sẵn có của bạn, nối với các nhà cung cấp như VGS và TokenEx mà không phải tạo lại token hay chuyển thẻ đã lưu.<3/><4><5>Đọc thêm</5></4>
+
+E: <1>Intelligent Routing</1><2/>Route each transaction across Stripe, Adyen, Braintree, Worldpay, Checkout.com, and 120+ others to the PSP with the highest predicted auth rate. Reduce retries, avoid downtime, and minimize latency while maximizing first attempt success. <3><4>Read more</4></3>
+V: <1>Định tuyến thông minh</1><2/>Chuyển mỗi giao dịch qua Stripe, Adyen, Braintree, Worldpay, Checkout.com và hơn 120 cổng khác, tới nhà cung cấp có tỷ lệ duyệt dự đoán cao nhất. Bớt phải thử lại, tránh lúc cổng ngừng chạy, giảm độ trễ và tăng tối đa tỷ lệ thành công ngay lần đầu. <3><4>Đọc thêm</4></3>
+
+E: <1>Standard</1>: App server + Control Center
+V: <1>Tiêu chuẩn</1>: App server + Control Center

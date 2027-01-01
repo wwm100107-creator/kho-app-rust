@@ -56,7 +56,7 @@
     const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { prune(i); break; }
     if (d.cut) { const p = el("p", "The original is longer. ", { className: "note" }); p.append(out("Continue on GitHub")); body.append(p); }
     copies(); contents();
-    const src = [d.may ? "Machine translated from " : "Taken from ", out("the project’s own page"), `, license: ${d.lic}.`, d.may ? " Some of the translation may be off." : ""];
+    const day = EN ? d.luc : d.luc?.replace(/^(\d+)-(\d+)-(\d+)$/, (m) => new Date(m + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })), src = [d.may ? "Machine translated from " : "Taken from ", out("the project’s own page"), `, license: ${d.lic}.`, day ? ` Last compared with the original on ${day}.` : "", d.may ? " Some of the translation may be off." : ""];
     say.replaceChildren(...(extra ? [extra] : src)); fit(); document.dispatchEvent(new CustomEvent("goc", { detail: d }));
   }
   async function start() {

@@ -1,0 +1,31 @@
+# rust-bitcoin | rust-bitcoin/rust-bitcoin
+
+E: Library with support for de/serialization, parsing and executing on data-structures and network messages related to Bitcoin.
+V: Thư viện mã hóa/giải mã, phân tích và chạy các cấu trúc dữ liệu và thông điệp mạng của Bitcoin.
+
+E: Supports (or should support)
+V: Hỗ trợ (hoặc nên hỗ trợ)
+
+E: De/serialization of Bitcoin protocol network messages
+V: Mã hóa/giải mã thông điệp mạng của giao thức Bitcoin
+
+E: De/serialization of blocks and transactions
+V: Mã hóa/giải mã khối và giao dịch
+
+E: Script de/serialization
+V: Mã hóa/giải mã script
+
+E: Private keys and address creation, de/serialization and validation (including full BIP-0032 support)
+V: Tạo, mã hóa/giải mã và kiểm tra khóa riêng và địa chỉ (gồm hỗ trợ đầy đủ BIP-0032)
+
+E: For JSONRPC interaction with Bitcoin Core, it is recommended to use <1>corepc-client</1>.
+V: Để làm việc với Bitcoin Core qua JSONRPC, nên dùng <1>corepc-client</1>.
+
+E: It is recommended to always use <1>cargo-crev</1> to verify the trustworthiness of each of your dependencies, including this one.
+V: Nên luôn dùng <1>cargo-crev</1> để kiểm độ tin cậy của từng gói phụ thuộc, kể cả thư viện này.
+
+E: Consensus
+V: Đồng thuận
+
+E: This library <1>must not</1> be used for consensus code (i.e. fully validating blockchain data). It technically supports doing this, but doing so is very ill-advised because there are many deviations, known and unknown, between this library and the Bitcoin Core reference implementation. In a consensus based cryptocurrency, such as Bitcoin, it is critical that all parties are using the same rules to validate data, and this library is simply unable to implement the same rules as Core.
+V: <1>Không được</1> dùng thư viện này cho code đồng thuận (tức là kiểm chứng đầy đủ dữ liệu blockchain). Về kỹ thuật thì làm được, nhưng rất không nên, vì có nhiều điểm khác, đã biết và chưa biết, giữa thư viện này và bản mẫu Bitcoin Core. Với tiền mã hóa dựa trên đồng thuận như Bitcoin, mọi bên phải dùng cùng một bộ quy tắc để kiểm chứng dữ liệu, và thư viện này không thể làm đúng hệt quy tắc của Core.

@@ -1,0 +1,31 @@
+# Prism Download Manager | FortoGraphy/prism-download-manager
+
+E: Prism
+V: Prism
+
+E: <1>One beam. Many rays.</1><2/> The fast, beautiful, open-source download manager for Windows, macOS and Linux.
+V: <1>Một chùm sáng. Nhiều tia.</1><2/> Trình quản lý tải xuống nhanh, đẹp, mã nguồn mở cho Windows, macOS và Linux.
+
+E: <1><2>⬇ Download</2></1> · <3><4>Website</4></3> · <5><6>🖱 Try the live demo</6></5> · <7><8>▶ Watch the film</8></7> · <9>Install guide</9> · <10>Browser extension</10> · <11>AI agents & CLI</11> · <12><13>💬 Discord</13></12> · <14><15>☕ Buy me a beam</15></14>
+V: <1><2>⬇ Tải về</2></1> · <3><4>Trang web</4></3> · <5><6>🖱 Dùng thử trực tiếp</6></5> · <7><8>▶ Xem phim giới thiệu</8></7> · <9>Hướng dẫn cài</9> · <10>Tiện ích trình duyệt</10> · <11>AI agent và dòng lệnh</11> · <12><13>💬 Discord</13></12> · <14><15>☕ Ủng hộ</15></14>
+
+E: Prism splits every download into up to <1>32 parallel connections</1>, keeps them all busy until the last byte, and survives crashes, sleep and pulled cables. Click a link in your browser and Prism takes over; hover a video and grab it as <2>MP4 in the quality you want — or just the MP3</2>. All of it in a calm, liquid-glass interface with dark and light themes.
+V: Prism chia mỗi lượt tải thành tối đa <1>32 kết nối song song</1>, giữ tất cả cùng chạy tới byte cuối, và không mất phần đã tải khi máy treo, ngủ hay tuột dây mạng. Bấm một link trong trình duyệt là Prism nhận tải; rê chuột lên video để lấy về dạng <2>MP4 đúng chất lượng bạn muốn, hoặc chỉ lấy MP3</2>. Tất cả nằm trong giao diện kính lỏng nhẹ nhàng, có theme tối và sáng.
+
+E: Free, open source, no ads, no accounts, no telemetry.
+V: Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản, không thu thập dữ liệu.
+
+E: <1><2>Join the Prism Discord</2></1> to vote in polls on new features, share ideas and upvote others, get help with downloads, videos and torrents, and hear about new versions right away.
+V: <1><2>Vào Discord của Prism</2></1> để bỏ phiếu cho tính năng mới, góp ý và ủng hộ ý của người khác, nhờ giúp về tải file, video và torrent, và biết bản mới ngay khi có.
+
+E: ✨ Why Prism
+V: ✨ Vì sao chọn Prism
+
+E: ⚡ <1>Up to 15× faster</1>
+V: ⚡ <1>Nhanh tới 15 lần</1>
+
+E: On servers that throttle each connection, Prism's multi-connection engine is up to 15× faster than a normal browser download (<1>benchmarks</1>).
+V: Với máy chủ giới hạn tốc độ từng kết nối, cách tải nhiều kết nối của Prism nhanh tới 15 lần so với tải thường bằng trình duyệt (<1>kết quả đo</1>).
+
+E: 🔁 <1>Never start over</1>
+V: 🔁 <1>Không bao giờ phải tải lại từ đầu</1>

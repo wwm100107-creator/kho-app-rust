@@ -1,0 +1,31 @@
+# PhotoCraft | storytold/photocraft
+
+E: <1>Image editing; an open-source, clean-room reimplementation of Adobe Photoshop, rebuilt in pure Rust.</1><2/> Layers, masks, adjustment layers, layer styles, type, vectors, brushes and real PSD files,<3/> in a native app written entirely in Rust. Open source, offline, and yours.
+V: <1>App chỉnh sửa ảnh: bản làm lại Adobe Photoshop, mã nguồn mở, viết mới từ đầu bằng Rust, không dùng mã của Adobe.</1><2/> Có layer, mask, layer điều chỉnh, kiểu layer, chữ, vector, cọ vẽ và mở được file PSD thật,<3/> trong một app gốc viết hoàn toàn bằng Rust. Mã nguồn mở, không cần mạng, và là của bạn.
+
+E: <1><2>PhotoCraft on getartcraft.com</2></1> · <3>ArtCraft</3> · <4>All Crafting Apps</4>
+V: <1><2>PhotoCraft trên getartcraft.com</2></1> · <3>ArtCraft</3> · <4>Tất cả app Craft</4>
+
+E: <1/> <2/> <3>A caption card with a drop shadow, live type, and Vibrance and Curves adjustment layers, with the Curves editor open.<4/> <5>The Great Wave off Kanagawa</5>, Katsushika Hokusai, c. 1831</3>
+V: <1/> <2/> <3>Một thẻ chú thích có đổ bóng, chữ còn sửa được, cùng hai layer điều chỉnh Vibrance và Curves, cửa sổ chỉnh Curves đang mở.<4/> <5>Sóng lừng ngoài khơi Kanagawa</5>, Katsushika Hokusai, khoảng năm 1831</3>
+
+E: <1>ArtCraft is a community of artists from all walks of life.</1> Digital, generative, music, games — if you make things, you're one of us. <2><3>Come say hi on Discord</3>.</2>
+V: <1>ArtCraft là cộng đồng của những người sáng tạo thuộc đủ mọi ngành.</1> Tranh số, nghệ thuật tạo sinh, âm nhạc, game: bạn làm ra thứ gì đó thì bạn là người nhà. <2><3>Vào Discord chào một tiếng nhé</3>.</2>
+
+E: 🎛️ Familiar by design
+V: 🎛️ Quen tay ngay từ đầu
+
+E: The menus, shortcuts, panels and tools are where your hands expect them, from ⌘J to ⇧⌘D. If you know Photoshop, you already know PhotoCraft.
+V: Menu, phím tắt, bảng và công cụ nằm đúng chỗ tay bạn quen, từ ⌘J tới ⇧⌘D. Đã biết Photoshop là biết dùng PhotoCraft.
+
+E: ⚡ Native and fast
+V: ⚡ App gốc, chạy nhanh
+
+E: A GPU compositor on wgpu (Metal, Vulkan, DX12, WebGPU), copy-on-write tiles and multithreaded filters. No Electron, no web view, no waiting.
+V: Ghép hình bằng GPU trên wgpu (Metal, Vulkan, DX12, WebGPU), chỉ sao chép phần ảnh có thay đổi, và bộ lọc chạy đa luồng. Không Electron, không trình duyệt nhúng, không phải chờ.
+
+E: 🗂️ Real PSD files
+V: 🗂️ File PSD thật
+
+E: Open, edit and save layered Photoshop documents. Re-saving keeps the render of 307 of the 309 psd-tools test files.
+V: Mở, sửa và lưu tài liệu Photoshop nhiều layer. Lưu lại vẫn giữ nguyên hình ở 307 trong số 309 file thử của psd-tools.

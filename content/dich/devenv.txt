@@ -1,0 +1,40 @@
+# devenv | cachix/devenv
+
+E: Developer experience
+V: Trải nghiệm cho lập trình viên
+
+E: <1><2>Terminal UI</2></1> with live build progress, task hierarchy, and error details
+V: <1><2>Giao diện terminal</2></1> hiện tiến độ build trực tiếp, cây tác vụ và chi tiết lỗi
+
+E: <1><2>Native shell reloading</2></1> that rebuilds in the background while your shell stays interactive
+V: <1><2>Tự nạp lại shell</2></1>: build lại ở chế độ nền trong khi bạn vẫn gõ được
+
+E: <1><2>Instant environments</2></1> with incremental Nix evaluation caching (sub 100ms when nothing changed)
+V: <1><2>Môi trường mở tức thì</2></1> nhờ lưu lại từng phần kết quả tính của Nix (dưới 100ms khi không có gì đổi)
+
+E: <1><2>LSP for devenv.nix</2></1> with autocomplete, hover docs, and go to definition via bundled nixd
+V: <1><2>LSP cho devenv.nix</2></1> với gợi ý khi gõ, xem tài liệu khi rê chuột và nhảy tới chỗ khai báo, nhờ nixd đi kèm
+
+E: <1><2>Ad hoc environments</2></1> from the CLI without any config files (<3/>)
+V: <1><2>Môi trường tạm</2></1> mở từ dòng lệnh mà không cần file cấu hình (<3/>)
+
+E: <1><2>Out of tree devenvs</2></1> to use configs from other repos (<3/>)
+V: <1><2>devenv để ngoài repo</2></1>: dùng cấu hình từ repo khác (<3/>)
+
+E: Languages, packages, and services
+V: Ngôn ngữ, gói và dịch vụ
+
+E: <1><2>50+ languages</2></1> with built in tooling: compilers, LSP servers, formatters, linters, and version selection
+V: <1><2>Hơn 50 ngôn ngữ</2></1> có sẵn công cụ: trình biên dịch, máy chủ LSP, định dạng, soi lỗi và chọn phiên bản
+
+E: <1><2>100,000+ packages</2></1> from Nixpkgs for Linux, macOS, x64, and ARM64 (including WSL2)
+V: <1><2>Hơn 100.000 gói</2></1> từ Nixpkgs cho Linux, macOS, x64 và ARM64 (gồm cả WSL2)
+
+E: <1><2>40+ services</2></1> like PostgreSQL, Redis, MySQL, MongoDB, Elasticsearch, Caddy, and more
+V: <1><2>Hơn 40 dịch vụ</2></1> như PostgreSQL, Redis, MySQL, MongoDB, Elasticsearch, Caddy và nhiều thứ khác
+
+E: Processes and tasks
+V: Tiến trình và tác vụ
+
+E: <1><2>Native process manager</2></1> written in Rust with dependency ordering, restart policies, readiness probes (exec, HTTP, systemd notify), socket activation, watchdog heartbeats, and file watching
+V: <1><2>Trình quản lý tiến trình có sẵn</2></1> viết bằng Rust, có thứ tự phụ thuộc, quy tắc khởi động lại, kiểm tra sẵn sàng (exec, HTTP, systemd notify), mở khi có kết nối, nhịp báo còn sống và theo dõi file

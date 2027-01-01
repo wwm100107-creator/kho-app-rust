@@ -1,0 +1,49 @@
+# just | casey/just
+
+E: Table of Contents↗️
+V: Mục lục↗️
+
+E: <1/> is a handy way to save and run project-specific commands.
+V: <1/> giúp bạn lưu và chạy các lệnh riêng của từng dự án thật tiện.
+
+E: This readme is also available as a <1>book</1>. The book reflects the latest release, whereas the <2>readme on GitHub</2> reflects latest master.
+V: Readme này cũng có dạng <1>sách</1>. Sách viết theo bản phát hành mới nhất, còn <2>readme trên GitHub</2> viết theo nhánh master mới nhất.
+
+E: Commands, called recipes, are stored in a file called <1/> with syntax inspired by <2/>:
+V: Các lệnh, gọi là "công thức" (recipe), được lưu trong file tên <1/> với cú pháp lấy cảm hứng từ <2/>:
+
+E: You can then run them with <1/>:
+V: Rồi bạn chạy bằng <1/>:
+
+E: <1/> has a ton of useful features, and many improvements over <2/>:
+V: <1/> có rất nhiều tính năng hữu ích và nhiều cải tiến so với <2/>:
+
+E: <1/> is a command runner, not a build system, so it avoids much of <2><3/>'s complexity and idiosyncrasies</2>. No need for <4/> recipes!
+V: <1/> là trình chạy lệnh, không phải hệ thống build, nên tránh được nhiều <2>rắc rối và chỗ kỳ quặc của <3/></2>. Không cần công thức <4/>!
+
+E: Linux, macOS, Windows, and other reasonable unixes are supported with no additional dependencies. (Although if your system doesn't have an <1/>, you'll need to <2>choose a different shell</2>.)
+V: Hỗ trợ Linux, macOS, Windows và các hệ Unix phổ biến khác mà không cần cài thêm gì. (Nếu hệ của bạn không có <1/>, bạn phải <2>chọn shell khác</2>.)
+
+E: Errors are specific and informative, and syntax errors are reported along with their source context.
+V: Báo lỗi cụ thể, dễ hiểu; lỗi cú pháp được chỉ rõ kèm đoạn mã xung quanh.
+
+E: Recipes can accept <1>command line arguments</1>, including <2>flags and options</2>.
+V: Công thức nhận được <1>tham số dòng lệnh</1>, gồm cả <2>cờ và tùy chọn</2>.
+
+E: <1/> has a rich <2>expression language</2> and many built-in-functions.
+V: <1/> có <2>ngôn ngữ biểu thức</2> phong phú và nhiều hàm có sẵn.
+
+E: Wherever possible, errors are resolved statically. Unknown recipes and circular dependencies are reported before anything runs.
+V: Lỗi nào phát hiện trước được thì báo trước. Công thức không tồn tại hay phụ thuộc vòng tròn được báo trước khi chạy bất cứ thứ gì.
+
+E: The <1/> setting<2>1.53.0</2> allows values that are lists of strings. It is currently unstable and will change in backwards incompatible ways. This section documents changes in behavior when <3/> is enabled.
+V: Thiết lập <1/><2>1.53.0</2> cho phép giá trị là danh sách các chuỗi. Phần này chưa ổn định và sẽ còn thay đổi theo cách không tương thích ngược. Mục này ghi lại những chỗ hoạt động khác đi khi bật <3/>.
+
+E: Quiet Recipes
+V: Recipe chạy im lặng
+
+E: Outside Recipe Bodies
+V: Ngoài phần thân recipe
+
+E: Setting Variables in a Recipe
+V: Đặt biến trong recipe

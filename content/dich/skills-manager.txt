@@ -1,0 +1,31 @@
+# Skills Manager | xingkongliang/skills-manager
+
+E: One app to manage AI agent skills across all your coding tools.
+V: Một app quản lý skill cho AI agent, dùng chung cho mọi công cụ viết code của bạn.
+
+E: 🎬 <1>1.5-min intro (YouTube)</1> · <2>Full walkthrough (9 min)</2> · <3>视频介绍 (Bilibili)</3>
+V: 🎬 <1>Giới thiệu 1,5 phút (YouTube)</1> · <2>Hướng dẫn đầy đủ (9 phút)</2> · <3>Video giới thiệu (Bilibili)</3>
+
+E: <1>中文说明</1> · <2>@JayTL00 on X</2> · <3>Buy me a coffee</3>
+V: <1>Bản tiếng Trung</1> · <2>@JayTL00 trên X</2> · <3>Mời mình ly cà phê</3>
+
+E: <1>Install Skills — Marketplace</1>
+V: <1>Cài skill từ chợ skill</1>
+
+E: <1>Global Workspace</1>
+V: <1>Không gian chung</1>
+
+E: <1>Agent Workspace</1>
+V: <1>Không gian của agent</1>
+
+E: <1>Project Workspace</1>
+V: <1>Không gian của dự án</1>
+
+E: <1>Backup & Multi-Device Sync</1>
+V: <1>Sao lưu và đồng bộ nhiều máy</1>
+
+E: <1>Unified skill library</1> — Install skills from Git repos, local folders, <2/> / <3/> archives, or the <4>skills.sh</4> marketplace. Everything goes into one central repo, which defaults to <5/> and can be customized in <6>Settings</6>.
+V: <1>Một thư viện skill chung</1>: cài skill từ repo Git, thư mục trên máy, file nén <2/> / <3/>, hoặc chợ <4>skills.sh</4>. Tất cả nằm trong một repo trung tâm, mặc định là <5/> và đổi được trong <6>Settings</6>.
+
+E: <1>Marketplace</1> — Browse popular skills from the marketplace and find them with keyword search.
+V: <1>Chợ skill</1>: duyệt các skill được nhiều người dùng và tìm theo từ khóa.

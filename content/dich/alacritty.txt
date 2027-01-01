@@ -1,0 +1,34 @@
+# Alacritty | alacritty/alacritty
+
+E: Alacritty - A fast, cross-platform, OpenGL terminal emulator
+V: Alacritty - Terminal nhanh, dùng OpenGL, chạy trên nhiều hệ điều hành
+
+E: Alacritty is a modern terminal emulator that comes with sensible defaults, but allows for extensive <1>configuration</1>. By integrating with other applications, rather than reimplementing their functionality, it manages to provide a flexible set of <2>features</2> with high performance. The supported platforms currently consist of BSD, Linux, macOS and Windows.
+V: Alacritty là terminal hiện đại, cài xong dùng được ngay nhưng vẫn cho <1>tùy chỉnh</1> rất nhiều. Nhờ kết hợp với các app khác thay vì làm lại chức năng của chúng, Alacritty có một bộ <2>tính năng</2> linh hoạt mà vẫn rất nhanh. Hiện app chạy trên BSD, Linux, macOS và Windows.
+
+E: The software is considered to be at a <1>beta</1> level of readiness; there are a few missing features and bugs to be fixed, but it is already used by many as a daily driver.
+V: Phần mềm đang ở mức <1>beta</1>: còn thiếu vài tính năng và còn lỗi cần sửa, nhưng đã có nhiều người dùng hằng ngày.
+
+E: Precompiled binaries are available from the <1>GitHub releases page</1>.
+V: Bản build sẵn có ở <1>trang phát hành trên GitHub</1>.
+
+E: Join <1><2/></1> on libera.chat if you have questions or looking for a quick help.
+V: Vào <1><2/></1> trên libera.chat nếu bạn có câu hỏi hoặc cần giúp nhanh.
+
+E: You can find an overview over the features available in Alacritty <1>here</1>.
+V: Xem tổng quan các tính năng của Alacritty <1>tại đây</1>.
+
+E: Further information
+V: Thông tin thêm
+
+E: <1>Announcing Alacritty, a GPU-Accelerated Terminal Emulator</1> January 6, 2017
+V: <1>Ra mắt Alacritty, terminal tăng tốc bằng GPU</1> ngày 6/1/2017
+
+E: <1>A talk about Alacritty at the Rust Meetup January 2017</1> January 19, 2017
+V: <1>Buổi nói về Alacritty tại Rust Meetup tháng 1/2017</1> ngày 19/1/2017
+
+E: <1>Alacritty Lands Scrollback, Publishes Benchmarks</1> September 17, 2018
+V: <1>Alacritty có thêm tính năng cuộn ngược, công bố kết quả đo tốc độ</1> ngày 17/9/2018
+
+E: Other aspects like latency or framerate and frame consistency are more difficult to quantify. Some terminal emulators also intentionally slow down to save resources, which might be preferred by some users.
+V: Những mặt khác như độ trễ, tốc độ khung hình và độ đều của khung hình thì khó đo hơn. Một số terminal còn cố ý chạy chậm lại để tiết kiệm tài nguyên, và có người lại thích như vậy.

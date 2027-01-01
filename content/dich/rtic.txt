@@ -1,0 +1,34 @@
+# RTIC | rtic-rs/rtic
+
+E: Real-Time Interrupt-driven Concurrency
+V: Chạy đồng thời theo ngắt, thời gian thực
+
+E: The hardware accelerated Rust RTOS
+V: RTOS viết bằng Rust, được phần cứng tăng tốc
+
+E: A concurrency framework for building real-time systems.
+V: Bộ khung chạy đồng thời để xây hệ thống thời gian thực.
+
+E: <1>Tasks</1> as the unit of concurrency <2>[1]</2>. Tasks can be <3>event triggered</3> (fired in response to asynchronous stimuli) or spawned by the application on demand.
+V: Đơn vị chạy đồng thời là <1>tác vụ</1> <2>[1]</2>. Tác vụ có thể <3>chạy theo sự kiện</3> (bắt đầu khi có tín hiệu bất đồng bộ) hoặc được app gọi ra khi cần.
+
+E: <1>Message passing</1> between tasks. Specifically, messages can be passed to software tasks at spawn time.
+V: <1>Truyền thông điệp</1> giữa các tác vụ. Cụ thể, bạn truyền được thông điệp cho tác vụ phần mềm khi gọi nó ra.
+
+E: <1>A timer queue</1> <2>[2]</2>. Software tasks can be delayed or scheduled to continue running at some time in the future. This feature can be used to implement periodic tasks.
+V: <1>Hàng đợi hẹn giờ</1> <2>[2]</2>. Tác vụ phần mềm có thể được hoãn hoặc hẹn chạy tiếp vào lúc khác. Dùng tính năng này để làm tác vụ lặp theo chu kỳ.
+
+E: Support for prioritization of tasks and, thus, <1>preemptive multitasking</1>.
+V: Hỗ trợ đặt ưu tiên cho tác vụ, nhờ đó có <1>đa nhiệm chiếm quyền</1>.
+
+E: <1>Efficient and data race free memory sharing</1> through fine-grained <2>priority based</2> critical sections <3>[1]</3>.
+V: <1>Chia sẻ bộ nhớ hiệu quả, không tranh chấp dữ liệu</1> nhờ vùng găng nhỏ gọn <2>dựa trên mức ưu tiên</2> <3>[1]</3>.
+
+E: <1>Deadlock free execution</1> guaranteed at compile time. This is a stronger guarantee than what's provided by <2>the standard <3/> abstraction</2>.
+V: <1>Chạy không bị kẹt (deadlock)</1>, được bảo đảm ngay lúc biên dịch. Bảo đảm này mạnh hơn <2><3/> chuẩn</2>.
+
+E: <1>Minimal scheduling overhead</1>. The task scheduler has minimal software footprint; the hardware does the bulk of the scheduling.
+V: <1>Chi phí lập lịch rất thấp</1>. Bộ lập lịch tốn rất ít phần mềm; phần cứng làm phần lớn việc.
+
+E: <1>Highly efficient memory usage</1>: All the tasks share a single call stack and there's no hard dependency on a dynamic memory allocator.
+V: <1>Dùng bộ nhớ rất hiệu quả</1>: mọi tác vụ dùng chung một ngăn xếp, và không bắt buộc phải có bộ cấp phát bộ nhớ động.

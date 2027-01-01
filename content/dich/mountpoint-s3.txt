@@ -1,0 +1,25 @@
+# Mountpoint S3 | awslabs/mountpoint-s3
+
+E: Mountpoint for Amazon S3
+V: Mountpoint cho Amazon S3
+
+E: Mountpoint for Amazon S3 is a simple, high-throughput file client for <1>mounting an Amazon S3 bucket as a local file system</1>. With Mountpoint for Amazon S3, your applications can access objects stored in Amazon S3 through file operations like <2/> and <3/>. Mountpoint for Amazon S3 automatically translates these operations into S3 object API calls, giving your applications access to the elastic storage and throughput of Amazon S3 through a file interface.
+V: Mountpoint cho Amazon S3 là app đơn giản, thông lượng cao để <1>gắn một bucket Amazon S3 thành hệ thống file trên máy</1>. Nhờ nó, app của bạn đọc được các đối tượng trong Amazon S3 bằng thao tác file như <2/> và <3/>. Mountpoint tự chuyển các thao tác này thành lệnh gọi API của S3, nên app dùng được dung lượng và thông lượng co giãn của Amazon S3 qua cách làm việc với file.
+
+E: Mountpoint for Amazon S3 is optimized for applications that need high read throughput to large objects, potentially from many clients at once, and to write new objects sequentially from a single client at a time. This means it's a great fit for applications that use a file interface to:
+V: Mountpoint cho Amazon S3 được tối ưu cho app cần đọc đối tượng lớn với thông lượng cao, có thể từ nhiều máy cùng lúc, và ghi đối tượng mới tuần tự, mỗi lúc từ một máy. Vì vậy nó rất hợp với app làm việc với file để:
+
+E: read large objects from S3, potentially from many instances concurrently, without downloading them to local storage first
+V: đọc đối tượng lớn từ S3, có thể từ nhiều máy cùng lúc, mà không phải tải về máy trước
+
+E: access only some S3 objects out of a larger data set, but can't predict which objects in advance
+V: chỉ đọc vài đối tượng S3 trong một bộ dữ liệu lớn, mà không đoán trước được là cái nào
+
+E: upload their output to S3 directly, or upload files from local storage with tools like <1/>
+V: đưa kết quả thẳng lên S3, hoặc tải file từ máy lên bằng công cụ như <1/>
+
+E: but probably not the right fit for applications that:
+V: nhưng có lẽ không hợp với app:
+
+E: use file operations that S3 doesn't natively support, like directory renaming or symlinks
+V: dùng thao tác file mà S3 không hỗ trợ sẵn, như đổi tên thư mục hay liên kết tượng trưng

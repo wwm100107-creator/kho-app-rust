@@ -1,0 +1,43 @@
+# sd | chmln/sd
+
+E: sd - <1/>earch & <2/>isplace
+V: sd - <1/>earch & <2/>isplace
+
+E: <1/> is an intuitive find & replace CLI.
+V: <1/> là công cụ dòng lệnh tìm và thay, dễ dùng.
+
+E: The Pitch
+V: Vì sao nên thử
+
+E: Why use it over any existing tools?
+V: Sao lại dùng nó thay cho các công cụ sẵn có?
+
+E: <1>Painless regular expressions.</1> <2/> uses regex syntax that you already know from JavaScript and Python. Forget about dealing with quirks of <3/> or <4/> - get productive immediately.
+V: <1>Biểu thức chính quy không đau đầu.</1> <2/> dùng cú pháp regex bạn đã biết từ JavaScript và Python. Quên đi những điều oái oăm của <3/> hay <4/>, bắt tay vào việc ngay.
+
+E: <1>String-literal mode.</1> Non-regex find & replace. No more backslashes or remembering which characters are special and need to be escaped.
+V: <1>Chế độ chữ nguyên văn.</1> Tìm và thay không cần regex. Không còn dấu gạch chéo ngược, không phải nhớ ký tự nào đặc biệt cần thoát.
+
+E: <1>Easy to read, easy to write.</1> Find & replace expressions are split up, which makes them easy to read and write. No more messing with unclosed and escaped slashes.
+V: <1>Dễ đọc, dễ viết.</1> Phần tìm và phần thay tách riêng nên dễ đọc, dễ viết. Không còn khổ vì dấu gạch chéo quên đóng hay quên thoát.
+
+E: <1>Smart, common-sense defaults.</1> Defaults follow common sense and are tailored for typical daily use.
+V: <1>Mặc định hợp lý.</1> Thiết lập mặc định theo lẽ thường, hợp với việc dùng hằng ngày.
+
+E: Comparison to sed
+V: So với sed
+
+E: While sed does a whole lot more, sd focuses on doing just one thing and doing it well. Here are some cherry-picked examples where sd shines.
+V: sed làm được nhiều hơn hẳn, còn sd chỉ làm một việc và làm cho tốt. Đây là vài ví dụ chọn sẵn mà sd tỏ ra vượt trội.
+
+E: Simpler syntax for replacing all occurrences:
+V: Cú pháp gọn hơn khi thay mọi chỗ xuất hiện:
+
+E: sd: <1/>
+V: sd: <1/>
+
+E: sed: <1/>
+V: sed: <1/>
+
+E: Replace newlines with commas:
+V: Thay xuống dòng bằng dấu phẩy:

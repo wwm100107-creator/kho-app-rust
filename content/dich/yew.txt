@@ -1,0 +1,19 @@
+# Yew | yewstack/yew
+
+E: <1>Rust / Wasm client web app framework</1>
+V: <1>Bộ khung làm app web bằng Rust / Wasm</1>
+
+E: <1>Yew</1> is a modern Rust framework for creating multi-threaded, front-end web apps with WebAssembly.
+V: <1>Yew</1> là bộ khung Rust hiện đại để làm app web phía trình duyệt, chạy đa luồng, bằng WebAssembly.
+
+E: Features a macro for declaring interactive HTML with Rust expressions. Developers who have experience using JSX in React should feel quite at home when using Yew.
+V: Có macro để viết HTML tương tác bằng biểu thức Rust. Ai từng dùng JSX trong React sẽ thấy quen ngay khi dùng Yew.
+
+E: Achieves high performance by minimizing DOM API calls for each page render and by making it easy to offload processing to background web workers.
+V: Đạt tốc độ cao nhờ giảm tối đa số lần gọi API của DOM mỗi khi vẽ trang, và nhờ dễ dàng đẩy việc nặng sang web worker chạy nền.
+
+E: Supports JavaScript interoperability, allowing developers to leverage NPM packages and integrate with existing JavaScript applications.
+V: Dùng chung được với JavaScript, nên bạn tận dụng được gói NPM và ghép vào app JavaScript sẵn có.
+
+E: Yew is named after a type of evergreen tree, and is pronounced /juː/. <1>Entry with audio on Cambridge Dictionary</1>.
+V: Yew đặt theo tên một loài cây thường xanh (cây thông đỏ), đọc là /juː/. <1>Nghe cách đọc trong từ điển Cambridge</1>.

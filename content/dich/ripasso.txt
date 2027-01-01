@@ -1,0 +1,43 @@
+# ripasso | cortex/ripasso
+
+E: A simple password manager written in Rust.
+V: Trình quản lý mật khẩu đơn giản viết bằng Rust.
+
+E: The root crate <1/> is a library for accessing and decrypting passwords stored in <2>pass</2> format, that means PGP-encrypted files optionally stored in a git repository.
+V: Crate gốc <1/> là thư viện để truy cập và giải mã mật khẩu lưu theo định dạng <2>pass</2>, tức là các file mã hóa bằng PGP, có thể đặt trong một repo git.
+
+E: Multiple UI's in different stages of development are available in subcrates.
+V: Có nhiều giao diện ở các mức hoàn thiện khác nhau, nằm trong các crate con.
+
+E: To build all UI's:
+V: Để build mọi giao diện:
+
+E: PR's are very welcome!
+V: Rất mong bạn gửi PR!
+
+E: History
+V: Lịch sử
+
+E: This is a reimplementation of <1/> in Rust. I started it mainly because <2/> is unmaintained. Also, using a safe language for your passwords seems like a good idea.
+V: Đây là bản viết lại <1/> bằng Rust. Mình bắt đầu chủ yếu vì <2/> không còn ai bảo trì. Ngoài ra, dùng một ngôn ngữ an toàn để giữ mật khẩu nghe có vẻ là ý hay.
+
+E: UI's
+V: Các giao diện
+
+E: Cursive - Terminal interface
+V: Cursive - giao diện trong terminal
+
+E: TUI interface based on <1>cursive</1> Supports password age display and password editing. I use this as my daily password-manager.
+V: Giao diện chữ dựa trên <1>cursive</1>. Có hiện tuổi của mật khẩu và sửa được mật khẩu. Mình dùng bản này làm trình quản lý mật khẩu hằng ngày.
+
+E: GTK GUI - (WIP)
+V: Giao diện GTK - (đang làm)
+
+E: Not at feature-parity with the cursive code base yet, but basic operations work.
+V: Chưa đủ tính năng như bản cursive, nhưng các thao tác cơ bản đã chạy.
+
+E: Install instructions
+V: Hướng dẫn cài
+
+E: Arch
+V: Arch

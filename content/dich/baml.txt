@@ -1,0 +1,49 @@
+# BAML | BoundaryML/baml
+
+E: BAML: Basically A Made-up Language
+V: BAML: Basically A Made-up Language (nói đơn giản là một ngôn ngữ tự bịa ra)
+
+E: BAML is the programming language for agents.
+V: BAML là ngôn ngữ lập trình dành cho agent.
+
+E: <1>Homepage</1> | <2>Docs</2> | <3>Explore BAML</3> | <4>Discord</4>
+V: <1>Trang chủ</1> | <2>Tài liệu</2> | <3>Khám phá BAML</3> | <4>Discord</4>
+
+E: BAML looks like TypeScript, but every feature is built so agents make fewer mistakes:
+V: BAML trông giống TypeScript, nhưng tính năng nào cũng được làm ra để agent ít mắc lỗi hơn:
+
+E: It has a type system like Rust, but compiles even faster than Go.
+V: Hệ thống kiểu giống Rust, nhưng biên dịch còn nhanh hơn Go.
+
+E: Types persist at runtime. There is no <1/> nor casting dangerously to any type.
+V: Kiểu vẫn còn khi chạy. Không có <1/>, cũng không có chuyện ép bừa sang kiểu bất kỳ.
+
+E: Errors are typed and statically analyzed.
+V: Lỗi có kiểu và được kiểm tra tĩnh.
+
+E: The filesystem describes the modules/namespaces.
+V: Cấu trúc thư mục chính là cấu trúc module/namespace.
+
+E: Has green threads, and colorless concurrency like Go
+V: Có luồng nhẹ và chạy đồng thời không phân biệt hàm thường, hàm async, như Go
+
+E: Built-in tests / eval framework
+V: Có sẵn bộ khung kiểm thử / đánh giá
+
+E: Built-in stdlib for agents
+V: Có sẵn thư viện chuẩn cho agent
+
+E: Every baml tool is natively designed for agents, with no garbage outputs, etc.
+V: Công cụ nào của baml cũng được thiết kế sẵn cho agent, không in ra thứ vô ích…
+
+E: Can be run standalone or adopt incrementally (you can call a BAML function from TS, Py, Go, C#, Java, etc).
+V: Chạy riêng được hoặc dùng dần (gọi hàm BAML từ TS, Py, Go, C#, Java…).
+
+E: <1>Explore the website and examples</1>.
+V: <1>Xem trang web và ví dụ</1>.
+
+E: Try it out
+V: Dùng thử
+
+E: Or read the <1>quickstart</1>.
+V: Hoặc đọc <1>phần bắt đầu nhanh</1>.

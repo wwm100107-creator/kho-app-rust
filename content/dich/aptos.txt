@@ -1,0 +1,19 @@
+# Aptos | aptos-labs/aptos-core
+
+E: Aptos is a layer 1 blockchain bringing a paradigm shift to Web3 through better technology and user experience. Built with Move to create a home for developers building next-gen applications.
+V: Aptos là blockchain lớp 1, muốn thay đổi cách làm Web3 bằng công nghệ và trải nghiệm tốt hơn. Nó xây bằng Move, làm nơi cho lập trình viên phát triển app thế hệ mới.
+
+E: <1>Aptos Foundation</1>
+V: <1>Aptos Foundation</1>
+
+E: <1>Aptos Developer Network</1>
+V: <1>Mạng lưới lập trình viên Aptos</1>
+
+E: <1>Guide - Integrate with the Aptos Blockchain</1>
+V: <1>Hướng dẫn - Kết nối với blockchain Aptos</1>
+
+E: Follow us on <1>Twitter</1>.
+V: Theo dõi chúng tôi trên <1>Twitter</1>.
+
+E: Join us on the <1>Aptos Discord</1>.
+V: Vào <1>Discord của Aptos</1>.

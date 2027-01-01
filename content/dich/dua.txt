@@ -1,0 +1,25 @@
+# dua | Byron/dua-cli
+
+E: <1>dua</1> (-> <2>Disk Usage Analyzer</2>) is a tool to conveniently learn about the usage of disk space of a given directory. It's parallel by default and will max out your SSD, providing relevant information as fast as possible. Optionally delete superfluous data, and do so more quickly than <3/>.
+V: <1>dua</1> (-> <2>Disk Usage Analyzer</2>) là công cụ giúp bạn dễ dàng biết một thư mục đang chiếm bao nhiêu ổ đĩa. Mặc định nó chạy song song và dùng hết sức SSD để đưa thông tin nhanh nhất. Nếu muốn, nó còn xóa dữ liệu thừa, và xóa nhanh hơn <3/>.
+
+E: Run <1/> to launch the <2>interactive mode</2> for exploring and deleting files.
+V: Chạy <1/> để mở <2>chế độ tương tác</2>, duyệt và xóa file.
+
+E: Binary Release
+V: File chạy sẵn
+
+E: MacOS via <1>MacPorts</1>:
+V: macOS qua <1>MacPorts</1>:
+
+E: MacOS via <1>Homebrew</1>
+V: macOS qua <1>Homebrew</1>
+
+E: Linux requires the target to be specified explicitly to obtain the MUSL build.
+V: Trên Linux phải ghi rõ đích build để có bản MUSL.
+
+E: Windows via <1>Scoop</1>
+V: Windows qua <1>Scoop</1>
+
+E: Windows via <1>WinGet</1>
+V: Windows qua <1>WinGet</1>

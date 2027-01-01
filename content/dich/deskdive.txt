@@ -1,0 +1,28 @@
+# DeskDive | lymvista/DeskDive
+
+E: <1>Native Rust open-source alternative to OpenAI Skydive. Give any AI model or coding agent desktop eyes and hands in one binary under 25 MiB.</1>
+V: <1>Lựa chọn mã nguồn mở viết bằng Rust thay cho OpenAI Skydive. Cho bất kỳ mô hình AI hay agent viết code nào "mắt và tay" trên máy tính, chỉ với một file chạy dưới 25 MiB.</1>
+
+E: <1>Live desktop run: the floating HUD stays hidden from screenshots, risky actions pause at a local Confirm dialog, and Stop responds in ~11 ms.</1>
+V: <1>Cảnh chạy thật trên máy: bảng nổi không lọt vào ảnh chụp, thao tác rủi ro dừng lại ở hộp thoại Confirm trên máy, và nút Stop phản hồi trong khoảng 11 ms.</1>
+
+E: <1>Native Rust speed, zero Electron bloat.</1> One stripped binary under <2/> talks directly to Linux, macOS, and Windows APIs (<3/> 1080p X11 capture, <4/> Stop ack, no GPU required by default).
+V: <1>Nhanh vì viết bằng Rust, không nặng nề như Electron.</1> Một file chạy đã rút gọn dưới <2/>, gọi thẳng API của Linux, macOS và Windows (chụp màn hình X11 1080p trong <3/>, phản hồi Stop trong <4/>, mặc định không cần GPU).
+
+E: <1>Built for your coding agent and any model.</1> Connect <2/>, <3/>, <4/>, <5/>, <6/>, or <7/> over stdio MCP (<8/> hosts), launch installed CLIs from DeskDive, or run locally with <9/>, <10/>, or <11/>.
+V: <1>Làm ra cho agent viết code của bạn và mọi mô hình.</1> Nối <2/>, <3/>, <4/>, <5/>, <6/> hoặc <7/> qua stdio MCP (app <8/>), mở các CLI đã cài từ DeskDive, hoặc chạy ngay trên máy với <9/>, <10/> hoặc <11/>.
+
+E: <1>Control stays with you.</1> Moving your mouse or pressing a key pauses automation and releases held keys immediately. High-risk actions pause at a local <2/> dialog that MCP tools cannot click or bypass.
+V: <1>Bạn luôn nắm quyền điều khiển.</1> Chỉ cần di chuột hay bấm phím là việc tự động dừng lại và các phím đang giữ được nhả ra ngay. Thao tác rủi ro cao dừng ở hộp thoại <2/> trên máy, mà công cụ MCP không bấm được và không vượt qua được.
+
+E: Set up with your coding agent (recommended)
+V: Cài đặt bằng agent viết code (nên dùng)
+
+E: Paste this into Claude Code, Codex, OpenCode, Cursor, Antigravity, or GitHub Copilot CLI (or run <1/>):
+V: Dán đoạn này vào Claude Code, Codex, OpenCode, Cursor, Antigravity hoặc GitHub Copilot CLI (hoặc chạy <1/>):
+
+E: <1>Web & AI</1>: <2>deskdive.dev</2> · <3>v0.5.0 Note</3> · <4>Privacy</4> · <5><6/></5> · <7><8/></7> · <9><10/></9>
+V: <1>Web và AI</1>: <2>deskdive.dev</2> · <3>Ghi chú bản v0.5.0</3> · <4>Quyền riêng tư</4> · <5><6/></5> · <7><8/></7> · <9><10/></9>
+
+E: Archive (<1/> alongside)
+V: File nén (kèm <1/>)

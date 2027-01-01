@@ -1,0 +1,28 @@
+# godot-rust | godot-rust/gdext
+
+E: Rust bindings for Godot 4
+V: Dùng Rust với Godot 4
+
+E: <1><2><3>Website</3></2> | <4><5>Book</5></4> | <6><7>API Docs</7></6> | <8>Discord</8> | <9>BlueSky</9> | <10>Mastodon</10> | <11>Twitter</11> | <12>Sponsor</12></1>
+V: <1><2><3>Trang web</3></2> | <4><5>Sách</5></4> | <6><7>Tài liệu API</7></6> | <8>Discord</8> | <9>BlueSky</9> | <10>Mastodon</10> | <11>Twitter</11> | <12>Tài trợ</12></1>
+
+E: <1>godot-rust</1> is a library to integrate the Rust language with Godot 4.
+V: <1>godot-rust</1> là thư viện đưa ngôn ngữ Rust vào Godot 4.
+
+E: <1>Godot</1> is an open-source game engine, focusing on a productive and batteries-included 2D and 3D experience.<2/>Its <3>GDExtension</3> API allows integrating third-party languages and libraries.
+V: <1>Godot</1> là game engine mã nguồn mở, chú trọng làm game 2D và 3D năng suất, có sẵn mọi thứ.<2/>API <3>GDExtension</3> của nó cho phép gắn ngôn ngữ và thư viện của bên thứ ba.
+
+E: The Rust binding is an alternative to GDScript, with a focus on type safety, scalability and performance. The two languages can be mixed in a project, and your custom Rust APIs can be called type-safely from GDScript.
+V: Rust là lựa chọn bên cạnh GDScript, chú trọng an toàn kiểu, mở rộng và hiệu năng. Bạn dùng lẫn hai ngôn ngữ trong một dự án được, và API Rust của bạn gọi được từ GDScript mà vẫn an toàn kiểu.
+
+E: The primary goal of godot-rust is to provide a <1><2>pragmatic Rust API</2></1> for game developers.
+V: Mục tiêu chính của godot-rust là cho người làm game một <1><2>API Rust thực dụng</2></1>.
+
+E: Recurring workflows should be simple and require minimal boilerplate. APIs are designed to be safe and idiomatic Rust wherever possible. Due to interacting with Godot as a C++ engine, we sometimes follow unconventional approaches to provide a good user experience.
+V: Những việc lặp lại thường xuyên phải đơn giản và ít code thừa. API được thiết kế an toàn và đúng kiểu Rust ở mọi chỗ có thể. Vì phải làm việc với Godot là engine C++, đôi khi chúng tôi đi cách khác thường để bạn dùng thấy dễ chịu.
+
+E: Motivating example
+V: Ví dụ cho dễ hình dung
+
+E: The following Rust snippet registers a Godot class <1/>, showcasing features such as inheritance, field initialization and signals.
+V: Đoạn Rust sau đăng ký một class Godot tên <1/>, cho thấy các tính năng như kế thừa, khởi tạo trường và tín hiệu.

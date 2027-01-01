@@ -1,0 +1,22 @@
+# prek | j178/prek
+
+E: <1><2>Installation</2> • <3>Quick start</3> • <4>Documentation</4></1>
+V: <1><2>Cài đặt</2> • <3>Bắt đầu nhanh</3> • <4>Tài liệu</4></1>
+
+E: prek is a framework for running hooks on your code. It runs them before you commit changes, on demand, or in CI. These hooks can format files, catch lint errors, detect secrets, or run any other command your project defines. prek also installs and manages the tools and dependencies they need.
+V: prek là bộ khung để chạy hook trên code của bạn. Nó chạy trước khi bạn commit, khi bạn gọi, hoặc trong CI. Hook có thể định dạng file, bắt lỗi, phát hiện khóa bí mật, hoặc chạy bất kỳ lệnh nào dự án khai báo. prek còn cài và quản lý các công cụ và gói mà hook cần.
+
+E: You may already be familiar with the <1>pre-commit</1> tool. prek is a reimagined version of it, built in Rust. It is faster and distributed as a single binary with no runtime dependencies. It is fully compatible with pre-commit configurations and hooks, so you can use it as a drop-in replacement without changing your setup.
+V: Có thể bạn đã biết công cụ <1>pre-commit</1>. prek là bản làm lại bằng Rust. Nó nhanh hơn, chỉ là một file chạy, không cần môi trường chạy nào. Nó tương thích hoàn toàn với cấu hình và hook của pre-commit, nên bạn thay thẳng vào mà không phải sửa gì.
+
+E: Although prek is pretty new, it’s already powering real‑world projects like <1>CPython</1>, <2>Apache Airflow</2>, <3>FastAPI</3>, and more projects are picking it up—see <4>Who is using prek?</4>. If you’re looking for an alternative to <5/>, please give it a try—we’d love your feedback!
+V: Tuy còn khá mới, prek đã chạy trong những dự án thật như <1>CPython</1>, <2>Apache Airflow</2>, <3>FastAPI</3>, và ngày càng nhiều dự án dùng, xem <4>Who is using prek?</4>. Nếu bạn đang tìm thứ thay cho <5/>, hãy dùng thử và góp ý cho chúng tôi nhé!
+
+E: A single binary with no dependencies, does not require Python or any other runtime.
+V: Một file chạy duy nhất, không phụ thuộc gì, không cần Python hay môi trường nào khác.
+
+E: <1>Faster</1> than <2/> and more efficient in disk space usage.
+V: <1>Nhanh hơn</1> <2/> và tốn ít ổ đĩa hơn.
+
+E: Fully compatible with the original pre-commit configurations and hooks.
+V: Tương thích hoàn toàn với cấu hình và hook gốc của pre-commit.

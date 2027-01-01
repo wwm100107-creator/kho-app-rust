@@ -1,0 +1,22 @@
+# Diesel | diesel-rs/diesel
+
+E: A safe, extensible ORM and Query Builder for Rust
+V: ORM và công cụ dựng truy vấn an toàn, mở rộng được, cho Rust
+
+E: Diesel gets rid of the boilerplate for database interaction and eliminates runtime errors without sacrificing performance. It takes full advantage of Rust's type system to create a low overhead query builder that "feels like Rust."
+V: Diesel bỏ phần code lặp đi lặp lại khi làm việc với cơ sở dữ liệu và loại bỏ lỗi lúc chạy mà không phải hy sinh hiệu năng. Nó tận dụng trọn hệ thống kiểu của Rust để dựng truy vấn với chi phí thấp, mà vẫn "đúng chất Rust".
+
+E: Supported databases:
+V: Cơ sở dữ liệu được hỗ trợ:
+
+E: You can configure the database backend in <1/>:
+V: Bạn cấu hình loại cơ sở dữ liệu trong <1/>:
+
+E: Find our extensive Getting Started tutorial at <1/>. Guides on more specific features are coming soon.
+V: Bài hướng dẫn bắt đầu rất chi tiết có ở <1/>. Hướng dẫn cho từng tính năng riêng sẽ sớm có.
+
+E: If you run into problems, you can come ask for help at in our <1>GitHub Discussions</1> forum. This is also the right place to propose new features or show your applications.
+V: Nếu gặp khó khăn, bạn có thể hỏi trong <1>GitHub Discussions</1>. Đây cũng là nơi để đề xuất tính năng mới hoặc khoe app của bạn.
+
+E: Simple queries
+V: Truy vấn đơn giản

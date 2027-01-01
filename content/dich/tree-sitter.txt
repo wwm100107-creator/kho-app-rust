@@ -1,0 +1,16 @@
+# Tree-sitter | tree-sitter/tree-sitter
+
+E: Tree-sitter is a parser generator tool and an incremental parsing library. It can build a concrete syntax tree for a source file and efficiently update the syntax tree as the source file is edited. Tree-sitter aims to be:
+V: Tree-sitter là công cụ tạo bộ phân tích cú pháp, kiêm thư viện phân tích từng phần. Nó dựng cây cú pháp cho một file mã nguồn và cập nhật cây nhanh gọn khi file được sửa. Tree-sitter muốn:
+
+E: <1>General</1> enough to parse any programming language
+V: Đủ <1>tổng quát</1> để phân tích bất kỳ ngôn ngữ lập trình nào
+
+E: <1>Fast</1> enough to parse on every keystroke in a text editor
+V: Đủ <1>nhanh</1> để phân tích lại sau mỗi lần gõ phím trong trình soạn thảo
+
+E: <1>Robust</1> enough to provide useful results even in the presence of syntax errors
+V: Đủ <1>bền</1> để vẫn cho kết quả có ích ngay cả khi code đang sai cú pháp
+
+E: <1>Dependency-free</1> so that the runtime library (which is written in pure C) can be embedded in any application
+V: <1>Không phụ thuộc gì</1>, nên thư viện chạy (viết bằng C thuần) nhúng được vào mọi app

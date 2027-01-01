@@ -1,0 +1,19 @@
+# OpenCode | anomalyco/opencode
+
+E: The open source AI coding agent.
+V: AI agent viết code, mã nguồn mở.
+
+E: Remove versions older than 0.1.x before installing.
+V: Gỡ các bản cũ hơn 0.1.x trước khi cài.
+
+E: Desktop App (BETA)
+V: App máy tính (BETA)
+
+E: OpenCode is also available as a desktop application. Download it from <1>opencode.ai/download</1>.
+V: OpenCode cũng có app máy tính. Tải ở <1>opencode.ai/download</1>.
+
+E: macOS (Apple Silicon)
+V: macOS (Apple Silicon)
+
+E: macOS (Intel)
+V: macOS (Intel)

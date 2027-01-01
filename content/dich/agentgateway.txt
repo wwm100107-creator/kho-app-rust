@@ -1,0 +1,25 @@
+# agentgateway | agentgateway/agentgateway
+
+E: The <1>first complete</1> connectivity solution for Agentic AI.
+V: Giải pháp kết nối <1>trọn vẹn đầu tiên</1> cho AI agent.
+
+E: <1>Agentgateway</1> is an open source proxy built on AI-native protocols (<2>MCP</2> & <3>A2A</3>) that provides drop-in security, observability, and governance for agent-to-LLM, agent-to-tool, and agent-to-agent communication across any framework and environment.
+V: <1>Agentgateway</1> là proxy mã nguồn mở xây trên các giao thức sinh ra cho AI (<2>MCP</2> và <3>A2A</3>), gắn vào là có bảo mật, theo dõi và quản lý cho việc giao tiếp giữa agent với LLM, agent với công cụ và agent với agent, trên mọi framework và môi trường.
+
+E: Intro to Agentgateway Video
+V: Video giới thiệu Agentgateway
+
+E: <1>LLM Gateway</1><2/> Route traffic to major LLM providers (OpenAI, Anthropic, Gemini, Bedrock, and more) through a unified OpenAI-compatible API with budget and spend controls, prompt enrichment, load balancing, and failover.
+V: <1>Cổng LLM</1><2/> Chuyển lưu lượng tới các nhà cung cấp LLM lớn (OpenAI, Anthropic, Gemini, Bedrock và nhiều nơi khác) qua một API thống nhất, tương thích OpenAI, có kiểm soát ngân sách và chi tiêu, bổ sung prompt, chia tải và chuyển dự phòng.
+
+E: <1>MCP Gateway</1><2/> Connect LLMs to tools and external data sources via MCP with tool federation, stdio/HTTP/SSE/Streamable HTTP transports, OpenAPI integration, and OAuth authentication.
+V: <1>Cổng MCP</1><2/> Nối LLM với công cụ và nguồn dữ liệu bên ngoài qua MCP, gộp nhiều nguồn công cụ, hỗ trợ stdio/HTTP/SSE/Streamable HTTP, tích hợp OpenAPI và xác thực OAuth.
+
+E: <1>A2A Gateway</1><2/> Enable secure agent-to-agent communication using A2A, with capability discovery, modality negotiation, and task collaboration.
+V: <1>Cổng A2A</1><2/> Cho các agent nói chuyện an toàn với nhau bằng A2A, có tìm hiểu khả năng của nhau, thỏa thuận kiểu dữ liệu và phối hợp công việc.
+
+E: <1>Inference Routing</1><2/> Intelligent routing to self-hosted models using Kubernetes Inference Gateway extensions, with decisions based on GPU utilization, KV cache, LoRA adapters, and queue depth.
+V: <1>Định tuyến suy luận</1><2/> Chuyển thông minh tới các mô hình tự chạy bằng phần mở rộng Kubernetes Inference Gateway, quyết định dựa trên mức dùng GPU, bộ nhớ đệm KV, LoRA adapter và độ dài hàng đợi.
+
+E: <1>Guardrails</1><2/> Multi-layered content filtering with regex, OpenAI moderation, AWS Bedrock Guardrails, Google Model Armor, and custom webhooks.
+V: <1>Rào chắn</1><2/> Lọc nội dung nhiều lớp bằng regex, kiểm duyệt của OpenAI, AWS Bedrock Guardrails, Google Model Armor và webhook riêng.

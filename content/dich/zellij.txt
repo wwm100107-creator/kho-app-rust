@@ -1,0 +1,25 @@
+# Zellij | zellij-org/zellij
+
+E: [<1>Installation</1>] [<2>Screencasts & Tutorials</2>] [<3>Configuration</3>] [<4>Layouts</4>] [<5>FAQ</5>]
+V: [<1>Cài đặt</1>] [<2>Video và hướng dẫn</2>] [<3>Cấu hình</3>] [<4>Bố cục</4>] [<5>Câu hỏi thường gặp</5>]
+
+E: <2><3>SerpApi</3> is the world's leading provider of search data, pioneering APIs that turn search engine results into structured, developer-ready information.</2>
+V: <2><3>SerpApi</3> là nhà cung cấp dữ liệu tìm kiếm hàng đầu thế giới, đi tiên phong với các API biến kết quả tìm kiếm thành dữ liệu có cấu trúc, lập trình viên dùng được ngay.</2>
+
+E: What is this?
+V: Đây là gì?
+
+E: <1>Zellij</1> is a workspace aimed at developers, ops-oriented people and anyone who loves the terminal. Similar programs are sometimes called "Terminal Multiplexers".
+V: <1>Zellij</1> là không gian làm việc dành cho lập trình viên, người vận hành hệ thống và bất kỳ ai mê terminal. Các chương trình tương tự hay được gọi là "trình chia màn hình terminal" (terminal multiplexer).
+
+E: Zellij is designed around the philosophy that one must not sacrifice simplicity for power, taking pride in its great experience out of the box as well as the advanced features it places at its users' fingertips.
+V: Zellij được thiết kế với quan niệm: không nên hy sinh sự đơn giản để lấy sức mạnh. Cài xong dùng thích ngay, mà tính năng nâng cao vẫn nằm trong tầm tay.
+
+E: Zellij is geared toward beginner and power users alike - allowing deep customizability, personal automation through <1>layouts</1>, true multiplayer collaboration, unique UX features such as floating and stacked panes, and a <2>plugin system</2> allowing one to create plugins in any language that compiles to WebAssembly.
+V: Zellij hợp cho cả người mới lẫn người dùng chuyên sâu: tùy chỉnh sâu, tự động hóa bằng <1>bố cục</1>, nhiều người cùng làm trong một phiên, các tính năng riêng như khung nổi và khung xếp chồng, và <2>hệ thống plugin</2> cho phép viết plugin bằng bất kỳ ngôn ngữ nào biên dịch được sang WebAssembly.
+
+E: Zellij includes a built-in <1>web-client</1>, making a terminal optional.
+V: Zellij có sẵn <1>bản chạy trên web</1>, nên không có terminal cũng dùng được.
+
+E: You can get started by <1>installing</1> Zellij and checking out the <2>Screencasts & Tutorials</2>.
+V: Để bắt đầu, hãy <1>cài</1> Zellij rồi xem <2>video và hướng dẫn</2>.

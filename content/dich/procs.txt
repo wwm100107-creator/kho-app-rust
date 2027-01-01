@@ -1,0 +1,94 @@
+# procs | dalance/procs
+
+E: <1>procs</1> is a replacement for <2/> written in <3>Rust</3>.
+V: <1>procs</1> thay cho <2/>, viết bằng <3>Rust</3>.
+
+E: Colored and human-readable output
+V: Kết quả có màu và dễ đọc
+
+E: Automatic theme detection based on terminal background
+V: Tự chọn giao diện theo màu nền terminal
+
+E: Multi-column keyword search
+V: Tìm từ khóa trên nhiều cột
+
+E: Some additional information which are not supported by <1/>
+V: Có thêm vài thông tin mà <1/> không có
+
+E: TCP/UDP port
+V: Cổng TCP/UDP
+
+E: Read/Write throughput
+V: Tốc độ đọc/ghi
+
+E: Docker container name
+V: Tên container Docker
+
+E: More memory information
+V: Chi tiết hơn về bộ nhớ
+
+E: Pager support
+V: Xem từng trang
+
+E: Watch mode (like <1/>)
+V: Chế độ theo dõi liên tục (như <1/>)
+
+E: Tree view
+V: Xem dạng cây
+
+E: Linux is supported.
+V: Hỗ trợ Linux.
+
+E: macOS is experimentally supported.
+V: macOS còn đang thử nghiệm.
+
+E: macOS version is checked only in the GitHub Actions environment.
+V: Bản macOS chỉ được kiểm trong môi trường GitHub Actions.
+
+E: The issues caused by real-machine are welcome.
+V: Gặp lỗi trên máy thật, mời bạn báo.
+
+E: Windows is supported.
+V: Hỗ trợ Windows.
+
+E: FreeBSD is experimentally supported.
+V: FreeBSD còn đang thử nghiệm.
+
+E: Download binary
+V: Tải file chạy
+
+E: Download from <1>release page</1>, and extract to the directory in PATH.
+V: Tải từ <1>trang phát hành</1>, rồi giải nén vào một thư mục trong PATH.
+
+E: Control group by compressed format
+V: Nhóm điều khiển (cgroup), viết gọn
+
+E: Control group
+V: Nhóm điều khiển (cgroup)
+
+E: Instruction pointer
+V: Con trỏ lệnh
+
+E: Stack pointer
+V: Con trỏ stack
+
+E: Group ID
+V: ID nhóm
+
+E: File system group ID
+V: ID nhóm hệ thống file
+
+E: Real group ID
+V: ID nhóm thực
+
+E: Saved group ID
+V: ID nhóm đã lưu
+
+E: File system group name
+V: Tên nhóm hệ thống file
+
+E: Real group name
+V: Tên nhóm thực
+
+E: Saved group name
+V: Tên nhóm đã lưu

@@ -1,0 +1,22 @@
+# rathole | rathole-org/rathole
+
+E: A secure, stable and high-performance reverse proxy for NAT traversal, written in Rust
+V: Reverse proxy an toàn, ổn định, hiệu năng cao để xuyên NAT, viết bằng Rust
+
+E: rathole, like <1>frp</1> and <2>ngrok</2>, can help to expose the service on the device behind the NAT to the Internet, via a server with a public IP.
+V: Giống <1>frp</1> và <2>ngrok</2>, rathole giúp đưa dịch vụ trên thiết bị nằm sau NAT ra Internet, qua một máy chủ có IP công khai.
+
+E: <1>High Performance</1> Much higher throughput can be achieved than frp, and more stable when handling a large volume of connections. See <2>Benchmark</2>
+V: <1>Hiệu năng cao</1> Thông lượng cao hơn frp nhiều, và ổn định hơn khi có rất nhiều kết nối. Xem <2>Benchmark</2>
+
+E: <1>Low Resource Consumption</1> Consumes much fewer memory than similar tools. See <2>Benchmark</2>. <3>The binary can be</3> <4>as small as ~500KiB</4> to fit the constraints of devices, like embedded devices as routers.
+V: <1>Ít tốn tài nguyên</1> Tốn ít bộ nhớ hơn nhiều so với công cụ tương tự. Xem <2>Benchmark</2>. <3>File chạy có thể</3> <4>nhỏ tới khoảng 500KiB</4> để vừa với thiết bị hạn chế như router.
+
+E: <1>Security</1> Tokens of services are mandatory and service-wise. The server and clients are responsible for their own configs. With the optional Noise Protocol, encryption can be configured at ease. No need to create a self-signed certificate! TLS is also supported.
+V: <1>Bảo mật</1> Dịch vụ nào cũng bắt buộc có token riêng. Máy chủ và máy khách tự lo cấu hình của mình. Nếu dùng Noise Protocol, bạn bật mã hóa rất dễ, không cần tự tạo chứng chỉ! TLS cũng được hỗ trợ.
+
+E: <1>Hot Reload</1> Services can be added or removed dynamically by hot-reloading the configuration file. HTTP API is WIP.
+V: <1>Nạp lại nóng</1> Thêm hoặc bớt dịch vụ ngay khi đang chạy bằng cách nạp lại file cấu hình. API HTTP đang được làm.
+
+E: A full-powered <1/> can be obtained from the <2>release</2> page. Or <3>build from source</3> <4>for other platforms and minimizing the binary</4>. A <5>Docker image</5> is also available.
+V: Bản <1/> đầy đủ tính năng có ở trang <2>phát hành</2>. Hoặc <3>tự build từ mã nguồn</3> <4>cho nền tảng khác và để file chạy nhỏ nhất</4>. Cũng có <5>image Docker</5>.

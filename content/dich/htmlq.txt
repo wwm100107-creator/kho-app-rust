@@ -1,0 +1,13 @@
+# htmlq | mgdm/htmlq
+
+E: Like <1><2/></1>, but for HTML. Uses <3>CSS selectors</3> to extract bits of content from HTML files.
+V: Giống <1><2/></1>, nhưng cho HTML. Dùng <3>CSS selector</3> để lấy từng phần nội dung từ file HTML.
+
+E: <1>Cargo</1>
+V: <1>Cargo</1>
+
+E: <1>FreeBSD pkg</1>
+V: <1>FreeBSD pkg</1>
+
+E: <1>Homebrew</1>
+V: <1>Homebrew</1>

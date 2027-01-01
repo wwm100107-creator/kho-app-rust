@@ -1,0 +1,31 @@
+# Bear | rizsotto/Bear
+
+E: ʕ·ᴥ·ʔ Build EAR
+V: ʕ·ᴥ·ʔ Build EAR
+
+E: Bear gives you working code navigation, autocomplete, and diagnostics on any C/C++ project, whatever the build system. Prefix your build command with <1/> and it produces the <2/> file that Clang tooling (clangd, clang-tidy, and friends) needs to understand your code.
+V: Bear giúp bạn có ngay nhảy tới chỗ khai báo, gợi ý khi gõ và báo lỗi cho mọi dự án C/C++, dù dùng hệ thống build nào. Thêm <1/> trước lệnh build, nó sẽ tạo ra file <2/> mà các công cụ của Clang (clangd, clang-tidy…) cần để hiểu code của bạn.
+
+E: The <1>JSON compilation database</1> describes how each translation unit is compiled. Bear captures the compiler invocations while your build runs and writes the database for you - no changes to your build system required.
+V: <1>Cơ sở dữ liệu biên dịch dạng JSON</1> mô tả từng file nguồn được biên dịch ra sao. Bear bắt các lần gọi trình biên dịch trong lúc bạn build và ghi lại giúp bạn, không cần sửa gì trong hệ thống build.
+
+E: When to use Bear
+V: Khi nào nên dùng Bear
+
+E: Bear is the tool of choice when the build system cannot produce a compilation database for you:
+V: Bear là công cụ nên chọn khi hệ thống build không tự tạo được cơ sở dữ liệu biên dịch:
+
+E: Make, autotools, or custom script builds - most of the C world.
+V: Make, autotools hoặc script build tự viết: phần lớn thế giới C.
+
+E: A build you cannot or do not want to modify: a third-party project, a codebase you are just exploring, a CI job.
+V: Dự án build mà bạn không thể hoặc không muốn sửa: dự án của người khác, bộ mã nguồn bạn chỉ xem qua, một việc CI.
+
+E: Unusual toolchains: embedded (ARM, TI, Microchip, QNX), HPC (Cray, Intel, NVIDIA, MPI wrappers), CUDA, cross-compilers, and compiler launchers such as ccache, distcc, and icecc.
+V: Bộ công cụ ít gặp: nhúng (ARM, TI, Microchip, QNX), HPC (Cray, Intel, NVIDIA, lệnh bọc MPI), CUDA, trình biên dịch chéo, và các trình gọi biên dịch như ccache, distcc, icecc.
+
+E: A build you cannot run at all: parse <1/> dry-run output or a saved build log instead.
+V: Dự án không build được: phân tích kết quả chạy thử (dry-run) của <1/>, hoặc một nhật ký build đã lưu.
+
+E: Bear can intercept the build as it runs, recording what the compiler was actually invoked with, including flags injected by wrappers and entries for generated sources. Bear can also interpret the commands a build system plans to run, formatting those into a compilation database as if they had executed.
+V: Bear bắt được quá trình build ngay lúc đang chạy, ghi lại trình biên dịch thật sự được gọi với tham số gì, gồm cả cờ do lệnh bọc thêm vào và các file nguồn được sinh ra. Bear còn đọc hiểu được những lệnh mà hệ thống build định chạy, rồi ghi thành cơ sở dữ liệu biên dịch như thể chúng đã chạy.

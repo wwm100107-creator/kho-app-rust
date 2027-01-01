@@ -1,0 +1,16 @@
+# sled | spacejam/sled
+
+E: key
+V: khóa
+
+E: <1>chat about databases with us</1>
+V: <1>trò chuyện với chúng tôi về cơ sở dữ liệu</1>
+
+E: sled - <1>it's all downhill from here!!!</1>
+V: sled - <1>từ đây chỉ có xuống dốc thôi!!!</1>
+
+E: An embedded database.
+V: Cơ sở dữ liệu nhúng.
+
+E: $${\color{red}This \space README \space is \space out \space of \space sync \space with \space the \space main \space branch \space which \space contains \space a \space large \space in-progress \space rewrite }$$
+V: README này chưa khớp với nhánh main, nơi đang có một bản viết lại lớn chưa xong

@@ -1,0 +1,31 @@
+# Gyroflow | gyroflow/gyroflow
+
+E: Video stabilization using gyroscope data <1/> <2/> <3>Homepage</3> • <4>Download</4> • <5>Documentation</5> • <6>Discord</6> • <7>Report bug</7> • <8>Request feature</8>
+V: Chống rung video bằng dữ liệu con quay hồi chuyển <1/> <2/> <3>Trang chủ</3> • <4>Tải về</4> • <5>Tài liệu</5> • <6>Discord</6> • <7>Báo lỗi</7> • <8>Đề nghị tính năng</8>
+
+E: About the project
+V: Về dự án
+
+E: Gyroflow is an application that can stabilize your video by using motion data from a gyroscope and optionally an accelerometer. Modern cameras record that data internally (GoPro, Sony, Insta360 etc), and this application stabilizes the captured footage precisely by using them. It can also use gyro data from an external source (eg. from Betaflight blackbox).
+V: Gyroflow là app chống rung video, dùng dữ liệu chuyển động từ con quay hồi chuyển và có thể thêm cả cảm biến gia tốc. Máy quay đời mới (GoPro, Sony, Insta360…) tự ghi sẵn dữ liệu này, và app dựa vào đó để chống rung chính xác cho cảnh quay. App cũng dùng được dữ liệu con quay từ nguồn ngoài (ví dụ Betaflight blackbox).
+
+E: <1>Trailer / results video</1>
+V: <1>Video giới thiệu và kết quả</1>
+
+E: Real-time preview, parameter adjustments and all calculations
+V: Xem trước, chỉnh thông số và tính toán đều thấy kết quả ngay
+
+E: GPU processing and rendering, all algorithms fully multi-threaded
+V: Xử lý và xuất video bằng GPU, mọi thuật toán đều chạy đa luồng
+
+E: Rolling shutter correction
+V: Sửa méo hình do rolling shutter
+
+E: <1>Video editor plugins</1> (Adobe Premiere/Ae, DaVinci Resolve, Final Cut Pro and more), allowing you to apply stabilization directly in a video editor without transcoding
+V: <1>Plugin cho phần mềm dựng video</1> (Adobe Premiere/Ae, DaVinci Resolve, Final Cut Pro và nhiều phần mềm khác), để chống rung ngay trong lúc dựng mà không phải chuyển mã
+
+E: Supports full Sony metadata (recording params, automatic lens, support for IBIS, OIS, EIS - you can have IBIS enabled in camera and still apply Gyroflow on top)
+V: Đọc đủ metadata của Sony (thông số quay, tự nhận ống kính, hỗ trợ IBIS, OIS, EIS: bạn có thể bật IBIS trong máy quay mà vẫn dùng thêm Gyroflow)
+
+E: Supports already stabilized GoPro videos (captured with Hypersmooth enabled) (Hero 8 and up)
+V: Dùng được với video GoPro đã chống rung sẵn (quay khi bật Hypersmooth) (từ Hero 8 trở lên)

@@ -1,0 +1,25 @@
+# GreptimeDB | GreptimeTeam/greptimedb
+
+E: Metrics, logs, and traces.<1/> One engine, on your infrastructure.
+V: Số liệu, log và trace.<1/> Một engine, trên hạ tầng của bạn.
+
+E: <1>User Guide</1> · <2>API Docs</2> · <3>Live Demo</3> · <4>Roadmap 2026</4> · <5>Slack</5>
+V: <1>Hướng dẫn sử dụng</1> · <2>Tài liệu API</2> · <3>Chạy thử</3> · <4>Kế hoạch 2026</4> · <5>Slack</5>
+
+E: <1><2>stable</2> for production · <3>canary</3> includes pre-releases · <4>nightly</4> is a weekly snapshot of <5/></1>
+V: <1><2>stable</2> để chạy thật · <3>canary</3> gồm cả bản phát hành sớm · <4>nightly</4> là bản chụp hằng tuần của <5/></1>
+
+E: <1>GreptimeDB</1> is an open-source <2>observability database</2>. Metrics, logs, and traces run on one columnar engine over object storage and share one <3>table model</3>: tags, timestamp, and fields. When signals carry common identifiers such as service, host, or trace ID, you can correlate them in SQL without moving data between databases.
+V: <1>GreptimeDB</1> là <2>cơ sở dữ liệu theo dõi hệ thống</2> mã nguồn mở. Số liệu, log và trace chạy trên một engine dạng cột đặt trên lưu trữ đối tượng, dùng chung một <3>mô hình bảng</3>: thẻ, mốc thời gian và trường. Khi các tín hiệu có chung mã như dịch vụ, máy hay trace ID, bạn đối chiếu chúng bằng SQL mà không phải chuyển dữ liệu qua lại giữa các cơ sở dữ liệu.
+
+E: Ingest through OpenTelemetry, Prometheus Remote Write, Loki Push, or Elasticsearch Bulk. Use SQL across observability data and PromQL for metrics. Migrate ingestion one signal at a time without rebuilding your collectors.
+V: Nạp dữ liệu qua OpenTelemetry, Prometheus Remote Write, Loki Push hoặc Elasticsearch Bulk. Dùng SQL cho mọi dữ liệu theo dõi và PromQL cho số liệu. Chuyển dần từng loại tín hiệu mà không phải dựng lại bộ thu thập.
+
+E: One Query Across Signals
+V: Một truy vấn cho mọi loại tín hiệu
+
+E: OpenTelemetry ingestion writes spans to <1/> and log records to <2/>. Both tables carry <3/>, so correlating them is a join:
+V: Khi nạp bằng OpenTelemetry, span được ghi vào <1/> và log được ghi vào <2/>. Cả hai bảng đều có <3/>, nên chỉ cần nối bảng là đối chiếu được:
+
+E: <1>Discussions</1>
+V: <1>Thảo luận</1>

@@ -1,0 +1,34 @@
+# Postgres Language Server | supabase-community/postgres-language-server
+
+E: A collection of language tools and a Language Server Protocol (LSP) implementation for Postgres, focusing on developer experience and reliable SQL tooling.
+V: Bộ công cụ ngôn ngữ và máy chủ LSP (Language Server Protocol) cho Postgres, chú trọng trải nghiệm của lập trình viên và công cụ SQL đáng tin.
+
+E: <1>Documentation</1> | <2>Installation</2> | <3>Coding Agents</3> | <4>Upgrading to 1.0</4> | <5>CLI Releases</5>
+V: <1>Tài liệu</1> | <2>Cài đặt</2> | <3>Agent viết code</3> | <4>Nâng cấp lên 1.0</4> | <5>Các bản phát hành CLI</5>
+
+E: <1>VSCode</1> | <2>Cursor</2> | <3>Neovim</3> | <4>Emacs</4> | <5>Helix</5> | <6>Zed</6> | <7>Sublime Text</7>
+V: <1>VSCode</1> | <2>Cursor</2> | <3>Neovim</3> | <4>Emacs</4> | <5>Helix</5> | <6>Zed</6> | <7>Sublime Text</7>
+
+E: LSP Demo
+V: Xem thử LSP
+
+E: CLI Demo
+V: Xem thử dòng lệnh
+
+E: This project provides a toolchain for Postgres development, built on Postgres' own parser <1/> to ensure 100% syntax compatibility. It is built on a Server-Client architecture with a transport-agnostic design. All features can be accessed through the <2>Language Server Protocol</2>, a CLI, and a WebAssembly module that runs in the browser. The goal is to make all the great Postgres tooling out there as accessible as possible, and to build anything that is missing ourselves.
+V: Dự án này là bộ công cụ để phát triển với Postgres, xây trên chính bộ phân tích <1/> của Postgres nên tương thích cú pháp 100%. Nó theo kiến trúc máy chủ và máy khách, không kén cách truyền. Mọi tính năng dùng được qua <2>Language Server Protocol</2>, dòng lệnh, và một module WebAssembly chạy trong trình duyệt. Mục tiêu là đưa các công cụ Postgres hay tới với nhiều người nhất, và tự làm những gì còn thiếu.
+
+E: The following features are available today:
+V: Hiện đã có các tính năng sau:
+
+E: <1>Autocompletion, Hover, Inlay Hints & Semantic Highlighting</1>
+V: <1>Gợi ý khi gõ, xem thông tin khi rê chuột, gợi ý trong dòng và tô màu theo ngữ nghĩa</1>
+
+E: <1>Syntax Diagnostics</1>
+V: <1>Báo lỗi cú pháp</1>
+
+E: <1>Type Checking</1>
+V: <1>Kiểm tra kiểu</1>
+
+E: <1>Formatting</1>
+V: <1>Định dạng</1>

@@ -1,0 +1,22 @@
+# Oink | oinkvm/oink
+
+E: Oink — Oink Is Not only a KVM
+V: Oink: không chỉ là một KVM
+
+E: Oink, short for "Oink Is Not only a KVM", is modern software that builds a peer-to-peer sharing network across multiple Windows and Mac computers. Use the keyboard, mouse and trackpad of any device to control any nearby device, with the same native feel everywhere; play the audio of several devices through the speakers or headphones connected to one of them; share the clipboard and drag and drop between devices; discover devices on the local network automatically; all traffic is encrypted by default.
+V: Oink, viết tắt của "Oink Is Not only a KVM" (Oink không chỉ là một KVM), là phần mềm hiện đại dựng mạng chia sẻ nối thẳng giữa nhiều máy Windows và Mac. Dùng bàn phím, chuột và bàn di của máy nào cũng điều khiển được máy bên cạnh, cảm giác vẫn như dùng trực tiếp; phát âm thanh của nhiều máy qua loa hoặc tai nghe cắm vào một máy; dùng chung clipboard và kéo thả giữa các máy; tự tìm thấy thiết bị trong mạng nội bộ; mọi dữ liệu truyền đi mặc định đều được mã hóa.
+
+E: Get installers and matching source from <1>GitHub Releases</1>.
+V: Lấy bộ cài và mã nguồn tương ứng ở <1>GitHub Releases</1>.
+
+E: Supported operating systems and versions:
+V: Hệ điều hành và phiên bản được hỗ trợ:
+
+E: <1>Mac:</1> Apple silicon (arm64), macOS 14.2+; Intel (x64), macOS 14.2+ (untested)
+V: <1>Mac:</1> Apple silicon (arm64), macOS 14.2 trở lên; Intel (x64), macOS 14.2 trở lên (chưa thử)
+
+E: <1>Windows:</1> x64, Windows 10 version 1809 (build 17763) or later, or Windows 11. Windows 10 versions before 22H2 are untested. Windows 10 LTSC (such as LTSC 2019 / LTSC 2021) does not include the WebView2 Runtime; install the Microsoft Edge WebView2 Runtime (Evergreen) first: <2/>
+V: <1>Windows:</1> x64, Windows 10 bản 1809 (build 17763) trở lên, hoặc Windows 11. Các bản Windows 10 trước 22H2 chưa được thử. Windows 10 LTSC (như LTSC 2019 / LTSC 2021) không có sẵn WebView2 Runtime; hãy cài Microsoft Edge WebView2 Runtime (Evergreen) trước: <2/>
+
+E: If SmartScreen says "Windows protected your PC", use <1>More info → Run anyway</1> only if offered. UAC may show an unknown publisher.
+V: Nếu SmartScreen báo "Windows protected your PC", chỉ bấm <1>More info → Run anyway</1> khi có nút này. UAC có thể hiện nhà phát hành không xác định.

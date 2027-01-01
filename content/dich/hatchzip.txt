@@ -1,0 +1,16 @@
+# HatchZip | xevrion/hatchzip
+
+E: Extract huge archives in place. The archive shrinks as your files hatch,<1/> so you only need free space for the output, not for the output <2>and</2> the archive.
+V: Giải nén file nén khổng lồ ngay tại chỗ. File nén nhỏ dần khi file của bạn "nở" ra,<1/> nên bạn chỉ cần chỗ trống cho phần giải nén, không cần thêm chỗ <2>cho cả</2> file nén.
+
+E: <1>hatchzip.dev</1> | <2>Installation</2> | <3>Usage</3> | <4>Safety</4> | <5>How it works</5> | <6>Contributing</6>
+V: <1>hatchzip.dev</1> | <2>Cài đặt</2> | <3>Cách dùng</3> | <4>An toàn</4> | <5>Cách hoạt động</5> | <6>Đóng góp</6>
+
+E: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux, with a desktop app and a command line tool. It extracts ZIP, 7z, RAR, tar and split archives in place, for when there is not enough disk space to extract an archive next to itself, such as a large game download on a nearly full disk. Download it from <1>hatchzip.dev</1>.
+V: HatchZip là app giải nén miễn phí, mã nguồn mở cho Windows, macOS và Linux, có cả app máy tính lẫn công cụ dòng lệnh. App giải nén ZIP, 7z, RAR, tar và file nén chia nhiều phần ngay tại chỗ, dùng khi ổ đĩa không đủ chỗ để giải nén ra bên cạnh, ví dụ một game lớn vừa tải về trên ổ gần đầy. Tải ở <1>hatchzip.dev</1>.
+
+E: A 180 GB game download that unpacks to 200 GB needs 380 GB of disk with WinRAR, 7-Zip or <1/>, because the archive and everything extracted from it have to exist at the same time. HatchZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
+V: Một game tải về 180 GB, giải nén ra 200 GB, cần 380 GB ổ đĩa nếu dùng WinRAR, 7-Zip hoặc <1/>, vì file nén và toàn bộ phần giải nén phải cùng tồn tại. HatchZip chỉ cần hơn 200 GB một chút. App giải nén từ cuối file trở lên và cắt bỏ từng phần đã xong, nên chỗ trống mà file nén trả lại được dùng cho các file tiếp theo.
+
+E: It checks that the extraction will fit before it changes anything, keeps a safety margin of free space the whole way through, and can be stopped or crash at any moment and pick up where it left off. It reads ZIP, 7z, tar, <1/>, <2/>, <3/>, <4/>, single <5/>, <6/>, <7/> and <8/> files such as disk images and dumps, RAR volume sets, split archives, ar archives and <9/> packages, and ISO 9660 and UDF disc images. <10/> packages are extracted too, with the archive kept.
+V: App kiểm trước xem có đủ chỗ không rồi mới thay đổi bất cứ thứ gì, luôn giữ một khoảng trống an toàn trong suốt quá trình, và có thể dừng hoặc bị ngắt bất cứ lúc nào rồi làm tiếp từ chỗ dở. App đọc ZIP, 7z, tar, <1/>, <2/>, <3/>, <4/>, các file đơn <5/>, <6/>, <7/> và <8/> như ảnh đĩa và bản sao lưu, bộ RAR nhiều phần, file nén chia phần, file ar và gói <9/>, cùng ảnh đĩa ISO 9660 và UDF. Gói <10/> cũng giải nén được, nhưng vẫn giữ file nén.

@@ -1,0 +1,13 @@
+# simple-http-server | TheWaWaR/simple-http-server
+
+E: Simple static file server with directory listing, upload, basic auth, range requests, compression, CORS, SPA fallback, and optional PKCS#12 HTTPS support.
+V: Máy chủ file tĩnh đơn giản: liệt kê thư mục, tải file lên, đăng nhập cơ bản, tải từng đoạn (range), nén, CORS, chuyển về trang chính cho SPA, và HTTPS PKCS#12 tùy chọn.
+
+E: The current implementation is based on <1/>/<2/>. TLS support is behind the <3/> feature and is disabled by default so the default binary stays smaller.
+V: Bản hiện tại dựa trên <1/>/<2/>. Phần TLS nằm sau tính năng <3/> và mặc định tắt để file chạy nhỏ hơn.
+
+E: Default build:
+V: Build mặc định:
+
+E: With PKCS#12 HTTPS support:
+V: Build có HTTPS PKCS#12:

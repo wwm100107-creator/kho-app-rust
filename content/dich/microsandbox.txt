@@ -1,0 +1,34 @@
+# microsandbox | superradcompany/microsandbox
+
+E: <1>—— easy, fast, programmable microVMs for untrusted workloads ——</1>
+V: <1>—— microVM dễ dùng, nhanh, điều khiển bằng code, cho chương trình không đáng tin ——</1>
+
+E: <1><2>Microsandbox</2></1> runs <3>AI agents and untrusted workloads</3> inside hardware-isolated microVMs in our <4>hosted cloud</4>, in your own VPC, or locally on macOS, Linux, and Windows: coding agents, user code, plugins, CI jobs, dev environments, scrapers, and automation.
+V: <1><2>Microsandbox</2></1> chạy <3>AI agent và chương trình không đáng tin</3> trong microVM cách ly bằng phần cứng, trên <4>đám mây của chúng tôi</4>, trong VPC của bạn, hoặc ngay trên máy macOS, Linux và Windows: agent viết code, code của người dùng, plugin, việc CI, môi trường phát triển, công cụ cào dữ liệu và tự động hóa.
+
+E: <1>Hardware Isolation</1>: Hardware-level isolation with tiny virtual machines.
+V: <1>Cách ly bằng phần cứng</1>: cách ly ở mức phần cứng với những máy ảo tí hon.
+
+E: <1>Fork & Snapshot</1>: Fork live sandboxes<2>[1]</2>. Save running sandbox state and restore later.
+V: <1>Nhân bản và chụp trạng thái</1>: nhân bản sandbox đang chạy<2>[1]</2>. Lưu trạng thái sandbox và khôi phục sau.
+
+E: <1>Cross Platform</1>: Runs on Linux, macOS, and Windows.
+V: <1>Nhiều hệ điều hành</1>: chạy trên Linux, macOS và Windows.
+
+E: <1>OCI Compatible</1>: Runs standard container images from Docker Hub, GHCR, or any OCI registry.
+V: <1>Tương thích OCI</1>: chạy image container chuẩn từ Docker Hub, GHCR hoặc bất kỳ kho OCI nào.
+
+E: <1>Docker-Like Workflows</1>: Familiar image, command, shell, and volume workflows.
+V: <1>Cách dùng giống Docker</1>: quen thuộc với image, lệnh, shell và volume.
+
+E: <1>Instant Startup</1>: Average boot times<2>[2]</2> under 100 milliseconds.
+V: <1>Khởi động tức thì</1>: thời gian khởi động trung bình<2>[2]</2> dưới 100 mili giây.
+
+E: <1>Embeddable</1>: Spawn VMs right within your code. No setup server. No long-running daemon.
+V: <1>Nhúng được</1>: mở máy ảo ngay trong code. Không cần máy chủ cài đặt, không cần dịch vụ nền chạy mãi.
+
+E: <1>Secrets That Can't Leak</1>: Unexploitable secret keys that never enter the VM.
+V: <1>Khóa bí mật không thể lộ</1>: khóa không bao giờ đi vào máy ảo nên không lấy trộm được.
+
+E: <1>Long-Running</1>: Sandboxes can run in detached mode. Great for long-lived sessions.
+V: <1>Chạy lâu dài</1>: sandbox chạy ở chế độ tách rời được. Rất hợp cho phiên làm việc dài.

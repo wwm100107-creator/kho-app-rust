@@ -1,0 +1,34 @@
+# WezTerm | wezterm/wezterm
+
+E: Wez's Terminal
+V: Terminal của Wez
+
+E: <1/> <2>A GPU-accelerated cross-platform terminal emulator and multiplexer written by <3>@wez</3> and implemented in <4>Rust</4></2>
+V: <1/> <2>Terminal chạy trên nhiều hệ điều hành, vẽ bằng GPU, chia được nhiều tab và khung làm việc, do <3>@wez</3> viết bằng <4>Rust</4></2>
+
+E: User facing docs and guide at: <1/>
+V: Tài liệu và hướng dẫn cho người dùng: <1/>
+
+E: <1>Screenshot of wezterm on macOS, running vim</1>
+V: <1>Ảnh chụp wezterm trên macOS, đang chạy vim</1>
+
+E: This is a spare time project, so please bear with me. There are a couple of channels for support:
+V: Mình làm dự án này lúc rảnh, nên mong bạn thông cảm. Có vài nơi để nhờ giúp:
+
+E: You can use the <1>GitHub issue tracker</1> to see if someone else has a similar issue, or to file a new one.
+V: Vào <1>mục báo lỗi trên GitHub</1> xem đã có ai gặp lỗi tương tự chưa, hoặc báo lỗi mới.
+
+E: Start or join a thread in our <1>GitHub Discussions</1>; if you have general questions or want to chat with other wezterm users, you're welcome here!
+V: Mở hoặc tham gia một chủ đề trong <1>GitHub Discussions</1>. Bạn có câu hỏi chung hay muốn trò chuyện với người dùng wezterm khác thì cứ vào đây!
+
+E: There is a <1>Matrix room via Element.io</1> for (potentially!) real time discussions.
+V: Có <1>phòng Matrix qua Element.io</1> để trao đổi (có thể!) ngay tức thì.
+
+E: The GitHub Discussions and Element/Gitter rooms are better suited for questions than bug reports, but don't be afraid to use whichever you are most comfortable using and we'll work it out.
+V: GitHub Discussions và phòng Element/Gitter hợp để hỏi đáp hơn là báo lỗi, nhưng bạn cứ dùng chỗ nào thấy tiện nhất, rồi chúng ta sẽ giải quyết.
+
+E: Supporting the Project
+V: Ủng hộ dự án
+
+E: If you use and like WezTerm, please consider sponsoring it: your support helps to cover the fees required to maintain the project and to validate the time spent working on it!
+V: Nếu bạn dùng và thích WezTerm, hãy cân nhắc tài trợ: tiền của bạn giúp trả các chi phí duy trì dự án, và cho thấy thời gian bỏ ra là xứng đáng!

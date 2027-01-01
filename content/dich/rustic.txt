@@ -1,0 +1,28 @@
+# rustic | rustic-rs/rustic
+
+E: <1>fast, encrypted, and deduplicated backups</1>
+V: <1>sao lưu nhanh, có mã hóa và không lưu trùng</1>
+
+E: <1/> is a backup tool that provides fast, encrypted, deduplicated backups.
+V: <1/> là công cụ sao lưu nhanh, có mã hóa và không lưu trùng dữ liệu.
+
+E: It reads and writes the <1>restic</1> repo format described in the <2>design document</2> and can be used as a <3/> replacement in most cases.
+V: Nó đọc và ghi định dạng repo của <1>restic</1> mô tả trong <2>tài liệu thiết kế</2>, và thay được <3/> trong đa số trường hợp.
+
+E: It is implemented in <1>Rust</1>, a performant, memory-efficient, and reliable cross-platform systems programming language.
+V: Nó viết bằng <1>Rust</1>, ngôn ngữ lập trình hệ thống chạy nhanh, tốn ít bộ nhớ, đáng tin và dùng được trên nhiều hệ điều hành.
+
+E: Hence <1/> supports all major operating systems (Linux, MacOs, *BSD, Windows).
+V: Nhờ vậy <1/> hỗ trợ mọi hệ điều hành lớn (Linux, MacOs, *BSD, Windows).
+
+E: Should I use <1/> or <2/>?
+V: Nên dùng <1/> hay <2/>?
+
+E: The <1/> project is older and more mature than <2/>, slow with new developments and conservative with changes. <3/> was created by a heavy restic contributor who was at some point annoyed about that slow speed. So, <4/> is of course very much inspired by <5/> but is a complete new implementation aiming to be the better <6/> with respect to features and development speed.
+V: Dự án <1/> có trước và chín chắn hơn <2/>, phát triển chậm và dè dặt với thay đổi. <3/> do một người từng đóng góp nhiều cho restic làm ra, khi người đó khó chịu vì tốc độ chậm ấy. Vì vậy <4/> dĩ nhiên lấy rất nhiều cảm hứng từ <5/>, nhưng được viết mới hoàn toàn, với mục tiêu là một <6/> tốt hơn về tính năng và tốc độ phát triển.
+
+E: Whether you should use <1/> or <2/> depends on your use case. The best advise is to test both and see which one better fits to your requirements. We have collected some differences between <3/> and <4/> <5>here</5>.
+V: Nên dùng <1/> hay <2/> tùy vào nhu cầu của bạn. Lời khuyên tốt nhất là thử cả hai xem cái nào hợp hơn. Chúng tôi gom vài điểm khác nhau giữa <3/> và <4/> <5>ở đây</5>.
+
+E: The good news is: You don't have to decide whether to use <1/> or <2/> unless you need some features which are only present in one project. Both projects implement the identical repository format and you can access every repository with <3/> as well as with <4/>. For example, you can use <5/> to verify your backups made with <6/> and vice versa.
+V: Tin vui là: bạn không phải chọn <1/> hay <2/>, trừ khi cần tính năng chỉ có ở một bên. Cả hai dùng chung một định dạng kho sao lưu, nên kho nào cũng mở được bằng <3/> lẫn <4/>. Ví dụ, bạn có thể dùng <5/> để kiểm tra bản sao lưu làm bằng <6/> và ngược lại.

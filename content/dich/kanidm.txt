@@ -1,0 +1,34 @@
+# Kanidm | kanidm/kanidm
+
+E: Kanidm - Simple and Secure Identity Management
+V: Kanidm - quản lý danh tính đơn giản và an toàn
+
+E: Kanidm is a simple and secure identity management platform, allowing other applications and services to offload the challenge of authenticating and storing identities to Kanidm.
+V: Kanidm là nền tảng quản lý danh tính đơn giản và an toàn, để các app và dịch vụ khác giao cho Kanidm phần khó: xác thực và lưu danh tính.
+
+E: The goal of this project is to be a complete identity provider, covering the broadest possible set of requirements and integrations. You should not need any other components (like Keycloak) when you use Kanidm - we already have everything you need!
+V: Mục tiêu của dự án là trở thành nơi cung cấp danh tính trọn vẹn, đáp ứng nhiều yêu cầu và cách kết nối nhất có thể. Khi dùng Kanidm, bạn không cần thêm thành phần nào khác (như Keycloak): chúng tôi có sẵn mọi thứ bạn cần!
+
+E: To achieve this we rely heavily on strict defaults, simple configuration, and self-healing components. This allows Kanidm to support small home labs, families, small businesses, and all the way to the largest enterprise needs.
+V: Để làm được vậy, chúng tôi dựa vào thiết lập mặc định chặt chẽ, cấu hình đơn giản và các thành phần tự phục hồi. Nhờ thế Kanidm phục vụ được từ máy chủ ở nhà, gia đình, doanh nghiệp nhỏ cho tới doanh nghiệp lớn nhất.
+
+E: If you want to host your own authentication service, then Kanidm is for you!
+V: Nếu bạn muốn tự dựng dịch vụ xác thực của mình thì Kanidm là dành cho bạn!
+
+E: Supported Features
+V: Tính năng hỗ trợ
+
+E: Kanidm supports:
+V: Kanidm hỗ trợ:
+
+E: Passkeys (WebAuthn) for secure cryptographic authentication
+V: Passkey (WebAuthn) để xác thực an toàn bằng mật mã
+
+E: Attested passkeys for high security environments
+V: Passkey có chứng thực cho môi trường cần bảo mật cao
+
+E: Application Portal allowing easy access to linked applications
+V: Cổng ứng dụng để mở nhanh các app đã liên kết
+
+E: OAuth2/OIDC authentication provider for SSO
+V: Cung cấp xác thực OAuth2/OIDC để đăng nhập một lần

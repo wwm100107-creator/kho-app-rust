@@ -1,0 +1,34 @@
+# quiche | cloudflare/quiche
+
+E: <1>quiche</1> is an implementation of the QUIC transport protocol and HTTP/3 as specified by the <2>IETF</2>. It provides a low level API for processing QUIC packets and handling connection state. The application is responsible for providing I/O (e.g. sockets handling) as well as an event loop with support for timers.
+V: <1>quiche</1> là bản cài đặt giao thức truyền QUIC và HTTP/3 theo đặc tả của <2>IETF</2>. Nó cho API mức thấp để xử lý gói QUIC và trạng thái kết nối. App của bạn lo phần vào/ra (ví dụ socket) và vòng lặp sự kiện có hẹn giờ.
+
+E: For more information on how quiche came about and some insights into its design you can read a <1>post</1> on Cloudflare's blog that goes into some more detail.
+V: Muốn biết quiche ra đời thế nào và vì sao được thiết kế như vậy, mời đọc <1>bài viết</1> chi tiết hơn trên blog Cloudflare.
+
+E: Who uses quiche?
+V: Ai đang dùng quiche?
+
+E: Cloudflare
+V: Cloudflare
+
+E: quiche powers Cloudflare edge network's <1>HTTP/3 support</1>. The <2>cloudflare-quic.com</2> website can be used for testing and experimentation.
+V: quiche đứng sau phần <1>hỗ trợ HTTP/3</1> trong mạng lưới của Cloudflare. Trang <2>cloudflare-quic.com</2> dùng để thử nghiệm.
+
+E: Android's DNS resolver uses quiche to <1>implement DNS over HTTP/3</1>.
+V: Bộ phân giải DNS của Android dùng quiche để <1>chạy DNS qua HTTP/3</1>.
+
+E: curl
+V: curl
+
+E: quiche can be <1>integrated into curl</1> to provide support for HTTP/3.
+V: quiche có thể <1>gắn vào curl</1> để hỗ trợ HTTP/3.
+
+E: Command-line apps
+V: App dòng lệnh
+
+E: Before diving into the quiche API, here are a few examples on how to use the quiche tools provided as part of the <1>quiche-apps</1> crate. These are not suitable for production environments; see <2>disclaimers and notes</2>.
+V: Trước khi vào API của quiche, đây là vài ví dụ dùng các công cụ có sẵn trong crate <1>quiche-apps</1>. Chúng không hợp cho môi trường chạy thật; xem <2>các lưu ý</2>.
+
+E: Building
+V: Cách build

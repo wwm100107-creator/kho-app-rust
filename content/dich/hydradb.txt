@@ -1,0 +1,49 @@
+# HydraDB | hydra-db/hydradb
+
+E: Which HydraDB do you want?
+V: Bạn cần HydraDB nào?
+
+E: Hosted HydraDB
+V: HydraDB trên mạng
+
+E: Graph engine (this repository)
+V: Engine đồ thị (repo này)
+
+E: Use it for
+V: Dùng cho
+
+E: Memory and document search in an app or coding agent
+V: Trí nhớ và tìm tài liệu trong app hoặc agent viết code
+
+E: Running an OpenCypher graph database yourself
+V: Tự chạy một cơ sở dữ liệu đồ thị OpenCypher
+
+E: Account needed
+V: Cần tài khoản
+
+E: No. Start on a claimable database and claim it later to keep it
+V: Không. Bắt đầu với một cơ sở dữ liệu tạm, sau này nhận về nếu muốn giữ
+
+E: You need
+V: Bạn cần có
+
+E: Node.js 18+
+V: Node.js 18 trở lên
+
+E: Docker, or Rust to build from source
+V: Docker, hoặc Rust để tự build từ mã nguồn
+
+E: Start
+V: Bắt đầu
+
+E: <1>Run with Docker</1>
+V: <1>Chạy bằng Docker</1>
+
+E: "Set up HydraDB" on its own can mean either one, so a coding agent should offer both and let the person choose.
+V: Chỉ nói "Set up HydraDB" thì có thể hiểu là một trong hai, nên agent viết code cần đưa ra cả hai và để người dùng chọn.
+
+E: Start with hosted HydraDB
+V: Bắt đầu với HydraDB trên mạng
+
+E: Run this in your project's folder. <1/> also takes <2/>, <3/>, <4/>, <5/>, <6/> and others. Use your own email address, because only you can claim the database:
+V: Chạy lệnh này trong thư mục dự án. <1/> cũng nhận <2/>, <3/>, <4/>, <5/>, <6/> và các giá trị khác. Hãy dùng email của chính bạn, vì chỉ bạn mới nhận được cơ sở dữ liệu này:

@@ -1,0 +1,19 @@
+# RustDesk | rustdesk/rustdesk
+
+E: <1>Misuse Disclaimer:</1> <2/> The developers of RustDesk do not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized access, control or invasion of privacy, is strictly against our guidelines. The authors are not responsible for any misuse of the application.
+V: <1>Không dùng sai mục đích:</1> <2/> Nhóm làm RustDesk không dung túng hay ủng hộ việc dùng phần mềm này trái đạo đức hoặc trái pháp luật. Truy cập trái phép, điều khiển máy người khác hay xâm phạm quyền riêng tư đều vi phạm nghiêm trọng quy định của chúng tôi. Tác giả không chịu trách nhiệm khi app bị dùng sai mục đích.
+
+E: Chat with us: <1>Discord</1> | <2>Twitter</2> | <3>Reddit</3> | <4>YouTube</4>
+V: Trò chuyện với chúng tôi: <1>Discord</1> | <2>Twitter</2> | <3>Reddit</3> | <4>YouTube</4>
+
+E: Yet another remote desktop solution, written in Rust. Works out of the box with no configuration required. You have full control of your data, with no concerns about security. You can use our rendezvous/relay server, <1>set up your own</1>, or <2>write your own rendezvous/relay server</2>.
+V: Thêm một app điều khiển máy tính từ xa, viết bằng Rust. Cài xong là dùng được ngay, không cần cấu hình. Dữ liệu nằm trong tay bạn, không phải lo về bảo mật. Bạn có thể dùng máy chủ kết nối và chuyển tiếp (rendezvous/relay) của chúng tôi, <1>tự dựng một máy chủ</1>, hoặc <2>tự viết máy chủ của riêng mình</2>.
+
+E: RustDesk welcomes contribution from everyone. See <1>CONTRIBUTING.md</1> for help getting started.
+V: Ai cũng có thể đóng góp cho RustDesk. Xem <1>CONTRIBUTING.md</1> để biết cách bắt đầu.
+
+E: <1><2>BINARY DOWNLOAD</2></1>
+V: <1><2>TẢI BẢN CÀI ĐẶT</2></1>
+
+E: <1><2>NIGHTLY BUILD</2></1>
+V: <1><2>BẢN NIGHTLY (THỬ MỖI NGÀY)</2></1>

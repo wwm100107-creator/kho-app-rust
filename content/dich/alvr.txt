@@ -1,0 +1,49 @@
+# ALVR | alvr-org/ALVR
+
+E: ALVR - Air Light VR
+V: ALVR - Air Light VR
+
+E: Stream VR games from your PC to your headset over Wi-Fi.<1/>This is a fork of <2>ALVR</2>.
+V: Truyền game VR từ PC tới kính VR qua Wi-Fi.<1/>Đây là bản tách ra từ <2>ALVR</2>.
+
+E: VR Headset
+V: Kính VR
+
+E: Apple Vision Pro
+V: Apple Vision Pro
+
+E: ✔️ (<1>store link</1>)
+V: ✔️ (<1>link cửa hàng</1>)
+
+E: Quest 1/2/3/3S/Pro
+V: Quest 1/2/3/3S/Pro
+
+E: ✔️ (<1>store link</1> *)
+V: ✔️ (<1>link cửa hàng</1> *)
+
+E: Pico Neo 3/4/4 Ultra
+V: Pico Neo 3/4/4 Ultra
+
+E: Play For Dream YVR 1/2/MR
+V: Play For Dream YVR 1/2/MR
+
+E: Vive Focus 3/Vision/XR Elite
+V: Vive Focus 3/Vision/XR Elite
+
+E: PhoneVR (smartphone)
+V: PhoneVR (điện thoại)
+
+E: ✔️ ** (<1>repo</1>)
+V: ✔️ ** (<1>repo</1>)
+
+E: Lynx R1
+V: Lynx R1
+
+E: Oculus Go
+V: Oculus Go
+
+E: ❌ (<1>old repo</1>)
+V: ❌ (<1>repo cũ</1>)
+
+E: * ALVR for Quest 1 is not available through the Meta store.<1/>** Works on some smartphones, but has not been extensively tested. *** Temporarily removed, last supported on version <2>20.14.1</2>.
+V: * ALVR cho Quest 1 không có trên cửa hàng Meta.<1/>** Chạy được trên một số điện thoại, nhưng chưa được thử kỹ. *** Tạm gỡ, bản cuối còn hỗ trợ là <2>20.14.1</2>.

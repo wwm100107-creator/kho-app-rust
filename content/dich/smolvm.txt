@@ -1,0 +1,16 @@
+# smolvm | smol-machines/smolvm
+
+E: <1>Branchable microVMs for AI agents.</1> Embed lightweight virtual machines into your software, portable dev environments, and local sandboxing.
+V: <1>MicroVM tách nhánh được cho AI agent.</1> Nhúng máy ảo gọn nhẹ vào phần mềm của bạn, làm môi trường phát triển mang đi được và sandbox ngay trên máy.
+
+E: Windows: unzip the <1/> <2>release</2> and run <3/> (needs the <4>Windows Hypervisor Platform</4>). Coding agents: run <5/> after installing to discover every command.
+V: Windows: giải nén <1/> trong <2>bản phát hành</2> rồi chạy <3/> (cần <4>Windows Hypervisor Platform</4>). Agent viết code: cài xong hãy chạy <5/> để biết mọi lệnh.
+
+E: The documentation for humans and agents is in <1><2/></1>, one folder per task: a <3/> with the facts and a <4/> an agent can follow, with its scripts, beside the reference page for each feature.
+V: Tài liệu cho người và agent nằm trong <1><2/></1>, mỗi việc một thư mục: một file <3/> ghi thông tin và một file <4/> để agent làm theo, kèm script, đặt cạnh trang tra cứu của từng tính năng.
+
+E: Local
+V: Chạy trên máy
+
+E: Real VMs with their own kernel, free on your laptop or your own servers. They boot in under a second, and on macOS and Linux memory is elastic, so the host only commits what the guest uses. Machines persist across restarts, and any OCI image works, including ones you build locally.
+V: Máy ảo thật với nhân riêng, miễn phí trên laptop hoặc máy chủ của bạn. Khởi động chưa tới một giây, và trên macOS và Linux bộ nhớ co giãn được, nên máy thật chỉ cấp đúng phần máy ảo đang dùng. Máy ảo còn nguyên sau khi khởi động lại, và image OCI nào cũng chạy được, kể cả image bạn tự build trên máy.

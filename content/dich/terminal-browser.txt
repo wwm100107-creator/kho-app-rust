@@ -1,0 +1,22 @@
+# Terminal Browser | zenbu-labs/terminal-browser
+
+E: A real browser that runs inside your terminal
+V: Trình duyệt thật chạy ngay trong terminal
+
+E: curl (macOS & Linux):
+V: curl (macOS và Linux):
+
+E: Note: Run <1/> to upgrade versions
+V: Lưu ý: chạy <1/> để nâng cấp phiên bản
+
+E: Homebrew (macOS & Linux):
+V: Homebrew (macOS và Linux):
+
+E: To install on Windows you must be using WSL. Terminals with kitty graphics support are also very limited on Windows, the following are terminals I have tested that terminal-browser will work on inside Windows:
+V: Muốn cài trên Windows, bạn phải dùng WSL. Terminal hỗ trợ đồ họa kitty trên Windows cũng rất ít; dưới đây là những terminal mình đã thử và chạy được terminal-browser trong Windows:
+
+E: Claude code plugin
+V: Plugin cho Claude Code
+
+E: <1>Install instructions here</1>
+V: <1>Cách cài xem ở đây</1>

@@ -1,0 +1,28 @@
+# py-spy | benfred/py-spy
+
+E: py-spy: Sampling profiler for Python programs
+V: py-spy: công cụ lấy mẫu để xem chương trình Python chậm ở đâu
+
+E: py-spy is a sampling profiler for Python programs. It lets you visualize what your Python program is spending time on without restarting the program or modifying the code in any way. py-spy is extremely low overhead: it is written in Rust for speed and doesn't run in the same process as the profiled Python program. This means py-spy is safe to use against production Python code.
+V: py-spy là công cụ đo hiệu năng cho chương trình Python bằng cách lấy mẫu. Bạn thấy được chương trình tốn thời gian vào đâu mà không phải chạy lại hay sửa code. py-spy gần như không làm chậm chương trình: nó viết bằng Rust cho nhanh và không chạy chung tiến trình với chương trình đang đo. Vì vậy dùng py-spy với code Python đang chạy thật cũng an toàn.
+
+E: py-spy works on Linux, OSX, Windows and FreeBSD, and supports profiling all recent versions of the CPython interpreter (versions 2.3-2.7 and 3.3-3.15).
+V: py-spy chạy trên Linux, OSX, Windows và FreeBSD, đo được mọi phiên bản gần đây của trình thông dịch CPython (2.3-2.7 và 3.3-3.15).
+
+E: Prebuilt binary wheels can be installed from PyPI with:
+V: Cài gói dựng sẵn từ PyPI bằng:
+
+E: You can also download prebuilt binaries from the <1>GitHub Releases Page</1>.
+V: Bạn cũng có thể tải file chạy sẵn ở <1>trang GitHub Releases</1>.
+
+E: If you're a Rust user, py-spy can also be installed with: <1/>. Note this builds py-spy from source and requires <2/> on Linux and Window, e.g., <3/>.
+V: Nếu dùng Rust, bạn cũng cài được py-spy bằng: <1/>. Lưu ý lệnh này build py-spy từ mã nguồn và cần <2/> trên Linux và Windows, ví dụ <3/>.
+
+E: On macOS, <1>py-spy is in Homebrew</1> and can be installed with <2/>.
+V: Trên macOS, <1>py-spy có trong Homebrew</1> và cài bằng <2/>.
+
+E: On Arch Linux, <1>py-spy is in AUR</1> and can be installed with <2/>.
+V: Trên Arch Linux, <1>py-spy có trong AUR</1> và cài bằng <2/>.
+
+E: On Alpine Linux, <1>py-spy is in testing repository</1> and can be installed with <2/>.
+V: Trên Alpine Linux, <1>py-spy có trong kho testing</1> và cài bằng <2/>.

@@ -1,0 +1,34 @@
+# OpenSC2K | OpenSC2K/OpenSC2K
+
+E: An open-source remake of SimCity 2000, built with Rust and Godot.
+V: Bản làm lại SimCity 2000 mã nguồn mở, viết bằng Rust và Godot.
+
+E: Join our <1>Discord community</1>.
+V: Vào <1>cộng đồng Discord</1> của chúng tôi.
+
+E: Click a thumbnail to view the full screenshot.
+V: Bấm vào ảnh nhỏ để xem ảnh chụp đầy đủ.
+
+E: Run
+V: Chạy
+
+E: You also need your own copy of SimCity 2000. See <1>Game files</1>.
+V: Bạn cũng cần có bản SimCity 2000 của riêng mình. Xem <1>Game files</1>.
+
+E: To run from source:
+V: Để chạy từ mã nguồn:
+
+E: Use Godot 4.7. The simulation, file formats, rendering, audio, and scripting are native libraries written in Rust. Install Rust with <1>rustup</1>. <2/> selects the Rust version.
+V: Dùng Godot 4.7. Phần mô phỏng, định dạng file, dựng hình, âm thanh và kịch bản là các thư viện viết bằng Rust. Cài Rust bằng <1>rustup</1>. <2/> chọn phiên bản Rust.
+
+E: Before the first run of a fresh checkout, build the native simulation from the repository root:
+V: Trước lần chạy đầu của bản mới tải, build phần mô phỏng từ thư mục gốc của repo:
+
+E: Then run this command:
+V: Rồi chạy lệnh này:
+
+E: Wait for the command to finish. It builds the local <1/> cache, including the script class index and imported resources. Git excludes this generated folder. Without this step, a fresh checkout can show a black screen with script errors. Opening <2/> in the Godot editor also builds the cache.
+V: Chờ lệnh chạy xong. Nó tạo bộ nhớ đệm <1/> trên máy, gồm chỉ mục các lớp script và tài nguyên đã nhập. Git bỏ qua thư mục được tạo ra này. Nếu thiếu bước này, bản mới tải có thể hiện màn hình đen kèm lỗi script. Mở <2/> trong trình soạn Godot cũng tạo ra bộ nhớ đệm.
+
+E: Then start the game:
+V: Rồi mở game:

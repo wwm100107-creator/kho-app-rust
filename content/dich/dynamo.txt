@@ -1,0 +1,46 @@
+# Dynamo | ai-dynamo/dynamo
+
+E: | <1><2>Docs</2></1> | <3><4>Roadmap</4></3> | <5><6>Recipes</6></5> | <7><8>Examples</8></7> | <9><10>Containers</10></9> | <11><12>Digest</12></11> | <13><14>Design Proposals</14></13> | <15><16>How to Contribute</16></15> | <17><18>Slack</18></17> |
+V: | <1><2>Tài liệu</2></1> | <3><4>Kế hoạch</4></3> | <5><6>Công thức</6></5> | <7><8>Ví dụ</8></7> | <9><10>Container</10></9> | <11><12>Bản tin</12></11> | <13><14>Đề xuất thiết kế</14></13> | <15><16>Cách đóng góp</16></15> | <17><18>Slack</18></17> |
+
+E: <1>The open-source, datacenter-scale inference stack.</1> Dynamo is the orchestration layer above inference engines — it doesn't replace SGLang, TensorRT-LLM, or vLLM, it turns them into a coordinated multi-node inference system. Disaggregated serving, intelligent routing, multi-tier KV caching, and automatic scaling work together to maximize throughput and minimize latency for LLM, reasoning, multimodal, and video generation workloads.
+V: <1>Bộ chạy mô hình AI mã nguồn mở, ở quy mô trung tâm dữ liệu.</1> Dynamo là lớp điều phối nằm trên các engine chạy mô hình: nó không thay SGLang, TensorRT-LLM hay vLLM, mà biến chúng thành một hệ thống nhiều máy phối hợp với nhau. Tách các bước phục vụ, định tuyến thông minh, bộ nhớ đệm KV nhiều tầng và tự co giãn cùng hoạt động để tăng thông lượng tối đa và giảm độ trễ cho LLM, suy luận, đa phương thức và tạo video.
+
+E: Built in Rust for performance, Python for extensibility.
+V: Viết bằng Rust để nhanh, bằng Python để dễ mở rộng.
+
+E: Community Events
+V: Sự kiện cộng đồng
+
+E: Date
+V: Ngày
+
+E: Event
+V: Sự kiện
+
+E: Location
+V: Địa điểm
+
+E: Thu, Dec 31, 2026
+V: Thứ năm, 31/12/2026
+
+E: <1><2>Dynamo SIG RL</2></1>
+V: <1><2>Dynamo SIG RL</2></1>
+
+E: Thu, Jan 7, 2027
+V: Thứ năm, 7/1/2027
+
+E: <1><2>SIG Engines — Biweekly Sync</2></1>
+V: <1><2>SIG Engines: họp hai tuần một lần</2></1>
+
+E: Tue, Jan 12, 2027
+V: Thứ ba, 12/1/2027
+
+E: <1><2>Dynamo SIG Deploy</2></1>
+V: <1><2>Dynamo SIG Deploy</2></1>
+
+E: <1><2>SIG Frontend — Biweekly Sync</2></1>
+V: <1><2>SIG Frontend: họp hai tuần một lần</2></1>
+
+E: Tue, Dec 29, 2026
+V: Thứ ba, 29/12/2026

@@ -1,0 +1,19 @@
+# Fallow | fallow-rs/fallow
+
+E: <1>Keep TypeScript and JavaScript codebases clean without reading every line.</1><2/> One command catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and tests that miss bugs.<3/> Gates pull requests on new problems only, enforces boundaries before and after edits, and feeds exact fixes to coding agents.
+V: <1>Giữ cho mã nguồn TypeScript và JavaScript sạch sẽ mà không phải đọc từng dòng.</1><2/> Một lệnh là tìm ra code thừa, code trùng, chỗ phạm quy tắc kiến trúc, import vòng tròn, chỗ quá phức tạp, kiểu dáng lệch nhau và kiểm thử bỏ sót lỗi.<3/> Chỉ chặn pull request khi có vấn đề mới, giữ ranh giới trước và sau khi sửa, và đưa cách sửa chính xác cho agent viết code.
+
+E: <1>Docs</1> · <2>Quickstart</2> · <3>Terminal</3> · <4>Pull requests</4> · <5>Editors</5> · <6>Agents</6> · <7>Fallow Cloud</7>
+V: <1>Tài liệu</1> · <2>Bắt đầu nhanh</2> · <3>Terminal</3> · <4>Pull request</4> · <5>Trình soạn code</5> · <6>Agent</6> · <7>Fallow Cloud</7>
+
+E: Run it in the root of any JS or TS project:
+V: Chạy nó ở thư mục gốc của bất kỳ dự án JS hoặc TS nào:
+
+E: A pull request gate on a fictional storefront monorepo might look like this:
+V: Việc kiểm pull request trên một monorepo cửa hàng giả định có thể trông như sau:
+
+E: <1>Coding agents</1>
+V: <1>Agent viết code</1>
+
+E: Exit code
+V: Mã thoát

@@ -1,0 +1,19 @@
+# NetWatch | matthart1983/netwatch
+
+E: <1>Network diagnostics in your terminal.</1><2/> Linux, macOS, Windows and FreeBSD.
+V: <1>Chẩn đoán mạng ngay trong terminal.</1><2/> Linux, macOS, Windows và FreeBSD.
+
+E: <1><2/>. Four boxes, no chrome, every keybind on a border. Download grows up from the axis, upload grows down.</1>
+V: <1><2/>. Bốn ô, không rườm rà, phím tắt ghi ngay trên viền. Tải xuống mọc lên từ trục, tải lên mọc xuống.</1>
+
+E: Featured in <1>35 Self-Hosted Projects on GitHub</1> by Github Awesome.
+V: Được giới thiệu trong <1>35 Self-Hosted Projects on GitHub</1> của Github Awesome.
+
+E: netwatch shows what your machine is doing on the network: every connection and the process behind it where the OS exposes that, the latency of each hop on the way out, and, with capture permissions, the packets decoded up to the application layer. It is one binary and needs no configuration.
+V: netwatch cho biết máy bạn đang làm gì trên mạng: mọi kết nối và chương trình đứng sau nó (nếu hệ điều hành cho biết), độ trễ của từng chặng trên đường ra, và, khi có quyền bắt gói, nội dung gói tin được giải mã tới lớp ứng dụng. Chỉ một file chạy, không cần cấu hình.
+
+E: <1>Debian / Ubuntu</1> (apt repository)
+V: <1>Debian / Ubuntu</1> (kho apt)
+
+E: The <1>apt repository</1> is signed:
+V: <1>Kho apt</1> có chữ ký:

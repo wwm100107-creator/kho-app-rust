@@ -1,0 +1,49 @@
+# Clash Verge Rev | clash-verge-rev/clash-verge-rev
+
+E: Dark
+V: Tối
+
+E: Light
+V: Sáng
+
+E: Visit the <1>Release page</1> to download the installer that matches your platform.<2/> We provide packages for Windows (x64/x86), Linux (x64/arm64), and macOS 11+ (Intel/Apple).
+V: Vào <1>trang phát hành</1> để tải bộ cài đúng với máy bạn.<2/> Chúng tôi có gói cho Windows (x64/x86), Linux (x64/arm64) và macOS 11+ (Intel/Apple).
+
+E: Choosing a Release Channel
+V: Chọn kênh phát hành
+
+E: Channel
+V: Kênh
+
+E: Link
+V: Link
+
+E: Stable
+V: Ổn định (Stable)
+
+E: Official builds with high reliability, ideal for daily use.
+V: Bản chính thức, rất ổn định, hợp để dùng hằng ngày.
+
+E: <1>Release</1>
+V: <1>Release</1>
+
+E: Alpha (EOL)
+V: Alpha (đã ngừng)
+
+E: Legacy builds used to validate the publish pipeline.
+V: Bản cũ, dùng để kiểm tra quy trình phát hành.
+
+E: <1>Alpha</1>
+V: <1>Alpha</1>
+
+E: Rolling builds for testing and feedback. Expect experimental changes.
+V: Bản cập nhật liên tục để thử và góp ý. Có thể có thay đổi chưa ổn định.
+
+E: Installation Guides & FAQ
+V: Hướng dẫn cài đặt và câu hỏi thường gặp
+
+E: Read the <1>project documentation</1> for install steps, troubleshooting, and frequently asked questions.
+V: Đọc <1>tài liệu của dự án</1> để biết cách cài, xử lý sự cố và xem các câu hỏi thường gặp.
+
+E: Telegram Channel
+V: Kênh Telegram

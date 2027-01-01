@@ -1,0 +1,31 @@
+# Pomotroid | Splode/pomotroid
+
+E: Simple and visually-pleasing Pomodoro timer.
+V: Đồng hồ Pomodoro đơn giản, đẹp mắt.
+
+E: Pomotroid is a simple and configurable Pomodoro timer. It aims to provide a visually-pleasing and reliable way to track productivity using the Pomodoro Technique.
+V: Pomotroid là đồng hồ Pomodoro đơn giản và dễ chỉnh. App muốn đem lại một cách đẹp mắt, đáng tin cậy để theo dõi hiệu suất làm việc theo phương pháp Pomodoro.
+
+E: Built with <1>Tauri 2</1>, <2>Rust</2>, and <3>Svelte 5</3>.
+V: Làm bằng <1>Tauri 2</1>, <2>Rust</2> và <3>Svelte 5</3>.
+
+E: <1>Configurable timer</1> — customise work duration, break durations, and the number of rounds per long break
+V: <1>Đồng hồ chỉnh được</1>: đổi thời gian làm việc, thời gian nghỉ và số vòng trước mỗi lần nghỉ dài
+
+E: <1>Statistics</1> — daily, weekly, and all-time session history with charts and a 52-week heatmap
+V: <1>Thống kê</1>: lịch sử theo ngày, theo tuần và từ trước tới nay, kèm biểu đồ và bản đồ nhiệt 52 tuần
+
+E: <1>38 bundled themes</1> — including Dracula, Nord, Tokyo Night, Catppuccin, Gruvbox, Rose Piné, and more; auto-switches with your OS light/dark preference
+V: <1>38 theme có sẵn</1>: gồm Dracula, Nord, Tokyo Night, Catppuccin, Gruvbox, Rose Piné và nhiều theme khác; tự đổi theo chế độ sáng tối của máy
+
+E: <1>Custom themes</1> — drop a JSON file into the themes folder; applied instantly without a restart
+V: <1>Theme tự làm</1>: thả một file JSON vào thư mục theme, áp dụng ngay, không cần mở lại app
+
+E: <1>Localization</1> — 8 languages: English, Spanish, French, German, Japanese, Chinese (Simplified), Turkish, and Portuguese; auto-detects OS language
+V: <1>Ngôn ngữ</1>: 8 thứ tiếng gồm Anh, Tây Ban Nha, Pháp, Đức, Nhật, Trung (giản thể), Thổ Nhĩ Kỳ và Bồ Đào Nha; tự nhận ngôn ngữ của máy
+
+E: <1>Global shortcuts</1> — control the timer from anywhere, even when the window is hidden
+V: <1>Phím tắt toàn máy</1>: điều khiển đồng hồ từ bất cứ đâu, kể cả khi cửa sổ đang ẩn
+
+E: <1>Custom audio</1> — replace the built-in alert sounds with your own files
+V: <1>Âm thanh riêng</1>: thay tiếng báo có sẵn bằng file của bạn

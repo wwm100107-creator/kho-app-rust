@@ -1,0 +1,52 @@
+# jnv | ynqa/jnv
+
+E: For JSON and YAML tree browsing, subtree exploration, and side-by-side query results, try <1>vy</1>, another terminal tool by the author of jnv.
+V: Muốn duyệt cây JSON và YAML, khám phá từng nhánh và xem kết quả truy vấn cạnh nhau, mời thử <1>vy</1>, một công cụ terminal khác của tác giả jnv.
+
+E: <1>jnv</1> is designed for navigating JSON, offering an interactive JSON viewer and <2/> filter editor.
+V: <1>jnv</1> làm ra để đi lại trong JSON, có trình xem JSON tương tác và chỗ viết bộ lọc <2/>.
+
+E: Inspired by <1>jid</1> and <2>jiq</2>.
+V: Lấy cảm hứng từ <1>jid</1> và <2>jiq</2>.
+
+E: Interactive JSON viewer and <1/> filter editor
+V: Trình xem JSON tương tác và chỗ viết bộ lọc <1/>
+
+E: Syntax highlighting for JSON
+V: Tô màu cú pháp cho JSON
+
+E: Use <1>jaq</1> to apply <2/> filter
+V: Dùng <1>jaq</1> để chạy bộ lọc <2/>
+
+E: This eliminates the need for users to prepare <1/> on their own
+V: Nhờ vậy bạn không cần tự cài <1/>
+
+E: Configurable features via TOML configuration
+V: Cấu hình bằng file TOML
+
+E: Toggle hint message display
+V: Bật tắt dòng gợi ý
+
+E: Adjust UI reactivity (debounce times and animation speed)
+V: Chỉnh độ nhạy của giao diện (thời gian chờ và tốc độ chuyển động)
+
+E: Editor appearance and behavior
+V: Hình thức và cách hoạt động của ô soạn
+
+E: JSON viewer styling
+V: Kiểu dáng trình xem JSON
+
+E: Adjust completion feature display and behavior
+V: Chỉnh cách hiện và hoạt động của phần gợi ý
+
+E: Keybinds
+V: Phím tắt
+
+E: Capable of accommodating various format
+V: Nhận nhiều dạng dữ liệu
+
+E: Input: File, stdin
+V: Đầu vào: file, stdin
+
+E: Data: A JSON or multiple JSON structures that can be deserialized with <1>StreamDeserializer</1>, such as <2>JSON Lines</2>
+V: Dữ liệu: một hoặc nhiều cấu trúc JSON đọc được bằng <1>StreamDeserializer</1>, như <2>JSON Lines</2>

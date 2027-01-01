@@ -1,0 +1,49 @@
+# OpenObserve | openobserve/openobserve
+
+E: <1>Open source Datadog alternative for logs, metrics, traces, and frontend monitoring. Modern observability platform: 10x easier, 140x lower storage cost, high performance, petabyte scale.</1>
+V: <1>Lựa chọn mã nguồn mở thay cho Datadog để theo dõi log, số liệu, trace và giao diện web. Nền tảng theo dõi hiện đại: dễ hơn 10 lần, chi phí lưu trữ thấp hơn 140 lần, hiệu năng cao, chịu được cỡ petabyte.</1>
+
+E: <1>Cloud</1> · <2>Documentation</2> · <3>Slack</3> · <4>Quickstart</4>
+V: <1>Cloud</1> · <2>Tài liệu</2> · <3>Slack</3> · <4>Bắt đầu nhanh</4>
+
+E: OpenObserve (O2) is a cloud-native observability platform for logs, metrics, traces, analytics, Real User Monitoring (RUM), and AI/LLM observability. It's a cost-effective alternative to Datadog, Splunk, and Elasticsearch for teams that need full observability without the complexity or cost — with Parquet columnar storage and an S3-native design that cuts storage costs by up to <1>140x</1>.
+V: OpenObserve (O2) là nền tảng theo dõi sinh ra cho đám mây, gồm log, số liệu, trace, phân tích, theo dõi người dùng thật (RUM) và theo dõi AI/LLM. Đây là lựa chọn tiết kiệm thay cho Datadog, Splunk và Elasticsearch, cho nhóm cần theo dõi đầy đủ mà không muốn phức tạp hay tốn kém: dữ liệu lưu dạng cột Parquet và thiết kế quanh S3 giúp giảm chi phí lưu trữ tới <1>140 lần</1>.
+
+E: Why OpenObserve?
+V: Vì sao chọn OpenObserve?
+
+E: A single platform for all of your observability signals. Here's why teams choose OpenObserve:
+V: Một nền tảng cho mọi tín hiệu theo dõi. Các nhóm chọn OpenObserve vì:
+
+E: Benefit
+V: Lợi ích
+
+E: <1>140x lower storage cost</1>
+V: <1>Chi phí lưu trữ thấp hơn 140 lần</1>
+
+E: Parquet columnar storage + S3-native architecture dramatically reduce costs vs Elasticsearch
+V: Lưu dạng cột Parquet + kiến trúc quanh S3 giúp giảm chi phí mạnh so với Elasticsearch
+
+E: <1>Single binary deployment</1>
+V: <1>Cài chỉ một file</1>
+
+E: Up and running in under 2 minutes — no complex cluster setup required
+V: Chạy được sau chưa tới 2 phút, không phải dựng cụm máy phức tạp
+
+E: <1>OpenTelemetry native</1>
+V: <1>Theo chuẩn OpenTelemetry</1>
+
+E: Built on the OpenTelemetry standard — no vendor lock-in
+V: Xây trên chuẩn OpenTelemetry, không bị trói vào một nhà cung cấp
+
+E: <1><2>Get Started Free →</2></1>
+V: <1><2>Dùng thử miễn phí →</2></1>
+
+E: 🔍 Distributed Tracing
+V: 🔍 Theo vết phân tán (Distributed Tracing)
+
+E: 🕸️ Service Graph
+V: 🕸️ Sơ đồ dịch vụ (Service Graph)
+
+E: <1>Read the architecture documentation →</1> · <2>Read the enterprise deployment guide →</2>
+V: <1>Đọc tài liệu kiến trúc →</1> · <2>Đọc hướng dẫn triển khai cho doanh nghiệp →</2>

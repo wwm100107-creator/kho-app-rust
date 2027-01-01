@@ -1,0 +1,37 @@
+# Spin | spinframework/spin
+
+E: Spin is a framework for building, deploying, and running fast, secure, and composable cloud microservices with WebAssembly.
+V: Spin là bộ khung để xây, triển khai và chạy microservice trên đám mây bằng WebAssembly: nhanh, an toàn, ghép lại được với nhau.
+
+E: What is Spin?
+V: Spin là gì?
+
+E: Spin is an open source framework for building and running fast, secure, and composable cloud microservices with WebAssembly. It aims to be the easiest way to get started with WebAssembly microservices, and takes advantage of the latest developments in the <1>WebAssembly component model</1> and <2>Wasmtime</2> runtime.
+V: Spin là bộ khung mã nguồn mở để xây và chạy microservice trên đám mây bằng WebAssembly: nhanh, an toàn, ghép lại được. Nó muốn là cách dễ nhất để bắt đầu với microservice WebAssembly, và tận dụng những tiến bộ mới nhất của <1>mô hình component WebAssembly</1> và môi trường chạy <2>Wasmtime</2>.
+
+E: Spin offers a simple CLI that helps you create, distribute, and execute applications, and in the next sections we will learn more about Spin applications and how to get started.
+V: Spin có công cụ dòng lệnh đơn giản giúp bạn tạo, phát hành và chạy app. Các phần tiếp theo sẽ nói thêm về app Spin và cách bắt đầu.
+
+E: See the <1>Install Spin</1> page of the <2>Spin documentation</2> for a detailed guide on installing and configuring Spin, but in short run the following commands:
+V: Cách cài và cấu hình chi tiết xem trang <1>Install Spin</1> trong <2>tài liệu Spin</2>; nói ngắn gọn thì chạy các lệnh sau:
+
+E: Alternatively, you could <1>build Spin from source</1>.
+V: Hoặc bạn có thể <1>tự build Spin từ mã nguồn</1>.
+
+E: To get started writing apps, follow the <1>quickstart guide</1>, and then follow the <2>Rust</2>, <3>JavaScript</3>, <4>Python</4>, or <5>Go</5> language guides, and the <6>guide on writing Spin applications</6>.
+V: Để bắt đầu viết app, làm theo <1>hướng dẫn nhanh</1>, rồi tới hướng dẫn cho <2>Rust</2>, <3>JavaScript</3>, <4>Python</4> hoặc <5>Go</5>, và <6>hướng dẫn viết app Spin</6>.
+
+E: <1>Configuration Variables</1>
+V: <1>Biến cấu hình</1>
+
+E: <1>Key Value Storage</1>
+V: <1>Lưu trữ khóa-giá trị</1>
+
+E: <1>SQLite Storage</1>
+V: <1>Lưu trữ SQLite</1>
+
+E: <1>Extensibility</1>
+V: <1>Khả năng mở rộng</1>
+
+E: <1>Authoring Custom Triggers</1>
+V: <1>Tự viết trigger</1>

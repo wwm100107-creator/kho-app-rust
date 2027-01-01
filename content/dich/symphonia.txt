@@ -1,0 +1,43 @@
+# Symphonia | pdeljanov/Symphonia
+
+E: <1> Symphonia is a pure Rust audio decoding and media demuxing library supporting AAC, ADPCM, AIFF, ALAC, CAF, FLAC, MKV, MP1, MP2, MP3, MP4, OGG, Vorbis, WAV, and WebM. </1>
+V: <1> Symphonia là thư viện giải mã âm thanh và tách luồng media viết hoàn toàn bằng Rust, hỗ trợ AAC, ADPCM, AIFF, ALAC, CAF, FLAC, MKV, MP1, MP2, MP3, MP4, OGG, Vorbis, WAV và WebM. </1>
+
+E: Decode support for the most popular audio codecs with support for gapless playback
+V: Giải mã các codec âm thanh phổ biến nhất, hỗ trợ phát liền mạch không ngắt quãng
+
+E: Demux the most common media container formats
+V: Tách luồng từ những định dạng chứa media thông dụng nhất
+
+E: Read most metadata and tagging formats
+V: Đọc được hầu hết định dạng thông tin và thẻ bài hát
+
+E: Automatic format and decoder detection
+V: Tự nhận dạng định dạng và bộ giải mã
+
+E: Basic audio primitives for manipulating audio data efficiently
+V: Các thành phần âm thanh cơ bản để xử lý dữ liệu âm thanh hiệu quả
+
+E: 100% safe Rust
+V: 100% Rust an toàn
+
+E: Minimal dependencies
+V: Rất ít gói phụ thuộc
+
+E: Fast with no compromises in performance!
+V: Nhanh, không đánh đổi hiệu năng!
+
+E: Additionally, planned features include:
+V: Ngoài ra, các tính năng dự kiến gồm:
+
+E: Providing a C API for integration into other languages
+V: Có API cho C để dùng với ngôn ngữ khác
+
+E: Providing a WASM API for web usage
+V: Có API WASM để dùng trên web
+
+E: Support for individual audio codecs and media formats are provided by separate crates. By default, Symphonia only enables support royalty-free open standard codecs and formats, but others may be enabled using feature flags.
+V: Mỗi codec và định dạng media được hỗ trợ trong một crate riêng. Mặc định Symphonia chỉ bật codec và định dạng chuẩn mở, không mất phí bản quyền; những loại khác bật được bằng cờ tính năng.
+
+E: All formats and codecs can be enabled with the <1/> feature flag.
+V: Bật mọi định dạng và codec bằng cờ tính năng <1/>.

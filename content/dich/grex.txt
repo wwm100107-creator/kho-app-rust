@@ -1,0 +1,19 @@
+# grex | pemistahl/grex
+
+E: 1. What does this tool do?
+V: 1. Công cụ này làm gì?
+
+E: <1>grex</1> is a library as well as a command-line utility that is meant to simplify the often complicated and tedious task of creating regular expressions. It does so by automatically generating a single regular expression from user-provided test cases. The resulting expression is guaranteed to match the test cases which it was generated from.
+V: <1>grex</1> vừa là thư viện vừa là công cụ dòng lệnh, giúp việc viết biểu thức chính quy vốn phức tạp và nhàm chán trở nên đơn giản. Nó tự sinh ra một biểu thức chính quy từ các ví dụ bạn đưa vào. Biểu thức tạo ra chắc chắn khớp với những ví dụ đó.
+
+E: This project has started as a Rust port of the JavaScript tool <1><2>regexgen</2></1> written by <3>Devon Govett</3>. Although a lot of further useful features could be added to it, its development was apparently ceased several years ago. The plan is now to add these new features to <4>grex</4> as Rust really shines when it comes to command-line tools. <5>grex</5> offers all features that <6>regexgen</6> provides, and more.
+V: Dự án bắt đầu từ việc chuyển công cụ JavaScript <1><2>regexgen</2></1> của <3>Devon Govett</3> sang Rust. Tuy còn thêm được nhiều tính năng hữu ích, việc phát triển nó có vẻ đã dừng từ vài năm trước. Giờ kế hoạch là thêm các tính năng mới đó vào <4>grex</4>, vì Rust rất hợp để làm công cụ dòng lệnh. <5>grex</5> có mọi tính năng của <6>regexgen</6>, và hơn thế nữa.
+
+E: The philosophy of this project is to generate the most specific regular expression possible by default which exactly matches the given input only and nothing else. With the use of command-line flags (in the CLI tool) or preprocessing methods (in the library), more generalized expressions can be created.
+V: Triết lý của dự án là mặc định sinh ra biểu thức cụ thể nhất có thể, chỉ khớp đúng đầu vào đã cho và không khớp gì khác. Dùng thêm tham số dòng lệnh hoặc hàm tiền xử lý trong thư viện, bạn tạo được biểu thức tổng quát hơn.
+
+E: The produced expressions are <1>Perl-compatible regular expressions</1> which are also compatible with the regular expression parser in Rust's <2><3>regex</3> crate</2>. Other regular expression parsers or respective libraries from other programming languages have not been tested so far, but they ought to be mostly compatible as well.
+V: Biểu thức tạo ra là <1>biểu thức chính quy tương thích Perl</1>, và cũng tương thích với <2>crate <3>regex</3></2> của Rust. Các bộ phân tích khác hoặc thư viện của ngôn ngữ khác thì chưa được thử, nhưng phần lớn chắc cũng dùng được.
+
+E: character classes
+V: lớp ký tự

@@ -1,0 +1,37 @@
+# Text Embeddings Inference | huggingface/text-embeddings-inference
+
+E: A blazing fast inference solution for text embeddings models.
+V: Giải pháp chạy mô hình embedding văn bản nhanh như chớp.
+
+E: Benchmark for <1>BAAI/bge-base-en-v1.5</1> on an NVIDIA A10 with a sequence length of 512 tokens:
+V: Kết quả đo với <1>BAAI/bge-base-en-v1.5</1> trên NVIDIA A10, độ dài chuỗi 512 token:
+
+E: Text Embeddings Inference (TEI) is a toolkit for deploying and serving open source text embeddings and sequence classification models. TEI enables high-performance extraction for the most popular models, including FlagEmbedding, Ember, GTE and E5. TEI implements many features such as:
+V: Text Embeddings Inference (TEI) là bộ công cụ để triển khai và phục vụ các mô hình embedding văn bản và phân loại chuỗi mã nguồn mở. TEI chạy hiệu năng cao với những mô hình phổ biến nhất, gồm FlagEmbedding, Ember, GTE và E5. TEI có nhiều tính năng như:
+
+E: No model graph compilation step
+V: Không cần bước biên dịch đồ thị mô hình
+
+E: Metal support for local execution on Macs
+V: Hỗ trợ Metal để chạy ngay trên máy Mac
+
+E: Small docker images and fast boot times. Get ready for true serverless!
+V: Image docker nhỏ và khởi động nhanh. Sẵn sàng cho serverless thật sự!
+
+E: Token based dynamic batching
+V: Gom lô linh hoạt theo số token
+
+E: Optimized transformers code for inference using <1>Flash Attention</1>, <2>Candle</2> and <3>cuBLASLt</3>
+V: Code transformers được tối ưu để chạy mô hình bằng <1>Flash Attention</1>, <2>Candle</2> và <3>cuBLASLt</3>
+
+E: <1>Safetensors</1> weight loading
+V: Nạp trọng số <1>Safetensors</1>
+
+E: <1>ONNX</1> weight loading
+V: Nạp trọng số <1>ONNX</1>
+
+E: Production ready (distributed tracing with Open Telemetry, Prometheus metrics)
+V: Sẵn sàng chạy thật (trace phân tán bằng Open Telemetry, số liệu Prometheus)
+
+E: Text Embeddings
+V: Embedding văn bản

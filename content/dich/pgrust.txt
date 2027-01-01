@@ -1,0 +1,34 @@
+# pgrust | malisper/pgrust
+
+E: <1>A Postgres-compatible database, rewritten in Rust, built for fast analytics on your Postgres data.</1>
+V: <1>Cơ sở dữ liệu tương thích Postgres, viết lại bằng Rust, làm ra để phân tích nhanh trên dữ liệu Postgres của bạn.</1>
+
+E: <1><2>Try pgrust in your browser →</2></1> | <3>Discord</3> | <4>Updates</4> | <5>Issues</5>
+V: <1><2>Thử pgrust ngay trên trình duyệt →</2></1> | <3>Discord</3> | <4>Tin mới</4> | <5>Báo lỗi</5>
+
+E: <1>New:</1> <2>Video of Michael's talk at PlanetScale on pgrust</2> — and the <3>slides</3>.
+V: <1>Mới:</1> <2>Video Michael nói về pgrust tại PlanetScale</2> và <3>slide của bài nói</3>.
+
+E: <1>How AI Changes the Economics of JIT Compilers</1>
+V: <1>How AI Changes the Economics of JIT Compilers</1>
+
+E: <1>v0.4-beta is out:</1> <2>the release post</2> and <3>what's new</3>.
+V: <1>v0.4-beta đã ra:</1> <2>bài thông báo</2> và <3>có gì mới</3>.
+
+E: pgrust is a drop-in replacement for Postgres built for fast analytics. It is wire compatible and SQL dialect compatible with Postgres 18, so your existing drivers, ORMs, <1/> and tools work unchanged. It is Postgres rebuilt the way it would be built in 2026.
+V: pgrust thay thẳng cho Postgres, làm ra để phân tích nhanh. Nó tương thích giao thức mạng và cú pháp SQL của Postgres 18, nên các driver, ORM, <1/> và công cụ bạn đang dùng chạy tiếp mà không phải sửa. Đây là Postgres được làm lại theo cách người ta sẽ làm vào năm 2026.
+
+E: Every line is Rust, written to match the behavior of the C implementation. Rust makes it easy to re-architect several core Postgres pieces. pgrust has:
+V: Từng dòng đều là Rust, viết sao cho hoạt động giống bản C. Nhờ Rust, việc thiết kế lại vài phần lõi của Postgres trở nên dễ dàng. pgrust có:
+
+E: Gravity, a new vectorized push-based, JIT compiled query engine
+V: Gravity, engine truy vấn mới: xử lý theo vector, kiểu đẩy, biên dịch tức thời (JIT)
+
+E: A thread based concurrency model
+V: Mô hình chạy đồng thời dựa trên luồng
+
+E: A query scheduler designed to keep any individual query from taking down your database
+V: Bộ lập lịch truy vấn, để không truy vấn nào làm sập cả cơ sở dữ liệu
+
+E: An automatic memory manager: one memory budget, sized from the machine, covers the buffer pool, the columnar caches and running queries, and gives pgrust control of what happens when you're running low on memory, greatly reducing the chance of your whole DB being taken down by the OS OOM killer
+V: Bộ quản lý bộ nhớ tự động: một mức bộ nhớ duy nhất, tính theo máy, dùng chung cho vùng đệm, bộ nhớ đệm cột và các truy vấn đang chạy. pgrust tự quyết định phải làm gì khi sắp hết bộ nhớ, nên giảm hẳn khả năng cả cơ sở dữ liệu bị hệ điều hành tắt vì thiếu RAM

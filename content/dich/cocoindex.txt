@@ -1,0 +1,25 @@
+# CocoIndex | cocoindex-io/cocoindex
+
+E: Your agents deserve <1>fresh context.</1>
+V: Agent của bạn xứng đáng có <1>ngữ cảnh luôn mới.</1>
+
+E: <1>Star us ❤️ →</1>
+V: <1>Tặng sao cho chúng tôi ❤️ →</1>
+
+E: CocoIndex turns codebases, meeting notes, inboxes, Slack, PDFs, and videos into live, continuously fresh context for your AI agents and LLM apps to reason over effectively — with minimal incremental processing. Get your production AI agent ready in 10 minutes with reliable, continuously fresh data — no stale batches, no context gap
+V: CocoIndex biến mã nguồn, ghi chú họp, hộp thư, Slack, PDF và video thành ngữ cảnh sống, luôn mới, để AI agent và app LLM của bạn suy luận hiệu quả, mà chỉ phải xử lý lại phần thay đổi nhỏ nhất. Có AI agent chạy thật trong 10 phút với dữ liệu đáng tin, luôn mới: không có lô dữ liệu cũ, không thiếu ngữ cảnh
+
+E: <1>Incremental</1> · only the delta · <2>Any scale</2> · parallel by default · <3>Declarative</3> · Python, 5 min
+V: <1>Từng phần</1> · chỉ xử lý phần thay đổi · <2>Mọi quy mô</2> · mặc định chạy song song · <3>Khai báo</3> · Python, 5 phút
+
+E: Built with CocoIndex ❤️
+V: Làm bằng CocoIndex ❤️
+
+E: <1><2>See all 20+ examples · updated every week →</2></1>
+V: <1><2>Xem hơn 20 ví dụ · cập nhật mỗi tuần →</2></1>
+
+E: Declare <1>what</1> should be in your target — CocoIndex keeps it in sync forever, recomputing only the Δ.
+V: Khai báo đích của bạn cần có <1>gì</1>, CocoIndex sẽ giữ nó đồng bộ mãi, chỉ tính lại phần Δ.
+
+E: The core is Rust — production-grade from day zero.<1/> Parallel chunking, zero-copy transforms where possible, and failure isolation<2/> so one bad record doesn't stall the flow.
+V: Lõi viết bằng Rust, đủ chuẩn chạy thật ngay từ ngày đầu.<1/> Chia nhỏ dữ liệu song song, biến đổi mà không phải sao chép khi có thể (zero-copy), và cô lập lỗi<2/> để một bản ghi hỏng không làm nghẽn cả luồng.

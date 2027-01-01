@@ -1,0 +1,25 @@
+# Qdrant | qdrant/qdrant
+
+E: <1>Vector Search Engine for the next generation of AI applications</1>
+V: <1>Công cụ tìm kiếm vector cho thế hệ app AI tiếp theo</1>
+
+E: <1>Qdrant</1> (read: <2>quadrant</2>) is a vector similarity search engine and vector database. It provides a production-ready service with a convenient API to store, search, and manage points—vectors with an additional payload. Qdrant is tailored for extended filtering support, making it useful for all sorts of neural-network or semantic-based matching, faceted search, and other applications.
+V: <1>Qdrant</1> (đọc là <2>quadrant</2>) là công cụ tìm theo độ giống của vector, kiêm cơ sở dữ liệu vector. Nó là dịch vụ sẵn sàng chạy thật, có API tiện để lưu, tìm và quản lý các điểm, tức là vector kèm dữ liệu đi theo. Qdrant chú trọng khả năng lọc nâng cao, nên hợp cho đủ loại so khớp bằng mạng nơ-ron hoặc theo nghĩa, tìm kiếm theo nhóm và nhiều ứng dụng khác.
+
+E: Qdrant is written in Rust 🦀, which makes it fast and reliable even under high load. See <1>benchmarks</1>.
+V: Qdrant viết bằng Rust 🦀, nên nhanh và ổn định cả khi tải cao. Xem <1>kết quả đo</1>.
+
+E: With Qdrant, embeddings or neural network encoders can be turned into full-fledged applications for matching, searching, recommending, and much more!
+V: Với Qdrant, embedding hay bộ mã hóa mạng nơ-ron có thể trở thành app hoàn chỉnh để so khớp, tìm kiếm, gợi ý và nhiều việc khác!
+
+E: Qdrant is also available as a fully managed <1><2>Qdrant Cloud</2></1> ⛅ including a <3>free tier</3>.
+V: Qdrant cũng có bản được quản lý trọn gói <1><2>Qdrant Cloud</2></1> ⛅, có <3>gói miễn phí</3>.
+
+E: <1><2>Quick Start</2> • <3>Agent Skills</3> • <4>Client Libraries</4> • <5>Demo Projects</5> • <6>Integrations</6> • <7>Contact</7></1>
+V: <1><2>Bắt đầu nhanh</2> • <3>Skill cho agent</3> • <4>Thư viện kết nối</4> • <5>Dự án mẫu</5> • <6>Tích hợp</6> • <7>Liên hệ</7></1>
+
+E: Agent Skills
+V: Skill cho agent
+
+E: Qdrant provides a collection of ready-to-use <1>agent skills</1> that bring Qdrant's vector search capabilities directly into your AI coding assistant. Install these skills to empower your agent in making critical engineering decisions for optimal vector search performance, such as quantization, sharding, tenant isolation, hybrid search, model migration, and more.
+V: Qdrant có bộ <1>skill cho agent</1> dùng được ngay, đưa khả năng tìm vector của Qdrant vào trợ lý AI viết code của bạn. Cài các skill này để agent đưa ra những quyết định kỹ thuật quan trọng cho việc tìm vector đạt hiệu quả tốt nhất, như lượng tử hóa, chia mảnh, tách riêng từng khách, tìm kết hợp, đổi mô hình và nhiều việc khác.

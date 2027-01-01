@@ -1,0 +1,28 @@
+# Svgbob | ivanceras/svgbob
+
+E: Svgbob can create a nice graphical representation of your text diagrams.
+V: Svgbob biến sơ đồ vẽ bằng chữ thành hình ảnh đẹp.
+
+E: Svgbob provides a cli which takes text as an input and creates an svg image as an output.
+V: Svgbob có công cụ dòng lệnh nhận chữ vào và cho ra ảnh svg.
+
+E: <1>Specification</1>
+V: <1>Đặc tả</1>
+
+E: Used by:
+V: Đang được dùng bởi:
+
+E: <1>google/comprehensive-rust</1> via <2>markdown-svgbob</2>
+V: <1>google/comprehensive-rust</1> qua <2>markdown-svgbob</2>
+
+E: <1>asciidoctor</1>
+V: <1>asciidoctor</1>
+
+E: <1>discourse</1>
+V: <1>discourse</1>
+
+E: <1>zola</1>
+V: <1>zola</1>
+
+E: <1>kroki</1>
+V: <1>kroki</1>

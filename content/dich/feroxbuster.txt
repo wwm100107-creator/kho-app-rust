@@ -1,0 +1,37 @@
+# Feroxbuster | epi052/feroxbuster
+
+E: <1>Security Notice – Domain Impersonation</1>
+V: <1>Cảnh báo an toàn: có tên miền mạo danh</1>
+
+E: The domain <1>feroxbuster.com</1> is <2>NOT affiliated</2> with this project, its maintainers, or any official feroxbuster releases.
+V: Tên miền <1>feroxbuster.com</1> <2>KHÔNG liên quan</2> tới dự án này, những người duy trì hay bất kỳ bản phát hành feroxbuster chính thức nào.
+
+E: Official feroxbuster downloads are distributed <1>ONLY</1> through:
+V: Bản feroxbuster chính thức <1>CHỈ</1> có ở:
+
+E: <1/> (open source)
+V: <1/> (mã nguồn mở)
+
+E: <1/> (commercial)
+V: <1/> (thương mại)
+
+E: package repositories listed in this README
+V: các kho gói ghi trong README này
+
+E: package repositories listed in the <1>installation docs</1>
+V: các kho gói ghi trong <1>tài liệu cài đặt</1>
+
+E: We do <1>not</1> distribute software from feroxbuster.com, and we cannot vouch for the authenticity or safety of files hosted there. If you downloaded feroxbuster from any other domain, we strongly recommend deleting it and reinstalling from an official source.
+V: Chúng tôi <1>không</1> phát hành phần mềm từ feroxbuster.com, và không thể bảo đảm file ở đó là thật hay an toàn. Nếu bạn đã tải feroxbuster từ tên miền nào khác, chúng tôi khuyên mạnh mẽ nên xóa đi và cài lại từ nguồn chính thức.
+
+E: A simple, fast, recursive content discovery tool written in Rust
+V: Công cụ dò tìm nội dung trên web, đơn giản, nhanh, đi sâu từng cấp, viết bằng Rust
+
+E: <1>Documentation has moved!</1> — Instead of having a 1300 line <2/> (sorry...), feroxbuster's documentation has moved to GitHub Pages. The move to hosting documentation on Pages should make it a LOT easier to find the information you're looking for, whatever that may be. Please check it out for anything you need beyond a quick-start.
+V: <1>Tài liệu đã chuyển chỗ!</1> Thay vì một file <2/> dài 1300 dòng (xin lỗi...), tài liệu của feroxbuster đã chuyển sang GitHub Pages. Nhờ vậy bạn sẽ DỄ tìm thông tin hơn NHIỀU, dù đang cần gì. Ngoài phần bắt đầu nhanh, mọi thứ khác mời xem ở đó.
+
+E: <1><2>View the full documentation →</2></1>
+V: <1><2>Xem tài liệu đầy đủ →</2></1>
+
+E: What the heck is a ferox anyway?
+V: Mà "ferox" là cái gì vậy?

@@ -1,0 +1,31 @@
+# Apache Iggy | apache/iggy
+
+E: <1>Website</1> | <2>Getting started</2> | <3>Documentation</3> | <4>Blog</4> | <5>Discord</5> | <6>Crates</6> | <7>Mailing list</7>
+V: <1>Trang web</1> | <2>Bắt đầu</2> | <3>Tài liệu</3> | <4>Blog</4> | <5>Discord</5> | <6>Crate</6> | <7>Danh sách thư</7>
+
+E: What is Apache Iggy?
+V: Apache Iggy là gì?
+
+E: <1>Iggy</1> is a persistent message streaming platform written in Rust, supporting QUIC, WebSocket, TCP (custom binary specification) and HTTP (regular REST API) transport protocols, <2>capable of processing millions of messages per second at ultra-low latency</2>.
+V: <1>Iggy</1> là nền tảng truyền tin nhắn theo luồng, có lưu bền, viết bằng Rust, hỗ trợ giao thức QUIC, WebSocket, TCP (đặc tả nhị phân riêng) và HTTP (REST API thông thường), <2>xử lý được hàng triệu tin nhắn mỗi giây với độ trễ cực thấp</2>.
+
+E: Iggy provides <1>exceptionally high throughput and performance</1> while utilizing minimal computing resources.
+V: Iggy cho <1>thông lượng và hiệu năng đặc biệt cao</1> mà tốn rất ít tài nguyên máy.
+
+E: This is <1>not yet another extension</1> running on top of existing infrastructure, such as Kafka or SQL database.
+V: Đây <1>không phải thêm một phần mở rộng nữa</1> chạy trên hạ tầng sẵn có như Kafka hay cơ sở dữ liệu SQL.
+
+E: Iggy is a persistent message streaming log <1>built from the ground up</1> using low-level I/O with <2>thread-per-core shared nothing architecture</2>, <3/> and <4/> for maximum speed and efficiency.
+V: Iggy là sổ ghi tin nhắn có lưu bền, <1>xây từ đầu</1> bằng vào/ra mức thấp với <2>kiến trúc mỗi nhân một luồng, không chia sẻ gì</2>, <3/> và <4/> để nhanh và hiệu quả nhất.
+
+E: The name is an abbreviation for the Italian Greyhound - small yet extremely fast dogs, the best in their class. See the lovely <1>Fabio & Cookie</1> ❤️
+V: Tên là viết tắt của Italian Greyhound, giống chó nhỏ nhưng chạy cực nhanh, giỏi nhất trong hạng của mình. Mời xem <1>Fabio & Cookie</1> đáng yêu ❤️
+
+E: <1>Highly performant</1>, persistent append-only log for message streaming
+V: Sổ ghi tin nhắn chỉ ghi thêm, lưu bền, <1>hiệu năng cao</1>
+
+E: <1>Very high throughput</1> for both writes and reads
+V: <1>Thông lượng rất cao</1> cho cả ghi và đọc
+
+E: <1>Low latency and predictable resource usage</1> thanks to the Rust compiled language (no GC) and <2/>.
+V: <1>Độ trễ thấp và mức dùng tài nguyên đoán trước được</1> nhờ Rust là ngôn ngữ biên dịch (không có bộ dọn rác) và <2/>.

@@ -1,0 +1,34 @@
+# Turborepo | vercel/turborepo
+
+E: Turborepo is the build system for coding agents.
+V: Turborepo là hệ thống build cho agent viết code.
+
+E: Visit <1/> to get started with Turborepo.
+V: Vào <1/> để bắt đầu với Turborepo.
+
+E: The Turborepo community can be found on <1>GitHub Discussions</1>, where you can ask questions, voice ideas, and share your projects.
+V: Cộng đồng Turborepo có ở <1>GitHub Discussions</1>, nơi bạn hỏi đáp, nêu ý tưởng và chia sẻ dự án.
+
+E: To chat with other community members, you can join <1>Vercel Community's <2/> tag</1>.
+V: Để trò chuyện với các thành viên khác, vào <1>thẻ <2/> trên Vercel Community</1>.
+
+E: Our <1>Code of Conduct</1> applies to all Turborepo community channels.
+V: <1>Quy tắc ứng xử</1> áp dụng cho mọi kênh cộng đồng của Turborepo.
+
+E: Who is using Turborepo?
+V: Ai đang dùng Turborepo?
+
+E: Turborepo is used by the world's leading companies. Check out the <1>Turborepo Showcase</1> to learn more.
+V: Nhiều công ty hàng đầu thế giới dùng Turborepo. Xem thêm ở <1>Turborepo Showcase</1>.
+
+E: Follow <1>@turborepo</1> on X for project updates.
+V: Theo dõi <1>@turborepo</1> trên X để biết tin mới.
+
+E: If you believe you have found a security vulnerability in Turborepo, we encourage you to responsibly disclose this and not open a public issue. We will investigate all legitimate reports. Email <1/> to disclose any security vulnerabilities.
+V: Nếu bạn cho rằng đã tìm thấy lỗ hổng bảo mật trong Turborepo, mong bạn báo riêng cho chúng tôi, đừng mở issue công khai. Chúng tôi sẽ xem xét mọi báo cáo hợp lệ. Gửi email tới <1/> để báo lỗ hổng bảo mật.
+
+E: Telemetry and data collection
+V: Dữ liệu sử dụng được thu thập
+
+E: Turborepo collects telemetry regarding usage of Turborepo. This information is used to shape the Turborepo roadmap and prioritize features. You can learn more about the data collected, how it's used, and how to opt out at <1/>.
+V: Turborepo thu thập dữ liệu về cách Turborepo được dùng, để định hướng kế hoạch và ưu tiên tính năng. Xem dữ liệu nào được thu thập, dùng ra sao và cách tắt tại <1/>.

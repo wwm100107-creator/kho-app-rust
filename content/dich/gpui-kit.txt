@@ -1,0 +1,19 @@
+# GPUI Kit | longbridge/gpui-kit
+
+E: <1/> <2/> <3>GPUI Kit</3>
+V: <1/> <2/> <3>GPUI Kit</3>
+
+E: Build fantastic, high-performance desktop apps with Rust and GPUI.
+V: Làm app máy tính đẹp, nhanh bằng Rust và GPUI.
+
+E: GPUI Kit is a comprehensive Rust desktop application framework. It combines a production-ready UI system with application-grade data, layout, and editing capabilities, all built on a reusable foundation of behavior, state, and infrastructure. GPUI Kit ships 75+ documented components and primitives, WebAssembly support, AccessKit accessibility, UI integration testing, and an optional JavaScript extension runtime.
+V: GPUI Kit là bộ khung đầy đủ để làm app máy tính bằng Rust. Nó kết hợp hệ thống giao diện đủ chuẩn phát hành với khả năng xử lý dữ liệu, bố cục và soạn thảo ở mức app thật, trên một nền dùng lại được gồm hành vi, trạng thái và hạ tầng. GPUI Kit có hơn 75 thành phần có tài liệu, hỗ trợ WebAssembly, trợ năng AccessKit, kiểm thử giao diện, và có thể thêm phần chạy tiện ích mở rộng bằng JavaScript.
+
+E: <1/> pins the matching GPUI release and re-exports GPUI, base, component, and assets, so a Rust application lists a single dependency. JavaScript extension hosts add <2/> separately; its default <3/> feature supplies the styled catalog.
+V: <1/> cố định đúng bản GPUI và xuất lại GPUI, base, component, assets, nên app Rust chỉ cần khai báo một gói phụ thuộc. App có tiện ích JavaScript thì thêm <2/> riêng; tính năng <3/> mặc định của nó có sẵn bộ thành phần đã tạo kiểu.
+
+E: See the <1>executable application recipe and AI-assisted development acceptance checks</1> for a tested starting point and verification commands.
+V: Xem <1>app mẫu chạy được và các bước nghiệm thu khi phát triển cùng AI</1> để có điểm khởi đầu đã thử và các lệnh kiểm tra.
+
+E: <1>75+ Components and Primitives</1>: Forms, navigation, overlays, data display, editing, feedback, and layout, with polished interactions and productive defaults.
+V: <1>Hơn 75 thành phần</1>: biểu mẫu, điều hướng, lớp phủ, hiển thị dữ liệu, soạn thảo, phản hồi và bố cục, tương tác trau chuốt và thiết lập mặc định dùng được ngay.

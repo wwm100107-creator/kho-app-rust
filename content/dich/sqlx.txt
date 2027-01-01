@@ -1,0 +1,37 @@
+# SQLx | transact-rs/sqlx
+
+E: <1> 🧰 The Rust SQL Toolkit </1>
+V: <1> 🧰 Bộ công cụ SQL cho Rust </1>
+
+E: <1> Install </1> | <2> Usage </2> | <3> Docs </3> | <4> Ecosystem </4> | <5> Discord </5>
+V: <1> Cài đặt </1> | <2> Cách dùng </2> | <3> Tài liệu </3> | <4> Hệ sinh thái </4> | <5> Discord </5>
+
+E: <1> Want to support the project? <2>Check out our GitHub Sponsors</2>! For details, <3>read the announcement post</3>. </1>
+V: <1> Muốn ủng hộ dự án? <2>Xem GitHub Sponsors của chúng tôi</2>! Chi tiết có trong <3>bài thông báo</3>. </1>
+
+E: Have a question? Be sure to <1>check the FAQ first!</1>
+V: Bạn có câu hỏi? Nhớ <1>xem mục câu hỏi thường gặp trước!</1>
+
+E: SQLx is an async, pure Rust<1>†</1> SQL crate featuring compile-time checked queries without a DSL.
+V: SQLx là crate SQL bất đồng bộ, viết hoàn toàn bằng Rust<1>†</1>, kiểm tra truy vấn ngay lúc biên dịch mà không cần ngôn ngữ riêng.
+
+E: <1>Truly Asynchronous</1>. Built from the ground-up using async/await for maximum concurrency.
+V: <1>Bất đồng bộ thật sự</1>. Xây từ đầu bằng async/await để chạy đồng thời tối đa.
+
+E: <1>Compile-time checked queries</1> (if you want). See <2>SQLx is not an ORM</2>.
+V: <1>Kiểm tra truy vấn lúc biên dịch</1> (nếu bạn muốn). Xem <2>SQLx is not an ORM</2>.
+
+E: <1>Database Agnostic</1>. Support for <2>PostgreSQL</2>, <3>MySQL</3>, <4>MariaDB</4>, <5>SQLite</5>.
+V: <1>Không kén cơ sở dữ liệu</1>. Hỗ trợ <2>PostgreSQL</2>, <3>MySQL</3>, <4>MariaDB</4>, <5>SQLite</5>.
+
+E: <1>MSSQL</1> was supported prior to version 0.7, but has been removed pending a full rewrite of the driver as part of our <2>SQLx Pro initiative</2>.
+V: <1>MSSQL</1> từng được hỗ trợ trước bản 0.7, nhưng đã gỡ để chờ viết lại toàn bộ driver trong khuôn khổ <2>SQLx Pro</2>.
+
+E: <1>Pure Rust</1>. The Postgres and MySQL/MariaDB drivers are written in pure Rust using <2>zero</2> unsafe<3>††</3> code.
+V: <1>Rust thuần</1>. Driver của Postgres và MySQL/MariaDB viết hoàn toàn bằng Rust, <2>không có dòng</2> unsafe<3>††</3> nào.
+
+E: † The SQLite driver uses the libsqlite3 C library as SQLite is an embedded database (the only way we could be pure Rust for SQLite is by porting <1>all</1> of SQLite to Rust).
+V: † Driver SQLite dùng thư viện C libsqlite3 vì SQLite là cơ sở dữ liệu nhúng (muốn thuần Rust cho SQLite thì chỉ có cách viết lại <1>toàn bộ</1> SQLite bằng Rust).
+
+E: †† SQLx uses <1/> unless the <2/> feature is enabled. The SQLite driver directly invokes the SQLite3 API via <3/>, which requires <4/>.
+V: †† SQLx dùng <1/> trừ khi bật tính năng <2/>. Driver SQLite gọi thẳng API SQLite3 qua <3/>, việc này cần <4/>.

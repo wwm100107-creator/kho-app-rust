@@ -1,0 +1,25 @@
+# Pake | tw93/Pake
+
+E: <1>Turn any website into a lightweight desktop app with one command. Supports macOS, Windows and Linux. Free open-source CLI, plus a desktop app.</1>
+V: <1>Biến bất kỳ trang web nào thành app máy tính gọn nhẹ bằng một lệnh. Hỗ trợ macOS, Windows và Linux. Có công cụ dòng lệnh miễn phí, mã nguồn mở, và một app máy tính.</1>
+
+E: This repo is the free open-source Pake CLI, and <1/> installs only the CLI. The <2>Pake desktop app</2> has more features, is easier to use, and is a separate download.
+V: Repo này là Pake CLI miễn phí, mã nguồn mở, và <1/> chỉ cài bản dòng lệnh. <2>App Pake cho máy tính</2> có nhiều tính năng hơn, dễ dùng hơn và phải tải riêng.
+
+E: <1>Lightweight</1>: Installers are typically under 10 MB, nearly 20 times smaller than Electron packages, a lighter alternative to Nativefier and other Electron wrappers
+V: <1>Nhẹ</1>: bộ cài thường dưới 10 MB, nhỏ hơn gói Electron gần 20 lần, là lựa chọn nhẹ hơn Nativefier và các công cụ bọc bằng Electron khác
+
+E: <1>Fast</1>: Built with Rust Tauri on the system WebView instead of a bundled Chromium, so each app carries no browser engine of its own
+V: <1>Nhanh</1>: làm bằng Rust Tauri trên WebView của hệ thống thay vì kèm Chromium, nên app không phải mang theo engine trình duyệt riêng
+
+E: <1>Easy to use</1>: One-command packaging via CLI or online building, no complex configuration needed
+V: <1>Dễ dùng</1>: đóng gói bằng một lệnh hoặc build trực tuyến, không cần cấu hình phức tạp
+
+E: <1>Feature-rich</1>: Supports shortcuts, immersive windows, drag & drop, style customization, ad removal
+V: <1>Nhiều tính năng</1>: có phím tắt, cửa sổ tràn viền, kéo thả, chỉnh giao diện, bỏ quảng cáo
+
+E: <1>Beginners</1>: Make apps without a command line in the <2>Pake desktop app</2>, download ready-made <3>Popular Packages</3> or use <4>Online Building</4> with no environment setup required
+V: <1>Người mới</1>: tạo app không cần dòng lệnh bằng <2>app Pake cho máy tính</2>, tải <3>các gói có sẵn</3> hoặc dùng <4>build trực tuyến</4> mà không phải cài gì
+
+E: <1>Developers</1>: Install <2>CLI Tool</2> for one-command packaging of any website with customizable icons, window settings, and more
+V: <1>Lập trình viên</1>: cài <2>công cụ dòng lệnh</2> để đóng gói bất kỳ trang web nào bằng một lệnh, chỉnh được icon, cửa sổ và nhiều thứ khác

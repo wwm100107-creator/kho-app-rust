@@ -1,0 +1,34 @@
+# fff | dmtrKovalenko/fff
+
+E: <1>A file search toolkit for humans and AI agents. Really fast.</1>
+V: <1>Bộ công cụ tìm file cho người và AI agent. Nhanh thật sự.</1>
+
+E: Typo-resistant path and content search, frequency-ranked file access, a background watcher, and a lightweight in-memory content index. Way faster than CLIs like ripgrep and fzf in any long-running process that searches more than once.
+V: Tìm theo đường dẫn và nội dung, gõ sai vẫn ra, xếp file theo mức hay dùng, có trình theo dõi nền và chỉ mục nội dung gọn nhẹ trong bộ nhớ. Nhanh hơn nhiều so với ripgrep và fzf trong mọi tiến trình chạy lâu cần tìm nhiều hơn một lần.
+
+E: Powers file search in <1>opencode</1>, <2>nushell</2>, and many more amazing projects!
+V: Đứng sau tính năng tìm file trong <1>opencode</1>, <2>nushell</2> và nhiều dự án tuyệt vời khác!
+
+E: Originally started as <1>Neovim plugin</1> people loved, but it turned out that plenty of AI harnesses and code editors need the same thing: accurate, fast file search as a library. That is what fff is.
+V: Ban đầu đây là <1>plugin Neovim</1> được nhiều người thích, nhưng hóa ra rất nhiều bộ chạy AI và trình soạn code cũng cần đúng thứ đó: tìm file chính xác, nhanh, dưới dạng thư viện. fff chính là như vậy.
+
+E: fff is MIT and open source forever. Development is supported by:
+V: fff dùng giấy phép MIT và mãi là mã nguồn mở. Việc phát triển được tài trợ bởi:
+
+E: <1><2>💎<3/>DIAMOND</2></1>
+V: <1><2>💎<3/>KIM CƯƠNG</2></1>
+
+E: <1><2>Anomaly</2></1><3/><4>The team behind <5>opencode</5>.</4>
+V: <1><2>Anomaly</2></1><3/><4>Nhóm đứng sau <5>opencode</5>.</4>
+
+E: <1>Use and enjoy fff? <2>Become a sponsor to get your features/fixes the highest priority</2>.</1>
+V: <1>Bạn thích fff? <2>Tài trợ để tính năng và lỗi của bạn được ưu tiên cao nhất</2>.</1>
+
+E: Pick what you are interested in:
+V: Chọn phần bạn quan tâm:
+
+E: MCP server
+V: MCP server
+
+E: Works with Claude Code, Codex, OpenCode, Cursor, Cline, and any MCP-capable client. A resident Rust index supports file discovery and content search across tool calls.
+V: Dùng được với Claude Code, Codex, OpenCode, Cursor, Cline và mọi app hỗ trợ MCP. Một chỉ mục Rust luôn chạy sẵn lo việc tìm file và tìm nội dung cho mọi lần gọi công cụ.

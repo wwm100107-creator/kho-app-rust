@@ -1,0 +1,34 @@
+# Kata Containers | kata-containers/kata-containers
+
+E: Welcome to Kata Containers!
+V: Chào mừng đến với Kata Containers!
+
+E: This repository is the home of the Kata Containers code for the 2.0 and newer releases.
+V: Repo này là nơi chứa mã nguồn Kata Containers từ bản 2.0 trở lên.
+
+E: If you want to learn about Kata Containers, visit the main <1>Kata Containers website</1>.
+V: Muốn tìm hiểu về Kata Containers, mời vào <1>trang web Kata Containers</1>.
+
+E: Kata Containers is an open source project and community working to build a standard implementation of lightweight Virtual Machines (VMs) that feel and perform like containers, but provide the workload isolation and security advantages of VMs.
+V: Kata Containers là dự án và cộng đồng mã nguồn mở, xây một chuẩn chung cho máy ảo (VM) gọn nhẹ: dùng và chạy như container, nhưng có sự cách ly và an toàn của máy ảo.
+
+E: Kata Containers currently runs on 64-bit systems supporting the following technologies:
+V: Kata Containers hiện chạy trên các hệ 64 bit có những công nghệ sau:
+
+E: Virtualization technology
+V: Công nghệ ảo hóa
+
+E: <1>Intel</1> VT-x, AMD SVM
+V: <1>Intel</1> VT-x, AMD SVM
+
+E: <1>ARM</1> Hyp
+V: <1>ARM</1> Hyp
+
+E: <1>IBM</1> Power
+V: <1>IBM</1> Power
+
+E: <1>IBM</1> Z & LinuxONE SIE
+V: <1>IBM</1> Z & LinuxONE SIE
+
+E: The <1>Kata Containers runtime</1> provides a command to determine if your host system is capable of running and creating a Kata Container:
+V: <1>Kata Containers runtime</1> có một lệnh để kiểm tra máy của bạn có chạy và tạo được Kata Container hay không:

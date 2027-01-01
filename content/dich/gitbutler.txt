@@ -1,0 +1,37 @@
+# GitButler | gitbutlerapp/gitbutler
+
+E: <1>Our beautiful GUI</1>
+V: <1>Giao diện đẹp của chúng tôi</1>
+
+E: <1>Our amazing <2/> CLI</1>
+V: <1>Bản dòng lệnh <2/> tuyệt vời của chúng tôi</1>
+
+E: GitButler is a powerful new Git-based version control system, designed from scratch to be simple, powerful and flexible. It is designed for ease of use and modern agentic workflows.
+V: GitButler là hệ thống quản lý phiên bản mới, mạnh mẽ, dựa trên Git, thiết kế từ đầu để đơn giản, mạnh và linh hoạt. App hướng tới sự dễ dùng và cách làm việc hiện đại cùng AI agent.
+
+E: It features stacked branches, parallel branches, unlimited undo, easy commit mutations, forge integrations and more.
+V: Có nhánh xếp chồng, nhánh song song, hoàn tác không giới hạn, sửa commit dễ dàng, kết nối với nơi giữ mã nguồn như GitHub và nhiều thứ khác.
+
+E: Works instantly in any existing Git repo as a friendlier and more powerful drop-in Git user interface replacement - for you and your agents.
+V: Dùng được ngay trong mọi repo Git sẵn có, thay cho giao diện Git cũ, thân thiện và mạnh hơn, cho cả bạn lẫn agent.
+
+E: Why use GitButler instead of vanilla Git? What a great question.
+V: Vì sao dùng GitButler thay vì Git thường? Câu hỏi hay đấy.
+
+E: <1>Stacked Branches</1> (<2>gui</2>, <3>cli</3>)
+V: <1>Nhánh xếp chồng</1> (<2>giao diện</2>, <3>dòng lệnh</3>)
+
+E: Effortlessly create branches stacked on other branches. Amend or edit any commit easily with automatic restacking.
+V: Dễ dàng tạo nhánh chồng lên nhánh khác. Sửa bất kỳ commit nào cũng dễ, các nhánh phía trên tự xếp lại.
+
+E: <1>Parallel Branches</1> (<2>gui</2>, <3>cli</3>)
+V: <1>Nhánh song song</1> (<2>giao diện</2>, <3>dòng lệnh</3>)
+
+E: Organize work on multiple branches simultaneously, rather than constantly switching branches.
+V: Sắp xếp công việc trên nhiều nhánh cùng lúc, thay vì cứ phải đổi nhánh liên tục.
+
+E: <1>Easy Commit Management</1> (<2>gui</2>, <3>cli</3>)
+V: <1>Quản lý commit dễ dàng</1> (<2>giao diện</2>, <3>dòng lệnh</3>)
+
+E: Uncommit, reword, amend, move, split and squash commits by dragging and dropping or simple CLI commands. Forget about <1/>, you don't need it anymore.
+V: Gỡ commit, sửa lời, bổ sung, di chuyển, tách và gộp commit bằng kéo thả hoặc lệnh đơn giản. Quên <1/> đi, bạn không cần nó nữa.

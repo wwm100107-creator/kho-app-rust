@@ -1,0 +1,31 @@
+# Vibe Kanban | BloopAI/vibe-kanban
+
+E: Get 10X more out of Claude Code, Gemini CLI, Codex, Amp and other coding agents...
+V: Khai thác Claude Code, Gemini CLI, Codex, Amp và các agent viết code khác gấp 10 lần...
+
+E: <1>Vibe Kanban is sunsetting.</1> <2>Read the announcement.</2>
+V: <1>Vibe Kanban sắp ngừng hoạt động.</1> <2>Đọc thông báo.</2>
+
+E: In a world where software engineers spend most of their time planning and reviewing coding agents, the most impactful way to ship more is to get faster at planning and review.
+V: Khi kỹ sư phần mềm dành phần lớn thời gian để lên kế hoạch và duyệt việc của agent viết code, cách hiệu quả nhất để làm được nhiều hơn là lên kế hoạch và duyệt nhanh hơn.
+
+E: Vibe Kanban is built for this. Use kanban issues to plan work, either privately or with your team. When you're ready to begin, create workspaces where coding agents can execute.
+V: Vibe Kanban sinh ra cho việc đó. Dùng thẻ kanban để lên kế hoạch, làm riêng hoặc cùng nhóm. Khi sẵn sàng, bạn tạo không gian làm việc để agent viết code bắt tay vào.
+
+E: <1>Plan with kanban issues</1> — create, prioritise, and assign issues on a kanban board
+V: <1>Lên kế hoạch bằng thẻ kanban</1>: tạo, xếp ưu tiên và giao việc trên bảng kanban
+
+E: <1>Run coding agents in workspaces</1> — each workspace gives an agent a branch, a terminal, and a dev server
+V: <1>Chạy agent trong không gian làm việc</1>: mỗi không gian cho agent một nhánh git, một terminal và một máy chủ thử
+
+E: <1>Review diffs and leave inline comments</1> — send feedback directly to the agent without leaving the UI
+V: <1>Xem khác biệt và ghi nhận xét ngay trên dòng</1>: gửi góp ý thẳng cho agent mà không rời giao diện
+
+E: <1>Preview your app</1> — built-in browser with devtools, inspect mode, and device emulation
+V: <1>Xem thử app</1>: có sẵn trình duyệt kèm công cụ cho lập trình viên, chế độ soi phần tử và giả lập thiết bị
+
+E: <1>Switch between 10+ coding agents</1> — Claude Code, Codex, Gemini CLI, GitHub Copilot, Amp, Cursor, OpenCode, Droid, CCR, and Qwen Code
+V: <1>Đổi qua lại giữa hơn 10 agent viết code</1>: Claude Code, Codex, Gemini CLI, GitHub Copilot, Amp, Cursor, OpenCode, Droid, CCR và Qwen Code
+
+E: <1>Create pull requests and merge</1> — open PRs with AI-generated descriptions, review on GitHub, and merge
+V: <1>Tạo pull request và gộp</1>: mở PR với mô tả do AI viết, duyệt trên GitHub rồi gộp
