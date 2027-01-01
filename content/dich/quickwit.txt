@@ -50,3 +50,6 @@ V: Phân tích không cần khai báo cấu trúc
 
 E: <1>Distributed traces</1>
 V: <1>Trace phân tán</1>
+
+E: Is it possible to set up Quickwit for a High Availability (HA)?
+V: Có thể cài Quickwit theo kiểu sẵn sàng cao (HA, hỏng một máy vẫn chạy tiếp) không?

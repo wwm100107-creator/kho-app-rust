@@ -17,3 +17,6 @@ V: <1>Dùng để (<2/>):</1> Tìm kiếm trên máy qua MCP cho 16 công cụ a
 
 E: <1>Sharing</1> for <2/>: read-only guest access to one indexed folder through a link and a passcode, what a guest can and cannot reach, and the threat model.
 V: <1>Chia sẻ</1>, cho lệnh <2/>: cho khách xem (chỉ đọc) một thư mục đã lập chỉ mục qua link và mã truy cập, khách vào được và không vào được những gì, cùng mô hình mối đe dọa.
+
+E: <1/> prints the same config block and the full option list. The machine-readable tool schemas are published at <2>xerj.org/docs/agents/schemas/mcp-tools.json</2>, generated from a live <3/>, never hand-written, and gated in CI (<4/>) plus a unit test, so the published list cannot drift from the served one.
+V: <1/> in ra đúng đoạn cấu hình đó và toàn bộ tùy chọn. Mô tả các công cụ ở dạng máy đọc được nằm tại <2>xerj.org/docs/agents/schemas/mcp-tools.json</2>, lấy từ một <3/> đang chạy thật chứ không viết tay, và được CI (<4/>) cùng một unit test kiểm tra, nên danh sách đăng ra luôn khớp với bản đang chạy.

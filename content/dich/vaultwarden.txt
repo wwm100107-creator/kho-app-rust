@@ -4,7 +4,7 @@ E: An alternative server implementation of the Bitwarden Client API, written in 
 V: Bản máy chủ khác cho Bitwarden Client API, viết bằng Rust và dùng được với <1>các app Bitwarden chính thức</1> [<2>lưu ý</2>], rất hợp để tự cài trên máy chủ của bạn khi bản chính thức quá nặng.
 
 E: <1>When using this server, please report any bugs or suggestions directly to us (see <2>Get in touch</2>), regardless of whatever clients you are using (mobile, desktop, browser...). DO NOT use the official Bitwarden support channels.</1>
-V: <1>Khi dùng máy chủ này, xin báo lỗi hoặc góp ý thẳng cho chúng tôi (xem <2>Get in touch</2>), dù bạn dùng app nào (điện thoại, máy tính, trình duyệt...). ĐỪNG dùng kênh hỗ trợ chính thức của Bitwarden.</1>
+V: <1>Khi dùng máy chủ này, xin báo lỗi hoặc góp ý thẳng cho chúng tôi (xem mục <2>Liên hệ</2>), dù bạn dùng app nào (điện thoại, máy tính, trình duyệt...). ĐỪNG dùng kênh hỗ trợ chính thức của Bitwarden.</1>
 
 E: A nearly complete implementation of the Bitwarden Client API is provided, including:
 V: Đã làm gần như đầy đủ Bitwarden Client API, gồm:

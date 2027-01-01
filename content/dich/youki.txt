@@ -4,7 +4,7 @@ E: youki: A container runtime in Rust
 V: youki: trình chạy container bằng Rust
 
 E: <1>youki</1> is an implementation of the <2>OCI runtime-spec</2> in Rust, similar to <3>runc</3>.<4/>Your ideas are welcome <5>here</5>.
-V: <1>youki</1> là bản cài đặt <2>OCI runtime-spec</2> bằng Rust, tương tự <3>runc</3>.<4/>Ý kiến của bạn được đón nhận <5>ở đây</5>.
+V: <1>youki</1> là trình chạy container theo chuẩn <2>OCI runtime-spec</2>, viết bằng Rust, tương tự <3>runc</3>.<4/>Ý kiến của bạn được đón nhận <5>ở đây</5>.
 
 E: 🏷️ About the name
 V: 🏷️ Về cái tên

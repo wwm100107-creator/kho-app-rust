@@ -29,3 +29,6 @@ V: OpenDisplay là lựa chọn còn thiếu: cách <1>miễn phí, mã nguồn 
 
 E: Best
 V: Tốt nhất
+
+E: <1>More Space</1> gives the extended desktop that much room too, but beyond those caps the picture is no longer 1:1: it is scaled once on the sender, so text is a little softer. Settings toward <2>Larger Text</2> send fewer pixels and are smoother.
+V: <1>More Space</1> cũng cho màn hình mở rộng chừng đó chỗ, nhưng vượt các mức trên thì hình không còn đúng 1:1: máy gửi phải co hình lại một lần nên chữ hơi mờ hơn. Chọn về phía <2>Larger Text</2> thì gửi ít điểm ảnh hơn và mượt hơn.

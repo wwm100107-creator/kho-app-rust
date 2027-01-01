@@ -32,7 +32,7 @@ const icon = (a, cls = "") => {
   const side = apps => {
     const come = apps.filter(a => a.added && now - Date.parse(a.added) < 60 * DAY).sort((x, y) => y.added.localeCompare(x.added)), born = apps.filter(a => a.created && now - Date.parse(a.created) < 180 * DAY).sort((x, y) => y.created.localeCompare(x.created));
     return (come.length ? `<section class="side"><h2>New to the list</h2><ul class="plain">${come.slice(0, 8).map(a => small(a, "Added " + vn(a.added))).join("")}</ul></section>` : "")
-      + (born.length ? `<section class="side"><h2>Newborn projects</h2><p class="note">Less than 6 months old. Try them before important work.</p><ul class="plain">${born.slice(0, 7).map(a => small(a, "Started " + vn(a.created))).join("")}</ul></section>` : "");
+      + (born.length ? `<section class="side"><h2>Brand-new projects</h2><p class="note">Less than 6 months old. Test them before using them for important work.</p><ul class="plain">${born.slice(0, 7).map(a => small(a, "Started " + vn(a.created))).join("")}</ul></section>` : "");
   };
   const stamp = t => `Figures from ${new Date(t).toLocaleString("en-GB", { ...gio, hour: "2-digit", minute: "2-digit", day: "numeric", month: "short", year: "numeric" })}, refreshed about every hour.`;
   const tip = '<p class="tip">Save apps with the bookmark on their cards. When one gets a new version, you’ll see it here and on the “Saved” button on the home page.</p>';

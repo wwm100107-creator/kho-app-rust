@@ -3,7 +3,7 @@ const CATS = [
   ["file", "Files & downloads", "Manage, find, send, download and clean up files"],
   ["office", "Office & notes", "Writing, studying, meetings, email"],
   ["term", "Terminal & shell", "Terminal windows and prompts"],
-  ["cli", "Command-line tool", "Faster upgrades of familiar commands"],
+  ["cli", "Command-line tools", "Faster upgrades of familiar commands"],
   ["dev", "Development", "Editors, languages, frameworks"],
   ["ai", "AI & LLM", "Agents, running models, AI infrastructure"],
   ["web", "Web & infrastructure", "Servers, proxies, monitoring"],
@@ -83,7 +83,7 @@ function renderChips() {
   const saved = APPS.filter(a => favs.has(a.repo)).length;
   $("fav-label").textContent = saved ? `Saved (${saved})` : "Saved";
   const n = looked ? 0 : APPS.filter(a => hot.has(a.repo) && favs.has(a.repo)).length;
-  $("fav-moi").hidden = !n; $("fav-moi").textContent = n; $("fav-moi").title = `${n} saved apps have a new version`;
+  $("fav-moi").hidden = !n; $("fav-moi").textContent = n; $("fav-moi").title = `${n} saved ${n === 1 ? "app has" : "apps have"} a new version`;
   if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
 }
 
@@ -93,7 +93,7 @@ const MINE = { dl: "win", mac: "mac", linux: "linux" }[MY_OS];
 const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>';
 const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/en/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
 const KIND_SHORT = { gui: "", cli: "Command line", server: "Server software", lib: "Library for developers", os: "Operating system, firmware" };
-const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0) + "k" : String(n);
+const num = n => n >= 1000 ? (n / 1000).toFixed(n < 9950 ? 1 : 0) + "k" : String(n);
 const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 const OS_NAME = { dl: "Windows", mac: "macOS", linux: "Linux" };
@@ -180,13 +180,13 @@ function renderNeed(text, like = []) {
   const ideas = ask.ideas.filter((_, k) => !ask.off.has(k)), need = Tim.mains(ideas), top = ideas.length ? rankApps(ideas) : [], many = every.meta ? full(every.meta.rust.count) : "nearly 26,000";
   const best = Math.max(top[0]?.m.main ?? 0, ask.rows?.[0]?.m.main ?? 0), lacking = ideas.length > 0 && need > 0 && best < need;
   if (ask.deep || top.length) like = [];
-  $("count").textContent = top.length ? `${top.length} related apps in the list` : like.length ? `${like.length} apps with a similar name` : "No app in the list yet";
+  $("count").textContent = top.length ? `${top.length} related ${top.length === 1 ? "app" : "apps"} in the list` : like.length ? `${like.length} ${like.length === 1 ? "app" : "apps"} with a similar name` : "No app in the list yet";
   let out = `<section class="ask" aria-label="What you need"><p>${like.length ? `There’s no app called “${esc(text)}”. Did you mean one of these?` : ask.ideas.length ? "You need:" : "Not sure what you need. Try naming a task, for example: cut video, take notes, free up disk space."}</p>
     ${ask.ideas.length && !like.length ? `<div class="chips">${ask.ideas.map((i, k) => `<button class="chip" type="button" data-idea="${k}" aria-pressed="${!ask.off.has(k)}" title="Click to remove or add this back">${esc(i.t)}</button>`).join("")}</div>` : ""}
     ${ask.busy ? '<p class="note" role="status">Searching deeper…</p>' : ask.deep ? "" : `<div class="acts"><button class="btn dark" type="button" data-deep>Search deeper</button><span class="note">${server.ai ? `Gemini reads your sentence, then searches ${many} Rust repos. The sentence is sent to Google, so leave out anything private.` : `Also search ${many} Rust repos on GitHub.`}</span></div>`}
     ${ask.note ? `<p class="note">${esc(ask.note)}</p>` : ""}</section>`;
   if (like.length) out += `<section aria-label="Apps with a similar name"><div class="grid">${like.map(a => card(a)).join("")}</div></section>`;
-  if (top.length) out += `<section aria-label="Apps in the list"><div class="group-head"><h2>In the list, reviewed</h2></div><div class="grid">${top.slice(0, ask.top).map(x => card(x.a, fitText(ideas, x.m))).join("")}</div>${top.length > ask.top ? `<button class="btn more" type="button" data-them-app>Show ${Math.min(12, top.length - ask.top)} more apps</button>` : ""}</section>`;
+  if (top.length) out += `<section aria-label="Apps in the list"><div class="group-head"><h2>In the list, reviewed</h2></div><div class="grid">${top.slice(0, ask.top).map(x => card(x.a, fitText(ideas, x.m))).join("")}</div>${top.length > ask.top ? `<button class="btn more" type="button" data-them-app>Show ${Math.min(12, top.length - ask.top)} more</button>` : ""}</section>`;
   if (ask.rows?.length) out += `<section aria-label="Other repos on GitHub"><div class="group-head"><h2>Other repos on GitHub</h2><p>Not reviewed. Check carefully before installing.</p></div>
     <ul class="ranks near">${ask.rows.slice(0, ask.show).map(x => `<li>${whoHtml(x.r, null, []).replace("</p></div>", `</p><p class="fit">${fitText(ideas, x.m)}</p></div>`)}<span class="val">★ ${full(x.r.stars)}</span></li>`).join("")}</ul>
     ${ask.rows.length > ask.show ? '<button class="btn more" type="button" data-nearer>Show 20 more repos</button>' : ""}</section>`;
@@ -293,7 +293,8 @@ document.addEventListener("keydown", e => {
   }
 });
 let VI = {};
-const say = (app, r) => app ? app.desc : VI[r.repo.toLowerCase()] || r.desc || "No description.";
+const gon = s => ([...s].length === 140 || s.length === 180) && !/[.!?…)]$/.test(s) ? s.replace(/[\s,;:(–—-]+\S{0,24}$/, "") + "…" : s;
+const say = (app, r) => app ? app.desc : VI[r.repo.toLowerCase()] || gon(r.desc ?? "") || "No description.";
 let viAsked = false;
 function loadVi() {
   if (viAsked) return; viAsked = true;
@@ -329,7 +330,7 @@ function renderRank() {
   const mine = new Map(APPS.map(a => [a.slug.replace("github.com/", "").toLowerCase(), a]));
   const row = (r, i) => {
     const app = mine.get(r.repo.toLowerCase()), rising = rank.board === "day" || rank.board === "week";
-    const move = r.move ? `<small class="${r.move > 0 ? "up" : "down"}" title="${r.move > 0 ? "Up" : "Down"} ${Math.abs(r.move)} places">${r.move > 0 ? "▲" : "▼"} ${Math.abs(r.move)}</small>` : "";
+    const move = r.move ? `<small class="${r.move > 0 ? "up" : "down"}" title="${r.move > 0 ? "Up" : "Down"} ${Math.abs(r.move)} ${Math.abs(r.move) === 1 ? "place" : "places"}">${r.move > 0 ? "▲" : "▼"} ${Math.abs(r.move)}</small>` : "";
     const plus = r.gain ? `${r.gain > 0 ? "+" : "−"}${full(Math.abs(r.gain))}` : "", tone = r.gain > 0 ? "up" : "down";
     return `<li><span class="pos">${i + 1}${move}</span>
       ${whoHtml(r, app, [rank.scope === "all" && r.lang, rank.board === "fresh" && `Created ${day(r.created)}`].filter(Boolean), i ? "sm" : "big")}
@@ -377,14 +378,14 @@ async function renderAll() {
   press("a-scope", "ascope", every.scope); press("a-sort", "asort", every.sort);
   const lang = every.scope === "all" ? every.lang : "";
   $("a-lang").hidden = every.scope !== "all";
-  const what = every.scope === "rust" ? "Rust repos" : lang ? `repo ${lang}` : "repo GitHub", box = (t, cho) => { $("a-list").className = cho ? "cho" : ""; $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
+  const what = every.scope === "rust" ? "Rust repos" : lang ? `${lang} repos` : "GitHub repos", box = (t, cho) => { $("a-list").className = cho ? "cho" : ""; $("a-list").innerHTML = `<div class="empty"><p>${t}</p></div>`; };
   const m = every.meta;
   if (!m) { $("a-title").textContent = `All ${what}`; $("a-note").textContent = ""; return box(every.failed ? "Couldn’t load the list. You can still search GitHub directly." : "Loading…", !every.failed); }
   const set = m[every.scope], q = norm(every.q.trim()), my = ++turn;
   if (every.scope === "all") fillLangs();
   const parts = q || lang || (every.scope === "all" && !set.langs) || every.sort !== "stars" ? set.files.length : Math.ceil(every.show / 5000);
   $("a-title").textContent = `${full(set.count)} ${what} with ${full(set.min)}+ stars`;
-  $("a-note").textContent = `Scanned at ${when(m.generated)}. GitHub has about ${full(m.totals[every.scope])} public ${every.scope === "rust" ? "Rust repos" : "repos"}; use the direct search for those under ${full(set.min)} stars.${set.hidden ? ` ${full(set.hidden)} repos with signs of fake stars are hidden.` : ""}`;
+  $("a-note").textContent = `Scanned at ${when(m.generated)}. GitHub has about ${full(m.totals[every.scope])} public ${every.scope === "rust" ? "Rust repos" : "repos"}; use the direct search for those under ${full(set.min)} stars.${set.hidden ? ` Repos hidden for signs of fake stars: ${full(set.hidden)}.` : ""}`;
   if (every.rows[every.scope].length < Math.min(set.count, parts * 5000) * 0.98) box("Loading…", true);
   try { await need(every.scope, parts); } catch { if (my === turn) box("Connection problem, the list is incomplete. Click a filter to try again."); return; }
   if (my !== turn) return;
@@ -397,7 +398,7 @@ async function renderAll() {
   if (q) { const ws = q.split(/\s+/); rows = rows.filter(r => { r.hay ??= norm(r.repo + " " + r.desc); return ws.every(w => r.hay.includes(w)); }); }
   if (every.sort !== "stars") rows = [...rows].sort((a, b) => b[every.sort].localeCompare(a[every.sort]) || b.stars - a.stars);
   if (lang) $("a-title").textContent = `${full(rows.length)} ${what} with ${full(set.min)}+ stars`;
-  if (q) $("a-title").textContent = `${full(rows.length)} ${what} matching “${every.q.trim()}”`;
+  if (q) $("a-title").textContent = `${full(rows.length)} ${rows.length === 1 ? what.replace(/repos$/, "repo") : what} matching “${every.q.trim()}”`;
   if (!rows.length) return box("No matching repos in the scanned list. Try searching GitHub directly.");
   const mine = myApps(), more = (q || lang || every.sort !== "stars" ? rows.length : set.count) - every.show;
   $("a-list").className = ""; $("a-list").innerHTML = `<ol class="ranks">${rows.slice(0, every.show).map(r => rowHtml(r, mine, every.sort)).join("")}</ol>${more > 0 ? `<button class="btn more" type="button" data-grow>Show 100 more repos</button>` : ""}`;
@@ -423,7 +424,7 @@ async function liveSearch(page) {
     live.hidden = (live.hidden ?? 0) + d.items.length - real.length;
     live.rows.push(...real.map(x => ({ repo: x.full_name, stars: x.stargazers_count, desc: (x.description ?? "").slice(0, 180), lang: x.language ?? "", pushed: x.pushed_at.slice(0, 10), created: x.created_at.slice(0, 10), dead: x.archived, live: true })).filter(safeRepo));
     const mine = myApps(), canMore = page * 50 < Math.min(live.total, 1000) && d.items.length;
-    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} live results for “${esc(live.text)}”</h2><p>Searched ${live.scope === "rust" ? "all Rust repos" : live.lang ? `all repos in ${esc(live.lang)}` : "all public repos"} on GitHub, just now.${live.total > 1000 ? " GitHub only shows the first 1,000 results." : ""}${live.hidden ? ` ${live.hidden} repos with signs of fake stars are hidden.` : ""}</p></div>` +
+    out.innerHTML = `<div class="rank-head"><h2>${full(live.total)} live ${live.total === 1 ? "result" : "results"} for “${esc(live.text)}”</h2><p>Searched ${live.scope === "rust" ? "all Rust repos" : live.lang ? `all repos in ${esc(live.lang)}` : "all public repos"} on GitHub, just now.${live.total > 1000 ? " GitHub only shows the first 1,000 results." : ""}${live.hidden ? ` Repos hidden for signs of fake stars: ${live.hidden}.` : ""}</p></div>` +
       (live.rows.length ? `<ol class="ranks">${live.rows.map(x => rowHtml(x, mine, every.sort)).join("")}</ol>${canMore ? '<button class="btn more" type="button" data-live>Show more live results</button>' : ""}` : '<div class="empty"><p>No repos found.</p></div>');
   } catch (e) {
     const msg = e instanceof TypeError ? "Couldn’t reach GitHub. Check your connection and try again." : e.message;

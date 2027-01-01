@@ -32,3 +32,6 @@ V: Nhà cung cấp LLM và đăng nhập
 
 E: Embedding providers
 V: Nhà cung cấp embedding
+
+E: SQLite + local embeddings, hook capture, typed edges, honest numbers, per-tier decay curves, extractive compression, DBSCAN cold-cluster dedup, access reinforcement, and contradiction flagging
+V: SQLite + embedding tạo ngay trên máy, tự ghi lại qua hook, liên kết có phân loại, số liệu trung thực, mỗi tầng trí nhớ phai dần theo nhịp riêng, nén bằng cách trích ý chính, gộp các ghi nhớ cũ trùng nhau bằng DBSCAN, nhớ lâu hơn những gì hay dùng, và đánh dấu chỗ mâu thuẫn

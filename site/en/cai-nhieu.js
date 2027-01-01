@@ -35,7 +35,7 @@
     $("gio-ma").textContent = command(); $("gio-ma").hidden = !l.length || phone; $("gio-lenh").disabled = !l.length;
     $("gio-bao").textContent = lost.length ? `No install command for ${OS[os]}: ${lost.map(k => name[k]).join(", ")}.` : "";
     document.querySelectorAll("[data-huong-dan]").forEach(x => { x.hidden = x.dataset.huongDan !== os; });
-    const fav = saved().filter(k => !chosen.has(k)); $("da-luu").hidden = !fav.length; $("da-luu").textContent = `Add your ${fav.length} saved apps`;
+    const fav = saved().filter(k => !chosen.has(k)); $("da-luu").hidden = !fav.length; $("da-luu").textContent = `Add your ${fav.length === 1 ? "saved app" : fav.length + " saved apps"}`;
   }
   function saved() { try { const f = new Set(JSON.parse(localStorage.getItem("kho-fav")) ?? []); return Object.keys(cai).filter(k => f.has(cai[k].r) && has(k)); } catch { return []; } }
 

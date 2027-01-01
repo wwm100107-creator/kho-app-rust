@@ -19,7 +19,7 @@ E: <1>Zensical Studio</1> helps you author documentation comfortably in Zensical
 V: <1>Zensical Studio</1> giúp bạn viết tài liệu thoải mái trong dự án Zensical và MkDocs, hiểu cấu trúc dự án khi sửa và đổi tên, nên bạn khỏi phải dọn dẹp bằng tay.
 
 E: <1>Zensical Spark</1> offers early access to new features, a direct voice in our work, and professional support for organizations, with options for confidential collaboration and continuity planning. Spark Community opens to individuals on November 5.
-V: <1>Zensical Spark</1> cho dùng sớm tính năng mới, tiếng nói trực tiếp trong công việc của chúng tôi và hỗ trợ chuyên nghiệp cho tổ chức, có thể hợp tác kín và lên kế hoạch lâu dài. Spark Community mở cho cá nhân từ ngày 5/11.
+V: <1>Zensical Spark</1> cho dùng sớm tính năng mới, tiếng nói trực tiếp trong công việc của chúng tôi và hỗ trợ chuyên nghiệp cho tổ chức, có thể hợp tác bảo mật và lên kế hoạch để công việc không bị gián đoạn. Spark Community mở cho cá nhân từ ngày 5/11.
 
 E: Both are optional. Zensical remains MIT-licensed and free forever.
 V: Cả hai đều không bắt buộc. Zensical vẫn dùng giấy phép MIT và mãi mãi miễn phí.

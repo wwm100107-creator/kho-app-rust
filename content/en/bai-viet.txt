@@ -91,7 +91,7 @@ s: If you want tabs built in, pick WezTerm or Rio.
 @nushell
 d: A modern shell where command output is a table you can easily filter and sort.
 h: People who often filter files, JSON or CSV right in the terminal.
-+ Output is a table, so filtering and sorting needs no text cutting.
++ Output is a table, so you can filter and sort without cutting up text by hand.
 + Same syntax on Windows, macOS and Linux.
 + Error messages are easy to understand.
 - The syntax differs from Bash, so commands copied from the web may not work.
@@ -154,7 +154,7 @@ s: Bun puts speed and replacing Node.js first. Deno puts safety and built-in too
 @bun
 d: Run JavaScript, install packages, bundle and test with one tool.
 h: People on JavaScript or TypeScript projects who want everything to run faster.
-+ One file covers running code, installing packages, bundling and testing.
++ One program covers running code, installing packages, bundling and testing.
 + Designed to replace Node.js with few code changes.
 - Test large projects carefully before switching, since small differences from Node.js remain.
 s: If you only need fast, stable package installs, pnpm is enough.
@@ -179,7 +179,7 @@ d: Play old Flash games and animations on your computer or in the browser.
 h: Anyone who misses the Flash games and cartoons of the past.
 + Opens .swf files on your computer, and has a browser extension.
 + No need to install the old Flash Player, which no longer gets security fixes.
-- Still being completed; some complex games may glitch or miss graphics.
+- Still unfinished; some complex games may glitch or have missing graphics.
 s: Try Ruffle first. If a game doesn't run, look for a community remake.
 @ludusavi
 d: Back up saves for thousands of PC games with one click.
@@ -273,8 +273,8 @@ d: Turn any real city into a Minecraft map.
 h: Minecraft players who want real places in the game.
 + Pick an area on the map and it builds the houses, roads and terrain.
 + Supports Java and Bedrock editions and a few similar games.
-- It uses OpenStreetMap data, so poorly mapped places will miss buildings.
-- Large areas take long and use a lot of space. Start with a small neighborhood.
+- It uses OpenStreetMap data, so poorly mapped places will have missing buildings.
+- Large areas take a long time and use a lot of space. Start with a small neighborhood.
 s: Building by hand looks nicer. Arnis gives you a city base to refine.
 @flying-carpet
 d: Send files between Android, iPhone, Windows, Mac and Linux over direct WiFi, no internet needed.
@@ -320,7 +320,7 @@ h: People who like a cute companion while working or streaming.
 + The cat follows the keys, mouse and gamepad buttons you press.
 + Swap in other characters with Live2D models.
 - The app has to read your key presses to move the cat. The code is public and the project says it collects nothing, but download it only from the official page.
-s: KuroCat is similar and adds AI chat, but is still very new.
+s: KuroCat is similar, with a 3D cat and progress updates from AI assistants, but is still very new.
 @pomotroid
 d: A simple, good-looking Pomodoro timer.
 h: People who lose focus easily and want to work in short stretches.
@@ -358,15 +358,15 @@ h: People whose data is spread over several drives and computers.
 + Combines drives, devices and other storage into one library.
 + Your data stays on your own machines; the cloud is optional.
 - The project is moving to version 2.0 and says test builds may break, so back up before using it on important data.
-s: For quick browsing on a single Windows PC, Arke or rustyfiles is simpler.
+s: For quick browsing on a single Windows PC, Arke or RustyFiles is simpler.
 @wealthfolio
 d: Track investments and personal finances with data kept on your computer.
 h: People who want to follow stocks, funds, assets and spending without putting data online.
 + Shows your portfolio, net worth and spending, and runs simulations.
 + Data stays on your computer with no account. There are iOS and Android apps too.
 - Automatic broker sync is a separate service called Wealthfolio Connect.
-- Brokers it doesn't cover have to be entered by hand.
-s: A spreadsheet can record spending too, but Wealthfolio comes with charts and profit and loss.
+- Trades at brokers it doesn't cover have to be entered by hand.
+s: A spreadsheet can record spending too, but Wealthfolio comes with charts and works out profit and loss for you.
 @lockbook
 d: End-to-end encrypted Markdown notes that sync across devices.
 h: People who want private notes and files on both computer and phone.
@@ -397,7 +397,7 @@ h: People who want an AI helper that runs commands, edits code and handles multi
 + Can run some models on your own computer.
 - You pay the provider yourself for online models.
 - The agent runs real commands on your machine, so read carefully before approving.
-s: Codex CLI and OpenCode live in the terminal. goose is easier to get used to because it has its own window.
+s: Codex CLI and OpenCode live in the terminal. Goose is easier to get used to because it has its own window.
 @veloren
 d: A multiplayer open-world voxel role-playing game.
 h: Fans of open-world games in the spirit of Minecraft or Zelda who play with friends.
@@ -532,7 +532,7 @@ h: People sitting in front of two or three computers and tired of switching keyb
 + Push the mouse past the screen edge to move to the next computer; the keyboard follows.
 + Encrypts what it sends over the network.
 - All computers must be on the same network. On Linux you need a recent desktop environment.
-s: Synergy and ShareMouse do the same for money. Lan Mouse is free, with slightly more manual setup.
+s: Synergy and ShareMouse do the same but cost money. Lan Mouse is free, with slightly more manual setup.
 @tai
 d: Track how long you use apps and websites on Windows.
 h: People who want to know where their computer time goes each day.
@@ -561,7 +561,7 @@ h: Linux users comfortable with config files who like arranging windows from the
 + Windows sit on a scrolling strip, so opening one doesn't shrink the others.
 + Screenshots, an overview and screen sharing are built in.
 - Only runs on Linux with Wayland. It isn't a full desktop; you add your own status bar and launcher.
-s: Hyprland uses tiles and more effects. niri fits if you keep lots of windows open.
+s: Hyprland tiles windows and has more effects. niri fits if you keep lots of windows open.
 @eww
 d: Build your own widgets and status bars for the Linux desktop.
 h: Linux users who enjoy making their own bars and widgets.
@@ -587,10 +587,10 @@ s: If you only use one of the apps, download it directly and skip this installer
 d: A fast file browser for Windows that replaces File Explorer.
 ! The project warns of fake sites spreading malware: arke-explorer.com and the GitHub account arke-file-explorer. Only download it from the project's own GitHub.
 h: Windows users annoyed by File Explorer being slow or freezing on big folders.
-+ Copies many small files, deletes and searches much faster, by the project's own measurements.
++ Much faster at copying many small files, deleting and searching, by the project's own measurements.
 + One small .exe, no tracking, no ads, many languages.
 - The project is only a few months old. Use it next to File Explorer before trusting it fully.
-s: rustyfiles adds dual panes and opens archives like folders. Arke concentrates on speed and search.
+s: RustyFiles adds dual panes and opens archives like folders. Arke concentrates on speed and search.
 @rustyfiles
 d: File manager for Windows and macOS: tabs, dual panes, archives that open like folders.
 ! According to the project, rustyfiles.org is not theirs. The right places are rustyfiles.com and the project's GitHub.
@@ -598,7 +598,7 @@ h: People who copy, sort and compress lots of files on Windows or macOS.
 + Tabs, dual panes, archives as folders, and a preview when you press the space bar. Many languages.
 + Opens a folder of 100,000 files almost instantly, by the project's own measurements.
 - The project says Microsoft Defender may flag the download as a trojan and calls it a false alarm. The file isn't signed, so decide for yourself.
-s: Arke is just as quick and simpler. rustyfiles has more features.
+s: Arke is just as quick and simpler. RustyFiles has more features.
 @nectarlink
 d: Link an Android phone to your computer, end-to-end encrypted, no account needed.
 h: People with an Android phone and a Windows or Linux computer.
@@ -670,7 +670,7 @@ h: People who need an Excel-style spreadsheet for studies or personal records.
 - Very new. Excel files with macros or unusual formulas may not work properly.
 s: LibreOffice Calc is more mature. GridCraft fits if you like a clean look and speed.
 @deckcraft
-d: Make presentations, written in Rust.
+d: Make presentations. Written in Rust.
 h: People who need slides quickly and have to open PowerPoint files.
 + Layout templates, 150 ready-made shapes, charts and slide transitions.
 + Opens and saves .pptx, and reads old .ppt files.
@@ -721,7 +721,7 @@ h: Small teams who want email, chat, documents, tasks and customers together.
 + Everything is linked and searchable together.
 - It's a service that needs an account, and your team's data lives there.
 - Moving a whole team is work, so try it on something small first.
-s: AppFlowy fits better if you only need documents and tasks, and can keep data on your computer.
+s: AppFlowy fits better if you only need documents and tasks, and it can keep your data on your computer.
 @buzz
 d: A team communication platform developed by Block.
 h: Software teams who want people and AI agents working in the same place.
@@ -759,7 +759,7 @@ h: Developers who juggle tasks and dread complicated git commands.
 + A timeline lets you undo any action.
 - Get it from gitbutler.com; there is no file on this page.
 - It works differently from plain Git, so give it a few days.
-s: GitHub Desktop is simpler for beginners. gitui and lazygit fit if you like the terminal.
+s: GitHub Desktop is simpler for beginners. GitUI and lazygit fit if you like the terminal.
 @neovide
 d: A graphical interface for Neovim.
 h: Neovim users who want their own window, smoother than a terminal.
@@ -815,7 +815,7 @@ h: Developers who run AI agents for long stretches and want to review every step
 + Work continues in the background when you close the window, and every run and approval is recorded.
 + Apps for computers, terminal and iOS, plus a web version you can host.
 - In Apache's incubator, so it still changes a lot.
-s: goose is easier to start with. Maka fits when you need full history and permission control.
+s: Goose is easier to start with. Maka fits when you need full history and permission control.
 @skills-manager
 d: Manage and sync skills for over 50 AI tools.
 h: People with several AI coding tools who want one shared set of skills.
@@ -828,7 +828,7 @@ d: A platform for running many AI agents cheaply.
 h: Developers who want to run many AI agents on inexpensive servers.
 + A desktop app for users and a Rust library for developers.
 - The project says it's an early beta with rough edges.
-s: If you're new to AI agents, start with goose or Jan.
+s: If you're new to AI agents, start with Goose or Jan.
 @screenpipe
 d: Records your screen locally to find work you could automate.
 h: People with repetitive computer work who want to find what to automate.
@@ -883,7 +883,7 @@ s: DBX supports more databases out of the box. Tabularis is more focused.
 @horizon
 d: An unofficial rewrite of Minecraft in Rust.
 ! According to the project, only download it from playhorizon.dev or its GitHub. Anything else isn't Horizon.
-h: Minecraft Java owners with a slow computer or who want higher frame rates.
+h: Minecraft Java owners who have a slow computer or want higher frame rates.
 + Opens your old worlds, joins existing servers, and lets friends in with an invite code.
 - You still have to own Minecraft Java Edition.
 - Unofficial and very new. Back up your worlds first.
@@ -1013,7 +1013,7 @@ s: For Spotify, see Spotifast. For music files on your computer, see Sonora.
 d: A music streaming player.
 h: People who stream music and also keep their own files.
 + Brings streaming services and local files into one app.
-- If a service needs a paid plan, Sonora does too. It doesn't download or copy protected music.
+- If a service needs a paid plan, you still need that plan to use it in Sonora. It doesn't download or copy protected music.
 - Still new, with some parts unfinished.
 s: If you only use Spotify, Spotifast is more specialized.
 @voice-changer
@@ -1076,7 +1076,7 @@ h: Heavy typists who want custom keys without buying an expensive keyboard.
 s: PowerToys on Windows is easier for simple remapping. Kanata is for deep customization.
 @zellij
 d: Split the terminal and manage sessions, easier than tmux.
-h: People with many terminal windows who want them together and want sessions to survive.
+h: People who want their many terminal windows in one place, with sessions that survive closing the terminal.
 + Shortcuts are shown at the bottom, so it's easy to learn.
 + Floating panes, saved layouts and plugins.
 - Some default shortcuts clash with other terminal apps and need changing.
@@ -1094,7 +1094,7 @@ h: People who often look for old commands, especially across several computers.
 + Filter by folder, computer, success or failure, and how long it took.
 + Stored locally with no account needed. Sync is optional and end-to-end encrypted.
 - If you type passwords in commands, set a filter so they aren't saved.
-s: McFly also searches history cleverly, but has no sync and gets less care.
+s: McFly also searches history cleverly, but has no sync and is less actively maintained.
 @edit
 d: A simple terminal text editor made by Microsoft.
 h: People who need to quickly change a file in the terminal without learning Vim.
@@ -1147,14 +1147,14 @@ h: People who use Git in the terminal and don't want to memorize commands.
 + Pick single lines to commit, and browse history, branches and stashes from the keyboard.
 + Shows relevant shortcuts and stays fast on large repositories.
 - Not mouse-driven; you need to learn the keys.
-s: lazygit has more features and guides. gitui is lighter and faster.
+s: lazygit has more features and guides. GitUI is lighter and faster.
 @hyperfine
 d: Time commands and compare them.
 h: People who want a reliable answer about which command is faster.
 + Runs many times, calculates mean and deviation, and warns about noisy results.
 + Compares several commands and exports tables.
 - Not meant for timing individual functions inside a program.
-s: The built-in time measures only once. To find slow spots in code, use flamegraph.
+s: The built-in time command measures only once. To find slow spots in code, use flamegraph.
 @tokei
 d: Count a project's lines of code by language.
 h: People who want to know how big a project is and what it's written in.
@@ -1214,7 +1214,7 @@ s: Go is easier to learn. Rust fits when you need speed and reliability.
 d: Check and format Python code at extreme speed.
 h: Anyone who writes Python, from individuals to large teams.
 + Much faster than Flake8 and Black, and fixes many problems by itself.
-+ Over 900 rules in one config file.
++ Over 900 rules, and only one config file to manage.
 - It doesn't check types. Use Pyrefly or mypy for that.
 s: Replaces Flake8, isort and Black at once.
 @mdbook
@@ -1253,7 +1253,7 @@ s: fnm only handles Node, so it's simpler. asdf came first and is slower.
 @just
 d: Save and run your project's common commands.
 h: People who keep retyping long commands in a project.
-+ Put commands in a justfile and type just and a name.
++ Put commands in a justfile, then type just and the command's name.
 + Readable, with clear errors, on every operating system.
 - It isn't a build tool: it can't skip files that haven't changed.
 s: make is preinstalled but has awkward rules. just does one thing and is easier.
@@ -1261,7 +1261,7 @@ s: make is preinstalled but has awkward rules. just does one thing and is easier
 d: Run WebAssembly anywhere, with its own package registry.
 h: Developers who want to run WebAssembly, or untrusted code in a sandbox.
 + You decide which files and networks the code can touch.
-+ Runs Python and JavaScript ready-made from its registry.
++ Runs ready-made Python and JavaScript packages from its registry.
 - Not every program can be compiled to WebAssembly.
 s: Wasmtime follows the standard more closely. Wasmer has a registry and is easier to use.
 @codex-cli
@@ -1370,7 +1370,7 @@ d: Find passwords and API keys leaked in code.
 h: Development teams who want to be sure no secrets ended up in Git.
 + Scans code, Git history and cloud storage, then checks whether each key still works.
 + Can revoke some kinds of key right away.
-- Checking calls the real service, so understand it before enabling it at work.
+- The check contacts the real service, so understand it before enabling it at work.
 s: gitleaks is simpler. Kingfisher is better at confirming live keys.
 @sniffglue
 d: Capture and view network packets safely.
@@ -1534,7 +1534,7 @@ s: gsudo has more options and works on older Windows.
 @genact
 d: Pretend your computer is busy with something important.
 h: People who want to tease friends or need a "hacker" background for a video.
-+ Pretends to compile, download or mine without doing anything. There's a web version.
++ Pretends to compile, download or mine crypto without really doing anything. There's a web version.
 - It has no purpose other than fun.
 s: If you don't want to install it, just open the web version.
 @weathr
@@ -1599,7 +1599,7 @@ h: People who want a few bits of data from a web page on the command line.
 s: For dynamic pages, see Obscura or Moli.
 @jnv
 d: Filter JSON interactively with jq syntax.
-h: jq users who keep trial-and-erroring their filters.
+h: jq users who keep tweaking their filters until they work.
 + Results update as you type, with field name suggestions. jq isn't required.
 - The author has a newer tool called vy with more ways to view data.
 s: jless is for reading JSON. jnv is for writing filters.
@@ -1692,11 +1692,11 @@ s: If your project is only JavaScript, Fallow checks more.
 d: Git-compatible version control that's easier to use.
 h: Git users confused by stash, rebase and editing old commits.
 + Easily edit old commits, undo anything, and work in existing Git repositories.
-- It thinks differently from Git, so there's relearning. Some tools don't understand jj yet.
+- It works differently from Git, so you have some relearning to do. Some tools don't understand jj yet.
 s: GitButler has a drag-and-drop interface. jj suits command-line people.
 @sapling
 d: Source control for large projects, by Meta.
-h: Teams with very large repositories or who stack small changes.
+h: Teams that have very large repositories or stack small changes.
 + A web interface for viewing and dragging commits, and works with GitHub.
 - Few users outside Meta, so help is hard to find.
 s: Jujutsu also makes editing commits easy, and its community is growing faster.
@@ -1776,7 +1776,7 @@ s: Yaak has an interface for WebSocket. websocat suits scripts.
 d: Load-test a website with live charts.
 h: People who want to know how much traffic their site can take.
 + Live charts from a single command, with HTTP/2 support.
-- Only test your own site. Loading someone else's is an attack.
+- Only test your own site. Load-testing someone else's is an attack.
 s: k6 can script complex scenarios. oha is for quick measurements.
 @fresh
 d: An easy code editor for the terminal.
@@ -1913,7 +1913,7 @@ s: The project itself suggests samply, which is interactive and better on macOS.
 @watchexec
 d: Run a command whenever files change.
 h: People who want saving a file to rerun a command, such as tests.
-+ Works with any language, skips .gitignore files and groups several changes into one run.
++ Works with any language, skips files listed in .gitignore and groups several changes into one run.
 - It doesn't know which part needs rerunning; it always runs the whole command.
 s: For Rust projects, bacon shows errors more neatly.
 @pkgx
@@ -1983,18 +1983,18 @@ d: An AI coding assistant that works with over 300 models.
 h: ZSH users who want AI right in the command line they're typing.
 + Type a colon to ask AI, with over 300 models.
 - Many modes, so read the guide.
-s: aichat is lighter if you just want questions and answers.
+s: AIChat is lighter if you just want questions and answers.
 @codewhale
 d: An open source agent for terminal, web and desktop.
 h: People who want an open source agent that works with any model.
 + Desktop app and terminal, with work split between agents, and docs in several languages.
 - No desktop app for Windows yet; use the terminal version there.
-s: OpenCode has a larger community. Codewhale is worth a look for its multi-agent setup.
+s: OpenCode has a larger community. CodeWhale is worth a look for its multi-agent setup.
 @jcode
 d: A high-performance coding agent that runs many agents.
 h: People running many agent sessions who care about speed.
 + Sessions share one background process, so it's light on your computer.
-- Updates quickly and sometimes changes how things work.
+- Updates come often and sometimes change how things work.
 s: Herdr manages agents from many companies. jcode is an agent of its own.
 @prime-agent
 d: An agent for coding and long tasks.
@@ -2086,7 +2086,7 @@ d: Chat with many AI models in the terminal.
 h: People who want to ask AI without leaving the terminal.
 + Over 20 providers, command writing, and questions about your own documents.
 - Needs an API key or a local model.
-s: Jan has an easier window. aichat is good to combine with other commands.
+s: Jan has an easier window. AIChat is good to combine with other commands.
 @llmfit
 d: See which AI models your computer can run.
 h: People who want local AI but don't know what their computer can handle.
@@ -2181,7 +2181,7 @@ s: Terraform is more flexible but takes more writing.
 @spin
 d: Build serverless apps with WebAssembly.
 h: Developers who want small services in WebAssembly.
-+ Starts extremely fast, written in Rust, Go, Python or JavaScript.
++ Apps start extremely fast and can be written in Rust, Go, Python or JavaScript.
 - Not every library runs in WebAssembly.
 s: Cloudflare Workers is easier to deploy. Spin can run on your own servers.
 @zensical
@@ -2407,7 +2407,7 @@ s: iced is better structured for big apps. Slint fits careful design work.
 d: Extremely fast data tables. A pandas alternative for Python.
 h: Python data analysts who find pandas slow or run out of RAM.
 + Uses every core, handles data larger than RAM, and accepts SQL.
-- Different syntax from pandas, so there's relearning. Some libraries only accept pandas.
+- The syntax differs from pandas, so you have some relearning to do. Some libraries only accept pandas.
 s: DuckDB fits if you like SQL. For small data, pandas is still fine.
 @wasmtime
 d: Run WebAssembly programs outside the browser.
@@ -2431,7 +2431,7 @@ s: Candle is lighter if you only run existing models.
 d: Splits text into tokens for AI models. Very widely used.
 h: People working with language models who need to tokenize text.
 + Very fast, usable from Python, Node or Rust, and a standard in the AI world.
-- Version 1.0 doesn't have everything 0.23 had yet, so read the changes.
+- Version 1.0 doesn't yet have everything 0.23 had, so read the changes.
 s: tiktoken is only for OpenAI models. The transformers library already includes it.
 @mistral-rs
 d: Run large language models on your own computer.
@@ -2496,7 +2496,7 @@ s: Fluent Bit is similarly light. Logstash has many plugins but is heavy.
 @quickwit
 d: Search through enormous amounts of logs.
 h: Teams with lots of logs who want cheap cloud storage.
-+ Fast search on S3, with Elasticsearch-style access, Grafana and Jaeger.
++ Fast search on S3, with Elasticsearch-style access and connections to Grafana and Jaeger.
 - Updates have slowed since the team joined Datadog.
 s: OpenObserve has a built-in interface and is developed more steadily.
 @openobserve
@@ -2531,10 +2531,10 @@ h: People hosting S3-style storage on machines at home or the office.
 s: RustFS aims at speed and big data. Garage suits weak hardware.
 @rathole
 d: Publish services from your home network. Similar to ngrok.
-h: People with a rented server who want to expose services at home.
+h: People with a rented server who want to open services at home to the internet.
 + Very light and fast, with a separate secret for each service.
 - Needs a server with a public IP and hand-written config.
-s: frp has more features, with Frpc-Desktop as its interface. Cloudflare Tunnel needs no server.
+s: frp has more features, with frpc-desktop as its interface. Cloudflare Tunnel needs no server.
 @surrealdb
 d: A multi-purpose database: tables, documents and graphs in one.
 h: Developers who want one database for tables, documents, graphs and search.
@@ -2568,7 +2568,7 @@ s: The original SQLite is still the most dependable. Try Turso when you need con
 @neon
 d: Serverless Postgres with storage and compute separated.
 h: Developers who want Postgres in the cloud and pay by use.
-+ Branch your data like Git, sleeps when idle, and has a free plan.
++ Lets you branch your data like Git, sleeps when idle, and has a free plan.
 - The first request after sleeping is slow. Self-hosting is very complex, so most use the service.
 s: Supabase adds sign-in and file storage. For self-hosting, plain Postgres is simpler.
 @tikv
@@ -2581,7 +2581,7 @@ s: For SQL, see TiDB, which runs on TiKV. Small projects only need Redis or Post
 d: Real-time stream processing with SQL.
 h: Data teams who need second-by-second results from many sources.
 + Postgres-style SQL that replaces several stitched-together systems.
-- You need to understand stream processing, and it uses real resources.
+- You need to understand stream processing, and running it takes a lot of resources.
 s: Materialize is similar. Flink is more flexible but much harder.
 @materialize
 d: SQL results that update themselves when data changes.
@@ -2598,7 +2598,7 @@ s: ClickHouse is more popular. DuckDB runs on your computer and is enough for mo
 @greptimedb
 d: A database for metrics, logs and time-based data.
 h: Operations teams who want metrics, logs and traces together.
-+ Query with SQL, cheap cloud storage, and accepts OpenTelemetry data.
++ Runs SQL queries, keeps costs low with cloud storage, and accepts OpenTelemetry data.
 - You need to add Grafana for nice charts.
 s: InfluxDB is the familiar choice for metrics. OpenObserve has a built-in interface.
 @datafusion
@@ -2628,7 +2628,7 @@ s: You still need SQL. PRQL suits personal data analysis.
 @bevy
 d: Rust's most popular game engine, built on ECS.
 h: Developers who enjoy making games in code and learning Rust.
-+ Free, clearly structured, and the largest community among Rust engines.
++ Free and clearly structured, with the largest community among Rust engines.
 - The project calls itself early, with big changes about every three months. No complete scene editor yet.
 s: Godot and Unity fit better if you want drag and drop. Fyrox includes an editor.
 @fyrox
@@ -2670,7 +2670,7 @@ s: FFmpeg supports more but is harder to ship. For playback, pair it with cpal o
 @libafl
 d: A fuzzing library for finding software bugs automatically.
 h: Security researchers building their own fuzzers.
-+ Assemble the parts you want, running fast across cores and machines.
++ Assemble the parts you want; it runs fast across many cores and machines.
 - Hard to learn; you need to understand fuzzing first.
 s: AFL++ works out of the box. cargo-fuzz is easiest for Rust projects.
 @boringtun
@@ -2840,7 +2840,7 @@ s: Vite and Parcel can both use Lightning CSS.
 @boa
 d: A JavaScript engine for embedding in Rust apps.
 h: Rust developers who want JavaScript inside their program.
-+ Pure Rust, easy to compile, and passes over 90% of the standard. There's a demo page.
++ Pure Rust, easy to compile, and meets over 90% of the latest standard. There's a demo page.
 - Much slower than V8 and still labeled experimental.
 s: For speed, use V8 through deno_core. Rhai is simpler if you don't need JavaScript.
 @relay
@@ -2961,7 +2961,7 @@ s: rclone is a ready tool. OpenDAL is a library for building software.
 d: Let many people edit the same data and merge it automatically.
 h: Developers of collaborative apps that also work offline.
 + Merges changes without losing data, with sync included.
-- You design data its way, and big documents use memory.
+- You have to design your data its way, and large documents use a lot of memory.
 s: Yjs is more popular for web editors. Loro is faster at some things.
 @loro
 d: Collaborative data with version history.
@@ -3038,7 +3038,7 @@ s: agentgateway is similar, with more emphasis on security and MCP.
 @rig
 d: Build LLM applications in Rust.
 h: Rust developers making apps with language models.
-+ One way to write for many providers, with tools, memory and document search.
++ The same code works with many providers, with tools, memory and document search.
 - The API changes fairly quickly between versions.
 s: LangChain has more features but uses Python or JavaScript.
 @baml
@@ -3093,7 +3093,7 @@ s: Portainer is easier for beginners. Coolify leans toward deploying websites.
 d: A backend in a single file. A Firebase alternative.
 h: Developers who need a quick, compact backend for small and medium apps.
 + One program with an API, sign-in, admin page and live updates.
-- Based on SQLite, so not for systems with heavy writing. Still young.
+- Based on SQLite, so not for systems that write a lot of data. Still young.
 s: PocketBase is similar with more users. Supabase does more but is heavy.
 @redlib
 d: Browse Reddit privately without ads.
@@ -3105,7 +3105,7 @@ s: Hosting your own copy is steadier than using a public one.
 d: Coordinates long-running work for apps and AI agents.
 h: Developers of games, chats and agents that keep state for a long time.
 + Each room or user gets its own process with a small database.
-- You need to learn the actor way of thinking.
+- You need to learn to think in terms of the actor model.
 s: Cloudflare Durable Objects is similar but tied to Cloudflare.
 @kata-containers
 d: Containers inside light virtual machines for extra safety.
@@ -3182,7 +3182,7 @@ s: quinn is easier in Rust. If you just make web requests, use reqwest.
 @iroh
 d: Direct connections between machines, through firewalls.
 h: Developers of apps that connect two machines without a server.
-+ Connects by key instead of IP address, gets through firewalls, with backup relays.
++ Connects by key instead of IP address and gets through firewalls, with backup relays.
 - When a direct link isn't possible it uses a relay, which is slower.
 s: libp2p has more features but is more complex. Everyday users should see EasyTier.
 @rust-libp2p
@@ -3285,7 +3285,7 @@ s: dbt also has a metrics layer. Small teams can just use Metabase.
 d: Process big data: images, audio, video and tables.
 h: People processing large amounts of images, audio or video for AI in Python.
 + Works like a data table, on one computer or a cluster.
-- Little benefit if you only have number tables.
+- Little benefit if your data is only tables of numbers.
 s: Polars is faster and simpler for ordinary tables. Spark suits companies with clusters.
 @lance
 d: A data storage format for AI.
@@ -3346,7 +3346,7 @@ d: Make retro-style games in Python.
 h: Students and Python beginners who want to make old-school games.
 + Drawing and music editors included, and it runs on the web. The 16-color limit makes starting easy.
 - Not for big games or modern graphics.
-s: Pygame is freer. PICO-8 is similar but paid.
+s: Pygame gives you more freedom. PICO-8 is similar but paid.
 @godot-rust
 d: Write Godot 4 games in Rust.
 h: Godot 4 users who need heavy logic to run fast.
@@ -3385,7 +3385,7 @@ h: Teams who give others server access without sharing real passwords.
 s: Teleport has more features but is heavier.
 @lldap
 d: Light user account management (LDAP).
-! The project has announced slower development; even non-urgent security fixes may take months.
+! The project has announced slower development; security fixes that aren't urgent may also take months.
 h: People hosting several services at home who want shared accounts.
 + Very light, with an easy admin page.
 - It only stores accounts; single sign-on needs Authelia as well.
@@ -3400,7 +3400,7 @@ s: Keycloak has more features but is heavy. Authentik has an easier interface.
 d: Scan your network for security holes. Partly written in Rust.
 h: Administrators looking for weaknesses in their own network.
 + A large, regularly updated set of checks, for free.
-- Many parts to install, and scans take long. Only scan systems you're allowed to.
+- Many parts to install, and scans take a long time. Only scan systems you're allowed to.
 s: Nessus is easier but the full version is paid. The Greenbone Community Edition is the easiest install.
 @libsignal
 d: The encryption protocol Signal uses.
@@ -3424,7 +3424,7 @@ s: NVIDIA's official driver is still the safest.
 d: Build and test automated trading strategies.
 h: Developers testing and running automated trading strategies.
 + Backtest and trade live with the same code, controlled from Python.
-- Automated trading can lose money very quickly. Backtests don't guarantee the future.
+- Automated trading can lose money very quickly. Good backtests don't guarantee future results.
 s: Backtrader is simpler for learning.
 @aptos
 d: The Aptos blockchain.
@@ -3457,7 +3457,7 @@ d: Minimal Vietnamese typing for macOS, with Telex and VNI only.
 h: Mac users who only need Telex or VNI and nothing else.
 + Written entirely in Rust, with a download of about 2 MB.
 + Started in 2023 and still being updated.
-- Downloads are for macOS only. The Linux version is still being tested and must be built by hand.
+- Downloads are for macOS only. The Linux version is still being tested, and you have to build it yourself.
 - You must allow the Accessibility permission before opening it, or it will not run. That permission lets the app read every key you press.
 s: Go Nhanh does more, such as putting English words back. GoKey suits people who like things simple.
 @openworker
@@ -3557,7 +3557,7 @@ s: PuTTY is lighter and has been around longer, though it is not written in Rust
 d: A code and text editor that opens very fast and copes with files of several gigabytes.
 h: People who open very large files, or want a light editor that is ready the moment it opens.
 + According to the project, a 3.9 GB file opens in under 0.2 seconds.
-+ Has code suggestions, Git, a terminal, and works over SSH and WSL.
++ Has code suggestions, Git and a terminal, and works over SSH and WSL.
 + Previews Markdown, PDF, Word files and spreadsheets inside the app.
 - The project says it is built and tested mainly on macOS, so the Windows version may have more bugs.
 - In December 2026 someone reported Windows Defender blocking an older version. If yours does too, don't turn Defender off. Wait for the next version.
@@ -3580,7 +3580,7 @@ h: Windows 11 users who like to restyle their computer and accept a very new app
 + No account needed.
 + Has a trial mode: run smooth --try and it sits next to the normal taskbar without replacing anything.
 + According to the project, the old taskbar comes back when the app quits or crashes.
-- The project only appeared on 24 December 2026 and says itself to expect rough edges.
+- The project only appeared on 24 December 2026 and itself warns of rough edges.
 - Runs only on 64-bit Windows 11, and has been tested on just one build of it.
 - The file is not signed, so Windows also shows a SmartScreen warning.
 s: Seelen UI does something similar and has been around longer. To change just a few taskbar details, Windhawk is lighter.

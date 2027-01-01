@@ -13,7 +13,7 @@ E: Requires <1>tmux</1> on Linux or macOS. <2>Docker</2> is optional, for sandbo
 V: Cần <1>tmux</1> trên Linux hoặc macOS. <2>Docker</2> không bắt buộc, dùng khi muốn sandbox.
 
 E: Then run <1/> for the terminal UI, or <2/> for the web UI. Nix, source builds and the nightly channel are covered in <3>Installation</3>.
-V: Rồi chạy <1/> để mở giao diện terminal, hoặc <2/> để mở giao diện web. Nix, tự build và kênh bản hằng đêm xem ở <3>Installation</3>.
+V: Rồi chạy <1/> để mở giao diện terminal, hoặc <2/> để mở giao diện web. Nix, tự build và kênh bản nightly xem ở <3>Installation</3>.
 
 E: <1/> <2/> <3>Watch the getting started video</3>
 V: <1/> <2/> <3>Xem video hướng dẫn bắt đầu</3>

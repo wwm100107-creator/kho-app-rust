@@ -280,7 +280,7 @@ h: Người thích có thú cưng dễ thương trên màn hình khi làm việc
 + Mèo gõ theo đúng phím, chuột và tay cầm bạn bấm.
 + Đổi được nhân vật bằng mô hình Live2D.
 - App phải đọc phím bạn bấm để mèo cử động. Dự án công bố mã nguồn và nói không thu thập dữ liệu, nhưng bạn nên tải đúng từ trang chính thức.
-s: KuroCat là app tương tự có thêm trò chuyện AI, nhưng còn rất mới.
+s: KuroCat là app tương tự, có thêm mèo 3D và báo tiến độ của trợ lý AI, nhưng còn rất mới.
 @pomotroid
 h: Người dễ mất tập trung và muốn làm việc theo từng quãng ngắn.
 + Giao diện đẹp, có 38 bộ màu và thống kê theo ngày, tuần.

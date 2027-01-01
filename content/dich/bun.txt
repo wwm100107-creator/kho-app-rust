@@ -13,7 +13,7 @@ E: At its core is the <1>Bun runtime</1>, a fast JavaScript runtime designed as 
 V: Cốt lõi là <1>Bun runtime</1>, môi trường chạy JavaScript nhanh, làm ra để <2>thay thẳng cho Node.js</2>. Nó viết bằng Rust và chạy bằng JavaScriptCore bên trong, nhờ vậy khởi động nhanh hơn và tốn ít bộ nhớ hơn hẳn.
 
 E: The <1/> command-line tool also implements a test runner, script runner, and Node.js-compatible package manager. Instead of 1,000 node_modules for development, you only need <2/>. Bun's built-in tools are significantly faster than existing options and usable in existing Node.js projects with little to no changes.
-V: Lệnh <1/> còn có sẵn phần chạy thử nghiệm, chạy script và trình quản lý gói tương thích Node.js. Thay vì 1.000 node_modules để phát triển, bạn chỉ cần <2/>. Các công cụ có sẵn của Bun nhanh hơn nhiều so với lựa chọn hiện có, và dùng được trong dự án Node.js sẵn có mà gần như không phải sửa gì.
+V: Lệnh <1/> còn có sẵn phần chạy kiểm thử, chạy script và trình quản lý gói tương thích Node.js. Thay vì 1.000 node_modules để phát triển, bạn chỉ cần <2/>. Các công cụ có sẵn của Bun nhanh hơn nhiều so với lựa chọn hiện có, và dùng được trong dự án Node.js sẵn có mà gần như không phải sửa gì.
 
 E: Bun supports Linux (x64 & arm64), macOS (x64 & Apple Silicon), and Windows (x64 & arm64).
 V: Bun hỗ trợ Linux (x64 và arm64), macOS (x64 và Apple Silicon) và Windows (x64 và arm64).

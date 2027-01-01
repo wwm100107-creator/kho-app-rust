@@ -4,7 +4,7 @@ E: An open foundation for a new generation of designers
 V: Nền tảng mở cho thế hệ nhà thiết kế mới
 
 E: <1>Graphite is an open source vector graphics editor and procedural design engine. Draw with layers, explore with nodes, and revisit every creative decision.</1>
-V: <1>Graphite là trình vẽ vector mã nguồn mở, kiêm công cụ thiết kế theo quy trình. Vẽ bằng layer, khám phá bằng node, và quay lại sửa bất kỳ quyết định nào.</1>
+V: <1>Graphite là trình vẽ vector mã nguồn mở, kiêm công cụ thiết kế bằng thuật toán. Vẽ bằng layer, khám phá bằng node, và quay lại sửa bất kỳ quyết định nào.</1>
 
 E: Having begun life as a vector editor, Graphite continues evolving into a generalized, all-in-one graphics toolbox that's built more like a game engine than a conventional creative app. The editor's tools wrap its node graph core, providing user-friendly workflows for vector, raster, and beyond. Photo editing, motion graphics, digital painting, desktop publishing, and VFX compositing are additional competencies on the planned <1>roadmap</1> making Graphite into a highly versatile content creation tool.
 V: Khởi đầu là trình vẽ vector, Graphite đang lớn dần thành bộ công cụ đồ họa tất cả trong một, được xây giống engine game hơn là một app sáng tạo thông thường. Các công cụ trong app đều dựa trên lõi đồ thị node, cho cách làm việc dễ dùng với vector, ảnh điểm và hơn thế. Chỉnh ảnh, đồ họa chuyển động, vẽ tranh số, dàn trang và ghép kỹ xảo là những mảng tiếp theo trong <1>kế hoạch</1>, để Graphite thành công cụ sáng tạo nội dung đa năng.

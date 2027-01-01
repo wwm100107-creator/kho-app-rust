@@ -193,7 +193,7 @@ E: AI coding agent skill & zero-dep CLI toolkit for Rust build caching, fast ite
 V: Kỹ năng cho agent viết code kèm bộ công cụ dòng lệnh cho Rust: cache build, thử nhanh, Clippy nghiêm ngặt, giao diện GPU và chuyển code có kiểm chứng.
 
 E: WhatsApp, how it's supposed to be! Unofficial, independent desktop client for WhatsApp, built in Rust
-V: WhatsApp đúng như nó phải thế! App desktop độc lập, không chính thức cho WhatsApp, viết bằng Rust.
+V: WhatsApp đúng như đáng ra phải có! App desktop độc lập, không chính thức cho WhatsApp, viết bằng Rust.
 
 E: Every public vulnerability, exploit and patch in one offline desktop library for CTF players and pentesters: NVD, KEV, EPSS, Exploit-DB, Met
 V: Mọi lỗ hổng, mã khai thác và bản vá công khai trong một thư viện xem không cần mạng, cho người chơi CTF và làm pentest: NVD, KEV, EPSS, Exploit-DB…
@@ -202,7 +202,7 @@ E: Rustify is a music app written in Rust, making it fast and resource-efficient
 V: Rustify: app nghe nhạc viết bằng Rust, nhanh và ít tốn máy.
 
 E: The reference implementation of Portable Markdown (PMD) in Rust
-V: Bản cài đặt tham chiếu của Portable Markdown (PMD), viết bằng Rust.
+V: Bản mẫu chuẩn của Portable Markdown (PMD), viết bằng Rust.
 
 E: A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.
 V: Engine dựng hình viết bằng Rust, cùng đầu vào là ra cùng kết quả, có khung WebKit và dùng phần cứng để phát media trên macOS.
@@ -823,7 +823,7 @@ E: An experimental next-generation Electron-based text editor
 V: Trình soạn thảo văn bản thế hệ mới dựa trên Electron, còn thử nghiệm.
 
 E: Open-source download manager & offline media toolbox for YouTube, music, social media, learning platforms & 1,800+ sites. Built with Tauri 2
-V: Trình quản lý tải về mã nguồn mở và hộp đồ nghề xem không cần mạng: YouTube, nhạc, mạng xã hội, trang học tập và hơn 1.800 trang. Làm bằng Tauri 2.
+V: Trình quản lý tải về mã nguồn mở, kèm bộ công cụ media dùng không cần mạng: tải từ YouTube, nhạc, mạng xã hội, trang học tập và hơn 1.800 trang. Làm bằng Tauri 2.
 
 E: Transportation planning and traffic simulation software for creating cities friendlier to walking, biking, and public transit
 V: Phần mềm lập kế hoạch giao thông và mô phỏng xe cộ, để thành phố thân thiện hơn với người đi bộ, xe đạp và phương tiện công cộng.
@@ -868,7 +868,7 @@ E: Application level tracing for Rust.
 V: Ghi vết hoạt động của app (tracing) cho Rust.
 
 E: Polkadot Node Implementation
-V: Bản cài đặt node Polkadot.
+V: Phần mềm chạy node Polkadot.
 
 E: Safe interop between Rust and C++
 V: Gọi qua lại an toàn giữa Rust và C++.
@@ -1216,7 +1216,7 @@ E: The world’s fastest framework for building websites.
 V: Framework làm trang web nhanh nhất thế giới.
 
 E: web development for the rest of us
-V: Làm web, dành cho phần còn lại của chúng ta.
+V: Làm web, dành cho người bình thường như chúng ta.
 
 E: The Web framework for perfectionists with deadlines.
 V: Framework web cho người cầu toàn mà bị dí deadline.
@@ -1525,13 +1525,13 @@ E: God's Eye View: a spy satellite simulator in your browser, except the data is
 V: God’s Eye View: mô phỏng vệ tinh do thám trong trình duyệt, nhưng dữ liệu là thật, hiện trực tiếp trên bản đồ 3D như ảnh chụp.
 
 E: uBlock Origin - An efficient blocker for Chromium and Firefox. Fast and lean.
-V: uBlock Origin: trình chặn hiệu quả cho Chromium và Firefox. Nhanh và nhẹ.
+V: uBlock Origin: tiện ích chặn quảng cáo và theo dõi hiệu quả cho Chromium và Firefox. Nhanh và nhẹ.
 
 E: DeepTutor: Lifelong Personalized Tutoring. Open-Source Home: https://deeptutor.info
 V: DeepTutor: gia sư riêng cho từng người, học cả đời. Trang mã nguồn mở: https://deeptutor.info
 
 E: Fast, unopinionated, minimalist web framework for node.
-V: Framework web nhanh, tối giản, không ép cách làm cho node.
+V: Framework web cho Node: nhanh, tối giản, không ép bạn theo khuôn nào.
 
 E: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience
 V: Đừng đi thuê trí tuệ nữa. Hãy sở hữu nó với AnythingLLM: mọi thứ cần để dùng agent mạnh, ưu tiên chạy trên máy.
@@ -1579,7 +1579,7 @@ E: Simple HTML5 Charts using the <canvas> tag
 V: Biểu đồ HTML5 đơn giản, vẽ bằng thẻ <canvas>.
 
 E: 🧑‍🏫 60+ Implementations/tutorials of deep learning papers with side-by-side notes 📝; including transformers (original, xl, switch, feedback,
-V: 🧑‍🏫 Hơn 60 bản cài đặt và hướng dẫn cho các bài báo học sâu, có ghi chú đặt cạnh code 📝, gồm nhiều loại transformer.
+V: 🧑‍🏫 Hơn 60 bài báo học sâu được viết lại thành code, kèm hướng dẫn, có ghi chú đặt cạnh code 📝, gồm nhiều loại transformer.
 
 E: All Algorithms implemented in Java
 V: Tất cả thuật toán, viết bằng Java.
@@ -1834,7 +1834,7 @@ E: Open-Source Frontier Voice AI
 V: AI giọng nói mã nguồn mở hàng đầu.
 
 E: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
-V: Joplin: app ghi chú chú trọng riêng tư, đồng bộ được, cho Windows, macOS, Linux, Android và iOS.
+V: Joplin: app ghi chú đề cao quyền riêng tư, đồng bộ được, cho Windows, macOS, Linux, Android và iOS.
 
 E: all of the workflows of n8n i could find (also from the site itself)
 V: Tất cả quy trình n8n mà mình tìm được (kể cả từ chính trang n8n).
@@ -2041,7 +2041,7 @@ E: Fast, accurate & comprehensive text measurement & layout
 V: Đo kích thước chữ và dàn trang: nhanh, chính xác, đầy đủ.
 
 E: LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.
-V: LocalAI: engine AI mã nguồn mở. Chạy mọi mô hình (LLM, hình, giọng nói, ảnh, video) trên mọi phần cứng, không cần GPU.
+V: LocalAI: engine AI mã nguồn mở. Chạy mọi mô hình (LLM, hiểu hình ảnh, giọng nói, tạo ảnh, video) trên mọi phần cứng, không cần GPU.
 
 E: JSON for Modern C++
 V: Thư viện JSON cho C++ hiện đại.
@@ -2053,7 +2053,7 @@ E: The easy-to-use open source Business Intelligence and Embedded Analytics tool
 V: Công cụ phân tích kinh doanh (BI) mã nguồn mở dễ dùng, nhúng được vào app, để ai cũng làm việc được với dữ liệu 📊
 
 E: Fast, easy and reliable testing for anything that runs in a browser.
-V: Thử nhanh, dễ và đáng tin mọi thứ chạy trong trình duyệt.
+V: Kiểm thử nhanh, dễ và đáng tin cho mọi thứ chạy trong trình duyệt.
 
 E: :traffic_light:小程序雷达：AI 驱动的小程序技术选型、趋势追踪和迁移诊断工具
 V: 🚦 Radar mini app: công cụ AI giúp chọn công nghệ, theo dõi xu hướng và chẩn đoán khi chuyển đổi mini app WeChat.
@@ -2140,7 +2140,7 @@ E: GitNexus: The Zero-Server Code Intelligence Engine
 V: GitNexus: engine hiểu code không cần máy chủ.
 
 E: Beautiful, Modern & Opinionated Linux
-V: Linux đẹp, hiện đại và có sẵn cách làm.
+V: Linux đẹp, hiện đại, đã chỉnh sẵn theo một phong cách riêng.
 
 E: Curated List of React Components & Libraries.
 V: Danh sách chọn lọc component và thư viện React.

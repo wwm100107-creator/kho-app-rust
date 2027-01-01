@@ -16,7 +16,7 @@ E: <1>CGB audio (4 wave generator channels)</1> Implemented (PSG channels 1-4)
 V: <1>Âm thanh CGB (4 kênh tạo sóng)</1> Đã làm xong (kênh PSG 1-4)
 
 E: Testing & Accuracy Suites
-V: Thử nghiệm và các bộ đo độ chính xác
+V: Kiểm thử và các bộ đo độ chính xác
 
 E: See <1>tests/README.md</1> for instructions on downloading pinned open-source test assets (<2/>, <3/>, <4/>) and running the headless accuracy suites (<5/>, <6/>, and <7/>) locally.
 V: Xem <1>tests/README.md</1> để biết cách tải các bộ thử mã nguồn mở đã cố định phiên bản (<2/>, <3/>, <4/>) và chạy các bộ đo độ chính xác không cần màn hình (<5/>, <6/> và <7/>) trên máy bạn.

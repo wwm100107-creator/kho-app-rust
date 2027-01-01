@@ -1,13 +1,13 @@
 # LDK | lightningdevkit/rust-lightning
 
 E: <1>LDK</1>/<2/> is a highly performant and flexible implementation of the Lightning Network protocol.
-V: <1>LDK</1>/<2/> là bản cài đặt giao thức Lightning Network hiệu năng cao và linh hoạt.
+V: <1>LDK</1>/<2/> là bộ mã thực hiện giao thức Lightning Network, hiệu năng cao và linh hoạt.
 
 E: The primary crate, <1/>, is runtime-agnostic. Data persistence, chain interactions, and networking can be provided by LDK's <2>sample modules</2>, or you may provide your own custom implementations. More information is available in the <3><4/></3> section.
 V: Crate chính, <1/>, không phụ thuộc môi trường chạy. Phần lưu dữ liệu, làm việc với chuỗi khối và mạng có thể dùng <2>module mẫu</2> của LDK, hoặc bạn tự viết. Xem thêm ở mục <3><4/></3>.
 
 E: The project implements all of the <1>BOLT specifications</1>, and has been in production use since 2021. As with any Lightning implementation, care and attention to detail is important for safe deployment.
-V: Dự án cài đặt đủ <1>đặc tả BOLT</1> và đã được dùng thật từ năm 2021. Cũng như mọi bản Lightning khác, cần cẩn thận và chú ý chi tiết để triển khai an toàn.
+V: Dự án thực hiện đủ <1>đặc tả BOLT</1> và đã được dùng thật từ năm 2021. Cũng như mọi bản Lightning khác, cần cẩn thận và chú ý chi tiết để triển khai an toàn.
 
 E: Communications for <1/> and Lightning Development Kit happen through our LDK <2>Discord</2> channels.
 V: Việc trao đổi về <1/> và Lightning Development Kit diễn ra trên các kênh <2>Discord</2> của LDK.
@@ -25,4 +25,4 @@ E: <1>lightning-invoice</1> Data structures to parse and serialize <2>BOLT #11</
 V: <1>lightning-invoice</1> Cấu trúc dữ liệu để đọc và tạo hóa đơn Lightning theo <2>BOLT #11</2>.
 
 E: <1>lightning-net-tokio</1> Implementation of the <2/> network stack using the <3>Tokio</3> <4/> runtime. For <5/> clients which wish to make direct connections to Lightning P2P nodes, this is a simple alternative to implementing the required network stack, especially for those already using Tokio.
-V: <1>lightning-net-tokio</1> Cài đặt tầng mạng <2/> bằng môi trường <4/> của <3>Tokio</3>. Với client <5/> muốn kết nối thẳng tới các nút P2P của Lightning, đây là lựa chọn đơn giản thay cho việc tự viết tầng mạng, nhất là khi đã dùng Tokio.
+V: <1>lightning-net-tokio</1> Tầng mạng <2/> viết trên môi trường <4/> của <3>Tokio</3>. Với client <5/> muốn kết nối thẳng tới các nút P2P của Lightning, đây là lựa chọn đơn giản thay cho việc tự viết tầng mạng, nhất là khi đã dùng Tokio.

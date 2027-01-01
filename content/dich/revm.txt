@@ -4,7 +4,7 @@ E: Revm
 V: Revm
 
 E: Revm is a highly efficient and stable implementation of the Ethereum Virtual Machine (EVM) written in Rust.
-V: Revm là bản cài đặt Ethereum Virtual Machine (EVM) hiệu quả cao và ổn định, viết bằng Rust.
+V: Revm là máy ảo Ethereum (EVM) hiệu quả cao và ổn định, viết bằng Rust.
 
 E: Known for its robustness, it stands as one of the most popular libraries and a critical component of the Ethereum ecosystem. Revm plays a crucial role across various projects, being widely utilized by almost all tooling and block builders. It is integrated into Reth, multiple Layer 2 variants and other clients and serving as a standard for zkVMs.
 V: Nổi tiếng là vững chắc, Revm là một trong những thư viện phổ biến nhất và là thành phần then chốt của hệ sinh thái Ethereum. Revm có mặt trong rất nhiều dự án, được gần như mọi công cụ và bên dựng khối sử dụng. Nó được tích hợp vào Reth, nhiều biến thể Layer 2 và các client khác, và là chuẩn cho các zkVM.

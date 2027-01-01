@@ -7,7 +7,7 @@ E: Native rendering without a Chromium browser process
 V: Tự hiển thị trang, không cần tiến trình Chromium
 
 E: Capture screenshots, screencast live pages, and export PDFs directly with Obscura.
-V: Chụp màn hình, truyền hình trang đang chạy và xuất PDF ngay bằng Obscura.
+V: Chụp màn hình, phát trực tiếp hình ảnh trang đang chạy và xuất PDF ngay bằng Obscura.
 
 E: Obscura is a headless browser engine written in Rust for web scraping and AI agent automation. It runs JavaScript through V8 and exposes a Chrome DevTools Protocol endpoint for Puppeteer and Playwright. Browser feature support varies by build. The WebGL preview has the limits documented below.
 V: Obscura là engine trình duyệt không giao diện viết bằng Rust, dùng để lấy dữ liệu web và tự động hóa cho AI agent. Nó chạy JavaScript qua V8 và mở cổng Chrome DevTools Protocol cho Puppeteer và Playwright. Tính năng trình duyệt được hỗ trợ khác nhau tùy bản build. Bản xem trước WebGL có các giới hạn ghi bên dưới.

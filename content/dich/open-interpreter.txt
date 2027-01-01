@@ -22,10 +22,13 @@ E: Use <1/> to switch the active harness:
 V: Dùng <1/> để đổi bộ điều khiển đang dùng:
 
 E: Read more in the <1>harness docs</1> and <2>provider setup guides</2>.
-V: Đọc thêm trong <1>tài liệu về bộ điều khiển</1> và <2>hướng dẫn cài nhà cung cấp</2>.
+V: Đọc thêm trong <1>tài liệu về bộ điều khiển</1> và <2>hướng dẫn thiết lập nhà cung cấp</2>.
 
 E: ACP compatible, Codex compatible
 V: Tương thích ACP, tương thích Codex
 
 E: Open Interpreter works in <1>ACP-compatible editors and clients</1>. Configure the client to launch <2/>; see the <3>ACP guide</3> for examples.
 V: Open Interpreter chạy được trong <1>các trình soạn code và app hỗ trợ ACP</1>. Cấu hình để app đó chạy <2/>; xem ví dụ trong <3>hướng dẫn ACP</3>.
+
+E: Runs as an <1>Agent Client Protocol</1> agent for editors with <2/>.
+V: Chạy làm agent theo chuẩn <1>Agent Client Protocol</1> cho các trình soạn code, bằng lệnh <2/>.

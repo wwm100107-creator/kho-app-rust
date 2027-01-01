@@ -1,7 +1,7 @@
 # quiche | cloudflare/quiche
 
 E: <1>quiche</1> is an implementation of the QUIC transport protocol and HTTP/3 as specified by the <2>IETF</2>. It provides a low level API for processing QUIC packets and handling connection state. The application is responsible for providing I/O (e.g. sockets handling) as well as an event loop with support for timers.
-V: <1>quiche</1> là bản cài đặt giao thức truyền QUIC và HTTP/3 theo đặc tả của <2>IETF</2>. Nó cho API mức thấp để xử lý gói QUIC và trạng thái kết nối. App của bạn lo phần vào/ra (ví dụ socket) và vòng lặp sự kiện có hẹn giờ.
+V: <1>quiche</1> là bộ mã thực hiện giao thức truyền QUIC và HTTP/3 theo đặc tả của <2>IETF</2>. Nó cho API mức thấp để xử lý gói QUIC và trạng thái kết nối. App của bạn lo phần vào/ra (ví dụ socket) và vòng lặp sự kiện có hẹn giờ.
 
 E: For more information on how quiche came about and some insights into its design you can read a <1>post</1> on Cloudflare's blog that goes into some more detail.
 V: Muốn biết quiche ra đời thế nào và vì sao được thiết kế như vậy, mời đọc <1>bài viết</1> chi tiết hơn trên blog Cloudflare.

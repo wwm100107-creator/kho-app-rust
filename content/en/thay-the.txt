@@ -1,5 +1,5 @@
 # English for ../thay-the.txt: @address | software name | what for (after "for"). Same apps in the same order. !: general note
-@teamviewer | TeamViewer, AnyDesk | controlling computers remotely
+@teamviewer | TeamViewer and AnyDesk | controlling computers remotely
 RustDesk: Remote control for Windows, macOS, Linux and Android, with your own server if you like.
 ! Whichever app you use, never give the access code to a stranger who calls claiming to be support staff.
 @notion | Notion | notes and task management
@@ -20,7 +20,7 @@ Graphite: Node-based vector drawing in the browser. Still in testing.
 VectorCraft: A vector app for your computer. Very new project.
 + VTracer: Turns ordinary images into SVG.
 ! Inkscape is the long-standing, more complete choice if you don't need a Rust app.
-@premiere-capcut | Premiere, CapCut | video editing
+@premiere-capcut | Premiere and CapCut | video editing
 Concat: Open source video editing in the spirit of CapCut.
 FilmCraft: Multi-track editing. Very new project.
 + Gyroflow: Stabilizes shaky video before you edit it.
@@ -39,7 +39,7 @@ PdfCraft: Reads and edits PDFs. Very new project.
 OP Studio: Vector design and prototypes, with AI help.
 FigCraft: Interface design and prototypes. Very new project.
 ! Real-time teamwork is still where Figma shines.
-@autocad-solidworks | AutoCAD, SolidWorks | technical drawing and 3D
+@autocad-solidworks | AutoCAD and SolidWorks | technical drawing and 3D
 CADCraft: 2D technical drawing. Very new project.
 SolidCraft: Parametric 3D parts. Very new project.
 ! Before sending files to a workshop or client, check the dimensions in the software they use.
@@ -71,17 +71,17 @@ Flying Carpet: Sends directly between Android, iPhone, Windows, Mac and Linux.
 DashBeam: Sends files even when the computers are far apart.
 NekoDrop: Receives and sends AirDrop on Windows. Very new project.
 NectarLink: Links an Android phone with your computer.
-@winrar | WinRAR, 7-Zip | extracting files
+@winrar | WinRAR and 7-Zip | extracting files
 HatchZip: Extracts ZIP, 7z and RAR when your drive is nearly full. Very new.
 ! HatchZip removes the archive when it finishes unless you tell it not to. With plenty of space, 7-Zip is still the safe choice, though not written in Rust.
-@mouse-without-borders | Mouse Without Borders, Synergy | sharing a mouse and keyboard
+@mouse-without-borders | Mouse Without Borders and Synergy | sharing a mouse and keyboard
 Oink: Connects Windows and Mac, and shares the clipboard and speaker too. Very new.
 Lan Mouse: Also runs on Linux, with more manual setup.
 ! The computers have to be on the same local network.
-@putty-termius | PuTTY, Termius | connecting to servers over SSH
+@putty-termius | PuTTY and Termius | connecting to servers over SSH
 Netcatty: Keeps your list of servers, splits the screen and moves files by dragging.
 ! Version 2.0, written in Rust, only came out in late December 2026. Try it on an unimportant server first.
-@dbeaver | DBeaver, TablePlus | managing databases
+@dbeaver | DBeaver and TablePlus | managing databases
 DBX: Connects to over 100 kinds of database, with an AI assistant.
 Tabularis: Compact, good for MySQL, PostgreSQL and SQLite.
 DBDelve: Scrolls smoothly through very long tables, and opens CSV and Excel files.
@@ -129,7 +129,7 @@ bottom: Runs in the terminal on every operating system.
 Arke: A fast file browser for Windows. Very new project.
 RustyFiles: Tabs and dual panes. Very new project.
 yazi: Browse files from the keyboard in the terminal.
-@duet-display | Duet Display, Spacedesk | using another device as a second screen
+@duet-display | Duet Display and Spacedesk | using another device as a second screen
 OpenDisplay: Use an iPhone, iPad, Android device or old laptop as a second screen.
 Weylus: Turn a tablet into a drawing pad for your computer.
 @flash-player | Adobe Flash Player | opening Flash games and animations
@@ -137,7 +137,7 @@ Ruffle: Opens old Flash files more safely, without installing Flash Player.
 @bitwarden | Bitwarden (server) | keeping your own password vault
 Vaultwarden: A light server that works with the official Bitwarden apps.
 ! Hosting it yourself means doing backups and security yourself. If servers aren't your thing, use the original service.
-@discord-slack | Discord, Slack | group chat
+@discord-slack | Discord and Slack | group chat
 Stoat: An open source chat platform you can host.
 Buzz: A team communication platform by Block.
 @ngrok | ngrok | putting a home computer on the internet
@@ -147,10 +147,10 @@ rathole: Better for long-running services; needs a server with a public IP.
 @tmux | tmux | splitting the terminal
 Zellij: Shows shortcuts on screen, so it's easier to learn than tmux.
 WezTerm: A terminal with split panes built in.
-@pip-pyenv | pip, pyenv, virtualenv | managing Python
+@pip-pyenv | pip, pyenv and virtualenv | managing Python
 uv: Combines many Python tools in one, and is far faster.
 pixi: Good when you need Conda packages.
-@nodejs-npm | Node.js, npm | running JavaScript and installing packages
+@nodejs-npm | Node.js and npm | running JavaScript and installing packages
 Bun: Runs code, installs packages and bundles in one tool.
 Deno: Runs TypeScript directly and is safe by default.
 pnpm: Replaces only npm and keeps Node.js.

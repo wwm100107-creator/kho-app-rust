@@ -16,7 +16,7 @@ E: Hardware PIV tokens such as YubiKeys are supported through the <1>age-plugin-
 V: Khóa phần cứng PIV như YubiKey dùng được qua plugin <1>age-plugin-yubikey</1>.
 
 E: For more plugins, implementations, tools, and integrations, check out the <1>awesome age</1> list.
-V: Thêm plugin, bản cài đặt khác, công cụ và tích hợp, xem danh sách <1>awesome age</1>.
+V: Muốn tìm thêm plugin, các bản khác của age, công cụ và tích hợp, xem danh sách <1>awesome age</1>.
 
 E: Environment
 V: Môi trường

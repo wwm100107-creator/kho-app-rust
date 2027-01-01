@@ -40,10 +40,10 @@ E: The <1/> setting<2>1.53.0</2> allows values that are lists of strings. It is 
 V: Thiết lập <1/><2>1.53.0</2> cho phép giá trị là danh sách các chuỗi. Phần này chưa ổn định và sẽ còn thay đổi theo cách không tương thích ngược. Mục này ghi lại những chỗ hoạt động khác đi khi bật <3/>.
 
 E: Quiet Recipes
-V: Recipe chạy im lặng
+V: Công thức chạy im lặng
 
 E: Outside Recipe Bodies
-V: Ngoài phần thân recipe
+V: Ngoài phần thân công thức
 
 E: Setting Variables in a Recipe
-V: Đặt biến trong recipe
+V: Đặt biến trong công thức

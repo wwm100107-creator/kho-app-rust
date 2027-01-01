@@ -13,7 +13,7 @@ E: Why RustNet?
 V: Vì sao chọn RustNet?
 
 E: <1>Independent and privacy-first:</1> Fully open source under Apache 2.0. No accounts, subscriptions, telemetry, or cloud dependencies. All features are available to everyone, and your network data stays under your control.
-V: <1>Độc lập và đặt riêng tư lên đầu:</1> mã nguồn mở hoàn toàn theo Apache 2.0. Không tài khoản, không thuê bao, không thu thập dữ liệu, không phụ thuộc đám mây. Mọi tính năng mở cho tất cả mọi người, và dữ liệu mạng nằm trong tay bạn.
+V: <1>Độc lập và đặt riêng tư lên đầu:</1> mã nguồn mở hoàn toàn theo Apache 2.0. Không tài khoản, không phí định kỳ, không thu thập dữ liệu, không phụ thuộc đám mây. Mọi tính năng mở cho tất cả mọi người, và dữ liệu mạng nằm trong tay bạn.
 
 E: <1>Process & container attribution:</1> Matches connections to processes (even short-lived ones) using Linux eBPF (<2/>/<3/> and <4/>), macOS PKTAP, Windows ETW/IP Helper, and FreeBSD <5/> — plus Docker, Podman, LXC, and Kubernetes pod/namespace attribution without daemon sockets.
 V: <1>Biết kết nối thuộc về chương trình và container nào:</1> ghép kết nối với tiến trình (kể cả tiến trình chạy rất ngắn) bằng eBPF trên Linux (<2/>/<3/> và <4/>), PKTAP trên macOS, ETW/IP Helper trên Windows và <5/> trên FreeBSD; nhận ra cả Docker, Podman, LXC và pod/namespace của Kubernetes mà không cần socket của dịch vụ nền.

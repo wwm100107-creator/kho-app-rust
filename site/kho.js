@@ -100,7 +100,7 @@ const MINE = { dl: "win", mac: "mac", linux: "linux" }[MY_OS];
 const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.500 5 5 5-5M5 20h14"/></svg>';
 const pageOf = a => /^[a-z0-9-]+$/.test(a.page ?? "") ? `href="/app/${a.page}/"` : `href="${esc(a.url)}" target="_blank" rel="noopener"`;
 const KIND_SHORT = { gui: "", cli: "Dòng lệnh", server: "Phần mềm máy chủ", lib: "Thư viện cho lập trình viên", os: "Hệ điều hành, firmware" };
-const num = n => n >= 1000 ? (n / 1000).toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" : String(n);
+const num = n => n >= 1000 ? (n / 1000).toFixed(n < 9950 ? 1 : 0).replace(".", ",") + "k" : String(n);
 // Chỉ nhận link tải nằm trong trang phát hành trên GitHub.
 const okDl = d => d && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\//.test(d.url);
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
@@ -318,7 +318,9 @@ document.addEventListener("keydown", e => {
 
 // Mô tả tiếng Việt cho repo top không nằm trong kho app.
 let VI = {};
-const say = (app, r) => app ? app.desc : VI[r.repo.toLowerCase()] || r.desc || "Chưa có mô tả.";
+// Mô tả gốc bị cắt ở 140 chữ (lượt quét) hoặc 180 chữ (tìm trực tiếp): bỏ chữ dở ở cuối, thêm dấu ba chấm.
+const gon = s => ([...s].length === 140 || s.length === 180) && !/[.!?…)]$/.test(s) ? s.replace(/[\s,;:(–—-]+\S{0,24}$/, "") + "…" : s;
+const say = (app, r) => app ? app.desc : VI[r.repo.toLowerCase()] || gon(r.desc ?? "") || "Chưa có mô tả.";
 let viAsked = false;
 function loadVi() {
   if (viAsked) return; viAsked = true;

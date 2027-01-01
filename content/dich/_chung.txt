@@ -503,7 +503,7 @@ AI-assisted image and video creation = Tạo ảnh và video bằng AI
 Procedural materials = Tạo vật liệu 3D bằng thuật toán
 Image editing: layers, masks, type and real PSD files = Chỉnh sửa ảnh: layer, mask, chữ và mở được file PSD thật
 See how any software works, then build your own = Xem một phần mềm bất kỳ chạy ra sao, rồi tự làm bản của bạn
-Come make things with us = Vào làm cùng chúng tôi
+Come make things with us = Cùng sáng tạo với chúng tôi
 Made by the ArtCraft team and community = Do nhóm ArtCraft và cộng đồng làm
 Runs in a modern browser; host it on any static server = Chạy trên trình duyệt đời mới; đặt lên máy chủ web tĩnh nào cũng được
 

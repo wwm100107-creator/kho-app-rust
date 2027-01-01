@@ -35,3 +35,9 @@ V: <1/> <2/> <3>Màn hình thư viện và lọc ảnh</3>
 
 E: <1/> <2/> <3>Editor View</3>
 V: <1/> <2/> <3>Màn hình chỉnh ảnh</3>
+
+E: <1>2026-12-07:</1> Made AI Denoise work on JPEGs at full size and removed blotches in skies, made Sharpening add punch all the way up to 100, ran Shake Reduction on the GPU on Windows, kept grain in RapidRes, stopped contrast pumping on video, allowed switching the crop orientation with Original selected, bundled the Poppins font, added an update check toggle and turned off ONNX Runtime telemetry
+V: <1>07/12/2026:</1> AI Denoise chạy được trên ảnh JPEG cỡ đầy đủ và hết vết loang trên nền trời, Sharpening tăng độ nét đều cho tới mức 100, Shake Reduction chạy bằng GPU trên Windows, RapidRes giữ lại hạt ảnh, video hết bị nhấp nháy tương phản, đổi được chiều ngang dọc của khung cắt khi đang chọn Original, kèm sẵn phông Poppins, thêm nút bật tắt việc kiểm tra bản mới và tắt phần gửi dữ liệu sử dụng của ONNX Runtime
+
+E: <1>2026-12-05:</1> Rewrote noise reduction to keep detail and clean bokeh without halos, fixed a magenta tint in noisy shadows, and fixed opening Immich originals from external libraries
+V: <1>05/12/2026:</1> Viết lại phần khử nhiễu để giữ chi tiết, vùng xóa phông sạch mà không bị viền sáng, sửa lỗi ám màu hồng tím ở vùng tối bị nhiễu, và sửa lỗi mở ảnh gốc của Immich từ thư viện ngoài

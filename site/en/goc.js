@@ -7,7 +7,7 @@
   const ask = goc => Goi.get("goc&r=" + encodeURIComponent(repo) + (goc ? "&ng=goc" : ""));
   const fit = () => { if (!short) return; const tall = body.scrollHeight > 620; body.classList.toggle("thu", tall && !open); more.hidden = !tall; more.textContent = open ? "Show less" : "Read the rest"; more.setAttribute("aria-expanded", open); };
   const grow = () => { if (short && !open) { open = true; fit(); } };
-  const NO = { "giay-phep": "This project doesn’t state a license that allows republishing, so please read it on ", "khong-co": "This project’s introduction couldn’t be read here. Try ", ngoai: "This repo isn’t on Kien Tha’s list, so it doesn’t open here. See " };
+  const NO = { "giay-phep": "This project doesn’t state a license that allows republishing, so please read its introduction on ", "khong-co": "This project’s introduction couldn’t be read here. Try ", ngoai: "This repo isn’t on Kien Tha’s list, so it doesn’t open here. See " };
   function stop(why) { body.innerHTML = first; body.classList.remove("thu", "cho"); more.hidden = true; for (const m of [side, top]) m.hidden = true; say.replaceChildren(why ?? NO["khong-co"], out("the project’s GitHub page"), "."); document.dispatchEvent(new CustomEvent("goc", { detail: null })); }
   const side = el("nav", "", { className: "side muc", hidden: true }), top = el("details", "", { className: "muc-hep", hidden: true }); side.setAttribute("aria-label", "Contents of the introduction");
   box.closest(".cols")?.querySelector("aside")?.append(side); body.before(top); let spy;
@@ -56,7 +56,7 @@
     const shown = box.dataset.anh; if (shown) for (const i of body.querySelectorAll("img")) if (decodeURIComponent(i.getAttribute("src")).split("/").pop() === shown) { prune(i); break; }
     if (d.cut) { const p = el("p", "The original is longer. ", { className: "note" }); p.append(out("Continue on GitHub")); body.append(p); }
     copies(); contents();
-    const day = EN ? d.luc : d.luc?.replace(/^(\d+)-(\d+)-(\d+)$/, (m) => new Date(m + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })), src = [d.may ? "Machine translated from " : "Taken from ", out("the project’s own page"), `, license: ${d.lic}.`, day ? ` Last compared with the original on ${day}.` : "", d.may ? " Some of the translation may be off." : ""];
+    const day = d.luc?.replace(/^(\d+)-(\d+)-(\d+)$/, (m) => new Date(m + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })), src = [d.may ? "Machine translated from " : "Taken from ", out("the project’s own page"), `, license: ${d.lic}.`, day ? ` Last compared with the original on ${day}.` : "", d.may ? " Some of the translation may be off." : ""];
     say.replaceChildren(...(extra ? [extra] : src)); fit(); document.dispatchEvent(new CustomEvent("goc", { detail: d }));
   }
   async function start() {

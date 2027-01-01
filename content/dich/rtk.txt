@@ -1,13 +1,13 @@
 # rtk | rtk-ai/rtk
 
 E: <1>The cost reduction engine for AI coding agents.</1> <2/> Install it and forget it, then go as far as you want with pipelines.
-V: <1>Cỗ máy giảm chi phí cho AI agent viết code.</1> <2/> Cài xong là quên đi, rồi muốn đi xa tới đâu thì dùng pipeline.
+V: <1>Cỗ máy giảm chi phí cho AI agent viết code.</1> <2/> Cài xong là khỏi phải để ý tới, còn muốn tiết kiệm thêm nữa thì có pipeline, dùng sâu tới đâu tùy bạn.
 
 E: <1>Install</1> • <2>Pipelines</2> • <3>Docs</3> • <4>Website</4> • <5>RTK Pro</5> • <6>Discord</6>
 V: <1>Cài đặt</1> • <2>Pipeline</2> • <3>Tài liệu</3> • <4>Trang web</4> • <5>RTK Pro</5> • <6>Discord</6>
 
 E: <1>① Install & forget: up to 90% less command output.</1> Test runs, diffs, logs and builds are compressed before your agent reads them. 100+ commands, under 25 ms per command, no config, nothing changes in how you work. <2/> shows what you saved.
-V: <1>① Cài xong là quên: bớt tới 90% kết quả lệnh.</1> Kết quả chạy thử, diff, log và build được nén lại trước khi agent đọc. Hơn 100 lệnh, mỗi lệnh dưới 25 ms, không cần cấu hình, không đổi gì trong cách bạn làm việc. <2/> cho biết bạn đã tiết kiệm bao nhiêu.
+V: <1>① Cài xong là quên: bớt tới 90% kết quả lệnh.</1> Kết quả kiểm thử, diff, log và build được nén lại trước khi agent đọc. Hơn 100 lệnh, mỗi lệnh dưới 25 ms, không cần cấu hình, không đổi gì trong cách bạn làm việc. <2/> cho biết bạn đã tiết kiệm bao nhiêu.
 
 E: <1>② Go further with pipelines, as far as you take it.</1> Hand heavy reads to a cheaper model, compress more than bash, clean the API traffic without breaking the prompt cache. One agent-agnostic file: start from a built-in, install one someone shared, or write and share your own. The community built the bash compressor 85k developers starred. Now it is building pipelines: the best one listed today cuts total cost by 20.2% in its <2>author's benchmark</2>.
 V: <1>② Đi xa hơn với pipeline, xa tới đâu tùy bạn.</1> Giao phần đọc nặng cho mô hình rẻ hơn, nén nhiều thứ hơn ngoài bash, dọn lưu lượng API mà không làm hỏng bộ nhớ đệm prompt. Chỉ một file, agent nào cũng dùng được: bắt đầu từ mẫu có sẵn, cài cái người khác chia sẻ, hoặc tự viết rồi chia sẻ. Cộng đồng đã làm ra bộ nén bash được 85 nghìn lập trình viên tặng sao. Giờ họ đang làm pipeline: cái tốt nhất hiện có giảm 20,2% tổng chi phí theo <2>phép đo của tác giả</2>.

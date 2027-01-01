@@ -37,7 +37,7 @@ E: <1>App Launcher</1>
 V: <1>Trình mở app</1>
 
 E: <1>Custom Toolbar</1>
-V: <1>Thanh taskbar tùy chỉnh</1>
+V: <1>Thanh công cụ tùy chỉnh</1>
 
 E: <1>Custom Dock</1>
 V: <1>Dock tùy chỉnh</1>

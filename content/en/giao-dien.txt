@@ -8,7 +8,7 @@
 />Thay thế (?!phần mềm)([^<]+)</ => >$1 alternatives<
 />App thay thế ([^<]+)</ => >$1 alternatives<
 />Thay (?!thế|đổi)([^<]+)</ => >Instead of $1<
-/ Link tải cho ([^"<]+?), cách cài và các app tương tự\./ =>  Downloads for $1, how to install, and similar apps.
+/ Link tải cho ([^"<]+?), cách cài và các app tương tự\./ =>  Downloads for $1, plus how to install it and similar apps.
 / Cách cài và các app tương tự\./ =>  How to install it, and similar apps.
 Hợp với: => Good for:
 /So sánh (\d) app đầu/ => Compare the first $1 apps
@@ -27,7 +27,7 @@ Hợp với: => Good for:
 / Trong 12 tháng tới hết 9\/2025 tăng khoảng ([\d,]+), từ đó tới nay thêm khoảng ([\d,]+)\./ =>  Up about $1 in the 12 months to September 2025, and about $2 more since then.
 /Cuối (20\d\d)/ => End of $1
 /Số liệu lấy tự động từ GitHub, bản lưu ngày ([^.]+)\. Kiến Tha không phải trang chính thức của ([^<]+?)\. Biểu tượng thuộc về dự án\./ => Figures come automatically from GitHub, saved on $1. Kien Tha is not the official site of $2. The icon belongs to the project.
-/Bản mới nhất có file cho ([^<]+)\.</ => The latest release has files for $1.<
+/Bản mới nhất có file cho ([^<]+)\.</ => The latest release has files for these systems: $1.<
 /Mở ([^<]+) từ menu Start\./ => Open $1 from the Start menu.
 /rồi kéo ([^<]+) vào thư mục Applications\./ => then drag $1 into the Applications folder.
 /trang chính thức của ([^<]+)</ => $1 official site<
@@ -161,7 +161,9 @@ Hết 9/2025 => End of Sep 2025
 >Giấy phép< => >License<
 >Trang chủ< => >Website<
 App có giao diện => Graphical app
-Công cụ dòng lệnh => Command-line tool
+Công cụ dòng lệnh => Command-line tools
+<dt>Loại</dt><dd>Công cụ dòng lệnh => <dt>Type</dt><dd>Command-line tool
+cli: "Công cụ dòng lệnh" => cli: "Command-line tool"
 Phần mềm máy chủ => Server software
 Thư viện, framework => Library or framework
 Hệ điều hành, firmware => Operating system, firmware
@@ -291,7 +293,7 @@ Dọn máy, chỉnh ảnh, gửi file, học tập, ghi chú và nhiều việc 
 Chọn việc cần làm để xem các app phù hợp. => Pick a task to see apps that fit.
 Chọn việc cần làm để xem app phù hợp. => Pick a task to see apps that fit.
 Có gì mới: app Rust vừa ra bản mới => What's new: the latest Rust app releases
-App viết bằng Rust vừa ra bản mới hôm nay, hôm qua và trong tháng, app mới vào kho, dự án vừa ra đời. => Rust apps with new releases today, yesterday and this month, apps new to the list, and newborn projects.
+App viết bằng Rust vừa ra bản mới hôm nay, hôm qua và trong tháng, app mới vào kho, dự án vừa ra đời. => Rust apps with new releases today, yesterday and this month, apps new to the list, and brand-new projects.
 App vừa ra bản mới, app mới vào kho, và những app bạn đã lưu. => New releases, apps new to the list, and the apps you saved.
 App vừa ra bản mới hôm nay, app mới vào kho. => Today's new releases and apps new to the list.
 "Loại app" => "Type of app"
@@ -317,7 +319,7 @@ Số người cần là số thật, mỗi trình duyệt tính một lượt. �
 Web không cần tài khoản, không quảng cáo, không gắn công cụ theo dõi của bên khác. Trang này ghi rõ Kiến Tha giữ những gì và gửi gì đi đâu. => No account, no ads and no third-party trackers. This page spells out what Kien Tha keeps and what it sends where.
 Trang này không có tài khoản, không gắn quảng cáo hay công cụ theo dõi của bên khác. => This site has no accounts, no ads and no third-party trackers.
 Khi bạn tìm kiếm => When you search
-Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub. => What you type in the search box is handled on your own computer. When you click “Search deeper” or press Enter on a whole sentence, it may be sent to Google Gemini to understand it. Google may read and use it to improve its services, so don't include anything private. Nothing is sent for visitors in Europe and the UK. The site's server keeps the topics Gemini extracts for 30 days to avoid asking again, and counts needs no app covers yet, storing only the topic, such as “pill reminder”, never your sentence or anything about you. Under “All repos”, keywords you search directly are sent to GitHub.
+Gõ vào ô tìm thì mọi thứ xử lý ngay trên máy bạn. Khi bấm “Tìm kỹ hơn” hoặc Enter với cả một câu, câu đó có thể được gửi tới Google Gemini để hiểu ý. Google có thể đọc và dùng nội dung này để cải thiện dịch vụ, nên đừng ghi chuyện riêng tư. Khách ở châu Âu và Anh thì không gửi. Máy chủ của trang giữ các ý Gemini tách ra trong 30 ngày để khỏi hỏi lại, và đếm xem nhu cầu nào chưa app nào làm được, chỉ ghi tên ý như “nhắc uống thuốc”, không kèm câu bạn gõ hay thông tin về bạn. Ở mục “Tất cả repo”, từ khóa bạn tìm trực tiếp được gửi tới GitHub. => What you type in the search box is handled on your own computer. When you click “Search deeper” or press Enter on a whole sentence, it may be sent to Google Gemini to work out what you mean. Google may read and use it to improve its services, so don't include anything private. Nothing is sent for visitors in Europe and the UK. The site's server keeps the topics Gemini extracts for 30 days to avoid asking again, and counts needs no app covers yet, storing only the topic, such as “pill reminder”, never your sentence or anything about you. Under “All repos”, keywords you search directly are sent to GitHub.
 Khi bạn gửi ý tưởng, báo sai, bấm “Tôi cũng cần” hoặc đánh giá => When you send an idea, report a mistake, click “I need this too” or rate an app
 Máy chủ lưu nội dung bạn gửi và một mã đã băm từ trình duyệt của bạn, để mỗi máy chỉ tính một lượt. Địa chỉ mạng được băm và chỉ dùng để chặn gửi hàng loạt, giữ tối đa 7 ngày. Ý tưởng được kiểm duyệt bằng máy rồi tới người thật trước khi hiện lên. => The server stores what you send and a hashed code from your browser, so each device counts once. Your network address is hashed, used only to stop bulk sending, and kept for up to 7 days. Ideas are checked by software and then by a person before they appear.
 Khi bạn xem web => When you browse
@@ -369,7 +371,7 @@ Repo này lấy tự động từ GitHub, chưa ai trong Kiến Tha kiểm tra. 
 Các bản phát hành => Releases
 Trang giới thiệu => Introduction
 "Thu gọn" => "Show less"
-Dự án này không ghi rõ giấy phép cho đăng lại, nên mời bạn đọc ở => This project doesn't state a license that allows republishing, so please read it on
+Dự án này không ghi rõ giấy phép cho đăng lại, nên mời bạn đọc ở => This project doesn't state a license that allows republishing, so please read its introduction on
 Chưa đọc được trang giới thiệu của dự án này. Bạn xem thử ở => This project's introduction couldn't be read here. Try
 Repo này không có trong danh sách của Kiến Tha nên không mở ở đây. Bạn xem ở => This repo isn't on Kien Tha's list, so it doesn't open here. See
 trang GitHub của dự án => the project's GitHub page
@@ -410,7 +412,7 @@ Mới dịch được một phần, phần còn lại máy sẽ dịch tiếp sa
 toLocaleString("vi-VN") => toLocaleString("en-US")
 s.split("-").reverse().join("/") => new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 .split("-").reverse().join("/") => .replace(/^(\d+)-(\d+)-(\d+)$/, (m) => new Date(m + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }))
-.toFixed(n < 10000 ? 1 : 0).replace(".", ",") + "k" => .toFixed(n < 10000 ? 1 : 0) + "k"
+.toFixed(n < 9950 ? 1 : 0).replace(".", ",") + "k" => .toFixed(n < 9950 ? 1 : 0) + "k"
 "#xep-hang" => "#ranking"
 "#tat-ca" => "#all"
 href="#xep-hang" => href="#ranking"
@@ -446,7 +448,7 @@ Thư viện / framework => Library / framework
 Hiện có ${APPS.length} app trong ${CATS.length} nhóm, ${APPS.filter(a => a.win).length} app có bản Windows. Số liệu lúc ${when(d.generated)}, tự làm mới khoảng mỗi giờ. ==> ${APPS.length} apps in ${CATS.length} categories, ${APPS.filter(a => a.win).length} with a Windows version. Figures from ${when(d.generated)}, refreshed about every hour.
 `Bộ lọc (${used})` => `Filters (${used})`
 `Đã lưu (${saved})` : "Đã lưu" => `Saved (${saved})` : "Saved"
-${n} app đã lưu có bản mới => ${n} saved apps have a new version
+${n} app đã lưu có bản mới => ${n} saved ${n === 1 ? "app has" : "apps have"} a new version
 aria-label="Tải ${esc(a.name)} cho ${OS_NAME[k]}, => aria-label="Download ${esc(a.name)} for ${OS_NAME[k]},
 "Tải về" : "Bản " + OS_NAME[k] => "Download" : "For " + OS_NAME[k]
 Ngừng phát triển => Discontinued
@@ -465,7 +467,7 @@ Dòng lệnh", server => Command line", server
 <b>Khớp ${m.n}/${ideas.length} ý</b> => <b>Matches ${m.n} of ${ideas.length}</b>
 Chưa thấy nhắc: => Not mentioned:
 gần 26.000 => nearly 26,000
-${top.length} app trong kho có liên quan => ${top.length} related apps in the list
+${top.length} app trong kho có liên quan => ${top.length} related ${top.length === 1 ? "app" : "apps"} in the list
 Chưa thấy app trong kho => No app in the list yet
 Điều bạn đang cần => What you need
 Bạn đang cần: => You need:
@@ -512,6 +514,8 @@ repo trên GitHub => GitHub repos
 Repo Rust mới nổi => Rising Rust repos
 Repo mới nổi trên GitHub => Rising repos on GitHub
 repo Rust" => Rust repos"
+"repo GitHub" => "GitHub repos"
+`repo ${lang}` => `${lang} repos`
 Không tải được bảng xếp hạng. Kiểm tra mạng rồi tải lại trang. => Couldn't load the ranking. Check your connection and reload.
 Đang tải bảng xếp hạng… => Loading the ranking…
 100 repo Rust nhiều sao nhất => Top 100 Rust repos by stars
@@ -531,15 +535,15 @@ Dự án tạo trong 30 ngày qua, xếp theo số sao. => Projects created in t
 Chưa đủ số liệu để tính. Bảng này sẽ có sau lượt cập nhật kế tiếp. => Not enough data yet. This will appear after the next update.
 Chưa đủ số liệu để tính. Bảng này cần khoảng 2 ngày để bắt đầu có. => Not enough data yet. This needs about 2 days to start.
 Không có repo nào tăng sao trong khoảng này. => No repos gained stars in this period.
-"${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng" => "${r.move > 0 ? "Up" : "Down"} ${Math.abs(r.move)} places"
+"${r.move > 0 ? "Tăng" : "Giảm"} ${Math.abs(r.move)} hạng" => "${r.move > 0 ? "Up" : "Down"} ${Math.abs(r.move)} ${Math.abs(r.move) === 1 ? "place" : "places"}"
 `Tạo ngày ${day(r.created)}` => `Created ${day(r.created)}`
 `Tất cả ${what}` => `All ${what}`
 Không tải được danh sách. Bạn vẫn tìm trực tiếp trên GitHub được. => Couldn't load the list. You can still search GitHub directly.
 ${full(set.count)} ${what} từ ${full(set.min)} sao => ${full(set.count)} ${what} with ${full(set.min)}+ stars
 ${full(rows.length)} ${what} từ ${full(set.min)} sao => ${full(rows.length)} ${what} with ${full(set.min)}+ stars
-${full(rows.length)} ${what} khớp “${every.q.trim()}” => ${full(rows.length)} ${what} matching “${every.q.trim()}”
+${full(rows.length)} ${what} khớp “${every.q.trim()}” => ${full(rows.length)} ${rows.length === 1 ? what.replace(/repos$/, "repo") : what} matching “${every.q.trim()}”
 Quét lúc ${when(m.generated)}. GitHub có khoảng ${full(m.totals[every.scope])} ${every.scope === "rust" ? "repo Rust" : "repo"} công khai, phần dưới ${full(set.min)} sao xem bằng nút tìm trực tiếp. => Scanned at ${when(m.generated)}. GitHub has about ${full(m.totals[every.scope])} public ${every.scope === "rust" ? "Rust repos" : "repos"}; use the direct search for those under ${full(set.min)} stars.
-/ Đã ẩn \$\{([^}]+)\} repo có dấu hiệu bơm sao\./ =>  ${$1} repos with signs of fake stars are hidden.
+/ Đã ẩn \$\{([^}]+)\} repo có dấu hiệu bơm sao\./ =>  Repos hidden for signs of fake stars: ${$1}.
 Mạng bị gián đoạn, chưa tải đủ danh sách. Bấm lại bộ lọc để thử lại. => Connection problem, the list is incomplete. Click a filter to try again.
 Không có repo nào khớp trong danh sách đã quét. Thử nút tìm trực tiếp trên GitHub. => No matching repos in the scanned list. Try searching GitHub directly.
 Xem thêm 100 repo => Show 100 more repos
@@ -547,7 +551,7 @@ Nhập ít nhất 2 chữ rồi bấm tìm. => Type at least 2 characters, then 
 Đang hỏi GitHub… => Asking GitHub…
 GitHub giới hạn số lượt tìm mỗi phút. Thử lại sau khoảng ${Math.min(s, 60)} giây. => GitHub limits searches per minute. Try again in about ${Math.min(s, 60)} seconds.
 GitHub không nhận từ khóa này. Thử từ khóa khác. => GitHub doesn't accept this keyword. Try another.
-${full(live.total)} kết quả trực tiếp cho “ => ${full(live.total)} live results for “
+${full(live.total)} kết quả trực tiếp cho “ => ${full(live.total)} live ${live.total === 1 ? "result" : "results"} for “
 Tìm trên ${live.scope === "rust" ? "mọi repo Rust" => Searched ${live.scope === "rust" ? "all Rust repos"
 `mọi repo ${ => `all repos in ${
 "mọi repo"} công khai của GitHub, ngay lúc này. => "all public repos"} on GitHub, just now.
@@ -605,7 +609,7 @@ Xem thêm ${fit.length - show.size} app => Show ${fit.length - show.size} more
 Đã chọn ${l.length} app => ${l.length} selected
 Chưa có app nào cài được => Nothing here can be installed
 Chưa có lệnh cài cho ${OS[os]}: => No install command for ${OS[os]}:
-Thêm ${fav.length} app bạn đã lưu => Add your ${fav.length} saved apps
+Thêm ${fav.length} app bạn đã lưu => Add your ${fav.length === 1 ? "saved app" : fav.length + " saved apps"}
 Chép link trên thanh địa chỉ nhé:  => Copy the link from the address bar: 
 Lệnh đã được bôi đen, bấm Ctrl+C để chép. => The command is selected. Press Ctrl+C to copy.
 Đã chép. Bấm phím Windows, gõ terminal, mở lên, bấm Ctrl+V rồi Enter. => Copied. Press the Windows key, type terminal, open it, then press Ctrl+V and Enter.
@@ -629,8 +633,8 @@ Chưa có bản mới nào trong 30 ngày qua. => No new releases in the last 30
 Xem thêm ${Math.min(40, fit.length - show)} app => Show ${Math.min(40, fit.length - show)} more
 Mới vào kho => New to the list
 "Thêm ngày " => "Added "
-Dự án vừa ra đời => Newborn projects
-Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọng. => Less than 6 months old. Try them before important work.
+Dự án vừa ra đời => Brand-new projects
+Tạo chưa tới 6 tháng, nên thử trước khi dùng cho việc quan trọng. => Less than 6 months old. Test them before using them for important work.
 "Bắt đầu từ " => "Started "
 Số liệu lúc ${ => Figures from ${
 , tự làm mới khoảng mỗi giờ. => , refreshed about every hour.
@@ -695,11 +699,11 @@ Phần mềm máy chủ: chạy nền và chỉnh bằng lệnh hoặc file cấ
 Bản macOS => For macOS
 Công cụ bổ trợ => Helpful extras
 /Không thay được ([^<]+?), nhưng làm tốt một việc đi kèm\./ => Not a replacement for $1, but good at a job that goes with it.
-app có tên gần giống => apps with a similar name
+app có tên gần giống => ${like.length === 1 ? "app" : "apps"} with a similar name
 Không có app nào tên “ => There's no app called “
 ”. Có phải bạn tìm app dưới đây? => ”. Did you mean one of these?
 App có tên gần giống => Apps with a similar name
-/Xem thêm \$\{Math\.min\(12, top\.length - ask\.top\)\} app/ => Show ${Math.min(12, top.length - ask.top)} more apps
+/Xem thêm \$\{Math\.min\(12, top\.length - ask\.top\)\} app/ => Show ${Math.min(12, top.length - ask.top)} more
 # Đợt sửa 2, 27/12/2026: tiêu đề, danh sách dựng sẵn, bộ lọc, VirusTotal
 App hay, repo đang lên, giải thích bằng tiếng Việt => Great apps and rising repos, explained simply
 Kiến Tha: app hay, repo đang lên, giải thích bằng tiếng Việt => Kien Tha: great apps and rising repos, explained simply

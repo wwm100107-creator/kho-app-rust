@@ -1,7 +1,7 @@
 # Psst | jpochyla/psst
 
 E: A fast Spotify client with a native GUI written in Rust, without Electron. Psst is still very early in development, lacking in features, stability, and general user experience. It's fully cross-platform, supporting Windows, Linux, and macOS. Contributions are welcome!
-V: App nghe Spotify nhanh, có giao diện thật viết bằng Rust, không dùng Electron. Psst còn ở giai đoạn rất sớm, chưa đủ tính năng, chưa thật ổn định và dùng chưa thật mượt. App chạy trên cả Windows, Linux và macOS. Rất mong có người đóng góp!
+V: App nghe Spotify nhanh, giao diện gốc viết bằng Rust, không dùng Electron. Psst còn ở giai đoạn rất sớm, chưa đủ tính năng, chưa thật ổn định và dùng chưa thật mượt. App chạy trên cả Windows, Linux và macOS. Rất mong có người đóng góp!
 
 E: <1>Note:</1> A Spotify Premium account is required.
 V: <1>Lưu ý:</1> Cần có tài khoản Spotify Premium.

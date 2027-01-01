@@ -47,3 +47,6 @@ V: 🕸️ Sơ đồ dịch vụ (Service Graph)
 
 E: <1>Read the architecture documentation →</1> · <2>Read the enterprise deployment guide →</2>
 V: <1>Đọc tài liệu kiến trúc →</1> · <2>Đọc hướng dẫn triển khai cho doanh nghiệp →</2>
+
+E: <1>High Availability mode</1> scales to petabytes for the most demanding workloads
+V: <1>Chế độ sẵn sàng cao (High Availability)</1> mở rộng tới hàng petabyte cho các hệ thống nặng nhất

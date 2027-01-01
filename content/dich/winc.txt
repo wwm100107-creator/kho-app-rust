@@ -37,13 +37,13 @@ E: Keystroke to frame
 V: Từ lúc gõ phím tới khi chữ hiện
 
 E: 1.0 ms
-V: 1.0 ms
+V: 1,0 ms
 
 E: Frame time while scrolling
 V: Thời gian mỗi khung hình khi cuộn
 
 E: 0.6 ms
-V: 0.6 ms
+V: 0,6 ms
 
 E: Measured on macOS; results vary with hardware and system load.
 V: Đo trên macOS; kết quả thay đổi tùy phần cứng và độ bận của máy.

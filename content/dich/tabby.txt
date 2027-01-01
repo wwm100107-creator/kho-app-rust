@@ -16,7 +16,7 @@ E: Supports consumer-grade GPUs.
 V: Chạy được với GPU phổ thông.
 
 E: <1>12/12/2025</1> Get your GitHub issues implemented by connecting them to <2>Pochi</2> tasks and create PRs directly from the sidebar with a breakdown of CI/Lint/Test results <3>vscode@0.20.0</3>.
-V: <1>12/12/2025</1> Giải quyết các issue GitHub bằng cách nối chúng với tác vụ <2>Pochi</2>, và tạo PR ngay từ thanh bên, kèm kết quả CI/soi lỗi/chạy thử, trong <3>vscode@0.20.0</3>.
+V: <1>12/12/2025</1> Giải quyết các issue GitHub bằng cách nối chúng với tác vụ <2>Pochi</2>, và tạo PR ngay từ thanh bên, kèm kết quả CI/soi lỗi/kiểm thử, trong <3>vscode@0.20.0</3>.
 
 E: <1>07/02/2025</1> <2>v0.30</2> supports indexing GitLab Merge Request as Context!
 V: <1>02/07/2025</1> <2>v0.30</2> lập chỉ mục được Merge Request của GitLab để làm ngữ cảnh!

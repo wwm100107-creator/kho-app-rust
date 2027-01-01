@@ -28,7 +28,7 @@ E: 安装
 V: Cài đặt
 
 E: macOS 13+、Windows 10 / 11
-V: macOS 13+、Windows 10 / 11
+V: macOS 13+, Windows 10 / 11
 
 E: <1>下载安装包</1>，安装步骤见<2>安装</2>
 V: <1>Tải bộ cài</1>, các bước cài xem ở <2>phần cài đặt</2>

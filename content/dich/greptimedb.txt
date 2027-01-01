@@ -23,3 +23,6 @@ V: Khi nạp bằng OpenTelemetry, span được ghi vào <1/> và log được 
 
 E: <1>Discussions</1>
 V: <1>Thảo luận</1>
+
+E: Learn more in <1>Why GreptimeDB</1>.
+V: Xem thêm ở trang <1>Vì sao chọn GreptimeDB</1>.

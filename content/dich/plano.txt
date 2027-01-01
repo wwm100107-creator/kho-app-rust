@@ -1,10 +1,10 @@
 # Plano | katanemo/plano
 
 E: <1>The AI-native proxy server and data plane for agentic apps.</1><2/><3/> Plano pulls out the rote plumbing work and decouples you from brittle framework abstractions, centralizing what shouldn’t be bespoke in every codebase - like agent routing and orchestration, rich agentic signals and traces for continuous improvement, guardrail filters for safety and moderation, and smart LLM routing APIs for model agility. Use any language or AI framework, and deliver agents faster to production.
-V: <1>Máy chủ proxy và lớp dữ liệu sinh ra cho AI, dành cho app có agent.</1><2/><3/> Plano lo phần "đi ống nước" nhàm chán và giúp bạn khỏi phụ thuộc vào những lớp bọc framework dễ gãy, gom về một chỗ những thứ không nên viết lại trong từng bộ mã nguồn: định tuyến và điều phối agent, tín hiệu và trace phong phú để cải thiện liên tục, bộ lọc an toàn và kiểm duyệt, và API định tuyến LLM thông minh để dễ đổi mô hình. Dùng ngôn ngữ hay framework AI nào cũng được, và đưa agent vào chạy thật nhanh hơn.
+V: <1>Máy chủ proxy và lớp dữ liệu sinh ra cho AI, dành cho app có agent.</1><2/><3/> Plano lo giúp phần việc nền lặp đi lặp lại và giúp bạn khỏi phụ thuộc vào những lớp bọc framework dễ gãy, gom về một chỗ những thứ không nên viết lại trong từng bộ mã nguồn: định tuyến và điều phối agent, tín hiệu và trace phong phú để cải thiện liên tục, bộ lọc an toàn và kiểm duyệt, và API định tuyến LLM thông minh để dễ đổi mô hình. Dùng ngôn ngữ hay framework AI nào cũng được, và đưa agent vào chạy thật nhanh hơn.
 
 E: <1>Quickstart Guide</1> • <2>Build Agentic Apps with Plano</2> • <3>Documentation</3> • <4>Contact</4>
-V: <1>Hướng dẫn nhanh</1> • <2>Build Agentic Apps with Plano</2> • <3>Tài liệu</3> • <4>Liên hệ</4>
+V: <1>Hướng dẫn nhanh</1> • <2>Làm app có agent với Plano</2> • <3>Tài liệu</3> • <4>Liên hệ</4>
 
 E: Star ⭐️ the repo if you found Plano useful — new releases and updates land here first.
 V: Tặng sao ⭐️ cho repo nếu bạn thấy Plano có ích: bản phát hành và cập nhật mới đều ra ở đây trước.

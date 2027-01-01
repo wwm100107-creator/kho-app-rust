@@ -16,7 +16,7 @@ E: Homebrew, Scoop, mise and MacPorts
 V: Homebrew, Scoop, mise và MacPorts
 
 E: The <1>installation guide</1> covers nightly builds and what each platform needs.
-V: <1>Hướng dẫn cài</1> nói về bản build hằng đêm và những thứ mỗi nền tảng cần có.
+V: <1>Hướng dẫn cài</1> nói về bản nightly và những thứ mỗi nền tảng cần có.
 
 E: Your first app
 V: App đầu tiên của bạn

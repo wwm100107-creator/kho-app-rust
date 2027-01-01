@@ -13,7 +13,7 @@ E: boringtun-cli
 V: boringtun-cli
 
 E: <1>BoringTun</1> is an implementation of the <2>WireGuard<3>®</3></2> protocol designed for portability and speed.
-V: <1>BoringTun</1> là bản cài đặt giao thức <2>WireGuard<3>®</3></2>, làm ra để dễ mang đi nhiều nền tảng và chạy nhanh.
+V: <1>BoringTun</1> là phần mềm chạy giao thức <2>WireGuard<3>®</3></2>, làm ra để dễ mang đi nhiều nền tảng và chạy nhanh.
 
 E: <1>BoringTun</1> is successfully deployed on millions of <2>iOS</2> and <3>Android</3> consumer devices as well as thousands of Cloudflare Linux servers.
 V: <1>BoringTun</1> đang chạy tốt trên hàng triệu thiết bị <2>iOS</2> và <3>Android</3>, cùng hàng nghìn máy chủ Linux của Cloudflare.
