@@ -246,16 +246,17 @@ $("t-win").addEventListener("click", () => { state.os = state.os === MINE ? "" :
 $("t-viet")?.addEventListener("click", () => { state.viet = !state.viet; renderChips(); render(); });
 $("oses").addEventListener("click", e => { const b = e.target.closest("[data-os]"); if (b) { state.os = b.dataset.os; renderChips(); render(); } });
 $("t-pick").addEventListener("click", () => { state.pick = !state.pick; renderChips(); render(); });
+const lenBar = () => { const b = document.querySelector(".bar"); if (b.getBoundingClientRect().top > innerHeight * .4) window.scrollTo(0, b.offsetTop); };
 $("f-toggle").addEventListener("click", () => {
   const open = $("f-rows").classList.toggle("open");
   $("f-toggle").setAttribute("aria-expanded", open);
-  syncHome();
+  syncHome(); if (open) lenBar();
 });
 $("t-fav").addEventListener("click", () => { state.fav = !state.fav; if (state.fav && latest) { Goi.fresh(latest, true); looked = true; } renderChips(); render(); });
 const syncFavs = () => { favs = readFavs(); renderChips(); render(); };
 window.addEventListener("storage", e => { if (e.key === FAV) syncFavs(); });
 window.addEventListener("pageshow", e => { if (e.persisted) syncFavs(); });
-$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; render(); if (state.q.trim()) lenBar(); });
 $("q").addEventListener("keydown", e => { if (e.key === "Enter" && ask.text) { e.preventDefault(); goDeep(); } });
 $("reset").addEventListener("click", resetAll);
 $("results").addEventListener("click", e => {

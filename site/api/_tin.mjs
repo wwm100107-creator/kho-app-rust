@@ -7,7 +7,7 @@ import { flaw, HINT, soft, valid } from './_goc.mjs';
 import { at, check, decode, HEAD, matter, misfit, neat, plain, SCORE, SHAPE as TOLD, TELL, WE, worth } from './_ke.mjs';
 import { NGUON, NHOM } from './_nguon.mjs';
 
-const E = process.env, DAY = 864e5, MIN = 6e4, V = 2, KV = 3;      // V: tăng lên khi đổi cách đọc luồng, để máy chủ đọc lại từ đầu; KV: tăng lên khi đổi phép kiểm trong _ke.mjs, để các tin đang hiện được kể lại
+const E = process.env, DAY = 864e5, MIN = 6e4, V = 2, KV = 4;      // V: tăng lên khi đổi cách đọc luồng, để máy chủ đọc lại từ đầu; KV: tăng lên khi đổi phép kiểm trong _ke.mjs, để các tin đang hiện được kể lại
 const BY = new Map(NGUON.map(n => [n.id, n])), HOST = E.TEST_TIN_HOST, WAIT = HOST ? 1500 : 5000;
 const MOST = 90, KEEP = 400, BATCH = 24, SAVE = 50 * MIN, POINTS = 25, PICK = 10, GOOD = 7;      // PICK: số tin đáng đọc; GOOD: điểm tối thiểu để được chọn; POINTS: bài trên Hacker News phải có từng này điểm mới lấy
 const idOf = s => createHash('sha256').update(s).digest('hex').slice(0, 10);

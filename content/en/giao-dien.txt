@@ -224,7 +224,9 @@ Tên các phần mềm thuộc về chủ sở hữu của chúng. Kiến Tha kh
 /Tới trang tải của ([^<]+)</ => Go to $1's download page<
 /Tới trang của ([^<]+)</ => Go to $1's page<
 # ---- trang chính ----
-/Kiến tha lâu cũng đầy tổ: đã có (\d+) app mã nguồn mở, kèm mô tả, cách cài và link tải\./ => Ant by ant, the nest fills up: $1 open source apps so far, with descriptions, install steps and downloads.
+/Đã có (\d+) app mã nguồn mở, kèm mô tả, cách cài và link tải bằng tiếng Việt\./ => $1 open source apps so far, each with a plain description, install steps and a download link.
+Kiến tha app hay <br>về đầy tổ => Good apps, <br>carried home
+Kiến tha lâu cũng đầy tổ => Ant by ant, the nest fills up
 Tên app, hoặc điều bạn cần => App name, or what you need
 Tìm app theo tên hoặc mô tả điều bạn cần => Find apps by name or describe what you need
 Bản Windows => Windows
@@ -705,7 +707,6 @@ Không có app nào tên “ => There's no app called “
 App có tên gần giống => Apps with a similar name
 /Xem thêm \$\{Math\.min\(12, top\.length - ask\.top\)\} app/ => Show ${Math.min(12, top.length - ask.top)} more
 # Đợt sửa 2, 27/12/2026: tiêu đề, danh sách dựng sẵn, bộ lọc, VirusTotal
-App hay, repo đang lên, giải thích bằng tiếng Việt => Great apps and rising repos, explained simply
 Kiến Tha: app hay, repo đang lên, giải thích bằng tiếng Việt => Kien Tha: great apps and rising repos, explained simply
 Hơn 500 app mã nguồn mở viết bằng Rust và bảng xếp hạng repo GitHub đang lên. Mô tả, cách cài và link tải bằng tiếng Việt, chọn theo việc bạn cần làm. => Over 500 open source apps written in Rust, plus rankings of rising GitHub repos, with plain descriptions, install steps and downloads. Pick one by what you need to do.
 Chọn việc cần làm để thấy app phù hợp, kèm cách cài và link tải. => Pick a task to see apps that fit, with install steps and downloads.

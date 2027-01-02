@@ -8,7 +8,7 @@
   const bar = document.createElement("meta"); bar.name = "theme-color"; document.head.append(bar);
 
   const paint = v => {
-    root.dataset.mau = v; bar.content = v === "dem" ? "#191E22" : "#FFFFFF";
+    root.dataset.mau = v; bar.content = v === "dem" ? "#0B0E0C" : "#F3F5F0";
     const b = document.querySelector(".mau"), t = v === "dem" ? "Chuyển sang ban ngày" : "Chuyển sang ban đêm"; if (b) { b.title = t; b.setAttribute("aria-label", t); }
   };
   const sync = () => paint(read() || system());
@@ -34,7 +34,7 @@
   // Trình duyệt chưa có chuyển trang kiểu này, hoặc máy đặt giảm chuyển động, thì trang chỉ mờ dần hoặc mở như thường.
   let clicked, held; const APP = /^\/(en\/)?app\/[a-z0-9-]+\/$/, head = () => document.querySelector(".app-head .ic");
   const seen = e => { const k = e?.getBoundingClientRect(); return k?.width && k.bottom > 0 && k.top < innerHeight && k.right > 0 && k.left < innerWidth ? e : null; };
-  const iconOf = a => seen(a.closest(".wall") ? a.querySelector("img") : a.querySelector(".ic") ?? a.closest(".card, .line, li")?.querySelector(".ic"));
+  const iconOf = a => seen(a.querySelector(".ic") ?? a.closest(".card, .line, li")?.querySelector(".ic"));
   const linkTo = path => { for (const a of document.querySelectorAll(`a[href="${path}"]`)) { const i = iconOf(a); if (i) return i; } return null; };
   const hold = (e, t) => { held?.style.removeProperty("view-transition-name"); held = e; if (!e) return; e.style.viewTransitionName = "bieu-tuong"; t.finished.catch(() => {}).then(() => { if (held === e) hold(null); }); };
   const quiet = t => { for (const p of [t?.ready, t?.finished]) p?.catch(() => { /* trình duyệt bỏ qua chuyển động thì trang vẫn mở */ }); };

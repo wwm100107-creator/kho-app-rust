@@ -229,8 +229,10 @@ const menu = on => `<header class="site"><div class="wrap">
   <!--giu-->${EN ? `<a class="ngon" href="${here === '/404.html' ? '/' : here}" hreflang="vi" lang="vi" aria-label="Xem bản tiếng Việt">VI</a>` : `<a class="ngon" href="${enPath(here)}" hreflang="en" lang="en" aria-label="View in English">EN</a>`}<!--/giu-->
   <button class="mau" type="button" aria-label="Đổi ngày đêm"><svg class="troi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="trang" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
 </div></header>`;
-const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
-  <div><h2>Về Kiến Tha</h2>
+// Chân trang: tên web xếp bằng icon app, kiến tha icon về thả vào (kien.js vẽ). Máy tắt JavaScript thì chỉ có phần chữ.
+const foot = (extra, home) => `<footer><div class="canh" data-ten="${EN ? 'Kien Tha' : 'Kiến Tha'}"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><a class="noi" href="/app/" tabindex="-1" aria-hidden="true" hidden></a><span class="ten-app" aria-hidden="true" hidden></span></div>
+<div class="wrap fcols">
+  <div><h2>Kiến tha lâu cũng đầy tổ</h2>
     <p>${extra || 'Danh sách và mô tả do người chọn, có AI hỗ trợ, lấy từ những dự án nhiều sao trên GitHub. Nên xem trang GitHub của từng app trước khi cài.'}</p>${home ? `
     <p id="meta"></p>
     <details><summary>Cách chọn app và lấy số liệu</summary>
@@ -239,11 +241,11 @@ const foot = (extra, home) => `<footer><div class="wrap"><div class="fcols">
       <p>Nút <b>Tải về</b> chọn theo máy bạn đang dùng (Windows, macOS, Linux), lấy file 64-bit từ trang phát hành mới nhất của chính dự án trên GitHub, do script tự chọn. Trang này không lưu và không tự quét virus các file đó. Trang từng app có link tra file trên VirusTotal.</p>
       <p>Nhãn <b>Mới ra</b> là dự án tạo chưa tới 6 tháng. Loại này còn thay đổi nhiều và chưa được kiểm chứng lâu, nên cân nhắc trước khi cài.</p>
     </details>` : ''}
-    <ul><li><a href="/gioi-thieu/">Giới thiệu và liên hệ</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul>
   </div>
-  <div><h2>Khám phá</h2><ul><li><a href="/">Kho app</a></li><li><a href="/tin-tuc/">Tin tức</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
-  <div><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
-</div></div></footer>`;
+  <div><h2>Khám phá</h2><ul class="hai-cot"><li><a href="/">Kho app</a></li><li><a href="/tin-tuc/">Tin tức</a></li><li><a href="/cai-nhieu/">Cài nhiều app một lượt</a></li><li><a href="/co-gi-moi/">Có gì mới</a></li><li><a href="/so-sanh/">So sánh app</a></li><li><a href="/nhu-cau/">Chọn theo nhu cầu</a></li><li><a href="/thay-the/">Thay thế phần mềm</a></li><li><a href="/#xep-hang">Bảng xếp hạng</a></li><li><a href="/#tat-ca">Tất cả repo</a></li>${Y_TUONG_MO ? '<li><a href="/y-tuong/">Ý tưởng app</a></li>' : ''}<li><a href="/app/">Tất cả ${apps.length} app</a></li></ul></div>
+  <div><h2>Về Kiến Tha</h2><ul><li><a href="/gioi-thieu/">Giới thiệu và liên hệ</a></li><li><a href="/rieng-tu/">Quyền riêng tư</a></li></ul><h2>Nguồn khác</h2><ul><li><a href="https://github.com/rust-unofficial/awesome-rust" target="_blank" rel="noopener">awesome-rust</a></li><li><a href="https://lib.rs" target="_blank" rel="noopener">lib.rs</a></li><li><a href="https://crates.io" target="_blank" rel="noopener">crates.io</a></li></ul></div>
+</div></footer>
+<script src="/kien.js" defer></script>`;
 const SYS_NAMES = a => files(a).map(x => x.name.replace(/ \(.*/, '')).join(', ') + viet(a);
 const viet = a => a.viet && !EN ? `<br>Có tiếng Việt${a.viet === 1 ? ' (một phần)' : ''}` : '';
 // App không có cửa sổ thì ghi rõ loại, và nút dẫn tới cách cài thay vì tải thẳng: tải về rồi bấm đúp cũng không mở được.
@@ -571,8 +573,6 @@ ${foot()}
 `);
 // ---- Phần đầu trang chính: nhu cầu và app nổi bật ----
 const FEAT = [['gyroflow', 'Chống rung video bằng dữ liệu của máy quay'], ['sniffnet', 'Xem máy kết nối tới đâu'], ['espanso', 'Gõ tắt cả đoạn văn'], ['arnis', 'Thành phố thật trong Minecraft'], ['vibe', 'Chép lời ghi âm']];
-// Tường biểu tượng ở đầu trang: để trang trí và bấm bằng chuột, nên bỏ qua khi dùng bàn phím hay trình đọc màn hình.
-const WALL = ['craft-anything anki handy seelen-ui rustdesk uv spacedrive kiri photocraft concat glazewm pdfcraft gitbutler hex', 'bun espanso zed appflowy sniffnet vibe ruffle nekodrop lightcraft yaak argus open-video-downloader spotifast opendisplay', 'pake flying-carpet gyroflow windhawk rapidraw jan biliup eww figcraft browseros fluxdown winrust ytm-rs vectorcraft'].map(r => r.split(' '));
 const byPage = new Map(apps.map(a => [a.page, a]));
 here = '/';
 const home = `<section class="wrap home" id="home">
@@ -582,13 +582,12 @@ const home = `<section class="wrap home" id="home">
   <section class="tin-khung"><div class="group-head"><h2>Tin mới nhất</h2><a class="linkbtn" href="/tin-tuc/">Xem tất cả tin tức</a></div>
   <ul class="tin-nha" id="tin-nha">${choTin(4, 'tin-o')}</ul></section>
   <div class="group-head"><h2>Nổi bật</h2></div>
-  <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></a>`).join('')}</div>
+  <div class="feat">${FEAT.map(([k, t], i) => `<a${i ? '' : ' class="one"'} href="/app/${k}/"><img src="/anh/${k}${i ? '-nho' : ''}.webp" width="${i ? 480 : SHOTS[k].w}" height="${i ? 300 : SHOTS[k].h}" alt=""${i > 1 ? ' loading="lazy"' : ''}><span class="chu"><b>${esc(byPage.get(k).name)}</b><span>${esc(t)}</span></span></a>`).join('')}</div>
 </section>`;
 // Danh sách app dựng sẵn bằng đúng đoạn mã của kho.js, coi như người xem dùng Windows. JavaScript tải xong thì vẽ lại theo máy thật.
 const homeList = new Function('CATS', 'esc', 'icon', 'favs', 'hot', 'MY_OS', code.match(/\/\*THE\*\/([\s\S]*?)\/\*END-THE\*\//)[1].replace(EN ? '.replace(".", ",")' : '', '') + '; return list => homeHtml(grouped(list, l => l.sort(byPick)), "win");')(new Function('return ' + code.match(/const CATS = (\[[\s\S]*?\n\]);/)[1])(), esc, icon, new Set(), new Set(), 'dl')(apps.map(a => ({ ...a, win: a.win || a.winFile })));
 // Menu và danh sách biểu tượng trong trang chính
-await save(new URL('index.html', root), html.replace(/đã có \d+ app mã nguồn mở/, `đã có ${apps.length} app mã nguồn mở`).replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
-  .replace(/<!--WALL-->[\s\S]*?<!--\/WALL-->/, () => `<!--WALL--><div class="wall" aria-hidden="true">${WALL.map(r => `<div>${r.map((k, i) => `<a href="/app/${k}/" tabindex="-1" title="${esc(byPage.get(k).name)}"><img src="/bieu-tuong/${k}.webp" width="60" height="60" alt=""${i > 7 ? ' loading="lazy"' : ''}></a>`).join('')}</div>`).join('')}</div><!--/WALL-->`)
+await save(new URL('index.html', root), html.replace(/Đã có \d+ app mã nguồn mở/, `Đã có ${apps.length} app mã nguồn mở`).replace(/<!--MENU-->[\s\S]*?<!--\/MENU-->/, () => `<!--MENU-->${menu('home')}<!--/MENU-->`)
   .replace(/<!--KHO-->[\s\S]*?<!--\/KHO-->/, () => `<!--KHO-->${homeList}<!--/KHO-->`)
   .replace(/<!--HOME-->[\s\S]*?<!--\/HOME-->/, () => `<!--HOME-->${home}<!--/HOME-->`).replace(/<!--FOOT-->[\s\S]*?<!--\/FOOT-->/, () => `<!--FOOT-->${foot('', true)}<!--/FOOT-->`));
 { const top = (await fs.readFile(new URL('kho.js', pub), 'utf8')).match(/const TOP = \{([^}]+)\}/)[1]; for (const [, c, k] of top.matchAll(/(\w+): "([a-z0-9-]+)"/g)) if (!SHOTS[k] || byPage.get(k)?.cat !== c) throw new Error(`App lớn của nhóm ${c} trong kho.js không có ảnh hoặc sai nhóm: ${k}`);
