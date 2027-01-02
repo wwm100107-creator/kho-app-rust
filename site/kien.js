@@ -47,8 +47,8 @@
   new MutationObserver(sang).observe(root, { attributes: true, attributeFilter: ["data-mau"] }); toi.addEventListener("change", sang);
   const dat = (c, W, H, D) => { c.width = Math.round(W * D); c.height = Math.round(H * D); const g = c.getContext("2d"); return g; };
 
-  // Đoàn kiến đầu trang chủ nằm ở doan.js, chỉ trang chủ mới nạp
-  window.KIEN = { tai, bo, nhip, dat, nhe, mau: () => mau };
+  // Đoàn kiến đầu trang chủ nằm ở doan.js, chỉ trang chủ mới nạp. Chú kiến dưới thanh menu nằm ở muot.js, mọi trang đều có
+  window.KIEN = { kien, tai, bo, nhip, dat, nhe, mau: () => mau };
 
   // ---- Chân trang: tên khoét trong lòng đất, xếp bằng icon app thật theo dải màu ----
   const canh = document.querySelector(".canh"); if (!canh) return;

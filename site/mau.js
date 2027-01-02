@@ -38,14 +38,16 @@
   const linkTo = path => { for (const a of document.querySelectorAll(`a[href="${path}"]`)) { const i = iconOf(a); if (i) return i; } return null; };
   const hold = (e, t) => { held?.style.removeProperty("view-transition-name"); held = e; if (!e) return; e.style.viewTransitionName = "bieu-tuong"; t.finished.catch(() => {}).then(() => { if (held === e) hold(null); }); };
   const quiet = t => { for (const p of [t?.ready, t?.finished]) p?.catch(() => { /* trình duyệt bỏ qua chuyển động thì trang vẫn mở */ }); };
+  // Đã cuộn qua thanh menu thì đừng bắt nó bay cả quãng dài từ trên xuống trang mới, cứ hiện ra tại chỗ
+  const khuat = () => { const w = document.querySelector(".site .wrap"); root.toggleAttribute("data-khuat", !!w && w.getBoundingClientRect().bottom < 0); };
   document.addEventListener("click", e => { clicked = e.target.closest?.("a[href]"); }, true);
   addEventListener("pageswap", e => {
-    quiet(e.viewTransition);
+    quiet(e.viewTransition); khuat();
     if (!e.viewTransition || calm.matches || !e.activation?.entry?.url) return; const to = new URL(e.activation.entry.url).pathname;
     hold(clicked?.pathname === to && APP.test(to) ? iconOf(clicked) : e.activation.navigationType === "traverse" && APP.test(location.pathname) ? seen(head()) : null, e.viewTransition); clicked = null;
   });
   addEventListener("pagereveal", e => {
-    quiet(e.viewTransition);
+    quiet(e.viewTransition); khuat(); const bo = () => root.removeAttribute("data-khuat"); e.viewTransition ? e.viewTransition.finished.then(bo, bo) : bo();
     if (!e.viewTransition || calm.matches) return hold(null); const act = window.navigation?.activation, from = act?.from?.url ? new URL(act.from.url).pathname : "";
     hold(act?.navigationType === "traverse" && APP.test(from) ? linkTo(from) : APP.test(location.pathname) ? seen(head()) : null, e.viewTransition);
   });
