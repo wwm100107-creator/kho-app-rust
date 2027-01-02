@@ -142,11 +142,11 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .new.hot { color: var(--accent); border-color: var(--accent); }
 
 /* Trang chủ */
-/* Đoàn kiến (kien.js) đi trên mép khung tìm kiếm. Khung vẽ có chiều cao sẵn nên kiến về tới thì trang không nhảy. */
-.hero { padding-top: clamp(34px, 5.4vw, 76px); text-align: center; overflow: clip; }
+/* Đoàn kiến (doan.js) đi trên mép khung tìm kiếm. Khung vẽ có chiều cao sẵn nên kiến về tới thì trang không nhảy. */
+.hero { padding-top: clamp(34px, 5.4vw, 76px); text-align: center; overflow: hidden; overflow: clip visible; }
 .hero h1 { font-size: clamp(44px, min(9vw, 14.5svh), 112px); line-height: 1.07; letter-spacing: -.045em; }
 .hero .lede { margin-inline: auto; margin-top: 16px; text-wrap: balance; }
-.doan { height: clamp(150px, 19vw, 236px); margin-top: clamp(8px, 2vw, 26px); } .doan canvas { display: block; width: 100%; height: 100%; }
+.doan { height: clamp(150px, 19vw, 236px); margin-top: clamp(8px, 2vw, 26px); } .doan { position: relative; z-index: 6; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .doan canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; pointer-events: none; }   /* đang chơi thì doan.js kéo canvas cao lên tới mép trên của trang */
 .stale { margin: 16px 0 0; padding: 10px 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line-2); font-size: var(--t2); max-width: 72ch; }
 /* .bar nằm trong khung .than, khung này hết ngay trước chân trang nên ô tìm tự trôi đi, không che đàn kiến */
 .bar { position: sticky; top: 0; z-index: 5; background: var(--surface); box-shadow: 0 1px 0 var(--vien); }

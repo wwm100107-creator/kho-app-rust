@@ -1,6 +1,6 @@
-// Đàn kiến của Kiến Tha: đoàn kiến ở đầu trang chủ và chân trang "chữ đầy tổ" ở mọi trang.
+// Đàn kiến của Kiến Tha: chân trang "chữ đầy tổ" ở mọi trang, và những thứ doan.js (đoàn kiến chơi được ở đầu trang chủ) dùng chung.
 // Con kiến vẽ lại từ logo nên đi được bằng sáu chân; pha bước tính theo quãng đường, chân không trượt trên đất.
-// Ảnh và tên icon ở chân trang do scripts/ghep-icon.mjs ghép. kien-dau.webp ghép tay từ 7 icon 192px xếp một hàng, đổi thì tăng ?v=. Chỉ vẽ khi đang nhìn thấy. Máy giảm chuyển động vẫn thấy kiến đi nhưng chậm, icon có sẵn trong chữ chứ không đổ xuống.
+// Ảnh và tên icon ở chân trang do scripts/ghep-icon.mjs ghép. kien-dau.webp (cho doan.js) ghép tay từ 7 icon 192px xếp một hàng, đổi thì tăng ?v=. Chỉ vẽ khi đang nhìn thấy. Máy giảm chuyển động vẫn thấy kiến đi nhưng chậm, icon có sẵn trong chữ chứ không đổ xuống.
 (() => {
   const DAT = 444, GIUA = 264, A = 26, DAP = .62, BUOC = 2 * A / DAP, PI = Math.PI, root = document.documentElement;   // số đo theo khung 512 của logo
   const nhe = matchMedia("(prefers-reduced-motion: reduce)"), toi = matchMedia("(prefers-color-scheme: dark)");
@@ -37,9 +37,9 @@
   // Chạy theo nhịp hình khi khung đang ở trong màn hình và tab đang mở, không thì nghỉ hẳn
   const veLai = [];
   function nhip(khung, ve, doi) {
-    let hien = false, id = 0, cu = 0, W = 0;
+    let hien = false, id = 0, cu = 0, W = 0, H = 0;
     const vong = t => { id = 0; if (!hien || document.hidden) { cu = 0; return; } const dt = Math.min(.05, cu ? (t - cu) / 1000 : .016); cu = t; ve(dt); id = requestAnimationFrame(vong); }, thuc = () => { if (!id && hien && W) id = requestAnimationFrame(vong); };
-    const do1 = () => { const w = khung.clientWidth; if (!w || w === W) return; W = w; doi(w, khung.clientHeight, Math.min(w > 1500 ? 1.5 : 2, devicePixelRatio || 1)); if (hien) ve(0); thuc(); };
+    const do1 = () => { const w = khung.clientWidth, h = khung.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; doi(w, h, Math.min(w > 1500 ? 1.5 : 2, devicePixelRatio || 1)); if (hien) ve(0); thuc(); };
     new ResizeObserver(do1).observe(khung); new IntersectionObserver(l => { hien = l.at(-1).isIntersecting; thuc(); }, { rootMargin: "60px" }).observe(khung);
     document.addEventListener("visibilitychange", thuc); do1(); veLai.push(() => { if (hien && W) ve(0); });
   }
@@ -47,15 +47,8 @@
   new MutationObserver(sang).observe(root, { attributes: true, attributeFilter: ["data-mau"] }); toi.addEventListener("change", sang);
   const dat = (c, W, H, D) => { c.width = Math.round(W * D); c.height = Math.round(H * D); const g = c.getContext("2d"); return g; };
 
-  // ---- Đầu trang chủ: cả đoàn đi cùng một tốc độ nên không con nào giẫm lên con nào ----
-  const doan = document.getElementById("doan");
-  if (doan) tai("/anh/kien-dau.webp?v=1").then(anh => {
-    const c = doan.querySelector("canvas"), S = anh.height, n = Math.round(anh.width / S), hinh = Array.from({ length: n }, (_, i) => bo(anh, i, n, S, S)), CO = [.66, .5, 1, .58, .72, .52, .62]; let g, W, H, D, KC, so, di = 0;
-    nhip(doan, dt => {
-      di += (nhe.matches ? 15 : 46) * dt; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); const K = (H - 10) / 376, vong = so * KC;
-      for (let i = 0; i < so; i++) { const x = ((i * KC + W / 2 - 2 * KC + di) % vong + vong) % vong - KC, j = i % 7, k = K * CO[j]; kien(g, x, H - 1, { k, pha: (di + i * 61) / (BUOC * k) % 1, ...mau, hinh: hinh[j % n] }); }
-    }, (w, h, d) => { W = w; H = h; D = d; g = dat(c, W, H, D); KC = Math.max(190, Math.min(330, W * .24)); so = Math.max(7, Math.ceil((W + KC * 2) / KC)); });
-  }).catch(() => { doan.hidden = true; });   // không tải được ảnh thì đầu trang chỉ có chữ, không để khoảng trống
+  // Đoàn kiến đầu trang chủ nằm ở doan.js, chỉ trang chủ mới nạp
+  window.KIEN = { tai, bo, nhip, dat, nhe, mau: () => mau };
 
   // ---- Chân trang: tên khoét trong lòng đất, xếp bằng icon app thật theo dải màu ----
   const canh = document.querySelector(".canh"); if (!canh) return;
