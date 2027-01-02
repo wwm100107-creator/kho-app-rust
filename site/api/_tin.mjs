@@ -4,7 +4,7 @@
 // vì gói miễn phí tính theo số giờ kho thức: chạm mỗi phút thì hết hạn mức giữa tháng, kéo theo phiếu và đánh giá cũng ngừng.
 import { createHash } from 'node:crypto';
 import { flaw, HINT, soft, valid } from './_goc.mjs';
-import { at, check, decode, HEAD, matter, misfit, neat, plain, SCORE, SHAPE as TOLD, TELL, WE, worth } from './_ke.mjs';
+import { at, CANH, check, decode, HEAD, matter, misfit, neat, plain, SCORE, SHAPE as TOLD, TELL, WE, worth } from './_ke.mjs';
 import { NGUON, NHOM } from './_nguon.mjs';
 
 const E = process.env, DAY = 864e5, MIN = 6e4, V = 2, KV = 4;      // V: tăng lên khi đổi cách đọc luồng, để máy chủ đọc lại từ đầu; KV: tăng lên khi đổi phép kiểm trong _ke.mjs, để các tin đang hiện được kể lại
@@ -36,7 +36,7 @@ async function read(u, max, state) {
 
 // ---- Bộ nhớ ----
 // tin: id → { i, g tiêu đề gốc, t bản dịch, u link, n nguồn, m trang gốc của bài, l nhóm, h giờ, y chỉ biết ngày, p điểm và c mã bài trên Hacker News, b nguồn khác, o các link khác cùng tin,
-//        e vài câu mô tả có sẵn trong luồng, v lúc thấy lần đầu, f số lần dịch hỏng, x đã dịch xong, d điểm đáng đọc, k bản kể lại, cu bản kể theo phép kiểm cũ đang chờ thay, z số lần kể hỏng, cho lúc được kể tiếp, s mã của tin khác kể cùng chuyện }
+//        e vài câu mô tả có sẵn trong luồng, v lúc thấy lần đầu, f số lần dịch hỏng, x đã dịch xong, d điểm đáng đọc, k bản kể lại, tr tên tranh minh họa, cu bản kể theo phép kiểm cũ đang chờ thay, z số lần kể hỏng, cho lúc được kể tiếp, s mã của tin khác kể cùng chuyện }
 // ng:  nguồn → { et, lm, tu lúc bắt đầu nghe, lan lần đọc được gần nhất, hu số lần hỏng liên tiếp, cho lúc đọc tiếp }
 let S;
 const fresh = () => ({ luc: 0, luu: 0, tin: new Map(), ng: {}, nd: {} });      // nd: ngày → số tin đáng đọc đã cất của ngày đó
@@ -195,7 +195,7 @@ async function tellOne(ask, x) {
   for (let time = 0, nhac = ''; time < 2; time++) {
     const o = await ask(TELL, JSON.stringify({ ...m, ...(nhac ? { nhac } : {}) }), TOLD, { max: 8000, ms: 45000, hay: 1 }); if (!o) { later(x); return; } told++;
     const [k, why] = check(o, m); if (why) { nhac = why; continue; }
-    x.k = k; renewed(x); if (Number.isInteger(o.d)) x.d = Math.max(0, Math.min(10, o.d)); const t = soft(k.vi.h, x.g); if (t && !wrong(x.g, t, 1)) { x.t = t; x.x = 1; } delete x.e; delete x.cho; return;
+    x.k = k; renewed(x); if (Number.isInteger(o.d)) x.d = Math.max(0, Math.min(10, o.d)); if (Object.hasOwn(CANH, o.tr)) x.tr = o.tr; else delete x.tr; const t = soft(k.vi.h, x.g); if (t && !wrong(x.g, t, 1)) { x.t = t; x.x = 1; } delete x.e; delete x.cho; return;
   }
   x.z = (x.z ?? 0) + 1; if (x.cu && x.z > 1) { delete x.k; renewed(x); }      // bản cũ viết theo phép kiểm cũ, kể lại mãi không đạt thì bỏ luôn
 }
@@ -217,7 +217,7 @@ async function save(ghi) {
 // ---- Bản mới của app trong kho: số liệu do bot GitHub lấy mỗi giờ ----
 const releases = (apps, now) => [...apps.values()].filter(a => a.page && a.kind === 'gui' && a.released && /^v?\d+(?:\.\d+)+$/.test(a.version ?? '') && Date.parse(a.released) > now - 2 * DAY && Date.parse(a.released) <= now + MIN)
   .sort((a, b) => b.released.localeCompare(a.released)).slice(0, 14).map(a => ({ i: 'kho-' + a.page + '-' + a.version, n: 'kho', l: 'app', h: Date.parse(a.released), a: a.page, r: a.version.replace(/^v/, ''), s: a.name }));
-const show = (x, now, full) => ({ i: x.i, g: x.g, ...(x.t ? { t: x.t } : {}), u: x.u, n: x.n, ...(x.m ? { m: x.m } : {}), l: group(x, now), h: x.h, ...(x.y ? { y: 1 } : {}), ...(x.p ? { p: x.p } : {}), ...(x.c ? { c: x.c } : {}), ...(x.b?.length ? { b: x.b } : {}), ...(x.d !== undefined ? { d: x.d } : {}), ...(full && x.k ? { k: x.k } : {}) });
+const show = (x, now, full) => ({ i: x.i, g: x.g, ...(x.t ? { t: x.t } : {}), u: x.u, n: x.n, ...(x.m ? { m: x.m } : {}), l: group(x, now), h: x.h, ...(x.y ? { y: 1 } : {}), ...(x.p ? { p: x.p } : {}), ...(x.c ? { c: x.c } : {}), ...(x.b?.length ? { b: x.b } : {}), ...(x.d !== undefined ? { d: x.d } : {}), ...(full && x.tr ? { tr: x.tr } : {}), ...(full && x.k ? { k: x.k } : {}) });
 function out(apps, now) {
   const many = new Map(), pick = picks(now), top = new Set(pick.map(x => x.i));
   const l = [...S.tin.values()].filter(x => group(x, now)).map(x => show(x, now, top.has(x.i))).concat(releases(apps, now)).sort((a, b) => b.h - a.h || a.i.localeCompare(b.i));

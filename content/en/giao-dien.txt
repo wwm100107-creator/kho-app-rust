@@ -736,7 +736,6 @@ Kiến Tha => Kien Tha
 <span class="w">Tin tức</span><span class="s">Tin</span> => <span class="w">News</span><span class="s">News</span>
 Tin tức AI, lập trình, app và bảo mật => AI, coding, app and security news
 Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới về AI, lập trình, app và bảo mật, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì. => Each day's tech stories most worth reading, on AI, coding, apps and security, explained in brief: what happened, the background and what people are saying.
-Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới, kể lại bằng tiếng Việt: chuyện gì xảy ra, bối cảnh, người ta bàn gì. => Each day's tech stories most worth reading, explained in brief: what happened, the background and what people are saying.
 Tin tức => News
 Lọc tin theo nhóm => Filter news by topic
 >Lập trình</button> => >Coding</button>
@@ -744,7 +743,6 @@ Lọc tin theo nhóm => Filter news by topic
 >Bảo mật</button> => >Security</button>
 Đang kết nối… => Connecting…
 Phần tin tức cần bật JavaScript để tải tin mới. => Turn on JavaScript to load the latest news.
-Điểm và phần kể lại do AI viết từ bài gốc nên có thể sai, hãy mở bài gốc trước khi tin hoặc trích lại. Bài viết thuộc về nơi đăng. => Scores and summaries are written by AI from the original articles and can be wrong, so open the original before you rely on or quote it. Articles belong to their publishers.
 Đang nóng trên GitHub => Hot on GitHub today
 Nguồn đang nghe => Sources we follow
  và bản mới của các app trong kho. => , plus new releases of the apps on this site.
@@ -759,8 +757,6 @@ ${x.s} ra bản ${x.r} => ${x.s} ${x.r} is out
 Bản mới trong kho => New release
 `${full(x.p)} điểm` => `${full(x.p)} points`
 `${p} trên Hacker News` => `${p} on Hacker News`
-, cũng có trên ${them => , also on ${them
-Xem thêm ${Math.min(MOI, l.length - show)} tin => Show ${Math.min(MOI, l.length - show)} more
 Chưa có tin nào thuộc nhóm này trong mấy ngày qua. => No stories on this topic in the past few days.
 `Có ${n} tin mới, bấm để xem` => `${n} new ${n === 1 ? "story" : "stories"}, click to show`
 `${s} giây trước` => `${s} ${s === 1 ? "second" : "seconds"} ago`
@@ -776,21 +772,39 @@ Chưa tải được tin lúc này. => News couldn't be loaded right now.
 Chưa tải được tin. Trang sẽ tự thử lại sau ít phút. => News couldn't be loaded. This page will retry in a few minutes.
 Tin AI, lập trình, app và bảo mật trên thế giới, cập nhật liên tục. => AI, coding, app and security news from around the world, updated all day.
 Đáng đọc hôm nay => Worth reading today
+Mỗi ngày chọn ra tin công nghệ đáng đọc nhất thế giới, kể lại bằng tiếng Việt. => The tech stories most worth reading each day, retold in brief.
+<p class="lede" id="tin-phu">Đang tải…</p> => <p class="lede" id="tin-phu">Loading…</p>
+Số sao mỗi dự án có thêm trong ngày => Stars each project gained in a day
+Điểm, phần kể lại và tranh do AI viết, chọn từ bài gốc nên có thể sai, hãy mở bài gốc trước khi tin hoặc trích lại. Bài viết thuộc về nơi đăng. => Scores, summaries and pictures are written or picked by AI from the original articles and can be wrong, so open the original before you rely on or quote it. Articles belong to their publishers.
+`Lấy từ ${NGUON => `Found on ${NGUON
+`, cũng có trên ${ => `, also on ${
+`Cũng có trên ${ => `Also on ${
+ma: "Lập trình", app: "App", bm: "Bảo mật", cn: "Công nghệ" => ma: "Coding", app: "Apps", bm: "Security", cn: "Tech"
+`${d}/10, cao nhất ngày đó` => `${d}/10, the day's highest`
+`${d}/10, cao nhất hôm nay` => `${d}/10, today's highest`
+>Đọc bài gốc</a> => >Read the original</a>
+>Xem bàn luận trên Hacker News</a> => >See the discussion on Hacker News</a>
+Đọc thêm về tin này => More about this story
+Tin này chưa có phần kể lại, mời bạn đọc thẳng bài gốc. => No summary for this one yet. Read the original instead.
+<span class="an">Hạng </span> => <span class="an">Rank </span>
+Chọn tin để đọc => Pick a story to read
+aria-label="Tin ${i + 1} trên ${ds.length}: => aria-label="Story ${i + 1} of ${ds.length}:
+<h3>Chưa có tin ${NHOM[nhom]} nào đáng đọc riêng</h3> => <h3>No ${NHOM[nhom]} picks yet</h3>
+`Có ${so} tin ${NHOM[nhom]} vừa ra ở ngay bên dưới.` => `${so} ${NHOM[nhom]} ${so === 1 ? "story" : "stories"} just in, right below.`
+Bạn thử xem nhóm khác nhé. => Try another topic.
+"Tin mới nhất ra lúc" => "Latest story came in at"
+"Tin này ra lúc" => "This story came in at"
+<b>${full(x.p)} điểm</b> => <b>${full(x.p)} points</b>
+`Xem thêm ${Math.min(T.MOI, con)} tin` => `Show ${Math.min(T.MOI, con)} more`
 Xem lại tin đáng đọc của ngày khác => See the picks from another day
-<p id="tin-phu">Đang tải…</p> => <p id="tin-phu">Loading…</p>
 >Vừa ra< => >Just in<
 `Đáng đọc ngày ${gon(xem)}` => `Worth reading on ${gon(xem)}`
 `Đáng đọc ngày ${gon(n)}` => `Worth reading on ${gon(n)}`
 `Chọn ${d.l.length} trong ${full(d.tong)} tin của ngày hôm đó.` => `${d.l.length} picked from ${full(d.tong)} stories that day.`
 `Chọn ${d.l.length} trong ${full(d.tong)} tin của 24 giờ qua.` => `${d.l.length} picked from ${full(d.tong)} stories in the past 24 hours.`
-Không có tin nào thuộc nhóm này trong danh sách đáng đọc. => No stories on this topic among the picks.
 Đang đọc và chấm tin, vài phút nữa sẽ có. => Reading and scoring the stories. The picks will be here in a few minutes.
 Chưa mở được tin của ngày này. Bạn thử lại sau, hoặc chọn ngày khác. => Couldn't load that day's stories. Try again later, or choose another day.
-${d} trên 10 điểm => ${d} out of 10
 Điểm đáng đọc: ${d} trên 10 => Worth reading: ${d} out of 10
 "Bối cảnh" => "Background"
 "Tác động" => "Why it matters"
 "Bàn luận" => "Discussion"
-"Bối cảnh và bàn luận" => "Background and discussion"
-"Đọc bài gốc" => "Read the original"
-"Xem bàn luận trên Hacker News" => "See the discussion on Hacker News"
