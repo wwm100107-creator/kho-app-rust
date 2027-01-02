@@ -322,5 +322,5 @@
 "stream-tube":{"dl":["StreamTube-1.2.5-setup.exe","7c93cbd550a3da56439088b9e96b30fd515de99b2d2b8d7c92eb070394f6f945"],"linux":["StreamTube-1.2.5-x86_64.AppImage","6d37f9a3ba2b411d0df11de563ae60b2bb8fa2460f54f6896dd70731c880ea74"]},
 "deskdive":{"dl":["deskdive-x86_64-pc-windows-msvc.zip","e50fbe09ea9aec472c66eec88277a4ab5983495ba91f1b24c40df351746ffa2b"],"mac":["deskdive-aarch64-apple-darwin.tar.gz","1c392d1b8275709c01b628bd8508ebf1425cb54eac4dffeae5a3210fb4e788e9"],"linux":["deskdive-x86_64-unknown-linux-gnu.tar.gz","f2eea5dc4713736d07335678c579276117e0ccdb5ffc6adc2cce572954a79ab9"]},
 "lap":{"dl":["Lap_0.4.2_x64_en-US.msi","3bb41eff27f920596d2ec4cced3a77156a950b11c1464dea74f8cc1a7790045f"],"mac":["Lap_0.4.2_aarch64.dmg","3f79c25a6f3d747014af0ed18b38235eec7408ad9fe6900d87bfdeeecbabeeaf"],"linux":["Lap_0.4.2_amd64.AppImage","adb1b5c280bbfd119ff13d714a58d9d8302123ca4ac53de20cdd77d26106b860"]},
-"pixelperch":{"dl":["PixelPerch-Setup.exe","cb25f2136c7e89394df3341f192ee51bf59d2c60cffe4a60ed392bf9271d60d2"]}
+"pixelperch":{"dl":["PixelPerch-Setup.exe","4cc6af8fc2cf674e6a70806f412f6bde18352f4b0dbdd84455e29ac778761be4"]}
 }}
