@@ -247,7 +247,7 @@
   const TU = [
     ["traidat", /\b(?:(?:has |have )?died|dies|dead at|passe[sd] away|obituary|in memoriam|RIP)\b/i],
     ["cancau", /phish|scam|fraud|impersonat|spoof|fake (?:app|site|shop|invoice|email)|social engineering/i],
-    ["khoa", /\b(?:leak(?:s|ed)?|data breach|breach(?:es|ed)?|expos(?:e|es|ed|ing)|passwords?|credentials?|passkeys?|API keys?|secrets?|stolen data|encrypt\w*)\b/i],
+    ["khoa", /\b(?:leak(?:s|ed)?|data breach|breach(?:es|ed)?|expos(?:e|es|ed|ing)|passwords?|credentials?|passkeys?|API keys?|secrets?|stolen data|encrypt\w*|secure ?boot|bypass(?:es|ed|ing)?|authenticat\w*|2FA)\b/i],
     ["dongcua", /shut(?:s|ting)? down|shutdown|discontinu|sunset|end of life|deprecat|closing down|is dead\b|goodbye|retir(?:e|es|ing)\b/i],
     ["maykhoa", /\b(?:outage|goes down|went down|offline|suspend(?:s|ed)?|banned?|blocks?|blocked|took down|takedown|locked out)\b/i],
     ["bo", /\b(?:CVE-|vulnerabilit|exploit|zero-?day|malware|ransomware|backdoor|botnet|trojan|patch(?:es|ed)?\b|hack(?:s|ed|ers?|ing)?\b|attack)/i],

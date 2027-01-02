@@ -1,6 +1,6 @@
 window.BanDoc = T => {
   const { esc, full, khi, gio, ngay, noi, them: cungCo, ke, EN, $ } = T, NHOM = { ai: "AI", ma: "Coding", app: "Apps", bm: "Security", cn: "Tech" };
-  const nhe = matchMedia("(prefers-reduced-motion: reduce)"), rong = matchMedia("(min-width: 900px)"), PHAN = [["n", "Background"], ["v", "Why it matters"], ["b", "Discussion"]];
+  const nhe = matchMedia("(prefers-reduced-motion: reduce)"), rong = matchMedia("(min-width: 900px)"), PHAN = [["n", "Background"], ["v", "Impact"], ["b", "Discussion"]];
   const EM = "linear(0, .071, .226, .402, .567, .704, .81, .888, .941, .974, .995, 1.005, 1.01, 1.011, 1.008, 1.005, 1.002, 1)", EO = "cubic-bezier(.2, .8, .2, 1)";
   const cho = $("tin-chon"), khung = $("tin-ds"), ngoai = 'target="_blank" rel="noopener noreferrer"', luc = (x, kieu = "khi") => `<time datetime="${new Date(x.h).toISOString()}" data-${kieu}="${x.h}"${x.y ? ' data-y="1"' : ""} title="${esc(T.ro(x))}">`;
   const mau = v => `--nen:${Tranh.nen(v.tr)};--chu:${Tranh.toi(v.tr) ? "#F1F6E8" : "#0F2B21"}`, chuAnh = v => (v.anh ? ' lang="en"' : "");

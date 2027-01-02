@@ -806,5 +806,5 @@ Xem lại tin đáng đọc của ngày khác => See the picks from another day
 Chưa mở được tin của ngày này. Bạn thử lại sau, hoặc chọn ngày khác. => Couldn't load that day's stories. Try again later, or choose another day.
 Điểm đáng đọc: ${d} trên 10 => Worth reading: ${d} out of 10
 "Bối cảnh" => "Background"
-"Tác động" => "Why it matters"
+"Tác động" => "Impact"
 "Bàn luận" => "Discussion"
